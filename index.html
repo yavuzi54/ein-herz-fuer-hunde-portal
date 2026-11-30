@@ -1374,11 +1374,15 @@
   .dog-tag-strip{background:#D2223E;}
 
   /* KOOPERATIONEN (SQL 22): tabs "Ein Herz für Hunde" / partner above the dog list, partner intro, badge */
-  .coop-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 26px;}
-  .coop-tab{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;background:#FFFFFF;border:2px solid rgba(17,17,17,0.22);border-radius:16px;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;color:#111111;text-align:left;min-height:68px;transition:border-color .15s,box-shadow .15s;}
-  .coop-tab img{width:64px;height:48px;object-fit:contain;flex:none;}
+  .coop-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;}
+  .coop-tabs-label{font-size:0.85rem;color:var(--ink-soft);font-weight:600;}
+  .coop-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:#FFFFFF;border:1.5px solid rgba(17,17,17,0.22);border-radius:999px;cursor:pointer;font:inherit;font-weight:600;font-size:0.82rem;color:#111111;}
+  .coop-tab img{width:20px;height:20px;object-fit:contain;}
   .coop-tab:hover{border-color:#111111;}
-  .coop-tab.on{border-color:#D2223E;box-shadow:0 0 0 4px rgba(210,34,62,0.18);color:#D2223E;}
+  .coop-tab.on{background:#111111;border-color:#111111;color:#FFFFFF;}
+  .coop-tab.on img{background:#fff;border-radius:3px;}
+  .coop-back{margin:0 0 12px;font-weight:600;}
+  .coop-kicker{margin:0 0 2px;font-size:0.85rem;font-weight:700;color:#D2223E;}
   .coop-intro{display:grid;grid-template-columns:minmax(140px,240px) 1fr;gap:28px;align-items:center;margin:0 0 22px;}
   .coop-logo{width:100%;height:auto;background:#FFFFFF;border:2px solid #111111;border-radius:16px;padding:10px;display:block;}
   .coop-intro .page-title{margin-bottom:4px;}
@@ -1396,8 +1400,6 @@
   .coop-link-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.82rem;}
   .coop-link-row code{word-break:break-all;}
   @media (max-width:640px){
-    .coop-tabs{grid-template-columns:1fr 1fr;gap:8px;}
-    .coop-tab{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 8px;font-size:0.88rem;}
     .coop-intro{grid-template-columns:1fr;gap:14px;}
     .coop-logo{max-width:220px;margin:0 auto;}
   }
@@ -3196,9 +3198,10 @@ function viewAllDogs(){
   return `
   <section class="section">
     <div class="wrap">
-      ${coops.length ? coopTabsHTML(coops, coop) : ''}
-      ${coop ? coopIntroHTML(coop, sorted.length) : `${ill('lupe','ill-head')}<h1 class="page-title">${accentLast(t('all_dogs_title'))}</h1>
+      ${coop ? `<button type="button" class="link-btn coop-back" data-action="set-public-coop" data-coop="">‹ ${t('coop_back')}</button>` : `${ill('lupe','ill-head')}<h1 class="page-title">${accentLast(t('all_dogs_title'))}</h1>
       <p class="page-lede">${t('all_dogs_intro', {count: sorted.length})}</p>`}
+      ${coops.length ? coopTabsHTML(coops, coop) : ''}
+      ${coop ? coopIntroHTML(coop, sorted.length) : ''}
       ${sorted.length ? `<div class="stage-tabs public-status-tabs">${groups.map(([k, l]) => `<button type="button" class="chip ${publicDogStatus===k?'on':''}" data-action="set-public-dog-status" data-status="${k}">${l} <span class="chip-n">${count(k)}</span></button>`).join('')}</div>` : ''}
       ${sorted.length ? filterBarHTML('public', filtered.length, inGroup.length) : ''}
       ${!sorted.length ? emptyBlock(coop ? t('coop_no_dogs') : t('admin_dogs_empty')) : !inGroup.length ? emptyBlock(t('admin_dogs_none_in_group')) : filtered.length ? `<div class="dog-grid">${visible.map(publicDogCardHTML).join('')}</div>` : emptyBlock(t('filter_none'))}
@@ -8579,7 +8582,8 @@ function coopBadge(d, link){
 function coopTabsHTML(coops, current){
   const tab = (slug, logo, label, on) => `<button type="button" class="coop-tab ${on ? 'on' : ''}" data-action="set-public-coop" data-coop="${esc(slug)}" aria-pressed="${on}">${logo ? `<img src="${esc(logo)}" alt="" loading="lazy">` : ''}<span>${esc(label)}</span></button>`;
   return `<div class="coop-tabs" role="group" aria-label="${esc(t('coop_tabs_label'))}">
-    ${tab('', LOGO_DATA, 'Ein Herz für Hunde', !current)}
+    <span class="coop-tabs-label">${t('coop_tabs_label')}</span>
+    ${tab('', '', t('coop_own_tab'), !current)}
     ${coops.map(c => tab(c.slug, coopLogoSrc(c), c.name, !!current && current.slug === c.slug)).join('')}
   </div>`;
 }
@@ -8589,6 +8593,7 @@ function coopIntroHTML(c, n){
   return `<div class="coop-intro">
     ${coopLogoSrc(c) ? `<img class="coop-logo" src="${esc(coopLogoSrc(c))}" alt="${esc(c.name)}" loading="lazy">` : ''}
     <div class="coop-intro-text">
+      <p class="coop-kicker">${t('coop_kicker')}</p>
       <h1 class="page-title">${accentLast(esc(c.name))}</h1>
       ${c.partner ? `<p class="coop-by">${t('coop_by', { partner: esc(c.partner) })}</p>` : ''}
       ${intro ? `<p class="page-lede coop-lede">${esc(intro).replace(/\n/g, '<br>')}</p>` : ''}
@@ -8661,7 +8666,7 @@ async function saveCoopForm(formEl){
 }
 
 Object.assign(I18N.de, {
-  coop_tabs_label:'Hunde von', coop_by:'Ein Projekt von {partner}',
+  coop_tabs_label:'Bereich:', coop_own_tab:'Unsere Hunde', coop_back:'Alle Hunde von Ein Herz für Hunde', coop_kicker:'Partnerprojekt bei Ein Herz für Hunde', coop_by:'Ein Projekt von {partner}',
   coop_note:'Die Vermittlung der Hunde von {name} läuft über Ein Herz für Hunde: gleiche Selbstauskunft, gleicher Ablauf, gleicher Schutzvertrag.',
   coop_count:'{count} Hunde suchen gerade ein Zuhause', coop_website:'Zur Website', coop_no_dogs:'Gerade sind hier keine Hunde online. Schau bald wieder vorbei.',
   coop_field:'Kooperation', coop_none:'Keine (Ein Herz für Hunde)', coop_hidden:'ausgeblendet', coop_field_hint:'Der Hund erscheint dann im Tab des Partners statt bei „Ein Herz für Hunde“.',
@@ -8671,7 +8676,7 @@ Object.assign(I18N.de, {
   coop_sql_missing:'Noch nicht verfügbar: SQL 22 muss zuerst in Supabase laufen.', coop_link_copied:'Link kopiert'
 });
 Object.assign(I18N.en, {
-  coop_tabs_label:'Dogs from', coop_by:'A project by {partner}',
+  coop_tabs_label:'Section:', coop_own_tab:'Our dogs', coop_back:'All dogs of Ein Herz für Hunde', coop_kicker:'Partner project at Ein Herz für Hunde', coop_by:'A project by {partner}',
   coop_note:'Dogs from {name} are adopted through Ein Herz für Hunde: same application, same process, same adoption contract.',
   coop_count:'{count} dogs are looking for a home right now', coop_website:'Visit website', coop_no_dogs:'No dogs are online here right now. Check back soon.',
   coop_field:'Cooperation', coop_none:'None (Ein Herz für Hunde)', coop_hidden:'hidden', coop_field_hint:'The dog then shows in the partner tab instead of under "Ein Herz für Hunde".',
