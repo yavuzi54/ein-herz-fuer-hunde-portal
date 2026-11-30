@@ -8593,7 +8593,7 @@ function coopIntroHTML(c, n){
   return `<div class="coop-intro">
     ${coopLogoSrc(c) ? `<img class="coop-logo" src="${esc(coopLogoSrc(c))}" alt="${esc(c.name)}" loading="lazy">` : ''}
     <div class="coop-intro-text">
-      <p class="coop-kicker">${t('coop_kicker')}</p>
+      <p class="coop-kicker">${t('coop_kicker', { name: esc(c.name) })}</p>
       <h1 class="page-title">${accentLast(esc(c.name))}</h1>
       ${c.partner ? `<p class="coop-by">${t('coop_by', { partner: esc(c.partner) })}</p>` : ''}
       ${intro ? `<p class="page-lede coop-lede">${esc(intro).replace(/\n/g, '<br>')}</p>` : ''}
@@ -8666,7 +8666,7 @@ async function saveCoopForm(formEl){
 }
 
 Object.assign(I18N.de, {
-  coop_tabs_label:'Bereich:', coop_own_tab:'Unsere Hunde', coop_back:'Alle Hunde von Ein Herz für Hunde', coop_kicker:'Partnerprojekt bei Ein Herz für Hunde', coop_by:'Ein Projekt von {partner}',
+  coop_tabs_label:'Bereich:', coop_own_tab:'Unsere Hunde', coop_back:'Alle Hunde von Ein Herz für Hunde', coop_kicker:'Ein Herz für Hunde × {name}', coop_by:'Ein Projekt von {partner}',
   coop_note:'Die Vermittlung der Hunde von {name} läuft über Ein Herz für Hunde: gleiche Selbstauskunft, gleicher Ablauf, gleicher Schutzvertrag.',
   coop_count:'{count} Hunde suchen gerade ein Zuhause', coop_website:'Zur Website', coop_no_dogs:'Gerade sind hier keine Hunde online. Schau bald wieder vorbei.',
   coop_field:'Kooperation', coop_none:'Keine (Ein Herz für Hunde)', coop_hidden:'ausgeblendet', coop_field_hint:'Der Hund erscheint dann im Tab des Partners statt bei „Ein Herz für Hunde“.',
@@ -8676,7 +8676,7 @@ Object.assign(I18N.de, {
   coop_sql_missing:'Noch nicht verfügbar: SQL 22 muss zuerst in Supabase laufen.', coop_link_copied:'Link kopiert'
 });
 Object.assign(I18N.en, {
-  coop_tabs_label:'Section:', coop_own_tab:'Our dogs', coop_back:'All dogs of Ein Herz für Hunde', coop_kicker:'Partner project at Ein Herz für Hunde', coop_by:'A project by {partner}',
+  coop_tabs_label:'Section:', coop_own_tab:'Our dogs', coop_back:'All dogs of Ein Herz für Hunde', coop_kicker:'Ein Herz für Hunde × {name}', coop_by:'A project by {partner}',
   coop_note:'Dogs from {name} are adopted through Ein Herz für Hunde: same application, same process, same adoption contract.',
   coop_count:'{count} dogs are looking for a home right now', coop_website:'Visit website', coop_no_dogs:'No dogs are online here right now. Check back soon.',
   coop_field:'Cooperation', coop_none:'None (Ein Herz für Hunde)', coop_hidden:'hidden', coop_field_hint:'The dog then shows in the partner tab instead of under "Ein Herz für Hunde".',
