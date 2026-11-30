@@ -8680,7 +8680,6 @@ function coopIntroHTML(c, n){
       ${c.partner ? `<p class="coop-by">${t('coop_by', { partner: esc(c.partner) })}</p>` : ''}
       ${intro ? `<p class="page-lede coop-lede">${esc(intro).replace(/\n/g, '<br>')}</p>` : ''}
       ${photos.length > 1 ? `<div class="coop-photos">${photos.map(thumb).slice(1).join('')}</div>` : ''}
-      <p class="coop-note">${t('coop_note', { name: esc(c.name) })}</p>
       <p class="coop-count">${t('coop_count', { count: n })}</p>
       ${url ? `<a class="btn-secondary coop-site" href="${esc(url)}" target="_blank" rel="noopener">${t('coop_website')} ↗</a>` : ''}
     </div>
