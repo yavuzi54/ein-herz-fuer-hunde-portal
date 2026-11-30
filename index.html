@@ -1394,6 +1394,17 @@
   .badge-coop{display:inline-flex;align-items:center;gap:5px;background:#FFFFFF;border:1.5px solid #111111;color:#111111;font:inherit;font-size:0.74rem;font-weight:700;cursor:default;}
   button.badge-coop{cursor:pointer;}
   .badge-coop img{width:18px;height:18px;object-fit:contain;border-radius:3px;}
+  .coop-hero{display:grid;grid-template-columns:minmax(260px,440px) 1fr;gap:44px;align-items:center;margin:4px 0 34px;padding:28px;background:#FFF5F6;border-radius:28px;}
+  .coop-hero-media{position:relative;}
+  .coop-hero-photo{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;}
+  .coop-hero-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:220px 220px 24px 24px;border:3px solid #111111;box-shadow:10px 10px 0 #D2223E;}
+  .coop-hero-logo-only img{aspect-ratio:1;object-fit:contain;background:#fff;padding:24px;cursor:default;}
+  .coop-hero .coop-logo{position:absolute;right:-14px;bottom:-14px;width:120px;height:auto;background:#FFFFFF;border:2px solid #111111;border-radius:18px;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,0.15);}
+  .coop-hero .page-title{font-size:clamp(2rem,4vw,3rem);margin-bottom:4px;}
+  .coop-hero .coop-by{font-size:1.05rem;}
+  .coop-hero .coop-lede{font-size:1.05rem;line-height:1.6;}
+  .coop-site{display:inline-flex;margin-top:10px;text-decoration:none;}
+  .coop-hero .coop-photos img{width:96px;height:120px;border-radius:48px 48px 10px 10px;}
   .coop-photos{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px;}
   .coop-photo{padding:0;border:0;background:none;cursor:zoom-in;}
   .coop-photos img{width:120px;height:150px;object-fit:cover;border-radius:60px 60px 12px 12px;border:2px solid #111111;display:block;}
@@ -1405,8 +1416,9 @@
   .coop-link-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.82rem;}
   .coop-link-row code{word-break:break-all;}
   @media (max-width:640px){
-    .coop-intro{grid-template-columns:1fr;gap:14px;}
-    .coop-logo{max-width:220px;margin:0 auto;}
+    .coop-hero{grid-template-columns:1fr;gap:26px;padding:18px;}
+    .coop-hero-media{max-width:360px;width:100%;margin:0 auto;}
+    .coop-hero .coop-logo{width:92px;right:-6px;}
   }
 </style>
 </head>
@@ -8654,18 +8666,26 @@ function coopTabsHTML(coops, current){
 function coopIntroHTML(c, n){
   const intro = coopText(c, 'intro');
   const url = /^https:\/\//.test(c.website_url || '') ? c.website_url : '';
-  return `<div class="coop-intro">
-    ${coopLogoSrc(c) ? `<img class="coop-logo" src="${esc(coopLogoSrc(c))}" alt="${esc(c.name)}" loading="lazy">` : ''}
+  const photos = coopPhotos(c);
+  const logo = coopLogoSrc(c);
+  const thumb = (u, i) => `<button type="button" class="coop-photo" data-action="coop-photo" data-coop="${esc(c.slug)}" data-i="${i}"><img src="${esc(coopImg(u))}" alt="${esc(c.partner || c.name)}" loading="lazy" decoding="async"></button>`;
+  return `<section class="coop-hero">
+    <div class="coop-hero-media">
+      ${photos.length ? `<button type="button" class="coop-hero-photo" data-action="coop-photo" data-coop="${esc(c.slug)}" data-i="0"><img src="${esc(photos[0])}" alt="${esc(c.partner || c.name)}" decoding="async"></button>`
+        : (logo ? `<div class="coop-hero-photo coop-hero-logo-only"><img src="${esc(logo)}" alt="${esc(c.name)}"></div>` : '')}
+      ${photos.length && logo ? `<img class="coop-logo" src="${esc(logo)}" alt="${esc(c.name)}" loading="lazy">` : ''}
+    </div>
     <div class="coop-intro-text">
       <p class="coop-kicker">${t('coop_kicker', { name: esc(c.name) })}</p>
       <h1 class="page-title">${accentLast(esc(c.name))}</h1>
       ${c.partner ? `<p class="coop-by">${t('coop_by', { partner: esc(c.partner) })}</p>` : ''}
       ${intro ? `<p class="page-lede coop-lede">${esc(intro).replace(/\n/g, '<br>')}</p>` : ''}
-      ${coopPhotos(c).length ? `<div class="coop-photos">${coopPhotos(c).map((u, i) => `<button type="button" class="coop-photo" data-action="coop-photo" data-coop="${esc(c.slug)}" data-i="${i}"><img src="${esc(coopImg(u))}" alt="${esc(c.name)}" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
+      ${photos.length > 1 ? `<div class="coop-photos">${photos.map(thumb).slice(1).join('')}</div>` : ''}
       <p class="coop-note">${t('coop_note', { name: esc(c.name) })}</p>
-      <p class="coop-count">${t('coop_count', { count: n })}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener">${t('coop_website')}</a>` : ''}</p>
+      <p class="coop-count">${t('coop_count', { count: n })}</p>
+      ${url ? `<a class="btn-secondary coop-site" href="${esc(url)}" target="_blank" rel="noopener">${t('coop_website')} ↗</a>` : ''}
     </div>
-  </div>`;
+  </section>`;
 }
 function coopSelectHTML(d){
   if(isPartnerMode()) return '';
