@@ -6904,7 +6904,7 @@ function adminDogFormOverlay(){
         <div class="checkbox-row" style="margin-bottom:10px;"><input type="checkbox" name="needsGarden" id="needsGardenChk" ${d.needsGarden?'checked':''}><label for="needsGardenChk">${t('chk_needs_garden')}</label></div>
         <div class="checkbox-row" style="margin-bottom:10px;"><input type="checkbox" name="vaccinated" id="vaccinatedChk" ${d.vaccinated?'checked':''}><label for="vaccinatedChk">${t('field_vaccinated')}</label></div>
         <div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="chipped" id="chippedChk" ${d.chipped?'checked':''}><label for="chippedChk">${t('field_chipped')}</label></div>
-        <div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="seeksSponsor" id="seeksSponsorChk" ${d.seeksSponsor?'checked':''}><label for="seeksSponsorChk">♥ ${t('seeks_sponsor')}</label></div>
+        ${isPartnerMode() ? '' : `<div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="seeksSponsor" id="seeksSponsorChk" ${d.seeksSponsor?'checked':''}><label for="seeksSponsorChk">♥ ${t('seeks_sponsor')}</label></div>`}
         ${coopSelectHTML(d)}
         <div class="field full"><label>${t('field_desc')}</label><textarea name="desc" style="min-height:160px;">${esc(d.desc)}</textarea></div>
         <div class="form-actions"><button type="submit" class="btn-primary">${editing?t('save'):t('create_dog')}</button></div>
@@ -6966,6 +6966,7 @@ function renderInner(){
     case 'unterstuetzen': html = session.applicantId ? viewMyArea() : viewSignup(); break;
     case 'mein-bereich': html = session.applicantId ? viewMyArea() : viewLogin(); break;
     case 'admin': html = viewAdmin(); break;
+    case 'partner': html = viewPartner(); break;
     default: html = viewHome();
   }
   // keep scroll positions of the admin detail panel and lists when re-rendering
@@ -7379,6 +7380,13 @@ document.addEventListener('click', async (e) => {
     }
   }
   if(action === 'open-my-messages'){ await loadApplicantChat(false); navigate('nachrichten'); setTimeout(scrollChatToEnd, 50); return; }
+  if(action === 'partner-logout'){ partnerSession = null; partnerPassword = null; adminEditingDog = null; navigate('home'); return; }
+  if(action === 'coop-remove-login'){
+    const slug = actionEl.getAttribute('data-coop');
+    const { error } = await sb.rpc('admin_set_partner_password', { p_password: adminPassword, p_slug: slug, p_new: '' });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    await refreshCoopsAdmin(); render(); toast(t('coop_login_removed')); return;
+  }
   if(action === 'coop-add'){ coopAddOpen = true; render(); return; }
   if(action === 'copy-coop-link'){ copyText(PUBLIC_PORTAL_URL + '?kooperation=' + encodeURIComponent(actionEl.getAttribute('data-coop')), t('coop_link_copied')); return; }
   if(action === 'set-public-coop'){ publicCoop = actionEl.getAttribute('data-coop') || ''; publicDogStatus = 'all'; allDogsShown = 12; render(); return; }
@@ -8090,6 +8098,16 @@ document.addEventListener('submit', async (e) => {
     navigate('login');
   }
 
+  if(e.target.id === 'partnerLoginForm'){
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const slug = f.get('slug'), pw = f.get('password');
+    const { data, error } = await sb.rpc('partner_login', { p_slug: slug, p_password: pw });
+    if(error || !data){ const el = document.getElementById('partnerLoginError'); if(el) el.style.display = 'block'; return; }
+    partnerSession = { slug, name: data }; partnerPassword = pw;
+    await refreshDogs(); render();
+    return;
+  }
   if(e.target.id === 'adminLoginForm'){
     e.preventDefault();
     const f = new FormData(e.target);
@@ -8302,6 +8320,10 @@ document.addEventListener('submit', async (e) => {
     };
     if(f.has('cooperation')) row.cooperation = f.get('cooperation') || null;
     let error;
+    if(isPartnerMode()){
+      delete row.seeks_sponsor; delete row.cooperation;
+      ({ error } = await sb.rpc('partner_save_dog', { p_slug: partnerSession.slug, p_password: partnerPassword, p_id: adminEditingDog === 'new' ? null : adminEditingDog, p_row: row }));
+    } else
     ({ error } = await sb.rpc('admin_save_dog', { p_password: adminPassword, p_id: adminEditingDog === 'new' ? null : adminEditingDog, p_row: row }));
     if(error){ toast('Fehler: ' + error.message); return; }
     adminEditingDog = null;
@@ -8567,6 +8589,8 @@ async function refreshCoopsAdmin(){
   if(!adminPassword) return;
   const { data, error } = await sb.rpc('admin_list_cooperations', { p_password: adminPassword });
   if(!error) state.coopsAdmin = data || [];
+  const r2 = await sb.rpc('admin_partner_logins', { p_password: adminPassword });
+  state.coopLogins = r2.error ? null : Object.fromEntries((r2.data || []).map(x => [x.slug, x.changed_at]));
 }
 function activeCoops(){ return (state.cooperations || []).filter(c => c.active !== false); }
 function coopBySlug(slug){ return slug ? activeCoops().find(c => c.slug === String(slug).toLowerCase()) || null : null; }
@@ -8603,6 +8627,7 @@ function coopIntroHTML(c, n){
   </div>`;
 }
 function coopSelectHTML(d){
+  if(isPartnerMode()) return '';
   const list = coopsForAdmin();
   if(!list.length) return '';
   return `<div class="field"><label>${t('coop_field')}</label><select name="cooperation">
@@ -8638,6 +8663,10 @@ function adminCoopsCardHTML(){
           <input type="file" accept="image/*" data-action="upload-coop-logo" data-coop="${esc(key)}" style="display:none;"></label>
         ${c ? `<div class="checkbox-row"><input type="checkbox" name="active" id="coopActive-${esc(key)}" ${c.active !== false ? 'checked' : ''}><label for="coopActive-${esc(key)}">${t('coop_active')}</label></div>` : ''}
       </div>
+      ${c && state.coopLogins ? `<div class="field"><label>${t('coop_login_pw')} · <b>${state.coopLogins[c.slug] ? t('coop_login_on') : t('coop_login_off')}</b></label>
+        <input type="password" name="login_password" minlength="10" autocomplete="new-password">
+        <small class="hint">${t('coop_login_hint', { url: esc(PUBLIC_PORTAL_URL) + '?view=partner' })}</small>
+        ${state.coopLogins[c.slug] ? ` <button type="button" class="link-btn" data-action="coop-remove-login" data-coop="${esc(c.slug)}">${t('coop_login_remove')}</button>` : ''}</div>` : ''}
       <div class="form-actions"><button type="submit" class="btn-primary btn-small">${c ? t('save') : t('coop_create')}</button></div>
     </form>`;
   };
@@ -8660,6 +8689,11 @@ async function saveCoopForm(formEl){
   else row.slug = slugify(name);
   const { error } = await sb.rpc('admin_save_cooperation', { p_password: adminPassword, p_slug: key === 'new' ? null : key, p_row: row });
   if(error){ toast('Fehler: ' + error.message); return; }
+  const newPw = String(f.get('login_password') || '');
+  if(key !== 'new' && newPw){
+    const r = await sb.rpc('admin_set_partner_password', { p_password: adminPassword, p_slug: key, p_new: newPw });
+    if(r.error){ toast('Fehler: ' + r.error.message); return; }
+  }
   delete coopLogoDraft[key]; delete coopFormDraft[key]; if(key === 'new') coopAddOpen = false;
   await Promise.all([refreshCoopsAdmin(), refreshCooperations()]);
   render(); toast(t('toast_saved'));
@@ -8684,6 +8718,69 @@ Object.assign(I18N.en, {
   coop_new:'New cooperation', coop_add:'+ Add cooperation', coop_create:'Create cooperation', coop_name:'Name (tab)', coop_partner:'Who is behind it',
   coop_website_field:'Partner website', coop_link:'Link to share', coop_intro:'Short introduction', coop_logo_upload:'Upload logo', coop_active:'Visible',
   coop_sql_missing:'Not available yet: SQL 22 has to run in Supabase first.', coop_link_copied:'Link copied'
+});
+
+/* ---------------------------------------------------------
+   PARTNER-ZUGANG (SQL 22): a partner (e.g. Sheyla's Dream) logs in at ?view=partner
+   and can ONLY create and edit the dogs of their own cooperation (same dog form as admin).
+   No applicants, no admin tabs, no other dogs. The database enforces this (partner_save_dog).
+--------------------------------------------------------- */
+let partnerSession = null; // { slug, name } while logged in; password only in memory
+let partnerPassword = null;
+function isPartnerMode(){ return !!partnerSession && !session.admin; }
+function viewPartner(){
+  if(!partnerSession){
+    const coops = activeCoops();
+    const pre = coopBySlug(new URLSearchParams(location.search).get('kooperation')) || coops[0];
+    return `<div class="admin-login-wrap"><div class="card" style="width:360px;">
+      <h2 style="margin-bottom:6px;">${t('partner_login_title')}</h2>
+      <p style="color:var(--ink-soft);font-size:0.88rem;margin-bottom:20px;">${t('partner_login_lede')}</p>
+      ${coops.length ? `<form id="partnerLoginForm">
+        ${coops.length > 1 ? `<div class="field"><label>${t('coop_field')}</label><select name="slug">${coops.map(c => `<option value="${esc(c.slug)}" ${pre && pre.slug === c.slug ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>` : `<input type="hidden" name="slug" value="${esc(coops[0].slug)}"><p style="font-weight:700;margin:0 0 12px;">${esc(coops[0].name)}</p>`}
+        <div class="field"><label>${t('label_password')}</label><input type="password" name="password" required autocomplete="current-password"></div>
+        <div id="partnerLoginError" class="error-text" style="display:none;">${t('partner_login_error')}</div>
+        <button type="submit" class="btn-primary" style="width:100%;">${t('admin_login_submit')}</button>
+      </form>` : `<p class="hint">${t('coop_sql_missing')}</p>`}
+    </div></div>`;
+  }
+  const mine = state.dogs.filter(d => d.cooperation === partnerSession.slug);
+  const order = s => s==='verfuegbar' ? 0 : s==='reserviert' ? 1 : 2;
+  mine.sort((a,b) => order(a.status) - order(b.status));
+  return `<section class="section"><div class="wrap">
+    <div class="admin-header">
+      <div><p class="coop-kicker">${t('partner_area')}</p><h1 class="page-title" style="font-size:1.6rem;">${esc(partnerSession.name)}</h1></div>
+      <div class="action-row">
+        <button class="btn-primary btn-small" data-action="new-dog">${t('admin_add_dog')}</button>
+        <button class="btn-secondary btn-small" data-action="partner-logout">${t('nav_logout')}</button>
+      </div>
+    </div>
+    <p class="page-lede">${t('partner_hint')}</p>
+    ${mine.length ? `<div class="dog-grid">${mine.map(d => `
+      <div class="dog-card">
+        ${photoBlock(d)}
+        <div class="dog-body">
+          <div class="dog-name">${esc(d.name)}${sexIcon(d)}</div>
+          <div class="dog-meta">${dogMeta(d)}</div>
+          <div class="dog-badges"><span class="badge status-${d.status}">${statusLabel[d.status]}</span>${locationBadge(d)}</div>
+          <div class="action-row"><button class="btn-secondary btn-small" data-action="edit-dog" data-id="${d.id}">${t('admin_edit')}</button></div>
+        </div>
+      </div>`).join('')}</div>` : emptyBlock(t('coop_no_dogs'))}
+  </div></section>
+  ${adminEditingDog !== null ? adminDogFormOverlay() : ''}`;
+}
+Object.assign(I18N.de, {
+  partner_login_title:'Partner-Zugang', partner_login_lede:'Nur für Kooperationspartner: Hunde anlegen und bearbeiten.',
+  partner_login_error:'Passwort stimmt nicht.', partner_area:'Partner-Zugang',
+  partner_hint:'Hier legst du deine Hunde an und hältst sie aktuell (Fotos, Text, Status). Bewerbungen und Vermittlung laufen über Ein Herz für Hunde.',
+  coop_login_pw:'Neues Passwort für den Partner-Zugang', coop_login_hint:'Mindestens 10 Zeichen. Leer lassen = bleibt wie es ist. Login: {url}',
+  coop_login_on:'Partner-Zugang aktiv', coop_login_off:'Kein Partner-Zugang', coop_login_remove:'Zugang entfernen', coop_login_removed:'Partner-Zugang entfernt'
+});
+Object.assign(I18N.en, {
+  partner_login_title:'Partner access', partner_login_lede:'For cooperation partners only: add and edit dogs.',
+  partner_login_error:'Wrong password.', partner_area:'Partner access',
+  partner_hint:'Add your dogs here and keep them up to date (photos, text, status). Applications and adoption are handled by Ein Herz für Hunde.',
+  coop_login_pw:'New password for partner access', coop_login_hint:'At least 10 characters. Leave empty = unchanged. Login: {url}',
+  coop_login_on:'Partner access active', coop_login_off:'No partner access', coop_login_remove:'Remove access', coop_login_removed:'Partner access removed'
 });
 
 function seeksSponsorBadge(d){ return d && d.seeksSponsor && d.status !== 'vermittelt' ? `<span class="badge badge-sponsor">${ic2.heart} ${t('seeks_sponsor')}</span>` : ''; }
@@ -9660,7 +9757,7 @@ document.addEventListener('submit', async (e) => {
   const viewParam = new URLSearchParams(window.location.search).get('view');
   const deepLinkMap = { hunde:'alle-hunde', 'happy-ends':'happy-tails', selbstauskunft:'bewerbung', zugang:'login', start:'home' };
   const deepLinkMap2 = Object.assign(deepLinkMap, { 'happy-end-einreichen':'submit-happytail', geschichte:'submit-happytail', nachrichten:'nachrichten',
-    'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', teilen:'teilen', 'bilder-teilen':'teilen' });
+    'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', partner:'partner', 'partner-zugang':'partner', teilen:'teilen', 'bilder-teilen':'teilen' });
   if(viewParam && deepLinkMap2[viewParam]){ route = { view: deepLinkMap2[viewParam] }; }
   const coopParam = new URLSearchParams(window.location.search).get('kooperation');
   if(coopParam && coopBySlug(coopParam) && (!viewParam || route.view === 'alle-hunde')){ route = { view: 'alle-hunde' }; publicCoop = coopBySlug(coopParam).slug; }
