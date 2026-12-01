@@ -99,6 +99,19 @@
   .focus-layout{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;}
   .focus-picker{position:relative;display:inline-block;line-height:0;border-radius:8px;overflow:hidden;max-width:100%;cursor:crosshair;}
   .focus-picker img{display:block;max-width:100%;max-height:300px;width:auto;height:auto;}
+  .cert-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .cert-pick-btn{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;width:64px;height:64px;background:none;cursor:pointer;line-height:0;}
+  .cert-pick-btn img{width:100%;height:100%;object-fit:cover;}
+  .cert-pick-btn.on{border-color:#D2223E;box-shadow:0 0 0 2px #FFFFFF inset;}
+  .cert-pv-fig{margin:0;text-align:center;font-size:0.78rem;color:var(--ink-soft);}
+  .cert-pv{width:170px;height:240px;border-radius:6px;overflow:hidden;background:linear-gradient(#0E0D0B 0 34%,#FAF9F6 34%);border:1px solid var(--line);position:relative;margin:0 auto 6px;}
+  .cert-pv-top{color:#FFFFFF;font-weight:700;font-size:15px;padding-top:12px;text-align:center;letter-spacing:-0.02em;}
+  .cert-pv-top span{font-family:var(--hand);font-weight:400;color:#D2223E;margin-left:2px;font-size:13px;}
+  .cert-pv-photo{margin:8px 12px 0;height:73px;border:2px solid #FFFFFF;border-radius:8px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+  .cert-pv-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cert-pv-lines{display:grid;gap:7px;justify-items:center;margin-top:14px;}
+  .cert-pv-lines span{display:block;height:6px;border-radius:3px;background:#DDD;width:70%;}
+  .cert-pv-lines span:nth-child(2){width:40%;background:#D2223E;}
   .focus-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,0.45),0 2px 8px rgba(0,0,0,0.4);pointer-events:none;transition:left .15s,top .15s;}
   .focus-previews{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;}
   .focus-previews figure{margin:0;text-align:center;}
@@ -166,8 +179,6 @@
   .stage-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
   /* Christmas cards (admin) */
   .soc-seg{display:flex;flex-wrap:wrap;gap:6px;}
-  .soc-search{display:block;width:100%;margin:14px 0 4px;padding:12px 16px;border:1px solid #ddd;border-radius:999px;font:inherit;font-size:1rem;background:#fff;}
-  .soc-row[hidden],.soc-nohit[hidden]{display:none !important;}
   .soc-opt{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--paper);cursor:pointer;font:inherit;font-size:0.88rem;color:var(--ink);min-width:74px;}
   .soc-opt small{font-size:0.72rem;color:var(--ink-soft);}
   .soc-opt.on{border-color:var(--clay);background:var(--paper-card);box-shadow:inset 0 0 0 1px var(--clay);}
@@ -181,7 +192,7 @@
   .soc-photos{margin-top:10px;} .soc-photos > div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
   .soc-photo{width:46px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none;}
   .soc-photo{position:relative;} .soc-photo img{width:100%;height:100%;object-fit:cover;display:block;} .soc-photo-n{position:absolute;top:2px;left:2px;min-width:18px;height:18px;border-radius:9px;background:var(--clay);color:#fff;font-size:0.72rem;font-weight:800;line-height:18px;text-align:center;} .soc-photo.on{border-color:var(--clay);}
-  .soc-scenes{margin:0 0 10px;} .soc-scenes > div{display:flex;gap:8px;overflow-x:auto;padding:4px 0;} .soc-scenes figure{margin:0;flex:0 0 auto;width:96px;} .soc-scenes figure[data-action]{cursor:pointer;} .soc-scenes figure.on img{outline:3px solid var(--clay);outline-offset:1px;} .soc-vedit{margin:0 0 12px;padding:10px;border:1px solid rgba(0,0,0,.12);border-radius:10px;} .soc-vedit canvas{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 8px;border-radius:6px;cursor:grab;touch-action:none;user-select:none;box-shadow:0 4px 12px -6px rgba(0,0,0,.4);} .soc-scenes img{width:100%;border-radius:6px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.2);} .soc-scenes figcaption{font-size:0.7rem;opacity:.75;margin-top:2px;}
+  .soc-scenes{margin:0 0 10px;} .soc-scenes > div{display:flex;gap:8px;overflow-x:auto;padding:4px 0;} .soc-scenes figure{margin:0;flex:0 0 auto;width:96px;} .soc-scenes img{width:100%;border-radius:6px;display:block;box-shadow:0 1px 4px rgba(0,0,0,.2);} .soc-scenes figcaption{font-size:0.7rem;opacity:.75;margin-top:2px;}
   .soc-strip{margin-top:12px;font-size:0.82rem;color:var(--ink-soft);} .soc-strip > div{display:flex;gap:8px;align-items:flex-end;margin-top:6px;}
   .soc-strip-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:1px solid transparent;border-radius:8px;padding:4px;cursor:pointer;font:inherit;color:var(--ink);}
   .soc-strip-item img,.soc-strip-wait{width:100%;height:auto;display:block;border-radius:3px;background:var(--paper-card);}
@@ -192,30 +203,6 @@
   .soc-video-player{width:100%;max-height:420px;background:#000;border-radius:6px;display:block;}
   @media (min-width:901px){ .soc-preview-box{max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;} }
   @media (max-width:900px){ .soc-preview-box{max-width:420px;} }
-  /* Social media tab in the website look (black, white, logo red #D2223E; pills, no arrows, no gradients) */
-  .soc-seg{gap:8px;}
-  .soc-opt{border:0;border-radius:999px;padding:9px 16px;min-height:40px;background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-weight:700;font-size:0.9rem;transition:box-shadow .15s,background .15s,color .15s;}
-  .soc-opt b{font-weight:700;} .soc-opt small{color:#555;font-weight:600;}
-  .soc-opt:hover{box-shadow:inset 0 0 0 1.5px #111;}
-  .soc-opt.on{background:#111;color:#fff;box-shadow:none;} .soc-opt.on small{color:rgba(255,255,255,.75);}
-  .soc-photos > small, .soc-scenes > small, .soc-strip > small{display:block;font-size:13.5px;font-weight:600;color:#111;margin-bottom:6px;}
-  .soc-photos > div{gap:8px;}
-  .soc-photo{width:54px;height:54px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.12);transition:transform .15s;}
-  .soc-photo:hover{transform:translateY(-1px);}
-  .soc-photo.on{box-shadow:0 0 0 3px #111;}
-  .soc-photo-n{top:4px;left:4px;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:#D2223E;}
-  .soc-video{background:#fff;border:0;border-radius:20px;padding:18px;box-shadow:0 10px 30px -14px rgba(17,17,17,.25);}
-  .soc-video > b{display:block;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:#111;}
-  .soc-video .hint{color:#555;}
-  .soc-scenes figure{width:104px;} .soc-scenes img{border-radius:12px;box-shadow:0 6px 16px -8px rgba(17,17,17,.35);}
-  .soc-scenes figure.on img{outline:3px solid #D2223E;outline-offset:2px;}
-  .soc-scenes figcaption{font-size:12px;font-weight:600;color:#555;opacity:1;margin-top:4px;}
-  .soc-vedit{border:0;border-radius:20px;background:#F2F2F2;padding:14px;}
-  .soc-vedit canvas{border-radius:12px;}
-  .soc-strip-item{border:0;border-radius:12px;} .soc-strip-item.on{background:#F2F2F2;box-shadow:inset 0 0 0 1.5px #111;}
-  .soc-video [data-action="soc-video"]{background:#111;color:#fff;border:0;border-radius:999px;min-height:52px;padding:0 28px;font-weight:700;}
-  .soc-video [data-action="soc-video"]:hover:not(:disabled){background:#D2223E;}
-  .soc-link{border-radius:12px;}
   .xmas-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;}
   .xmas-settings{padding:20px 22px;}
   .xmas-formats{display:flex;flex-direction:column;gap:6px;}
@@ -1372,6 +1359,132 @@
   .badge.status-verfuegbar{border-color:#D2223E;color:#D2223E;}
   .how-steps .steps-title,.page-title{text-decoration:none;}
   .dog-tag-strip{background:#D2223E;}
+  /* ---------- giving (SQL 21): Patenschaft + Wunschzettel, checkout, thank-you page, admin ---------- */
+  .give-wrap{max-width:980px;margin:8px auto 28px;display:grid;gap:22px;}
+  .give-block{background:var(--paper-card);border:1px solid var(--line);border-radius:6px;padding:24px 24px 20px;}
+  .give-eyebrow{display:flex;align-items:center;gap:8px;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--clay);font-weight:700;margin-bottom:6px;}
+  .give-eyebrow svg{width:16px;height:16px;}
+  .give-h2{font-family:var(--serif);font-size:1.6rem;line-height:1.2;margin:0 0 8px;color:var(--ink);}
+  .give-text{color:var(--ink-soft);line-height:1.6;margin:0 0 16px;max-width:640px;}
+  .give-note{font-size:0.8rem;color:var(--ink-soft);margin:12px 0 0;}
+  .give-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:12px;}
+  .give-grid > *{min-width:0;}
+  .give-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px;border-radius:6px;border:1px solid var(--line);background:var(--paper2);font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;min-height:150px;}
+  button.give-card:hover,button.give-card:focus-visible{transform:translateY(-2px);border-color:var(--clay);box-shadow:0 18px 30px -22px rgba(33,31,27,0.5);outline:none;}
+  .give-emoji{font-size:1.9rem;line-height:1;}
+  .give-label{font-weight:700;line-height:1.3;}
+  .give-price{font-family:var(--serif);font-size:1.35rem;color:var(--clay-dark);}
+  .give-price small{font-family:inherit;font-size:0.8rem;color:var(--ink-soft);}
+  .give-cta{margin-top:auto;padding-top:8px;font-size:0.85rem;font-weight:700;color:var(--clay);}
+  .give-cta::after{content:' →';}
+  .give-card.is-done{cursor:default;background:#F4EFE3;opacity:0.92;}
+  .give-done{display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--moss);font-weight:700;margin-top:auto;}
+  .give-done svg{width:16px;height:16px;}
+  .give-done-photo{display:block;align-self:stretch;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:60px 60px 4px 4px;cursor:zoom-in;margin-bottom:4px;}
+  .give-panel{max-width:560px;}
+  .give-summary{display:flex;gap:16px;align-items:flex-end;margin:6px 0 18px;}
+  .give-summary h2{font-size:1.35rem;margin:0 0 4px;}
+  .give-sum-line{color:var(--ink-soft);margin:0;}
+  .arch-photo.small{width:84px;}
+  .give-receipt-fields{display:none;margin:-4px 0 10px 26px;}
+  .give-receipt:has(input:checked) + .give-receipt-fields{display:block;}
+  .give-submit{display:inline-flex;align-items:center;gap:8px;width:100%;justify-content:center;margin-top:6px;}
+  .give-submit svg{width:16px;height:16px;}
+  .btn-primary.give-submit{background:#D2223E;color:#fff;border:2px solid #111;}
+  .btn-primary.give-submit:hover,.btn-primary.give-submit:focus-visible{background:#111;color:#fff;}
+  .give-secure{margin-top:10px;font-size:0.8rem;}
+  .thanks-wrap{max-width:640px;text-align:center;}
+  .thanks-wait{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 0;color:var(--ink-soft);}
+  .thanks-stage{position:relative;width:260px;height:330px;margin:0 auto 10px;}
+  .thanks-dog{position:absolute;left:40px;top:20px;width:180px;z-index:2;animation:th-pop .8s cubic-bezier(.2,1.4,.4,1) both;}
+  .thanks-glow{position:absolute;left:10px;top:0;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,0.35),rgba(217,164,65,0) 70%);animation:th-glow 2.4s ease-in-out .6s infinite alternate;}
+  .thanks-prop{position:absolute;z-index:3;animation-fill-mode:both;}
+  .thanks-prop svg{display:block;width:100%;height:auto;}
+  .anim-bed .thanks-dog{top:66px;}
+  .anim-bed .thanks-prop{left:0;right:0;bottom:0;width:260px;z-index:3;animation:th-bed .9s cubic-bezier(.2,1.3,.4,1) .7s both;}
+  .anim-meal .thanks-prop,.anim-food .thanks-prop{right:-30px;bottom:10px;width:120px;animation:th-slide 1s cubic-bezier(.2,1.2,.4,1) .7s both;}
+  .anim-meal .steam{animation:th-steam 1.6s ease-in-out 1.6s infinite;}
+  .anim-toy .thanks-prop{left:-24px;bottom:8px;width:64px;animation:th-bounce 1.6s cubic-bezier(.3,0,.5,1) .7s both;}
+  .anim-vet .thanks-prop{right:-16px;top:150px;width:72px;animation:th-pop .7s cubic-bezier(.2,1.4,.4,1) .8s both,th-beat 1.4s ease-in-out 1.6s infinite;}
+  .anim-gift .thanks-prop{right:-34px;bottom:4px;width:96px;animation:th-slide .8s cubic-bezier(.2,1.2,.4,1) .6s both;}
+  .anim-gift .lid{transform-origin:20% 100%;animation:th-lid .7s ease-out 1.5s both;}
+  .anim-heart .thanks-prop{left:95px;bottom:-6px;width:70px;animation:th-pop .7s cubic-bezier(.2,1.4,.4,1) .8s both,th-beat 1.2s ease-in-out 1.6s infinite;}
+  .thanks-hearts{position:absolute;inset:-20px -60px;pointer-events:none;z-index:4;overflow:hidden;}
+  .thanks-hearts i{position:absolute;left:var(--x);bottom:-20px;width:14px;height:14px;transform:scale(var(--s));opacity:0;animation:th-float 3.2s ease-out calc(1.2s + var(--d)) 2 both;}
+  .thanks-hearts i::before{content:'♥';position:absolute;inset:0;color:#D2233F;font-size:16px;line-height:1;}
+  .thanks-bubble{position:relative;display:inline-block;max-width:480px;margin:4px auto 18px;padding:16px 22px;background:var(--paper-card);border:1px solid var(--line);border-radius:18px;font-family:var(--serif);font-size:1.35rem;line-height:1.35;color:var(--ink);animation:th-rise .6s ease-out 1.3s both;}
+  .thanks-bubble::before{content:'';position:absolute;left:50%;top:-9px;width:16px;height:16px;background:var(--paper-card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg);}
+  .thanks-bubble cite{display:block;margin-top:6px;font-style:normal;font-family:var(--sans,inherit);font-size:0.85rem;font-weight:700;color:var(--clay);}
+  .thanks-title{animation:th-rise .6s ease-out 1.6s both;}
+  .thanks-actions{justify-content:center;}
+  .thanks-real{margin-top:30px;}
+  .thanks-real img{width:100%;max-width:560px;border-radius:140px 140px 8px 8px;display:block;margin:0 auto 10px;}
+  @keyframes th-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  @keyframes th-glow{from{transform:scale(.9);opacity:.6}to{transform:scale(1.08);opacity:1}}
+  @keyframes th-bed{from{transform:translateY(80px) scaleX(.6);opacity:0}to{transform:none;opacity:1}}
+  @keyframes th-slide{from{transform:translateX(120px) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes th-bounce{0%{transform:translate(-120px,-160px);opacity:0}30%{transform:translate(-60px,0);opacity:1}50%{transform:translate(-30px,-60px)}70%{transform:translate(-10px,0)}85%{transform:translate(-4px,-14px)}100%{transform:none;opacity:1}}
+  @keyframes th-steam{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+  @keyframes th-lid{to{transform:translate(-6px,-26px) rotate(-28deg)}}
+  @keyframes th-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  @keyframes th-float{0%{transform:translateY(0) scale(var(--s));opacity:0}15%{opacity:.9}100%{transform:translateY(-360px) scale(var(--s)) rotate(20deg);opacity:0}}
+  @keyframes th-rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion: reduce){.thanks-stage *,.thanks-bubble,.thanks-title{animation:none !important;}.thanks-hearts{display:none;}}
+  .admin-main:has(> .give-admin){min-width:0;}
+  .give-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 6px;}
+  .give-stats div{background:var(--paper-card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+  .give-stats b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--ink);}
+  .give-stats span{font-size:0.82rem;color:var(--ink-soft);}
+  .give-todo{margin-bottom:12px;}
+  .give-todo-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:10px;}
+  .give-open-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end;}
+  .give-todo-form .field,.give-open-form .field{margin:0;}
+  .give-h4{font-size:1rem;margin:18px 0 8px;}
+  .give-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+  .give-list li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--paper-card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;}
+  .give-list li span{flex:1;}
+  .give-list img{width:56px;height:56px;object-fit:cover;border-radius:28px 28px 4px 4px;}
+  .give-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper-card);}
+  .give-table{width:100%;border-collapse:collapse;font-size:0.88rem;}
+  .give-table th,.give-table td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .give-table th{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft);}
+  .give-status{display:inline-block;padding:2px 8px;border-radius:3px;font-size:0.78rem;font-weight:700;background:#EEE;}
+  .give-status.st-paid{background:#E3EBDD;color:#3E4A35;}.give-status.st-fallback{background:#F4E6C6;color:var(--clay-dark);}
+  .give-status.st-cancelled,.give-status.st-failed{background:#F1E1E1;color:#8A2A2A;}
+  .give-admin select,.give-admin input{min-width:0;max-width:100%;}
+  .give-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;}
+  .give-type{margin:0;}
+  .give-type-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .give-type-kind{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-soft);}
+  .give-type-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;}
+  .give-type-grid .field{margin-bottom:8px;}
+  @media (max-width:640px){
+    .give-block{padding:18px 16px;}
+    .give-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+    .give-card{min-height:0;padding:14px 12px;}
+    .give-todo-form,.give-open-form{grid-template-columns:minmax(0,1fr);}
+    .give-types{grid-template-columns:minmax(0,1fr);}
+    .thanks-bubble{font-size:1.15rem;}
+  }
+  /* ----- giving in the new look (1 Dec 2026): inked cards, pills, logo red ----- */
+  .give-block,.give-card,.give-stats div,.give-list li,.give-table-wrap,.thanks-bubble{border:2px solid #111111;border-radius:16px;box-shadow:none;}
+  .give-block,.give-stats div,.give-list li,.give-table-wrap{background:#FFFFFF;}
+  .give-card{background:#FFFFFF;}
+  button.give-card:hover,button.give-card:focus-visible{border-color:#D2223E;box-shadow:none;transform:translateY(-3px) rotate(-0.4deg);}
+  .give-card.is-done{background:#F2F2F2;}
+  .give-eyebrow,.give-cta,.thanks-bubble cite,.give-type-kind{color:#D2223E;}
+  .give-h2,.give-price,.give-stats b,.thanks-bubble{font-family:inherit;font-weight:700;letter-spacing:-0.03em;color:#111111;}
+  .give-price{color:#D2223E;}
+  .give-stats b{font-size:1.8rem;}
+  .give-stats div:first-child{background:#111111;border-color:#111111;}
+  .give-stats div:first-child b,.give-stats div:first-child span{color:#FFFFFF;}
+  .give-table th{background:#111111;color:#FFFFFF;}
+  .give-table tr:last-child td{border-bottom:none;}
+  .give-status{border-radius:999px;padding:3px 10px;background:#E8E8E8;color:#555555;}
+  .give-status.st-paid{background:#111111;color:#FFFFFF;}
+  .give-status.st-fallback{background:#FFFFFF;color:#D2223E;box-shadow:inset 0 0 0 1.5px #D2223E;}
+  .give-status.st-cancelled,.give-status.st-failed{background:#D2223E;color:#FFFFFF;}
+  .give-list img{border-radius:12px;border:2px solid #111111;}
 </style>
 </head>
 <body>
@@ -1462,7 +1575,7 @@ function rowToDog(r){
     status: r.status, coat: r.coat || 'tan', photos: r.photos || [], desc: r.description || '',
     birthEstimate: r.birth_estimate || '', sex: r.sex || '', photoFocus: r.photo_focus || '', neutered: r.neutered || '',
     vaccinated: !!r.vaccinated, chipped: !!r.chipped, location: r.location || '', city: r.location_city || '',
-    seeksSponsor: !!r.seeks_sponsor
+    seeksSponsor: !!r.seeks_sponsor, certPhoto: r.cert_photo || '', certFocus: r.cert_focus || ''
   };
 }
 function dogToRow(d){
@@ -1471,7 +1584,8 @@ function dogToRow(d){
     kids_ok: d.kidsOk, needs_garden: d.needsGarden, min_experience: d.minExperience,
     status: d.status, coat: d.coat, description: d.desc, photos: d.photos || [],
     birth_estimate: d.birthEstimate, sex: d.sex, photo_focus: d.photoFocus, neutered: d.neutered, vaccinated: d.vaccinated,
-    chipped: d.chipped, location: d.location, location_city: d.city, seeks_sponsor: !!d.seeksSponsor
+    chipped: d.chipped, location: d.location, location_city: d.city, seeks_sponsor: !!d.seeksSponsor,
+    cert_photo: d.certPhoto || null, cert_focus: d.certFocus || null
   };
 }
 function rowToApplicant(r){
@@ -1818,7 +1932,7 @@ Object.assign(I18N.de, {
   toast_wrong_type:'Nur JPG- oder PNG-Dateien sind erlaubt', toast_too_big:'Datei zu groß, maximal 5 MB pro Foto', toast_read_error:'Foto konnte nicht gelesen werden',
   footer_org:'Ein Herz für Hunde: Vermittlungsportal', footer_privacy:'Datenschutz', footer_admin:'Interner Zugang',
   follow_us:'Folgen Sie uns:', social_facebook:'Facebook', social_facebook_group:'Facebook-Gruppe', social_instagram:'Instagram', social_willhaben:'Willhaben-Anzeigen',
-  fact_birth:'Geschätztes Geburtsdatum', fact_neutered:'Kastriert', fact_vaccinated:'Geimpft', fact_chipped:'Gechippt', make_main_photo:'Als Titelbild', main_photo_tag:'★ Titelbild', focus_title:'Titelbild-Ausschnitt', focus_hint:'Tippen Sie auf das Gesicht des Hundes. So wird das Foto überall passend zugeschnitten. Rechts sehen Sie, wie es aussieht.', pv_card:'Karte (Computer)', pv_phone:'Handy', pv_round:'Startseite', focus_reset:'Ausschnitt zurücksetzen', pw_tip:'Tipp: Sie können das Passwort aus der E-Mail jederzeit durch ein eigenes ersetzen.', pw_tip_link:'Passwort ändern', pw_change_title:'Passwort ändern', pw_current:'Aktuelles Passwort', pw_new:'Neues Passwort', pw_new_repeat:'Neues Passwort wiederholen', pw_rules:'Mindestens 10 Zeichen.', pw_change_btn:'Passwort speichern', pw_err_short:'Das neue Passwort muss mindestens 10 Zeichen haben.', pw_err_match:'Die neuen Passwörter stimmen nicht überein.', pw_err_current:'Das aktuelle Passwort ist falsch.', pw_changed:'Passwort geändert', contract_intro_real:'Bitte prüfen Sie Ihre Angaben, lesen Sie den Vertrag sorgfältig durch und unterschreiben Sie ihn unten, um die Vermittlung von {dog} verbindlich abzuschließen.', contract_german_note:'', contract_prefill_note:'Aus Ihrer Selbstauskunft übernommen. Bitte prüfen und bei Bedarf korrigieren.', contract_id_copy_note:'Eine Kopie des Ausweises senden Sie uns bitte per E-Mail. Die Anleitung dazu kommt nach der Unterschrift.', contract_accept_label:'Ich habe den gesamten Schutzvertrag (Punkte 1 bis 22) gelesen und verstanden, erkenne ihn an und verpflichte mich zu seiner Einhaltung.', contract_signature_label_real:'Unterschrift: Ihr vollständiger Name', contract_place_label:'Ort', contract_sign_note:'Mit dem Absenden unterschreiben Sie den Vertrag elektronisch. Datum und Uhrzeit werden automatisch gespeichert. Sie und der Verein erhalten eine Kopie per E-Mail.', contract_submit_real:'Vertrag verbindlich unterschreiben', contract_missing_fields:'Bitte füllen Sie alle Felder aus und bestätigen Sie den Vertrag.', contract_signed_copy_note:'Eine Kopie des unterschriebenen Vertrags wurde an Ihre E-Mail-Adresse gesendet (bitte auch im Spam-Ordner nachsehen).', next_steps_title:'So geht es weiter', next_step_deposit:'Bitte überweisen Sie die Anzahlung von <b>{amount}</b>:', payment_reference:'Verwendungszweck', next_step_id:'Senden Sie uns eine Kopie Ihres Ausweises per E-Mail an vermittlung@einherzfuerhunde.com (oder antworten Sie einfach auf die Vertrags-E-Mail).', next_step_travel:'Sobald beides da ist, organisieren wir die Reise von {dog} und melden uns mit dem Abholtermin.', contract_view_print:'Vertrag ansehen / drucken', popup_blocked:'Bitte Pop-ups für diese Seite erlauben, um den Vertrag zu öffnen.', contract_template_missing:'Der Vertrag konnte nicht geladen werden. Bitte versuchen Sie es später erneut.', contract_terms_hint:'Diese Angaben erscheinen im Vertrag. Name, Rasse, Geburtsdatum, Geschlecht und Kastration kommen automatisch aus dem Hundeprofil.', contract_terms_edit_hint:'Diese Angaben erscheinen im Vertrag und können geändert werden, bis die Person unterschreibt.', contract_terms_save:'Vertragsdaten speichern', contract_terms_saved:'Vertragsdaten gespeichert', filter_search_ph:'Name oder Rasse suchen', filter_puppy:'Welpen', filter_adult:'Erwachsen', filter_count:'{shown} von {total} Hunden', filter_reset:'Filter zurücksetzen', filter_none:'Keine Hunde passen zu diesen Filtern.', release_all_label:'Alle Hunde freigeben', release_all_hint:'Diese Person sieht alle verfügbaren Hunde, auch neu hinzugefügte.', release_select_shown:'Alle angezeigten auswählen', release_select_match:'Passende auswählen', release_clear:'Auswahl leeren', release_count:'{n} ausgewählt', share_dog:'Teilen', copy_dog_link:'Link kopieren', share_text:'{name} sucht ein Zuhause!', link_copied:'Link kopiert', link_copy_prompt:'Link zum Kopieren:', optimize_title:'Fotos verkleinern (einmalig)', optimize_hint:'{n} ältere Fotos werden noch in voller Größe geladen. Verkleinern spart Datenvolumen und lädt schneller. Die Fotos bleiben in guter Qualität.', optimize_btn:'Jetzt verkleinern', optimize_running:'Fotos werden verkleinert: {done} von {total}. Bitte Seite offen lassen …', optimize_done:'Alle Fotos verkleinert', optimize_done_errors:'Fertig, {n} Fotos konnten nicht verkleinert werden', back_to_happyends:'Zurück zu den Happy Ends', field_story_dog_name:'Name Ihres Hundes', story_dog_hint:'Jeder Name ist möglich, auch wenn Ihr Hund nicht mehr auf der Website zu sehen ist.', field_story_email:'Ihre E-Mail-Adresse (optional)', story_email_hint:'Nur für Rückfragen, wird nicht veröffentlicht.', story_consent:'Ich bin einverstanden, dass meine Geschichte mit Vornamen, Fotos und Video nach Prüfung auf der Website veröffentlicht wird, und habe die Rechte an den Fotos.', story_missing:'Bitte Name, Hund, Geschichte (mind. ein Satz) ausfüllen und die Zustimmung bestätigen.', story_wait_upload:'Bitte warten, bis alle Fotos und das Video hochgeladen sind.', story_cta_title:'Ihr Hund ist von uns?', story_cta_text:'Erzählen Sie uns, wie es ihm geht. Ganz ohne Anmeldung.', story_cta_btn:'Happy End einreichen', source_public:'Ohne Konto eingereicht', story_dog_not_listed:'Hund nicht im Portal', photo_types_hint:'Fotos (JPG, PNG, HEIC) werden beim Hochladen automatisch verkleinert. Max. 30 MB pro Foto.', photo_err_type:'Diese Datei ist kein Foto. Bitte ein JPG-, PNG- oder HEIC-Foto wählen.', photo_err_size:'Dieses Foto ist zu groß (über 30 MB). Bitte ein kleineres Foto wählen.', photo_err_decode:'Dieses Foto-Format kann Ihr Gerät hier nicht öffnen (oft HEIC-Fotos vom iPhone). Bitte das Foto als JPG speichern, oder einen Screenshot davon machen und diesen hochladen.', photo_err_upload:'Das Foto konnte nicht hochgeladen werden. Bitte erneut versuchen.', tab_contract:'Schutzvertrag', contract_signed_short:'Unterschrieben am {date}.', contract_unlocked_short:'Freigeschaltet für {dog}, noch nicht unterschrieben.', contract_not_unlocked_short:'Noch nicht freigeschaltet.', contract_open_tab:'Zum Schutzvertrag', contract_tab_need_approval:'Der Schutzvertrag ist verfügbar, sobald die Person freigegeben ist.', pickup_q:'Können Sie Ihren Hund persönlich in der Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt (Österreich) abholen?', pickup_required:'Bitte beantworten Sie zuerst die Frage zur Abholung in Draßmarkt.', pickup_no_msg:'Leider können wir nur an Personen vermitteln, die ihren Hund persönlich in der Tierpension Schandl in Draßmarkt (Österreich) abholen können. Eine Bewerbung ist daher leider nicht möglich.', pickup_label_short:'Abholung in Draßmarkt möglich', admin_dogs_none_in_group:'In dieser Gruppe sind gerade keine Hunde.', application_pdf:'Als PDF herunterladen', contract_pdf:'Vertrag als PDF', application_print_short:'Drucken', my_application_pdf:'Meine Selbstauskunft (PDF)', confirm_pdf:'Selbstauskunft als PDF herunterladen', pdf_error:'Das PDF konnte nicht erstellt werden. Bitte später noch einmal versuchen.', pdf_message:'Nachricht', stage_review:'Bewerbung in Prüfung', stage_approved:'Freigegeben', stage_homecheck:'Vorkontrolle läuft', stage_contract:'Schutzvertrag läuft', stage_completed:'Vermittlung abgeschlossen', stage_rejected:'Abgelehnt', stage_filter_active:'Aktiv', stage_filter_all:'Alle', stage_label:'Status', stage_since:'seit', stage_confirm_approve:'{name} freigeben? Die Person erhält ihre Zugangsdaten per E-Mail.', stage_confirm_reject:'Bewerbung von {name} ablehnen? Der Zugang bleibt aktiv: Die Person kann sich weiter anmelden und sich für einen anderen Hund bewerben.', reject_application:'Bewerbung ablehnen', block_access:'Zugang sperren', unblock_access:'Zugang wieder freigeben', blocked_badge:'Zugang gesperrt', blocked_note:'Diese Person kann sich nicht anmelden. „Zugang wieder freigeben“ schickt ein neues Passwort per E-Mail.', block_confirm:'Zugang von {name} sperren? Die Person wird sofort abgemeldet und kann sich nicht mehr anmelden. Die Bewerbung bleibt gespeichert.', block_hint:'Nur verwenden, wenn die Person das Portal gar nicht mehr nutzen soll. Für eine einzelne Absage reicht „Bewerbung ablehnen“.', toast_blocked:'Zugang gesperrt', toast_application_rejected:'Bewerbung abgelehnt, Zugang bleibt aktiv', applicant_rejected_note:'Ihre letzte Bewerbung konnte leider nicht berücksichtigt werden. Ihr Zugang bleibt aktiv: Sie können sich jederzeit für einen anderen Hund bewerben. Bei Fragen schreiben Sie uns gern unter „Nachrichten“.', stage_need_approval:'Bitte die Person zuerst freigeben.', stage_mark_dog_adopted:'Soll {dog} jetzt auch als „Vermittelt“ markiert werden?', applicant_search_ph:'Name, E-Mail, Telefon oder Ort suchen', applicants_none_in_group:'In dieser Gruppe ist gerade niemand.', notes_count:'{n} Notizen', tab_overview:'Übersicht', tab_application:'Selbstauskunft', tab_messages:'Nachrichten', tab_notes:'Notizen', application_print:'Als Dokument öffnen / drucken', application_saved_note:'Eingereicht am {date}, unverändert gespeichert.', application_doc_title:'Selbstauskunft', application_doc_received:'eingereicht am', team_name_label:'Ihr Name:', team_name_ph:'z. B. Michael', team_name_missing:'Bitte zuerst Ihren Namen eintragen (wird auf diesem Gerät gespeichert).', chat_team:'Vermittlungsteam', chat_you:'Sie', chat_applicant:'Interessent:in', chat_empty_team:'Noch keine Nachrichten. Schreiben Sie die erste!', chat_empty_applicant:'Noch keine Nachrichten. Hier können Sie dem Vermittlungsteam schreiben.', chat_ph_team:'Nachricht an {name} …', chat_ph_applicant:'Ihre Nachricht an das Vermittlungsteam …', chat_send:'Senden', chat_email_note_team:'Die Person bekommt eine kurze E-Mail-Benachrichtigung.', chat_email_note_applicant:'Das Team wird per E-Mail benachrichtigt.', chat_not_approved_hint:'Diese Person ist noch nicht freigegeben und kann Nachrichten erst nach der Freigabe lesen.', chat_unread:'Ungelesene Nachrichten', chat_needs_update:'Nachrichten sind noch nicht eingerichtet (SQL-Update fehlt).', chat_intro_applicant:'Hier können Sie direkt mit unserem Vermittlungsteam schreiben. Alle Nachrichten bleiben an einem Ort.', notes_hint:'Nur für das Vermittlungsteam sichtbar, nie für die Interessent:innen.', notes_ph:'Notiz hinzufügen, z. B. „Telefonat am 12.10., Vorkontrolle nächste Woche“', notes_add:'Notiz speichern', notes_empty:'Noch keine Notizen.', notes_delete_confirm:'Diese Notiz löschen?', nav_messages:'Nachrichten', my_application:'Meine Selbstauskunft', progress_applied:'Selbstauskunft eingereicht', progress_approved:'Freigegeben', progress_contract:'Schutzvertrag', progress_contract_signed:'Schutzvertrag unterschrieben', progress_completed:'Vermittlung abgeschlossen', fact_sex:'Geschlecht', field_sex:'Geschlecht', sex_f:'Hündin', sex_m:'Rüde', please_choose:'Bitte wählen', opt_month_unknown:'Monat', opt_year:'Jahr', field_age_fallback:'Alter (nur ohne Geburtsdatum)', hint_birth:'Monat und Jahr genügen. Das Alter wird dann automatisch berechnet und aktualisiert sich von selbst.', hint_age_auto:'Aktuelles Alter: {age} (wird automatisch berechnet)', hint_birth_old:'Bisheriger Eintrag: „{v}“. Bitte Monat und Jahr auswählen.', age_under_month:'unter 1 Monat', month_one:'Monat', year_one:'Jahr', apply_named:'Für {name} bewerben', opt_dog_interest_open:'Noch offen / Beratung gewünscht', working:'Einen Moment …', fact_location:'Aufenthaltsort', zoom_hint:'Zum Vergrößern klicken', lb_close:'Schließen', loc_at:'Österreich', loc_ba:'Bosnien', badge_loc_at:'In Österreich', badge_loc_ba:'In Bosnien',
+  fact_birth:'Geschätztes Geburtsdatum', fact_neutered:'Kastriert', fact_vaccinated:'Geimpft', fact_chipped:'Gechippt', make_main_photo:'Als Titelbild', main_photo_tag:'★ Titelbild', focus_title:'Titelbild-Ausschnitt', focus_hint:'Tippen Sie auf das Gesicht des Hundes. So wird das Foto überall passend zugeschnitten. Rechts sehen Sie, wie es aussieht.', pv_card:'Karte (Computer)', pv_phone:'Handy', pv_round:'Startseite', focus_reset:'Ausschnitt zurücksetzen', cert_photo_title:'Foto für die Urkunde', cert_photo_hint:'Wählen Sie das Foto für die Paten-Urkunde und tippen Sie auf das Gesicht des Hundes. Rechts sehen Sie den Ausschnitt.', cert_photo_pv:'Urkunde', pw_tip:'Tipp: Sie können das Passwort aus der E-Mail jederzeit durch ein eigenes ersetzen.', pw_tip_link:'Passwort ändern', pw_change_title:'Passwort ändern', pw_current:'Aktuelles Passwort', pw_new:'Neues Passwort', pw_new_repeat:'Neues Passwort wiederholen', pw_rules:'Mindestens 10 Zeichen.', pw_change_btn:'Passwort speichern', pw_err_short:'Das neue Passwort muss mindestens 10 Zeichen haben.', pw_err_match:'Die neuen Passwörter stimmen nicht überein.', pw_err_current:'Das aktuelle Passwort ist falsch.', pw_changed:'Passwort geändert', contract_intro_real:'Bitte prüfen Sie Ihre Angaben, lesen Sie den Vertrag sorgfältig durch und unterschreiben Sie ihn unten, um die Vermittlung von {dog} verbindlich abzuschließen.', contract_german_note:'', contract_prefill_note:'Aus Ihrer Selbstauskunft übernommen. Bitte prüfen und bei Bedarf korrigieren.', contract_id_copy_note:'Eine Kopie des Ausweises senden Sie uns bitte per E-Mail. Die Anleitung dazu kommt nach der Unterschrift.', contract_accept_label:'Ich habe den gesamten Schutzvertrag (Punkte 1 bis 22) gelesen und verstanden, erkenne ihn an und verpflichte mich zu seiner Einhaltung.', contract_signature_label_real:'Unterschrift: Ihr vollständiger Name', contract_place_label:'Ort', contract_sign_note:'Mit dem Absenden unterschreiben Sie den Vertrag elektronisch. Datum und Uhrzeit werden automatisch gespeichert. Sie und der Verein erhalten eine Kopie per E-Mail.', contract_submit_real:'Vertrag verbindlich unterschreiben', contract_missing_fields:'Bitte füllen Sie alle Felder aus und bestätigen Sie den Vertrag.', contract_signed_copy_note:'Eine Kopie des unterschriebenen Vertrags wurde an Ihre E-Mail-Adresse gesendet (bitte auch im Spam-Ordner nachsehen).', next_steps_title:'So geht es weiter', next_step_deposit:'Bitte überweisen Sie die Anzahlung von <b>{amount}</b>:', payment_reference:'Verwendungszweck', next_step_id:'Senden Sie uns eine Kopie Ihres Ausweises per E-Mail an vermittlung@einherzfuerhunde.com (oder antworten Sie einfach auf die Vertrags-E-Mail).', next_step_travel:'Sobald beides da ist, organisieren wir die Reise von {dog} und melden uns mit dem Abholtermin.', contract_view_print:'Vertrag ansehen / drucken', popup_blocked:'Bitte Pop-ups für diese Seite erlauben, um den Vertrag zu öffnen.', contract_template_missing:'Der Vertrag konnte nicht geladen werden. Bitte versuchen Sie es später erneut.', contract_terms_hint:'Diese Angaben erscheinen im Vertrag. Name, Rasse, Geburtsdatum, Geschlecht und Kastration kommen automatisch aus dem Hundeprofil.', contract_terms_edit_hint:'Diese Angaben erscheinen im Vertrag und können geändert werden, bis die Person unterschreibt.', contract_terms_save:'Vertragsdaten speichern', contract_terms_saved:'Vertragsdaten gespeichert', filter_search_ph:'Name oder Rasse suchen', filter_puppy:'Welpen', filter_adult:'Erwachsen', filter_count:'{shown} von {total} Hunden', filter_reset:'Filter zurücksetzen', filter_none:'Keine Hunde passen zu diesen Filtern.', release_all_label:'Alle Hunde freigeben', release_all_hint:'Diese Person sieht alle verfügbaren Hunde, auch neu hinzugefügte.', release_select_shown:'Alle angezeigten auswählen', release_select_match:'Passende auswählen', release_clear:'Auswahl leeren', release_count:'{n} ausgewählt', share_dog:'Teilen', copy_dog_link:'Link kopieren', share_text:'{name} sucht ein Zuhause!', link_copied:'Link kopiert', link_copy_prompt:'Link zum Kopieren:', optimize_title:'Fotos verkleinern (einmalig)', optimize_hint:'{n} ältere Fotos werden noch in voller Größe geladen. Verkleinern spart Datenvolumen und lädt schneller. Die Fotos bleiben in guter Qualität.', optimize_btn:'Jetzt verkleinern', optimize_running:'Fotos werden verkleinert: {done} von {total}. Bitte Seite offen lassen …', optimize_done:'Alle Fotos verkleinert', optimize_done_errors:'Fertig, {n} Fotos konnten nicht verkleinert werden', back_to_happyends:'Zurück zu den Happy Ends', field_story_dog_name:'Name Ihres Hundes', story_dog_hint:'Jeder Name ist möglich, auch wenn Ihr Hund nicht mehr auf der Website zu sehen ist.', field_story_email:'Ihre E-Mail-Adresse (optional)', story_email_hint:'Nur für Rückfragen, wird nicht veröffentlicht.', story_consent:'Ich bin einverstanden, dass meine Geschichte mit Vornamen, Fotos und Video nach Prüfung auf der Website veröffentlicht wird, und habe die Rechte an den Fotos.', story_missing:'Bitte Name, Hund, Geschichte (mind. ein Satz) ausfüllen und die Zustimmung bestätigen.', story_wait_upload:'Bitte warten, bis alle Fotos und das Video hochgeladen sind.', story_cta_title:'Ihr Hund ist von uns?', story_cta_text:'Erzählen Sie uns, wie es ihm geht. Ganz ohne Anmeldung.', story_cta_btn:'Happy End einreichen', source_public:'Ohne Konto eingereicht', story_dog_not_listed:'Hund nicht im Portal', photo_types_hint:'Fotos (JPG, PNG, HEIC) werden beim Hochladen automatisch verkleinert. Max. 30 MB pro Foto.', photo_err_type:'Diese Datei ist kein Foto. Bitte ein JPG-, PNG- oder HEIC-Foto wählen.', photo_err_size:'Dieses Foto ist zu groß (über 30 MB). Bitte ein kleineres Foto wählen.', photo_err_decode:'Dieses Foto-Format kann Ihr Gerät hier nicht öffnen (oft HEIC-Fotos vom iPhone). Bitte das Foto als JPG speichern, oder einen Screenshot davon machen und diesen hochladen.', photo_err_upload:'Das Foto konnte nicht hochgeladen werden. Bitte erneut versuchen.', tab_contract:'Schutzvertrag', contract_signed_short:'Unterschrieben am {date}.', contract_unlocked_short:'Freigeschaltet für {dog}, noch nicht unterschrieben.', contract_not_unlocked_short:'Noch nicht freigeschaltet.', contract_open_tab:'Zum Schutzvertrag', contract_tab_need_approval:'Der Schutzvertrag ist verfügbar, sobald die Person freigegeben ist.', pickup_q:'Können Sie Ihren Hund persönlich in der Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt (Österreich) abholen?', pickup_required:'Bitte beantworten Sie zuerst die Frage zur Abholung in Draßmarkt.', pickup_no_msg:'Leider können wir nur an Personen vermitteln, die ihren Hund persönlich in der Tierpension Schandl in Draßmarkt (Österreich) abholen können. Eine Bewerbung ist daher leider nicht möglich.', pickup_label_short:'Abholung in Draßmarkt möglich', admin_dogs_none_in_group:'In dieser Gruppe sind gerade keine Hunde.', application_pdf:'Als PDF herunterladen', contract_pdf:'Vertrag als PDF', application_print_short:'Drucken', my_application_pdf:'Meine Selbstauskunft (PDF)', confirm_pdf:'Selbstauskunft als PDF herunterladen', pdf_error:'Das PDF konnte nicht erstellt werden. Bitte später noch einmal versuchen.', pdf_message:'Nachricht', stage_review:'Bewerbung in Prüfung', stage_approved:'Freigegeben', stage_homecheck:'Vorkontrolle läuft', stage_contract:'Schutzvertrag läuft', stage_completed:'Vermittlung abgeschlossen', stage_rejected:'Abgelehnt', stage_filter_active:'Aktiv', stage_filter_all:'Alle', stage_label:'Status', stage_since:'seit', stage_confirm_approve:'{name} freigeben? Die Person erhält ihre Zugangsdaten per E-Mail.', stage_confirm_reject:'Bewerbung von {name} ablehnen? Der Zugang bleibt aktiv: Die Person kann sich weiter anmelden und sich für einen anderen Hund bewerben.', reject_application:'Bewerbung ablehnen', block_access:'Zugang sperren', unblock_access:'Zugang wieder freigeben', blocked_badge:'Zugang gesperrt', blocked_note:'Diese Person kann sich nicht anmelden. „Zugang wieder freigeben“ schickt ein neues Passwort per E-Mail.', block_confirm:'Zugang von {name} sperren? Die Person wird sofort abgemeldet und kann sich nicht mehr anmelden. Die Bewerbung bleibt gespeichert.', block_hint:'Nur verwenden, wenn die Person das Portal gar nicht mehr nutzen soll. Für eine einzelne Absage reicht „Bewerbung ablehnen“.', toast_blocked:'Zugang gesperrt', toast_application_rejected:'Bewerbung abgelehnt, Zugang bleibt aktiv', applicant_rejected_note:'Ihre letzte Bewerbung konnte leider nicht berücksichtigt werden. Ihr Zugang bleibt aktiv: Sie können sich jederzeit für einen anderen Hund bewerben. Bei Fragen schreiben Sie uns gern unter „Nachrichten“.', stage_need_approval:'Bitte die Person zuerst freigeben.', stage_mark_dog_adopted:'Soll {dog} jetzt auch als „Vermittelt“ markiert werden?', applicant_search_ph:'Name, E-Mail, Telefon oder Ort suchen', applicants_none_in_group:'In dieser Gruppe ist gerade niemand.', notes_count:'{n} Notizen', tab_overview:'Übersicht', tab_application:'Selbstauskunft', tab_messages:'Nachrichten', tab_notes:'Notizen', application_print:'Als Dokument öffnen / drucken', application_saved_note:'Eingereicht am {date}, unverändert gespeichert.', application_doc_title:'Selbstauskunft', application_doc_received:'eingereicht am', team_name_label:'Ihr Name:', team_name_ph:'z. B. Michael', team_name_missing:'Bitte zuerst Ihren Namen eintragen (wird auf diesem Gerät gespeichert).', chat_team:'Vermittlungsteam', chat_you:'Sie', chat_applicant:'Interessent:in', chat_empty_team:'Noch keine Nachrichten. Schreiben Sie die erste!', chat_empty_applicant:'Noch keine Nachrichten. Hier können Sie dem Vermittlungsteam schreiben.', chat_ph_team:'Nachricht an {name} …', chat_ph_applicant:'Ihre Nachricht an das Vermittlungsteam …', chat_send:'Senden', chat_email_note_team:'Die Person bekommt eine kurze E-Mail-Benachrichtigung.', chat_email_note_applicant:'Das Team wird per E-Mail benachrichtigt.', chat_not_approved_hint:'Diese Person ist noch nicht freigegeben und kann Nachrichten erst nach der Freigabe lesen.', chat_unread:'Ungelesene Nachrichten', chat_needs_update:'Nachrichten sind noch nicht eingerichtet (SQL-Update fehlt).', chat_intro_applicant:'Hier können Sie direkt mit unserem Vermittlungsteam schreiben. Alle Nachrichten bleiben an einem Ort.', notes_hint:'Nur für das Vermittlungsteam sichtbar, nie für die Interessent:innen.', notes_ph:'Notiz hinzufügen, z. B. „Telefonat am 12.10., Vorkontrolle nächste Woche“', notes_add:'Notiz speichern', notes_empty:'Noch keine Notizen.', notes_delete_confirm:'Diese Notiz löschen?', nav_messages:'Nachrichten', my_application:'Meine Selbstauskunft', progress_applied:'Selbstauskunft eingereicht', progress_approved:'Freigegeben', progress_contract:'Schutzvertrag', progress_contract_signed:'Schutzvertrag unterschrieben', progress_completed:'Vermittlung abgeschlossen', fact_sex:'Geschlecht', field_sex:'Geschlecht', sex_f:'Hündin', sex_m:'Rüde', please_choose:'Bitte wählen', opt_month_unknown:'Monat', opt_year:'Jahr', field_age_fallback:'Alter (nur ohne Geburtsdatum)', hint_birth:'Monat und Jahr genügen. Das Alter wird dann automatisch berechnet und aktualisiert sich von selbst.', hint_age_auto:'Aktuelles Alter: {age} (wird automatisch berechnet)', hint_birth_old:'Bisheriger Eintrag: „{v}“. Bitte Monat und Jahr auswählen.', age_under_month:'unter 1 Monat', month_one:'Monat', year_one:'Jahr', apply_named:'Für {name} bewerben', opt_dog_interest_open:'Noch offen / Beratung gewünscht', working:'Einen Moment …', fact_location:'Aufenthaltsort', zoom_hint:'Zum Vergrößern klicken', lb_close:'Schließen', loc_at:'Österreich', loc_ba:'Bosnien', badge_loc_at:'In Österreich', badge_loc_ba:'In Bosnien',
   val_yes_short:'Ja', val_no_short:'Nein',
   about_adoption_title:'Zur Vermittlung',
   about_adoption_text:'Ein Hund bereichert das Leben, bringt aber auch Verantwortung mit sich. Bitte überlege dir daher gut, ob ein Hund aktuell in dein Leben passt. Wenn einer unserer Schützlinge bei dir einzieht, soll er sein Zuhause für immer gefunden haben.',
@@ -1959,7 +2073,7 @@ Object.assign(I18N.en, {
   toast_wrong_type:'Only JPG or PNG files are allowed', toast_too_big:'File too large, 5 MB maximum per photo', toast_read_error:'Could not read photo',
   footer_org:'Ein Herz für Hunde: Adoption portal', footer_privacy:'Privacy', footer_admin:'Staff access',
   follow_us:'Follow us:', social_facebook:'Facebook', social_facebook_group:'Facebook Group', social_instagram:'Instagram', social_willhaben:'Willhaben Listings',
-  fact_birth:'Estimated birth date', fact_neutered:'Neutered', fact_vaccinated:'Vaccinated', fact_chipped:'Chipped', make_main_photo:'Set as cover', main_photo_tag:'★ Cover photo', focus_title:'Cover photo crop', focus_hint:'Tap the dog\'s face. The photo is then cropped around it everywhere. The previews show how it looks.', pv_card:'Card (computer)', pv_phone:'Phone', pv_round:'Start page', focus_reset:'Reset crop', pw_tip:'Tip: you can replace the password from the email with your own at any time.', pw_tip_link:'Change password', pw_change_title:'Change password', pw_current:'Current password', pw_new:'New password', pw_new_repeat:'Repeat new password', pw_rules:'At least 10 characters.', pw_change_btn:'Save password', pw_err_short:'The new password must have at least 10 characters.', pw_err_match:'The new passwords do not match.', pw_err_current:'The current password is wrong.', pw_changed:'Password changed', contract_intro_real:'Please check your details, read the contract carefully and sign it below to complete the adoption of {dog}.', contract_german_note:'The contract is in German, as this is the legally binding version.', contract_prefill_note:'Taken from your application. Please check and correct if needed.', contract_id_copy_note:'Please send us a copy of your ID by email. Instructions follow after signing.', contract_accept_label:'I have read and understood the entire adoption contract (points 1 to 22), accept it and commit to complying with it.', contract_signature_label_real:'Signature: your full name', contract_place_label:'Place', contract_sign_note:'By submitting, you sign the contract electronically. Date and time are saved automatically. You and the shelter receive a copy by email.', contract_submit_real:'Sign contract', contract_missing_fields:'Please fill in all fields and confirm the contract.', contract_signed_copy_note:'A copy of the signed contract was sent to your email address (please also check your spam folder).', next_steps_title:'What happens next', next_step_deposit:'Please transfer the deposit of <b>{amount}</b>:', payment_reference:'Payment reference', next_step_id:'Send us a copy of your ID by email to vermittlung@einherzfuerhunde.com (or simply reply to the contract email).', next_step_travel:'Once both have arrived, we organise the journey of {dog} and get in touch with the pickup date.', contract_view_print:'View / print contract', popup_blocked:'Please allow pop-ups for this page to open the contract.', contract_template_missing:'The contract could not be loaded. Please try again later.', contract_terms_hint:'These details appear in the contract. Name, breed, birth date, sex and neutering come from the dog profile automatically.', contract_terms_edit_hint:'These details appear in the contract and can be changed until the person signs.', contract_terms_save:'Save contract details', contract_terms_saved:'Contract details saved', filter_search_ph:'Search name or breed', filter_puppy:'Puppies', filter_adult:'Adults', filter_count:'{shown} of {total} dogs', filter_reset:'Reset filters', filter_none:'No dogs match these filters.', release_all_label:'Release all dogs', release_all_hint:'This person sees all available dogs, including newly added ones.', release_select_shown:'Select all shown', release_select_match:'Select matching', release_clear:'Clear selection', release_count:'{n} selected', share_dog:'Share', copy_dog_link:'Copy link', share_text:'{name} is looking for a home!', link_copied:'Link copied', link_copy_prompt:'Link to copy:', optimize_title:'Shrink photos (one-time)', optimize_hint:'{n} older photos are still loaded at full size. Shrinking saves bandwidth and loads faster. The photos stay in good quality.', optimize_btn:'Shrink now', optimize_running:'Shrinking photos: {done} of {total}. Please keep this page open …', optimize_done:'All photos shrunk', optimize_done_errors:'Done, {n} photos could not be shrunk', back_to_happyends:'Back to Happy Ends', field_story_dog_name:'Your dog\'s name', story_dog_hint:'Any name works, even if your dog is no longer shown on the website.', field_story_email:'Your email address (optional)', story_email_hint:'Only for questions, never published.', story_consent:'I agree that my story with first name, photos and video may be published on the website after review, and I own the rights to the photos.', story_missing:'Please fill in name, dog, story (at least one sentence) and confirm the consent.', story_wait_upload:'Please wait until all photos and the video are uploaded.', story_cta_title:'Your dog came from us?', story_cta_text:'Tell us how they are doing. No account needed.', story_cta_btn:'Submit a Happy End', source_public:'Submitted without account', story_dog_not_listed:'Dog not in portal', photo_types_hint:'Photos (JPG, PNG, HEIC) are shrunk automatically when uploading. Max. 30 MB per photo.', photo_err_type:'This file is not a photo. Please choose a JPG, PNG or HEIC photo.', photo_err_size:'This photo is too large (over 30 MB). Please choose a smaller one.', photo_err_decode:'Your device cannot open this photo format here (often HEIC photos from iPhones). Please save the photo as JPG, or take a screenshot of it and upload that.', photo_err_upload:'The photo could not be uploaded. Please try again.', tab_contract:'Contract', contract_signed_short:'Signed on {date}.', contract_unlocked_short:'Unlocked for {dog}, not signed yet.', contract_not_unlocked_short:'Not unlocked yet.', contract_open_tab:'Open contract', contract_tab_need_approval:'The contract is available once the person is approved.', pickup_q:'Are you able to personally pick up your adopted dog at Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt, Austria?', pickup_required:'Please answer the pickup question first.', pickup_no_msg:'Unfortunately we can only place dogs with people who can personally pick up their dog at Tierpension Schandl in Draßmarkt, Austria. An application is therefore not possible.', pickup_label_short:'Can pick up in Draßmarkt', admin_dogs_none_in_group:'No dogs in this group right now.', application_pdf:'Download as PDF', contract_pdf:'Contract as PDF', application_print_short:'Print', my_application_pdf:'My application (PDF)', confirm_pdf:'Download application as PDF', pdf_error:'The PDF could not be created. Please try again later.', pdf_message:'Message', stage_review:'Application under review', stage_approved:'Approved', stage_homecheck:'Home check in progress', stage_contract:'Adoption contract in progress', stage_completed:'Adoption completed', stage_rejected:'Rejected', stage_filter_active:'Active', stage_filter_all:'All', stage_label:'Status', stage_since:'since', stage_confirm_approve:'Approve {name}? They will receive their login details by email.', stage_confirm_reject:'Reject the application of {name}? Their access stays active: they can still log in and apply for another dog.', reject_application:'Reject application', block_access:'Block access', unblock_access:'Restore access', blocked_badge:'Access blocked', blocked_note:'This person cannot log in. “Restore access” sends a new password by email.', block_confirm:'Block access for {name}? They are logged out right away and can no longer log in. The application stays saved.', block_hint:'Only use this if the person should not use the portal at all anymore. For a single refusal, “Reject application” is enough.', toast_blocked:'Access blocked', toast_application_rejected:'Application rejected, access stays active', applicant_rejected_note:'Unfortunately we could not consider your last application. Your access stays active: you can apply for another dog at any time. If you have questions, just write to us under “Messages”.', stage_need_approval:'Please approve the person first.', stage_mark_dog_adopted:'Mark {dog} as “Adopted” now as well?', applicant_search_ph:'Search name, email, phone or town', applicants_none_in_group:'Nobody in this group right now.', notes_count:'{n} notes', tab_overview:'Overview', tab_application:'Application', tab_messages:'Messages', tab_notes:'Notes', application_print:'Open / print as document', application_saved_note:'Submitted on {date}, stored unchanged.', application_doc_title:'Application', application_doc_received:'submitted on', team_name_label:'Your name:', team_name_ph:'e.g. Michael', team_name_missing:'Please enter your name first (saved on this device).', chat_team:'Adoption team', chat_you:'You', chat_applicant:'Applicant', chat_empty_team:'No messages yet. Write the first one!', chat_empty_applicant:'No messages yet. You can write to the adoption team here.', chat_ph_team:'Message to {name} …', chat_ph_applicant:'Your message to the adoption team …', chat_send:'Send', chat_email_note_team:'The person gets a short email notification.', chat_email_note_applicant:'The team is notified by email.', chat_not_approved_hint:'This person is not approved yet and can only read messages after approval.', chat_unread:'Unread messages', chat_needs_update:'Messages are not set up yet (SQL update missing).', chat_intro_applicant:'Here you can write directly to our adoption team. All messages stay in one place.', notes_hint:'Only visible to the adoption team, never to applicants.', notes_ph:'Add a note, e.g. “Phone call on 12 Oct, home visit next week”', notes_add:'Save note', notes_empty:'No notes yet.', notes_delete_confirm:'Delete this note?', nav_messages:'Messages', my_application:'My application', progress_applied:'Application submitted', progress_approved:'Approved', progress_contract:'Adoption contract', progress_contract_signed:'Contract signed', progress_completed:'Adoption completed', fact_sex:'Sex', field_sex:'Sex', sex_f:'Female', sex_m:'Male', please_choose:'Please choose', opt_month_unknown:'Month', opt_year:'Year', field_age_fallback:'Age (only without birth date)', hint_birth:'Month and year are enough. The age is then calculated automatically and updates itself.', hint_age_auto:'Current age: {age} (calculated automatically)', hint_birth_old:'Previous entry: “{v}”. Please choose month and year.', age_under_month:'under 1 month', month_one:'month', year_one:'year', apply_named:'Apply for {name}', opt_dog_interest_open:'Not decided yet / advice wanted', working:'One moment …', fact_location:'Current location', zoom_hint:'Click to enlarge', lb_close:'Close', loc_at:'Austria', loc_ba:'Bosnia', badge_loc_at:'In Austria', badge_loc_ba:'In Bosnia',
+  fact_birth:'Estimated birth date', fact_neutered:'Neutered', fact_vaccinated:'Vaccinated', fact_chipped:'Chipped', make_main_photo:'Set as cover', main_photo_tag:'★ Cover photo', focus_title:'Cover photo crop', focus_hint:'Tap the dog\'s face. The photo is then cropped around it everywhere. The previews show how it looks.', pv_card:'Card (computer)', pv_phone:'Phone', pv_round:'Start page', focus_reset:'Reset crop', cert_photo_title:'Photo for the certificate', cert_photo_hint:'Choose the photo for the sponsorship certificate and tap the dog\'s face. The preview shows the crop.', cert_photo_pv:'Certificate', pw_tip:'Tip: you can replace the password from the email with your own at any time.', pw_tip_link:'Change password', pw_change_title:'Change password', pw_current:'Current password', pw_new:'New password', pw_new_repeat:'Repeat new password', pw_rules:'At least 10 characters.', pw_change_btn:'Save password', pw_err_short:'The new password must have at least 10 characters.', pw_err_match:'The new passwords do not match.', pw_err_current:'The current password is wrong.', pw_changed:'Password changed', contract_intro_real:'Please check your details, read the contract carefully and sign it below to complete the adoption of {dog}.', contract_german_note:'The contract is in German, as this is the legally binding version.', contract_prefill_note:'Taken from your application. Please check and correct if needed.', contract_id_copy_note:'Please send us a copy of your ID by email. Instructions follow after signing.', contract_accept_label:'I have read and understood the entire adoption contract (points 1 to 22), accept it and commit to complying with it.', contract_signature_label_real:'Signature: your full name', contract_place_label:'Place', contract_sign_note:'By submitting, you sign the contract electronically. Date and time are saved automatically. You and the shelter receive a copy by email.', contract_submit_real:'Sign contract', contract_missing_fields:'Please fill in all fields and confirm the contract.', contract_signed_copy_note:'A copy of the signed contract was sent to your email address (please also check your spam folder).', next_steps_title:'What happens next', next_step_deposit:'Please transfer the deposit of <b>{amount}</b>:', payment_reference:'Payment reference', next_step_id:'Send us a copy of your ID by email to vermittlung@einherzfuerhunde.com (or simply reply to the contract email).', next_step_travel:'Once both have arrived, we organise the journey of {dog} and get in touch with the pickup date.', contract_view_print:'View / print contract', popup_blocked:'Please allow pop-ups for this page to open the contract.', contract_template_missing:'The contract could not be loaded. Please try again later.', contract_terms_hint:'These details appear in the contract. Name, breed, birth date, sex and neutering come from the dog profile automatically.', contract_terms_edit_hint:'These details appear in the contract and can be changed until the person signs.', contract_terms_save:'Save contract details', contract_terms_saved:'Contract details saved', filter_search_ph:'Search name or breed', filter_puppy:'Puppies', filter_adult:'Adults', filter_count:'{shown} of {total} dogs', filter_reset:'Reset filters', filter_none:'No dogs match these filters.', release_all_label:'Release all dogs', release_all_hint:'This person sees all available dogs, including newly added ones.', release_select_shown:'Select all shown', release_select_match:'Select matching', release_clear:'Clear selection', release_count:'{n} selected', share_dog:'Share', copy_dog_link:'Copy link', share_text:'{name} is looking for a home!', link_copied:'Link copied', link_copy_prompt:'Link to copy:', optimize_title:'Shrink photos (one-time)', optimize_hint:'{n} older photos are still loaded at full size. Shrinking saves bandwidth and loads faster. The photos stay in good quality.', optimize_btn:'Shrink now', optimize_running:'Shrinking photos: {done} of {total}. Please keep this page open …', optimize_done:'All photos shrunk', optimize_done_errors:'Done, {n} photos could not be shrunk', back_to_happyends:'Back to Happy Ends', field_story_dog_name:'Your dog\'s name', story_dog_hint:'Any name works, even if your dog is no longer shown on the website.', field_story_email:'Your email address (optional)', story_email_hint:'Only for questions, never published.', story_consent:'I agree that my story with first name, photos and video may be published on the website after review, and I own the rights to the photos.', story_missing:'Please fill in name, dog, story (at least one sentence) and confirm the consent.', story_wait_upload:'Please wait until all photos and the video are uploaded.', story_cta_title:'Your dog came from us?', story_cta_text:'Tell us how they are doing. No account needed.', story_cta_btn:'Submit a Happy End', source_public:'Submitted without account', story_dog_not_listed:'Dog not in portal', photo_types_hint:'Photos (JPG, PNG, HEIC) are shrunk automatically when uploading. Max. 30 MB per photo.', photo_err_type:'This file is not a photo. Please choose a JPG, PNG or HEIC photo.', photo_err_size:'This photo is too large (over 30 MB). Please choose a smaller one.', photo_err_decode:'Your device cannot open this photo format here (often HEIC photos from iPhones). Please save the photo as JPG, or take a screenshot of it and upload that.', photo_err_upload:'The photo could not be uploaded. Please try again.', tab_contract:'Contract', contract_signed_short:'Signed on {date}.', contract_unlocked_short:'Unlocked for {dog}, not signed yet.', contract_not_unlocked_short:'Not unlocked yet.', contract_open_tab:'Open contract', contract_tab_need_approval:'The contract is available once the person is approved.', pickup_q:'Are you able to personally pick up your adopted dog at Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt, Austria?', pickup_required:'Please answer the pickup question first.', pickup_no_msg:'Unfortunately we can only place dogs with people who can personally pick up their dog at Tierpension Schandl in Draßmarkt, Austria. An application is therefore not possible.', pickup_label_short:'Can pick up in Draßmarkt', admin_dogs_none_in_group:'No dogs in this group right now.', application_pdf:'Download as PDF', contract_pdf:'Contract as PDF', application_print_short:'Print', my_application_pdf:'My application (PDF)', confirm_pdf:'Download application as PDF', pdf_error:'The PDF could not be created. Please try again later.', pdf_message:'Message', stage_review:'Application under review', stage_approved:'Approved', stage_homecheck:'Home check in progress', stage_contract:'Adoption contract in progress', stage_completed:'Adoption completed', stage_rejected:'Rejected', stage_filter_active:'Active', stage_filter_all:'All', stage_label:'Status', stage_since:'since', stage_confirm_approve:'Approve {name}? They will receive their login details by email.', stage_confirm_reject:'Reject the application of {name}? Their access stays active: they can still log in and apply for another dog.', reject_application:'Reject application', block_access:'Block access', unblock_access:'Restore access', blocked_badge:'Access blocked', blocked_note:'This person cannot log in. “Restore access” sends a new password by email.', block_confirm:'Block access for {name}? They are logged out right away and can no longer log in. The application stays saved.', block_hint:'Only use this if the person should not use the portal at all anymore. For a single refusal, “Reject application” is enough.', toast_blocked:'Access blocked', toast_application_rejected:'Application rejected, access stays active', applicant_rejected_note:'Unfortunately we could not consider your last application. Your access stays active: you can apply for another dog at any time. If you have questions, just write to us under “Messages”.', stage_need_approval:'Please approve the person first.', stage_mark_dog_adopted:'Mark {dog} as “Adopted” now as well?', applicant_search_ph:'Search name, email, phone or town', applicants_none_in_group:'Nobody in this group right now.', notes_count:'{n} notes', tab_overview:'Overview', tab_application:'Application', tab_messages:'Messages', tab_notes:'Notes', application_print:'Open / print as document', application_saved_note:'Submitted on {date}, stored unchanged.', application_doc_title:'Application', application_doc_received:'submitted on', team_name_label:'Your name:', team_name_ph:'e.g. Michael', team_name_missing:'Please enter your name first (saved on this device).', chat_team:'Adoption team', chat_you:'You', chat_applicant:'Applicant', chat_empty_team:'No messages yet. Write the first one!', chat_empty_applicant:'No messages yet. You can write to the adoption team here.', chat_ph_team:'Message to {name} …', chat_ph_applicant:'Your message to the adoption team …', chat_send:'Send', chat_email_note_team:'The person gets a short email notification.', chat_email_note_applicant:'The team is notified by email.', chat_not_approved_hint:'This person is not approved yet and can only read messages after approval.', chat_unread:'Unread messages', chat_needs_update:'Messages are not set up yet (SQL update missing).', chat_intro_applicant:'Here you can write directly to our adoption team. All messages stay in one place.', notes_hint:'Only visible to the adoption team, never to applicants.', notes_ph:'Add a note, e.g. “Phone call on 12 Oct, home visit next week”', notes_add:'Save note', notes_empty:'No notes yet.', notes_delete_confirm:'Delete this note?', nav_messages:'Messages', my_application:'My application', progress_applied:'Application submitted', progress_approved:'Approved', progress_contract:'Adoption contract', progress_contract_signed:'Contract signed', progress_completed:'Adoption completed', fact_sex:'Sex', field_sex:'Sex', sex_f:'Female', sex_m:'Male', please_choose:'Please choose', opt_month_unknown:'Month', opt_year:'Year', field_age_fallback:'Age (only without birth date)', hint_birth:'Month and year are enough. The age is then calculated automatically and updates itself.', hint_age_auto:'Current age: {age} (calculated automatically)', hint_birth_old:'Previous entry: “{v}”. Please choose month and year.', age_under_month:'under 1 month', month_one:'month', year_one:'year', apply_named:'Apply for {name}', opt_dog_interest_open:'Not decided yet / advice wanted', working:'One moment …', fact_location:'Current location', zoom_hint:'Click to enlarge', lb_close:'Close', loc_at:'Austria', loc_ba:'Bosnia', badge_loc_at:'In Austria', badge_loc_ba:'In Bosnia',
   val_yes_short:'Yes', val_no_short:'No',
   about_adoption_title:'Before you adopt',
   about_adoption_text:'A dog enriches your life, but also comes with real responsibility. Please think carefully about whether a dog fits into your life right now. When one of our dogs moves in with you, we want it to have found its forever home.',
@@ -2093,6 +2207,20 @@ function dogAvatarSVG(coat){
 function focusPos(d){
   const v = String((d && d.photoFocus) || '');
   return /^\d{1,3}% \d{1,3}%$/.test(v) ? v : '50% 35%';
+}
+// Urkunde photo: focus point ("x% y%"), default a bit above the middle
+function certFocusPos(v){ return /^\d{1,3}% \d{1,3}%$/.test(String(v || '')) ? v : '50% 33%'; }
+function applyCertFocus(val){
+  if(!adminDogFormCert) adminDogFormCert = { photo: '', focus: '' };
+  adminDogFormCert.focus = val;
+  const pos = certFocusPos(val), [x, y] = pos.split(' ');
+  const dot = document.getElementById('certDot'); if(dot){ dot.style.left = x; dot.style.top = y; }
+  const img = document.getElementById('certPvImg'); if(img) img.style.objectPosition = pos;
+}
+// Which photo + focus the certificate uses for a dog (team choice, else the main photo)
+function certPhotoFor(d, fallback){
+  if(d && d.certPhoto && (d.photos || []).includes(d.certPhoto)) return { photo: d.certPhoto, focus: d.certFocus || '' };
+  return { photo: (d && mainPhoto(d)) || fallback || '', focus: d && d.certPhoto ? '' : ((d && d.certFocus) || '') };
 }
 // Update the focus point in the admin form without re-rendering (so typed text stays)
 function applyFocus(val){
@@ -3366,8 +3494,10 @@ function viewDogProfile(){
         </div>
       </div>
     </div>
+    ${givingBoxHTML(d)}
     ${aboutBlockHTML}
-  </section>`;
+  </section>
+  ${giveForm && giveForm.dogId === d.id ? giveOverlayHTML() : ''}`;
 }
 
 /* ---------------------------------------------------------
@@ -3436,6 +3566,7 @@ let adminDetailId = null;
 let adminEditingDog = null;
 let adminDogFormCoat = null;
 let adminDogFormPhotos = undefined;
+let adminDogFormCert = undefined;   // Urkunde photo { photo, focus } while the dog form is open
 let adminDogFormFocus = undefined, adminDogFormFocusFor = undefined; // chosen focus point + which photo it belongs to
 let adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
 
@@ -4331,21 +4462,21 @@ async function xmasExport(dogs){
 Object.assign(I18N.de, {
   pub_soc_title:'Teilen hilft', pub_soc_intro:'Machen Sie mit wenigen Klicks ein Bild oder Video für Instagram, Facebook oder WhatsApp: Hund auswählen, Format und Design wählen, herunterladen und teilen. Jedes geteilte Bild kann für einen Hund den Unterschied machen.',
   pub_soc_locked:'Texte und Link auf dem Bild kommen immer von uns, damit niemand falsche Angaben in unserem Namen verbreitet.', pub_soc_open:'Bild zum Teilen erstellen', nav_share_maker:'Bilder zum Teilen',
-  admin_tab_social:'📣 Social Media', soc_fmt_a5:'A5 Flyer', soc_fmt_a5_sub:'14,8 × 21 cm · PDF', soc_fmt_a6:'A6 Flyer', soc_fmt_a6_sub:'10,5 × 14,8 cm · PDF', soc_print_hint:'Flyer werden als druckfertiges PDF (300 dpi) erstellt, immer mit QR-Code zum Hundeprofil.', soc_pdf_one:'PDF herunterladen', soc_pdf_selected:'PDF mit {n} Flyern', soc_pdf_done:'PDF mit {n} Flyern erstellt', soc_video:'Video mit Musik', soc_video_hint:'Diashow aus den Fotos des Hundes mit Abspann. Wird live aufgenommen und dauert so lange wie das Video. Bitte diesen Tab währenddessen offen lassen.', soc_music:'Musik', soc_music_none:'Keine Musik', soc_music_sonnig:'Sonnig · fröhlich', soc_music_ruhig:'Ruhig · sanft', soc_music_verspielt:'Verspielt · flott', soc_listen:'▶ Anhören', soc_secs:'Sekunden pro Foto', soc_volume:'Lautstärke', soc_video_make:'🎬 Video erstellen', soc_video_recording:'Video wird aufgenommen … {s} s', soc_video_ready:'Dein Video ist fertig', soc_video_download:'Video herunterladen', soc_video_error:'Das Video konnte in diesem Browser nicht erstellt werden.', soc_video_print:'Videos gibt es nur für die Social-Media-Formate.', soc_outro:'Mehr auf', soc_outro_line:'Vielleicht beginnt mein Happy End bei dir.', soc_video_pick:'Fotos fürs Video in Reihenfolge antippen (bis zu 8). Nichts gewählt = alle Fotos.', soc_video_pick_reset:'Auswahl zurücksetzen', soc_scenes:'Vorschau der Szenen', soc_vedit_tap:'Szene antippen, um das Foto zu verschieben oder zu zoomen (damit das Gesicht nicht abgeschnitten wird).', soc_vedit_title:'Szene {n} anpassen', soc_vedit_hint:'Foto mit der Maus / dem Finger verschieben, mit dem Regler zoomen.', soc_vedit_done:'Fertig', soc_scene:'Szene', soc_scene_end:'Abspann · 3 s', soc_scenes_wait:'Vorschau wird erstellt …', soc_music_note:'🎵 = lizenzfreie Musik (Pixabay), automatisch auf die Videolänge gekürzt und ausgeblendet. Die anderen Melodien werden im Browser erzeugt.', soc_title:'Social-Media-Bilder',
+  admin_tab_social:'📣 Social Media', soc_fmt_a5:'A5 Flyer', soc_fmt_a5_sub:'14,8 × 21 cm · PDF', soc_fmt_a6:'A6 Flyer', soc_fmt_a6_sub:'10,5 × 14,8 cm · PDF', soc_print_hint:'Flyer werden als druckfertiges PDF (300 dpi) erstellt, immer mit QR-Code zum Hundeprofil.', soc_pdf_one:'PDF herunterladen', soc_pdf_selected:'PDF mit {n} Flyern', soc_pdf_done:'PDF mit {n} Flyern erstellt', soc_video:'Video mit Musik', soc_video_hint:'Diashow aus den Fotos des Hundes mit Abspann. Wird live aufgenommen und dauert so lange wie das Video. Bitte diesen Tab währenddessen offen lassen.', soc_music:'Musik', soc_music_none:'Keine Musik', soc_music_sonnig:'Sonnig · fröhlich', soc_music_ruhig:'Ruhig · sanft', soc_music_verspielt:'Verspielt · flott', soc_listen:'▶ Anhören', soc_secs:'Sekunden pro Foto', soc_volume:'Lautstärke', soc_video_make:'🎬 Video erstellen', soc_video_recording:'Video wird aufgenommen … {s} s', soc_video_ready:'Dein Video ist fertig', soc_video_download:'Video herunterladen', soc_video_error:'Das Video konnte in diesem Browser nicht erstellt werden.', soc_video_print:'Videos gibt es nur für die Social-Media-Formate.', soc_outro:'Mehr auf', soc_outro_line:'Vielleicht beginnt mein Happy End bei dir.', soc_video_pick:'Fotos fürs Video in Reihenfolge antippen (bis zu 8). Nichts gewählt = alle Fotos.', soc_video_pick_reset:'Auswahl zurücksetzen', soc_scenes:'Vorschau der Szenen', soc_scene:'Szene', soc_scene_end:'Abspann · 3 s', soc_scenes_wait:'Vorschau wird erstellt …', soc_music_note:'🎵 = lizenzfreie Musik (Pixabay), automatisch auf die Videolänge gekürzt und ausgeblendet. Die anderen Melodien werden im Browser erzeugt.', soc_title:'Social-Media-Bilder',
   soc_intro:'Fertige Bilder für Instagram und Facebook: Format, Design, Farbe und Muster wählen, Hunde auswählen, herunterladen. Den passenden Bildtext mit Hashtags gibt es zum Kopieren dazu.',
   soc_format:'Format', soc_fmt_story:'Story', soc_fmt_story_sub:'9:16 · Reel', soc_fmt_post:'Post', soc_fmt_post_sub:'4:5 · Hochformat', soc_fmt_square:'Quadrat', soc_fmt_square_sub:'1:1', soc_fmt_wide:'Link', soc_fmt_wide_sub:'1.91:1 · Facebook',
   soc_layout:'Design', soc_lay_bogen:'Bogen', soc_lay_vollbild:'Vollbild', soc_lay_steckbrief:'Steckbrief', soc_lay_collage:'Collage', soc_lay_herz:'Herz', soc_lay_magazin:'Magazin', soc_lay_split:'Zweifarbig', soc_lay_minimal:'Schlicht', soc_lay_poster:'Plakat',
-  soc_theme:'Farben', soc_th_schwarz:'Schwarz & Gold', soc_th_gruen:'Waldgrün & Gold', soc_th_creme:'Creme & Rost', soc_th_rot:'Logo-Rot & Weiß', soc_th_weiss:'Weiß & Rot', soc_th_grau:'Grau & Schwarz', soc_th_nachtrot:'Schwarz & Rot', soc_th_tanne:'Tanne & Gold', soc_th_terra:'Terrakotta', soc_th_herz:'Herzrot', soc_th_himmel:'Himmelblau', soc_th_salbei:'Salbei', soc_th_sand:'Sand', soc_th_nacht:'Nacht',
+  soc_theme:'Farben', soc_th_schwarz:'Schwarz & Gold', soc_th_gruen:'Waldgrün & Gold', soc_th_creme:'Creme & Rost', soc_th_tanne:'Tanne & Gold', soc_th_terra:'Terrakotta', soc_th_herz:'Herzrot', soc_th_himmel:'Himmelblau', soc_th_salbei:'Salbei', soc_th_sand:'Sand', soc_th_nacht:'Nacht',
   soc_pattern:'Muster', soc_pat_pfoten:'Pfoten', soc_pat_herzen:'Herzen', soc_pat_punkte:'Punkte', soc_pat_streifen:'Streifen', soc_pat_hunde:'Hunde', soc_pat_knochen:'Knochen', soc_pat_sterne:'Sterne', soc_pat_karo:'Karo', soc_pat_wellen:'Wellen', soc_pat_konfetti:'Konfetti', soc_pat_keins:'Ohne',
   soc_texts:'Texte', soc_tag_label:'Abzeichen', soc_tag_ph:'leer = automatisch („Sucht ein Zuhause“ / „Reserviert“)', soc_tag_default:'Sucht ein Zuhause', soc_tag_reserved:'Reserviert',
   soc_cta_label:'Button-Text', soc_cta_default:'Jetzt kennenlernen', soc_url_label:'Webadresse auf dem Bild', soc_url_default:'einherzfuerhunde.com/vermittlung',
   soc_qr:'QR-Code zum Hundeprofil statt Button (gut für Stories und Ausdrucke)', soc_fee:'Schutzgebühr zeigen', soc_fee_label:'Schutzgebühr', soc_fee_amount:'Betrag (€)',
   soc_hashtags:'Hashtags für den Bildtext', soc_hashtags_default:'#einherzfuerhunde #tierschutz #adoptdontshop #hundeausbosnien #hundsuchtzuhause #tiervermittlung #adoptierenstattkaufen #rescuedog #österreich',
   soc_note_ph:'Kurztext (optional), z. B. „Verschmust, verträgt sich mit Katzen, liebt lange Spaziergänge.“', soc_note_label:'Kurztext',
-  soc_preview:'Vorschau', soc_download:'Bild', soc_download_one:'Bild herunterladen', soc_share:'📲 Teilen (Instagram …)', soc_share_video:'📲 Video teilen (Instagram …)', soc_video_save_hint:'Am Handy öffnet sich das Teilen-Menü: dort „Video sichern“ antippen.', soc_share_ready:'Bild ist fertig. Bitte noch einmal auf Teilen tippen.', soc_share_caption:'Text kopiert. In Instagram einfach einfügen.', soc_share_hint:'Am Handy öffnet „Teilen“ das Teilen-Menü des Handys. Dort Instagram wählen (Story oder Beitrag) und den kopierten Text einfügen.', soc_download_all_formats:'Alle 4 Formate (ZIP)', soc_zip_selected:'{n} Bilder herunterladen (ZIP)', soc_none:'Bitte zuerst Hunde auswählen.',
+  soc_preview:'Vorschau', soc_download:'Bild', soc_download_one:'Bild herunterladen', soc_share:'📲 Teilen (Instagram …)', soc_share_video:'📲 Video teilen (Instagram …)', soc_share_ready:'Bild ist fertig. Bitte noch einmal auf Teilen tippen.', soc_share_caption:'Text kopiert. In Instagram einfach einfügen.', soc_share_hint:'Am Handy öffnet „Teilen“ das Teilen-Menü des Handys. Dort Instagram wählen (Story oder Beitrag) und den kopierten Text einfügen.', soc_download_all_formats:'Alle 4 Formate (ZIP)', soc_zip_selected:'{n} Bilder herunterladen (ZIP)', soc_none:'Bitte zuerst Hunde auswählen.',
   soc_working:'Bild {i} von {n} …', soc_done:'{n} Bilder heruntergeladen', soc_done_one:'Bild heruntergeladen', soc_error:'Das Bild konnte nicht erstellt werden.',
   soc_preview_hint:'Bei einem Hund auf „Vorschau“ klicken.', soc_formats_strip:'Alle Formate (antippen zum Wechseln)', soc_photo_pick:'Foto wählen', soc_photo_pick3:'Fotos für die Collage wählen (bis zu 3, in Reihenfolge antippen: 1 = großes Foto)',
-  soc_caption:'Bildtext', soc_profile_link:'Link zum Hundeprofil (z. B. für den Instagram-Link-Sticker)', soc_copy_link:'🔗 Link kopieren', soc_link_copied:'Link kopiert', soc_video_layout:'Design für das Video', soc_search_ph:'🔍 Hund suchen (Name oder Rasse)', soc_search_none:'Kein Hund gefunden.', soc_pub_dunkel:'Dunkel', soc_pub_dunkel_sub:'Foto groß, schwarz-gold', soc_pub_hell:'Hell', soc_pub_hell_sub:'Weiß mit rotem Rahmen', soc_copy_caption:'Bildtext kopieren', soc_caption_copied:'Bildtext kopiert',
+  soc_caption:'Bildtext', soc_profile_link:'Link zum Hundeprofil (z. B. für den Instagram-Link-Sticker)', soc_copy_link:'🔗 Link kopieren', soc_link_copied:'Link kopiert', soc_video_layout:'Design für das Video', soc_copy_caption:'Bildtext kopieren', soc_caption_copied:'Bildtext kopiert',
   soc_gallery_btn:'Alle {n} ansehen', soc_gallery_title:'Vorschau vor dem Posten', soc_gallery_hint:'So sehen die Bilder aus. Passt ein Foto nicht: Bild antippen und Ausschnitt anpassen.',
   soc_saved_hint:'Einstellungen und Kurztexte werden nur in diesem Browser gespeichert.', soc_profile_title:'Steckbrief', soc_slot_hint:'Regler und Verschieben gelten für Foto {n}. Ein anderes Foto im Bild anklicken, um es anzupassen.', soc_crop_hint:'Foto anpassen: ins Foto klicken oder es mit der Maus / dem Finger verschieben. Mit dem Regler kleiner oder größer machen, bis der Hund gut in die Form (z. B. das Herz) passt.',
   soc_f_age:'Alter', soc_f_breed:'Rasse', soc_f_size:'Größe', soc_f_place:'Ort',
@@ -4354,21 +4485,21 @@ Object.assign(I18N.de, {
 Object.assign(I18N.en, {
   pub_soc_title:'Sharing helps', pub_soc_intro:'Make a picture or video for Instagram, Facebook or WhatsApp in a few clicks: pick a dog, choose format and design, download and share. Every shared picture can make the difference for a dog.',
   pub_soc_locked:'Texts and the link on the picture always come from us, so nobody can spread false information in our name.', pub_soc_open:'Make a picture to share', nav_share_maker:'Pictures to share',
-  admin_tab_social:'📣 Social media', soc_fmt_a5:'A5 flyer', soc_fmt_a5_sub:'14.8 × 21 cm · PDF', soc_fmt_a6:'A6 flyer', soc_fmt_a6_sub:'10.5 × 14.8 cm · PDF', soc_print_hint:'Flyers are made as a print-ready PDF (300 dpi), always with a QR code to the dog profile.', soc_pdf_one:'Download PDF', soc_pdf_selected:'PDF with {n} flyers', soc_pdf_done:'PDF with {n} flyers created', soc_video:'Video with music', soc_video_hint:'Slideshow of the dog’s photos with an end card. It is recorded live, so it takes as long as the video. Please keep this tab open while it records.', soc_music:'Music', soc_music_none:'No music', soc_music_sonnig:'Sunny · cheerful', soc_music_ruhig:'Calm · gentle', soc_music_verspielt:'Playful · upbeat', soc_listen:'▶ Listen', soc_secs:'Seconds per photo', soc_volume:'Volume', soc_video_make:'🎬 Create video', soc_video_recording:'Recording video … {s} s', soc_video_ready:'Your video is ready', soc_video_download:'Download video', soc_video_error:'The video could not be made in this browser.', soc_video_print:'Videos are only available for the social media formats.', soc_outro:'More at', soc_outro_line:'Maybe my happy end starts with you.', soc_video_pick:'Tap the photos for the video in order (up to 8). None chosen = all photos.', soc_video_pick_reset:'Reset selection', soc_scenes:'Scene preview', soc_vedit_tap:'Tap a scene to move or zoom its photo (so the face is not cut off).', soc_vedit_title:'Adjust scene {n}', soc_vedit_hint:'Drag the photo with the mouse / finger, zoom with the slider.', soc_vedit_done:'Done', soc_scene:'Scene', soc_scene_end:'End card · 3 s', soc_scenes_wait:'Making preview …', soc_music_note:'🎵 = royalty-free music (Pixabay), cut to the video length and faded out automatically. The other tunes are generated in the browser.', soc_title:'Social media pictures',
+  admin_tab_social:'📣 Social media', soc_fmt_a5:'A5 flyer', soc_fmt_a5_sub:'14.8 × 21 cm · PDF', soc_fmt_a6:'A6 flyer', soc_fmt_a6_sub:'10.5 × 14.8 cm · PDF', soc_print_hint:'Flyers are made as a print-ready PDF (300 dpi), always with a QR code to the dog profile.', soc_pdf_one:'Download PDF', soc_pdf_selected:'PDF with {n} flyers', soc_pdf_done:'PDF with {n} flyers created', soc_video:'Video with music', soc_video_hint:'Slideshow of the dog’s photos with an end card. It is recorded live, so it takes as long as the video. Please keep this tab open while it records.', soc_music:'Music', soc_music_none:'No music', soc_music_sonnig:'Sunny · cheerful', soc_music_ruhig:'Calm · gentle', soc_music_verspielt:'Playful · upbeat', soc_listen:'▶ Listen', soc_secs:'Seconds per photo', soc_volume:'Volume', soc_video_make:'🎬 Create video', soc_video_recording:'Recording video … {s} s', soc_video_ready:'Your video is ready', soc_video_download:'Download video', soc_video_error:'The video could not be made in this browser.', soc_video_print:'Videos are only available for the social media formats.', soc_outro:'More at', soc_outro_line:'Maybe my happy end starts with you.', soc_video_pick:'Tap the photos for the video in order (up to 8). None chosen = all photos.', soc_video_pick_reset:'Reset selection', soc_scenes:'Scene preview', soc_scene:'Scene', soc_scene_end:'End card · 3 s', soc_scenes_wait:'Making preview …', soc_music_note:'🎵 = royalty-free music (Pixabay), cut to the video length and faded out automatically. The other tunes are generated in the browser.', soc_title:'Social media pictures',
   soc_intro:'Ready-made pictures for Instagram and Facebook: pick format, design, colours and pattern, select dogs, download. A matching caption with hashtags comes with it to copy.',
   soc_format:'Format', soc_fmt_story:'Story', soc_fmt_story_sub:'9:16 · Reel', soc_fmt_post:'Post', soc_fmt_post_sub:'4:5 · portrait', soc_fmt_square:'Square', soc_fmt_square_sub:'1:1', soc_fmt_wide:'Link', soc_fmt_wide_sub:'1.91:1 · Facebook',
   soc_layout:'Design', soc_lay_bogen:'Arch', soc_lay_vollbild:'Full photo', soc_lay_steckbrief:'Profile', soc_lay_collage:'Collage', soc_lay_herz:'Heart', soc_lay_magazin:'Magazine', soc_lay_split:'Two-tone', soc_lay_minimal:'Clean', soc_lay_poster:'Poster',
-  soc_theme:'Colours', soc_th_schwarz:'Black & gold', soc_th_gruen:'Forest green & gold', soc_th_creme:'Cream & rust', soc_th_rot:'Logo red & white', soc_th_weiss:'White & red', soc_th_grau:'Grey & black', soc_th_nachtrot:'Black & red', soc_th_tanne:'Pine & gold', soc_th_terra:'Terracotta', soc_th_herz:'Heart red', soc_th_himmel:'Sky blue', soc_th_salbei:'Sage', soc_th_sand:'Sand', soc_th_nacht:'Night',
+  soc_theme:'Colours', soc_th_schwarz:'Black & gold', soc_th_gruen:'Forest green & gold', soc_th_creme:'Cream & rust', soc_th_tanne:'Pine & gold', soc_th_terra:'Terracotta', soc_th_herz:'Heart red', soc_th_himmel:'Sky blue', soc_th_salbei:'Sage', soc_th_sand:'Sand', soc_th_nacht:'Night',
   soc_pattern:'Pattern', soc_pat_pfoten:'Paws', soc_pat_herzen:'Hearts', soc_pat_punkte:'Dots', soc_pat_streifen:'Stripes', soc_pat_hunde:'Dogs', soc_pat_knochen:'Bones', soc_pat_sterne:'Stars', soc_pat_karo:'Checks', soc_pat_wellen:'Waves', soc_pat_konfetti:'Confetti', soc_pat_keins:'None',
   soc_texts:'Texts', soc_tag_label:'Badge', soc_tag_ph:'empty = automatic (“Sucht ein Zuhause” / “Reserviert”)', soc_tag_default:'Sucht ein Zuhause', soc_tag_reserved:'Reserviert',
   soc_cta_label:'Button text', soc_cta_default:'Jetzt kennenlernen', soc_url_label:'Web address on the picture', soc_url_default:'einherzfuerhunde.com/vermittlung',
   soc_qr:'QR code to the dog profile instead of the button (good for stories and prints)', soc_fee:'Show adoption fee', soc_fee_label:'Schutzgebühr', soc_fee_amount:'Amount (€)',
   soc_hashtags:'Hashtags for the caption', soc_hashtags_default:'#einherzfuerhunde #tierschutz #adoptdontshop #hundeausbosnien #hundsuchtzuhause #tiervermittlung #adoptierenstattkaufen #rescuedog #österreich',
   soc_note_ph:'Short text (optional), e.g. “Cuddly, fine with cats, loves long walks.”', soc_note_label:'Short text',
-  soc_preview:'Preview', soc_download:'Picture', soc_download_one:'Download picture', soc_share:'📲 Share (Instagram …)', soc_share_video:'📲 Share video (Instagram …)', soc_video_save_hint:'On the phone the share menu opens: tap “Save video” there.', soc_share_ready:'Picture is ready. Please tap Share once more.', soc_share_caption:'Text copied. Just paste it in Instagram.', soc_share_hint:'On a phone, Share opens your phone menu. Pick Instagram there (story or post) and paste the copied text.', soc_download_all_formats:'All 4 formats (ZIP)', soc_zip_selected:'Download {n} pictures (ZIP)', soc_none:'Please select dogs first.',
+  soc_preview:'Preview', soc_download:'Picture', soc_download_one:'Download picture', soc_share:'📲 Share (Instagram …)', soc_share_video:'📲 Share video (Instagram …)', soc_share_ready:'Picture is ready. Please tap Share once more.', soc_share_caption:'Text copied. Just paste it in Instagram.', soc_share_hint:'On a phone, Share opens your phone menu. Pick Instagram there (story or post) and paste the copied text.', soc_download_all_formats:'All 4 formats (ZIP)', soc_zip_selected:'Download {n} pictures (ZIP)', soc_none:'Please select dogs first.',
   soc_working:'Picture {i} of {n} …', soc_done:'{n} pictures downloaded', soc_done_one:'Picture downloaded', soc_error:'The picture could not be created.',
   soc_preview_hint:'Click “Preview” on a dog.', soc_formats_strip:'All formats (tap to switch)', soc_photo_pick:'Choose photo', soc_photo_pick3:'Choose the collage photos (up to 3, tap in order: 1 = big photo)',
-  soc_caption:'Caption', soc_profile_link:'Link to the dog profile (e.g. for the Instagram link sticker)', soc_copy_link:'🔗 Copy link', soc_link_copied:'Link copied', soc_video_layout:'Design for the video', soc_search_ph:'🔍 Search dog (name or breed)', soc_search_none:'No dog found.', soc_pub_dunkel:'Dark', soc_pub_dunkel_sub:'Big photo, black and gold', soc_pub_hell:'Light', soc_pub_hell_sub:'White with red frame', soc_copy_caption:'Copy caption', soc_caption_copied:'Caption copied',
+  soc_caption:'Caption', soc_profile_link:'Link to the dog profile (e.g. for the Instagram link sticker)', soc_copy_link:'🔗 Copy link', soc_link_copied:'Link copied', soc_video_layout:'Design for the video', soc_copy_caption:'Copy caption', soc_caption_copied:'Caption copied',
   soc_gallery_btn:'View all {n}', soc_gallery_title:'Preview before posting', soc_gallery_hint:'This is how the pictures look. If a photo doesn’t fit: tap the picture and adjust the crop.',
   soc_saved_hint:'Settings and short texts are only saved in this browser.', soc_profile_title:'Steckbrief', soc_slot_hint:'The slider and dragging apply to photo {n}. Click another photo in the picture to adjust it.', soc_crop_hint:'Adjust photo: click into the photo or drag it with the mouse or your finger. Use the slider to make it smaller or bigger until the dog fits the shape (e.g. the heart).',
   soc_f_age:'Alter', soc_f_breed:'Rasse', soc_f_size:'Größe', soc_f_place:'Ort',
@@ -4377,9 +4508,6 @@ Object.assign(I18N.en, {
 const SOC_FORMATS = { story:{ w:1080, h:1920 }, post:{ w:1080, h:1350 }, square:{ w:1080, h:1080 }, wide:{ w:1200, h:628 },
   a5:{ w:1080, h:1532, mm:[148, 210] }, a6:{ w:1080, h:1522, mm:[105, 148] } };
 const SOC_SOCIAL = ['story', 'post', 'square', 'wide'];
-const SOC_PUB_FORMATS = ['story', 'post', 'square'];
-let socQ = '';
-function socMatch(d){ const q = socQ.trim().toLowerCase(); return !q || String(d.name || '').toLowerCase().includes(q) || String(d.breed || '').toLowerCase().includes(q); }
 const socIsPrint = f => !!(SOC_FORMATS[f] || {}).mm;
 const SOC_LAYOUTS = ['poster', 'bogen', 'vollbild', 'steckbrief', 'collage', 'herz', 'magazin', 'split', 'minimal'];
 const SOC_PATTERNS = ['pfoten', 'herzen', 'hunde', 'knochen', 'sterne', 'punkte', 'streifen', 'karo', 'wellen', 'konfetti', 'keins'];
@@ -4390,12 +4518,7 @@ const SOC_MUSIC = ['none', ...Object.keys(SOC_TRACKS), 'sonnig', 'ruhig', 'versp
 const SOC_THEMES = {
   schwarz: { bg:'#0B100D', bg2:'#1C2620', accent:'#F2C27A', accentInk:'#0B100D', on:'#F6F0E5', soft:'rgba(246,240,229,0.66)', ink2:'#A6512E' },
   gruen:   { bg:'#24322B', bg2:'#3A4D40', accent:'#F2C27A', accentInk:'#24322B', on:'#F6F0E5', soft:'rgba(246,240,229,0.72)', ink2:'#57684A' },
-  creme:   { bg:'#F6F0E5', bg2:'#EAD9C2', accent:'#A6512E', accentInk:'#FFFFFF', on:'#24322B', soft:'rgba(36,50,43,0.72)', ink2:'#A6512E' },
-  // brand colours of the new website: logo red #D2223E, black #111111, white, light grey #F2F2F2
-  rot:     { bg:'#D2223E', bg2:'#B01B33', accent:'#FFFFFF', accentInk:'#D2223E', on:'#FFFFFF', soft:'rgba(255,255,255,0.82)', ink2:'#111111', brandInk:'#FFFFFF', brandRed:'#111111' },
-  weiss:   { bg:'#FFFFFF', bg2:'#F2F2F2', accent:'#D2223E', accentInk:'#FFFFFF', on:'#111111', soft:'rgba(17,17,17,0.66)', ink2:'#D2223E', brandInk:'#111111', brandRed:'#D2223E' },
-  grau:    { bg:'#F2F2F2', bg2:'#E2E2E2', accent:'#111111', accentInk:'#FFFFFF', on:'#111111', soft:'rgba(17,17,17,0.66)', ink2:'#D2223E', brandInk:'#111111', brandRed:'#D2223E' },
-  nachtrot:{ bg:'#111111', bg2:'#2A2A2A', accent:'#D2223E', accentInk:'#FFFFFF', on:'#FFFFFF', soft:'rgba(255,255,255,0.7)', ink2:'#D2223E', brandInk:'#FFFFFF', brandRed:'#D2223E' }
+  creme:   { bg:'#F6F0E5', bg2:'#EAD9C2', accent:'#A6512E', accentInk:'#FFFFFF', on:'#24322B', soft:'rgba(36,50,43,0.72)', ink2:'#A6512E' }
 };
 const SOC_CARD = { bg:'#FBF8F2', ink:'#24322B', soft:'#66706a' };
 const SOC_KEY = 'ehfh_social_cards_v1';
@@ -4411,7 +4534,7 @@ function socLoad(){
     tag: str(s.tag), cta: str(s.cta), url: str(s.url), hashtags: str(s.hashtags),
     qr: !!s.qr, fee: false, music: SOC_MUSIC.includes(s.music) ? s.music : 'funny-pets', secs: s.secs >= 2 && s.secs <= 6 ? +s.secs : 3.5, vol: s.vol >= 0 && s.vol <= 1 ? +s.vol : 0.7, feeAmount: s.feeAmount != null && s.feeAmount !== '' ? String(s.feeAmount) : '430',
     group: ['verfuegbar','reserviert','all'].includes(s.group) ? s.group : 'all',
-    notes: obj(s.notes), crop: obj(s.crop), photo: obj(s.photo), pick: obj(s.pick), vpick: obj(s.vpick), vcrop: obj(s.vcrop),
+    notes: obj(s.notes), crop: obj(s.crop), photo: obj(s.photo), pick: obj(s.pick), vpick: obj(s.vpick),
     selected: Array.isArray(s.selected) ? s.selected : []
   };
 }
@@ -4431,11 +4554,6 @@ function socSelectedDogs(){
 }
 // public maker (?view=teilen): same tool for everyone, but texts, link and hashtags are locked to ours
 function socPub(){ return route.view === 'teilen'; }
-// public maker: only two ready-made looks (dark full photo / light poster); admin keeps every option
-const SOC_PUB_LAYOUTS = ['vollbild', 'poster'], SOC_PUB_THEMES = ['schwarz', 'weiss'];
-const SOC_PUB_STYLES = { dunkel: { layout:'vollbild', theme:'schwarz', pattern:'keins' }, hell: { layout:'poster', theme:'weiss', pattern:'keins' } };
-function socPubStyle(){ return soc.layout === 'poster' && soc.theme === 'weiss' ? 'hell' : 'dunkel'; }
-function socPubApply(k){ const st = SOC_PUB_STYLES[k] || SOC_PUB_STYLES.dunkel; soc.layout = st.layout; soc.theme = st.theme; soc.pattern = st.pattern; }
 function socOn(){ return socPub() || adminTab === 'social'; }
 function socNote(d){ return socPub() ? '' : (soc.notes[d.id] || '').trim(); }
 function socTagCustom(){ return socPub() ? '' : (soc.tag || ''); }
@@ -4469,81 +4587,17 @@ function socVideoPhotos(d){
   const all = (d.photos || []).filter(Boolean), pk = socVPickList(d, all);
   return pk.length ? pk.map(j => all[j]) : socPhotoList(d).slice(0, 6);
 }
-// options of video scene i: its photo first; position/zoom = what was set for this scene in the video box, else the card's setting for the card photo
-function socVSceneKey(d, i){ const all = (d.photos || []).filter(Boolean), list = socVideoPhotos(d); return 'p' + Math.max(0, all.indexOf(list[i])); }
-function socVSceneCrop(d, i){
-  const own = (soc.vcrop[d.id] || {})[socVSceneKey(d, i)]; if(own) return own;
-  const list = socVideoPhotos(d), first = socPhotoList(d)[0];
-  return list[i] === first && list.indexOf(first) === i ? soc.crop[d.id] || null : null;
-}
-function socVSceneOpts(d, i, fmt, scale){
-  const list = socVideoPhotos(d), o = socOpts(d, scale || 1, fmt);
-  if(list.length){ o.photos = [list[i], ...list.filter((_, j) => j !== i)]; o.crop = socVSceneCrop(d, i); }
-  return o;
-}
 async function socVideoSlides(d, fmt, scale){
-  const n = Math.max(1, socVideoPhotos(d).length), slides = [];
-  for(let i = 0; i < n; i++) slides.push(await socCanvas(d, socVSceneOpts(d, i, fmt, scale)));
+  const list = socVideoPhotos(d), first = socPhotoList(d)[0], n = Math.max(1, list.length), slides = [];
+  for(let i = 0; i < n; i++){
+    const o = socOpts(d, scale || 1, fmt);
+    if(list.length){ o.photos = [list[i], ...list.filter((_, j) => j !== i)]; if(list[i] !== first || (i && list.indexOf(first) < i)) o.crop = null; }
+    slides.push(await socCanvas(d, o));
+  }
   return slides;
 }
-// Scene editor in the video box: tap a scene, then drag / zoom its photo
-let socVScene = -1, socVSlot = 0, socVEditBusy = false, socVEditAgain = false, socVEditInfo = null, socVDrag = null, socVEnd = null;
-function socVSetCrop(d, i, slot, val){
-  const k = socVSceneKey(d, i), all = soc.vcrop[d.id] = soc.vcrop[d.id] || {}, cur = all[k] || socVSceneCrop(d, i) || {};
-  if(slot){ all[k] = { ...cur, ['s' + slot]: val }; }
-  else { const keep = {}; Object.keys(cur).forEach(x => { if(/^s\d$/.test(x)) keep[x] = cur[x]; }); all[k] = { ...keep, ...val }; }
-}
-async function socVEditDraw(){
-  if(socVEditBusy){ socVEditAgain = true; return; }
-  const d = state.dogs.find(x => x.id === socPreview.id), cv = document.getElementById('socVEdit');
-  if(!d || !cv || socVScene < 0) return;
-  socVEditBusy = true;
-  try{
-    const F = SOC_FORMATS[soc.format], c = await socCanvas(d, socVSceneOpts(d, socVScene, soc.format, 0.3));
-    const cv2 = document.getElementById('socVEdit');
-    if(cv2){ cv2.width = c.width; cv2.height = c.height; cv2.getContext('2d').drawImage(c, 0, 0); socVEditInfo = (c.socPhotos || []).map(p => p ? { ...p, cw: F.w, ch: F.h } : null); }
-  }catch(_){}
-  socVEditBusy = false;
-  if(socVEditAgain){ socVEditAgain = false; requestAnimationFrame(socVEditDraw); }
-}
-function socVEditHtml(d){
-  const n = socVideoPhotos(d).length;
-  if(socVScene >= n) socVScene = -1;
-  if(socVScene < 0) return n ? `<p class="hint" style="margin:0 0 10px;">${t('soc_vedit_tap')}</p>` : '';
-  const F = SOC_FORMATS[soc.format], z = ((socSlotCrop(socVSceneCrop(d, socVScene), socVSlot) || {}).z || 1);
-  setTimeout(socVEditDraw, 0);
-  return `<div class="soc-vedit"><b>${t('soc_vedit_title').replace('{n}', socVScene + 1)}</b>
-    <p class="hint" style="margin:2px 0 8px;">${t('soc_vedit_hint')}</p>
-    <canvas id="socVEdit" style="aspect-ratio:${F.w}/${F.h}"></canvas>
-    <label class="xmas-zoom">${t('xmas_zoom')} <input type="range" id="socVZoom" min="40" max="300" step="5" value="${Math.round(z * 100)}"></label>
-    <div><button type="button" class="link-btn" data-action="soc-vedit-reset">${t('xmas_crop_reset')}</button> · <button type="button" class="link-btn" data-action="soc-vscene" data-idx="-1">${t('soc_vedit_done')}</button></div></div>`;
-}
-function socVEditCommit(){ socSave(); clearTimeout(socVEnd); socVEnd = setTimeout(() => { const d = state.dogs.find(x => x.id === socPreview.id), el = document.getElementById('socScenes'); if(d && el) el.outerHTML = socScenesHtml(d); }, 350); }
-document.addEventListener('pointerdown', e => {
-  if(!e.target || e.target.id !== 'socVEdit' || !socVEditInfo) return;
-  const d = state.dogs.find(x => x.id === socPreview.id); if(!d) return;
-  const r = e.target.getBoundingClientRect(), ps = socVEditInfo, p0 = ps.find(Boolean); if(!p0) return;
-  const cx = (e.clientX - r.left) / r.width * p0.cw, cy = (e.clientY - r.top) / r.height * p0.ch;
-  let slot = -1; for(let i = ps.length - 1; i >= 0; i--){ const q = ps[i]; if(q && cx >= q.x && cx <= q.x + q.w && cy >= q.y && cy <= q.y + q.h){ slot = i; break; } }
-  if(slot < 0) return;
-  const p = ps[slot], c = socSlotCrop(socVSceneCrop(d, socVScene), slot) || {};
-  if(socVSlot !== slot){ socVSlot = slot; const zr = document.getElementById('socVZoom'); if(zr) zr.value = Math.round((c.z || 1) * 100); }
-  socVDrag = { d, slot, x: e.clientX, y: e.clientY, r, p, moved: false,
-    fx: isFinite(c.fx) ? c.fx : (p.x + p.w / 2 - p.dx) / p.dw, fy: isFinite(c.fy) ? c.fy : (p.y + p.h / 2 - p.dy) / p.dh };
-  e.preventDefault();
-});
-document.addEventListener('pointermove', e => {
-  if(!socVDrag) return;
-  const { r, p, d, slot } = socVDrag, ddx = (e.clientX - socVDrag.x) / r.width * p.cw, ddy = (e.clientY - socVDrag.y) / r.height * p.ch;
-  if(!socVDrag.moved && Math.hypot(e.clientX - socVDrag.x, e.clientY - socVDrag.y) < 4) return;
-  socVDrag.moved = true; e.preventDefault();
-  const old = socSlotCrop(socVSceneCrop(d, socVScene), slot) || {};
-  socVSetCrop(d, socVScene, slot, { fx: Math.max(0, Math.min(1, socVDrag.fx - ddx / p.dw)), fy: Math.max(0, Math.min(1, socVDrag.fy - ddy / p.dh)), z: old.z || 1 });
-  socVEditDraw();
-});
-document.addEventListener('pointerup', () => { if(!socVDrag) return; const m = socVDrag.moved; socVDrag = null; if(m) socVEditCommit(); });
 let socVPrev = { key: '', urls: [], busy: false };
-function socVPrevKey(d){ return JSON.stringify([d.id, soc.format, soc.layout, soc.theme, soc.pattern, socTagCustom(), socVPickList(d), soc.crop[d.id] || null, soc.vcrop[d.id] || null, socNote(d), soc.pick[d.id] || null, soc.photo[d.id] || 0, lang]); }
+function socVPrevKey(d){ return JSON.stringify([d.id, soc.format, soc.layout, soc.theme, soc.pattern, socTagCustom(), socVPickList(d), soc.crop[d.id] || null, socNote(d), soc.pick[d.id] || null, soc.photo[d.id] || 0, lang]); }
 async function socVPrevBuild(d){
   const key = socVPrevKey(d);
   if(socVPrev.busy || socVPrev.key === key) return;
@@ -4558,7 +4612,7 @@ async function socVPrevBuild(d){
 function socScenesHtml(d){
   const ok = socVPrev.key === socVPrevKey(d) && socVPrev.urls.length;
   if(!ok) setTimeout(() => socVPrevBuild(d), 0);
-  return `<div id="socScenes" class="soc-scenes"><small>${t('soc_scenes')}</small><div>${ok ? socVPrev.urls.map((u, i) => `<figure ${i < socVPrev.urls.length - 1 ? `data-action="soc-vscene" data-idx="${i}" class="${i === socVScene ? 'on' : ''}"` : ''}><img src="${u}" alt=""><figcaption>${i === socVPrev.urls.length - 1 ? t('soc_scene_end') : (i + 1) + '. ' + t('soc_scene') + ' · ' + soc.secs + ' s'}</figcaption></figure>`).join('') : `<span class="hint">${t('soc_scenes_wait')}</span>`}</div></div>`;
+  return `<div id="socScenes" class="soc-scenes"><small>${t('soc_scenes')}</small><div>${ok ? socVPrev.urls.map((u, i) => `<figure><img src="${u}" alt=""><figcaption>${i === socVPrev.urls.length - 1 ? t('soc_scene_end') : (i + 1) + '. ' + t('soc_scene') + ' · ' + soc.secs + ' s'}</figcaption></figure>`).join('') : `<span class="hint">${t('soc_scenes_wait')}</span>`}</div></div>`;
 }
 function socPickList(d, list){
   const n = (list || (d.photos || []).filter(Boolean)).length;
@@ -4580,8 +4634,6 @@ function socOpts(d, scale, format){
 }
 
 function adminSocialTab(pub){
-  if(pub && !SOC_PUB_FORMATS.includes(soc.format)) soc.format = 'story';
-  if(pub){ if(!SOC_PUB_LAYOUTS.includes(soc.layout)) soc.layout = 'vollbild'; if(!SOC_PUB_THEMES.includes(soc.theme)) soc.theme = 'schwarz'; soc.pattern = 'keins'; }
   const dogs = socDogs();
   const sel = new Set(soc.selected);
   const nSel = socSelectedDogs().length;
@@ -4604,13 +4656,7 @@ function adminSocialTab(pub){
     <div>
       <div class="card xmas-settings">
         <div class="field"><label>${t('soc_format')}</label>
-          ${seg('format', pub ? SOC_PUB_FORMATS : Object.keys(SOC_FORMATS), k => `<b>${t('soc_fmt_' + k)}</b><small>${t('soc_fmt_' + k + '_sub')}</small>`)}</div>
-        ${pub ? `<div class="field"><label>${t('soc_layout')}</label>
-          ${seg('layout', SOC_PUB_LAYOUTS, k => `<b>${t('soc_lay_' + k)}</b>`)}</div>
-        <div class="field"><label>${t('soc_theme')}</label>
-          <div class="soc-swatches">${SOC_PUB_THEMES.map(k => { const th = SOC_THEMES[k]; return `
-            <button type="button" class="soc-swatch ${soc.theme === k ? 'on' : ''}" data-action="soc-set" data-key="theme" data-val="${k}" title="${t('soc_th_' + k)}">
-              <span class="soc-sw" style="background:linear-gradient(135deg, ${th.bg} 0 55%, ${th.accent} 55% 100%);"></span><small>${t('soc_th_' + k)}</small></button>`; }).join('')}</div></div>` : `
+          ${seg('format', Object.keys(SOC_FORMATS), k => `<b>${t('soc_fmt_' + k)}</b><small>${t('soc_fmt_' + k + '_sub')}</small>`)}</div>
         <div class="field"><label>${t('soc_layout')}</label>
           ${seg('layout', SOC_LAYOUTS, k => `<b>${t('soc_lay_' + k)}</b>`)}</div>
         <div class="field"><label>${t('soc_theme')}</label>
@@ -4618,7 +4664,7 @@ function adminSocialTab(pub){
             <button type="button" class="soc-swatch ${soc.theme === k ? 'on' : ''}" data-action="soc-set" data-key="theme" data-val="${k}" title="${t('soc_th_' + k)}">
               <span class="soc-sw" style="background:linear-gradient(135deg, ${th.bg} 0 55%, ${th.accent} 55% 100%);"></span><small>${t('soc_th_' + k)}</small></button>`; }).join('')}</div></div>
         <div class="field"><label>${t('soc_pattern')}</label>
-          ${seg('pattern', SOC_PATTERNS, k => `<b>${t('soc_pat_' + k)}</b>`)}</div>`}
+          ${seg('pattern', SOC_PATTERNS, k => `<b>${t('soc_pat_' + k)}</b>`)}</div>
         ${pub ? `<p class="hint" style="margin:8px 0 0;">${t('pub_soc_locked')}</p>` : `<div class="form-grid">
           <div class="field"><label>${t('soc_tag_label')}</label><input type="text" id="socTag" maxlength="32" value="${esc(soc.tag || '')}" placeholder="${esc(t('soc_tag_ph'))}"></div>
           <div class="field"><label>${t('soc_url_label')}</label><input type="text" id="socUrl" maxlength="48" value="${esc(socUrl())}"></div>
@@ -4630,12 +4676,10 @@ function adminSocialTab(pub){
         ${pub ? '' : `<button type="button" class="link-btn" data-action="soc-select" data-all="1" style="margin-left:8px;">${t('xmas_select_all')}</button>
         <button type="button" class="link-btn" data-action="soc-select" data-all="0">${t('xmas_select_none')}</button>`}
       </div>
-      <input type="search" id="socSearch" class="soc-search" value="${esc(socQ)}" placeholder="${esc(t('soc_search_ph'))}" aria-label="${esc(t('soc_search_ph'))}" autocomplete="off">
-      <p class="hint soc-nohit" ${dogs.some(socMatch) ? 'hidden' : ''}>${t('soc_search_none')}</p>
       ${dogs.length ? `<div class="xmas-list">${dogs.map(d => {
         const photo = mainPhoto(d);
         return `
-        <div class="xmas-row soc-row ${sel.has(d.id) ? 'on' : ''} ${socPreview.id === d.id ? 'previewing' : ''}" data-id="${d.id}" ${socMatch(d) ? '' : 'hidden'}>
+        <div class="xmas-row soc-row ${sel.has(d.id) ? 'on' : ''} ${socPreview.id === d.id ? 'previewing' : ''}" data-id="${d.id}">
           <label class="xmas-pick">${pub ? '' : `<input type="checkbox" data-soc-pick="${d.id}" ${sel.has(d.id) ? 'checked' : ''}>`}
             <span class="xmas-thumb">${photo ? `<img src="${esc(thumbUrl(photo))}" alt="" loading="lazy" style="object-position:${focusPos(d)}">` : `<small>${t('xmas_no_photo')}</small>`}</span>
             <span><b>${esc(d.name)}</b><br><span class="badge status-${d.status}">${statusLabel[d.status]}</span>${soc.crop[d.id] ? `<br><small class="xmas-custom">✓ ${t('xmas_crop_custom')}</small>` : ''}</span>
@@ -4657,12 +4701,12 @@ function adminSocialTab(pub){
           ${photos.length > 1 ? (soc.layout === 'collage' ? (() => { const pk = socPickList(pd, photos); return `<div class="soc-photos"><small>${t('soc_photo_pick3')}</small><div>${photos.map((u, i) => { const k = pk.indexOf(i); return `<button type="button" class="soc-photo ${k >= 0 ? 'on' : ''}" data-action="soc-pick3" data-idx="${i}" aria-pressed="${k >= 0}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy">${k >= 0 ? `<span class="soc-photo-n">${k + 1}</span>` : ''}</button>`; }).join('')}</div></div>`; })()
             : `<div class="soc-photos"><small>${t('soc_photo_pick')}</small><div>${photos.map((u, i) => `<button type="button" class="soc-photo ${(Number(soc.photo[pd.id]) || 0) === i ? 'on' : ''}" data-action="soc-photo" data-idx="${i}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div></div>`) : ''}
         </div>` : ''}
-        ${pub ? '' : `<div class="soc-strip"><small>${t('soc_formats_strip')}</small><div>${Object.keys(SOC_FORMATS).map(k => `
+        <div class="soc-strip"><small>${t('soc_formats_strip')}</small><div>${Object.keys(SOC_FORMATS).map(k => `
           <button type="button" class="soc-strip-item ${soc.format === k ? 'on' : ''}" data-action="soc-set" data-key="format" data-val="${k}" title="${t('soc_fmt_' + k)}">
-            ${socPreview.strip[k] ? `<img src="${socPreview.strip[k]}" alt="${t('soc_fmt_' + k)}">` : `<span class="soc-strip-wait" style="aspect-ratio:${SOC_FORMATS[k].w}/${SOC_FORMATS[k].h}"></span>`}<small>${t('soc_fmt_' + k)}</small></button>`).join('')}</div></div>`}
+            ${socPreview.strip[k] ? `<img src="${socPreview.strip[k]}" alt="${t('soc_fmt_' + k)}">` : `<span class="soc-strip-wait" style="aspect-ratio:${SOC_FORMATS[k].w}/${SOC_FORMATS[k].h}"></span>`}<small>${t('soc_fmt_' + k)}</small></button>`).join('')}</div></div>
         <div class="action-row" style="margin:12px 0 0;flex-wrap:wrap;">
           <button type="button" class="btn-primary btn-small" data-action="soc-dl-one" data-id="${pd.id}" ${socBusy ? 'disabled' : ''}>${t(socIsPrint(soc.format) ? 'soc_pdf_one' : 'soc_download_one')}</button>
-          ${pub ? '' : `<button type="button" class="btn-secondary btn-small" data-action="soc-dl-formats" data-id="${pd.id}" ${socBusy ? 'disabled' : ''}>${t('soc_download_all_formats')}</button>`}
+          <button type="button" class="btn-secondary btn-small" data-action="soc-dl-formats" data-id="${pd.id}" ${socBusy ? 'disabled' : ''}>${t('soc_download_all_formats')}</button>
           ${socCanShareFiles() && !socIsPrint(soc.format) ? `<button type="button" class="btn-primary btn-small soc-share" data-action="soc-share" data-id="${pd.id}" ${socBusy ? 'disabled' : ''}>${t('soc_share')}</button>` : ''}
         </div>
         ${socCanShareFiles() && !socIsPrint(soc.format) ? `<p class="hint" style="margin:8px 0 0;">${t('soc_share_hint')}</p>` : ''}
@@ -4670,10 +4714,9 @@ function adminSocialTab(pub){
         <div class="soc-video">
           <b>${t('soc_video')}</b>
           <p class="hint" style="margin:4px 0 10px;">${t('soc_video_hint')}</p>
-          ${pub ? '' : `<div class="soc-photos" style="margin:0 0 8px;"><small>${t('soc_video_layout')}</small>${seg('layout', SOC_LAYOUTS, k => `<b>${t('soc_lay_' + k)}</b>`)}</div>`}
+          <div class="soc-photos" style="margin:0 0 8px;"><small>${t('soc_video_layout')}</small>${seg('layout', SOC_LAYOUTS, k => `<b>${t('soc_lay_' + k)}</b>`)}</div>
           ${photos.length > 1 ? (() => { const vk = socVPickList(pd, photos); return `<div class="soc-photos" style="margin:0 0 8px;"><small>${t('soc_video_pick')}</small><div>${photos.map((u, i) => { const k = vk.indexOf(i); return `<button type="button" class="soc-photo ${k >= 0 ? 'on' : ''}" data-action="soc-vpick" data-idx="${i}" aria-pressed="${k >= 0}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy">${k >= 0 ? `<span class="soc-photo-n">${k + 1}</span>` : ''}</button>`; }).join('')}</div>${vk.length ? `<button type="button" class="link-btn" data-action="soc-vpick-reset">${t('soc_video_pick_reset')}</button>` : ''}</div>`; })() : ''}
           ${socScenesHtml(pd)}
-          ${socVEditHtml(pd)}
           <div class="soc-seg">${SOC_MUSIC.map(k => `<button type="button" class="soc-opt ${soc.music === k ? 'on' : ''}" data-action="soc-music" data-val="${k}"><b>${SOC_TRACKS[k] ? '🎵 ' + SOC_TRACKS[k] : t('soc_music_' + k)}</b></button>`).join('')}</div>
           ${soc.music !== 'none' ? `<button type="button" class="link-btn" data-action="soc-listen" style="margin-top:6px;">${t('soc_listen')}</button>` : ''}
           <label class="xmas-zoom" style="margin-top:10px;">${t('soc_secs')} <input type="range" id="socSecs" min="2" max="6" step="0.5" value="${soc.secs}"> <span id="socSecsVal">${soc.secs} s</span></label>
@@ -4681,8 +4724,7 @@ function adminSocialTab(pub){
           <button type="button" class="btn-primary btn-small" data-action="soc-video" data-id="${pd.id}" ${socVideo.busy ? 'disabled' : ''}>${socVideo.busy ? t('soc_video_recording', { s: socVideo.left }) : t('soc_video_make')}</button>
           ${socVideo.url && socVideo.id === pd.id && !socVideo.busy ? `<p style="margin:12px 0 6px;"><b>${t('soc_video_ready')}</b></p>
             <video class="soc-video-player" src="${socVideo.url}" controls playsinline preload="metadata"></video>
-            ${socPhoneSave() && socVideo.blob ? `<button type="button" class="btn-secondary btn-small" data-action="soc-share-video" style="margin-top:6px;">${t('soc_video_download')}</button><p class="hint" style="margin:4px 0 0;">${t('soc_video_save_hint')}</p>`
-              : `<a class="btn-secondary btn-small" href="${socVideo.url}" download="${esc(socVideo.name)}" style="display:inline-block;margin-top:6px;">${t('soc_video_download')}</a>`}
+            <a class="btn-secondary btn-small" href="${socVideo.url}" download="${esc(socVideo.name)}" style="display:inline-block;margin-top:6px;">${t('soc_video_download')}</a>
             ${socCanShareFiles() && socVideo.blob ? `<button type="button" class="btn-primary btn-small soc-share" data-action="soc-share-video" style="margin-top:6px;">${t('soc_share_video')}</button>` : ''}` : ''}
           <p class="hint" style="margin:8px 0 0;">${t('soc_music_note')}</p>
         </div>`}
@@ -4798,23 +4840,12 @@ function socPattern(g, W, H, kind, th, seed){
 }
 // cover-crop img into the box; focus = wanted centre (0..1), z = zoom
 // z < 1 = zoomed out: the whole photo gets smaller inside the shape (to fit a dog into the heart etc.)
-// Blurred, darkened copy of the photo behind the gaps. Safari/iPhone ignores ctx.filter, which made the
-// photo show twice side by side: so the blur is done by shrinking the photo to a tiny canvas and scaling it back up.
-function socBlurFill(g, img, x, y, w, h, fx, fy){
-  const k = document.createElement('canvas'), sw = 24, sh = Math.max(8, Math.round(24 * (h + 40) / (w + 40)));
-  k.width = sw; k.height = sh; const kg = k.getContext('2d');
-  socCover(kg, img, 0, 0, sw, sh, fx, fy, 1);
-  g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(k, x - 20, y - 20, w + 40, h + 40);
-  g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x, y, w, h); g.restore();
-}
 function socCover(g, img, x, y, w, h, fx, fy, z, free){
   const s = Math.max(w / img.width, h / img.height) * Math.max(0.4, Math.min(z || 1, 4));
   const dw = img.width * s, dh = img.height * s;
   const place = (c, size, box, f) => { const want = c + box / 2 - f * size; return size >= box ? Math.max(c + box - size, Math.min(c, want)) : Math.max(c, Math.min(c + box - size, want)); };
   // free: the photo follows the finger without hitting an edge (gaps get a blurred fill behind)
-  // free: the photo may go a little past the edge (12 % of the shape) so dragging never feels stuck, but never so far that a big gap opens
-  const loose = (c, size, box, f) => { const want = c + box / 2 - f * size, m = box * 0.12; return size >= box ? Math.max(c + box - size - m, Math.min(c + m, want)) : Math.max(c - m, Math.min(c + box - size + m, want)); };
-  const dx = free ? loose(x, dw, w, fx) : place(x, dw, w, fx), dy = free ? loose(y, dh, h, fy) : place(y, dh, h, fy);
+  const dx = free ? x + w / 2 - fx * dw : place(x, dw, w, fx), dy = free ? y + h / 2 - fy * dh : place(y, dh, h, fy);
   if(g) g.drawImage(img, dx, dy, dw, dh);
   return { x, y, w, h, dx, dy, dw, dh, iw: img.width, ih: img.height };
 }
@@ -4831,7 +4862,7 @@ function socDrawPhoto(P, i, x, y, w, h, clip){
     const z = cr ? cr.z || 1 : 1;
     const free = !!cr && isFinite(cr.fx);
     const pre = socCover(null, img, x, y, w, h, fx, fy, z, free);
-    if(pre.dx > x + 0.5 || pre.dy > y + 0.5 || pre.dx + pre.dw < x + w - 0.5 || pre.dy + pre.dh < y + h - 0.5){ g.fillStyle = P.th.bg2; g.fillRect(x, y, w, h); }
+    if(pre.dx > x + 0.5 || pre.dy > y + 0.5 || pre.dx + pre.dw < x + w - 0.5 || pre.dy + pre.dh < y + h - 0.5){ g.save(); g.filter = `blur(${Math.round(Math.max(w, h) / 30)}px) brightness(0.85)`; socCover(g, img, x - 20, y - 20, w + 40, h + 40, fx, fy, 1); g.restore(); }
     const info = socCover(g, img, x, y, w, h, fx, fy, z, free);
     if(i === 0) P.photo = info;
     (P.photos = P.photos || [])[i] = info;
@@ -5130,7 +5161,7 @@ const SOC_TALL = {
     g.fillStyle = tg; g.fillRect(0, 0, W, 260 + (story ? 130 : 0));
     g.save(); g.strokeStyle = th.accent; g.lineWidth = 5; xmasRound(g, 34, 34, W - 68, H - 68, 34); g.stroke(); g.restore();
     const top = m + (story ? 110 : 0);
-    socBrandPlate(P, m - 22, top - 30, sq ? 270 : 340, 'left');
+    socBrandPlate(P, m + 6, top - 8, sq ? 300 : 400, 'left');
     socBadge(P, W - m - 6, top, sq ? 56 : 64, 'right');
     socTextBlock(P, { ...b, y: ty });
     socFooter(P, m + 10, fy, tw, fh);
@@ -5362,7 +5393,6 @@ function socSetPreview(d, c){
   if(socGallery && socGallery.urls[d.id]) socGallery.urls[d.id] = socPreview.url;
 }
 async function socRenderStrip(d){
-  if(socPub()) return;
   for(const k of Object.keys(SOC_FORMATS)){
     if(socPreview.id !== d.id) return;
     try{
@@ -5502,9 +5532,6 @@ async function socJpeg(d, fmt){
   return new Uint8Array(await blob.arrayBuffer());
 }
 // ---- share straight to the phone's share menu (Instagram, WhatsApp, ...) ----
-// iPhone / iPad (and phones in general) ignore <a download> for videos, above all inside the website iframe:
-// there the download button opens the share sheet instead, which has "Video sichern" / "Save video".
-function socPhoneSave(){ return socCanShareFiles() && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) || matchMedia('(pointer:coarse)').matches); }
 function socCanShareFiles(){
   try{ return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })] })); }catch(_){ return false; }
 }
@@ -5810,13 +5837,16 @@ function viewAdmin(){
       <button class="admin-tab ${adminTab==='unterstuetzer'?'active':''}" data-action="admin-tab" data-tab="unterstuetzer">
         <span>${t('admin_tab_supporters')}</span>${adminSupporters && (adminSupporters.requests || []).length ? `<span class="count">${adminSupporters.requests.length}</span>` : ''}
       </button>
+      <button class="admin-tab ${adminTab==='spenden'?'active':''}" data-action="admin-tab" data-tab="spenden">
+        <span>${t('admin_tab_giving')}</span>${givingFundedCount() ? `<span class="count">${givingFundedCount()}</span>` : ''}
+      </button>
       <button class="admin-tab ${adminTab==='jerry'?'active':''}" data-action="admin-tab" data-tab="jerry">
         <span>${t('admin_tab_jerry')}</span>${Array.isArray(adminJerry) && jerryOpenCount() ? `<span class="count">${jerryOpenCount()}</span>` : ''}
       </button>
       <button class="admin-tab" data-action="admin-logout" style="margin-top:24px;opacity:0.75;">${t('admin_logout')}</button>
     </div>
     <div class="admin-main">
-      ${adminTab==='interessenten' ? adminInteressentenTab() : adminTab==='hunde' ? adminHundeTab() : adminTab==='texte' ? adminTexteTab() : adminTab==='transporte' ? adminTransportsTab() : adminTab==='weihnachten' ? adminXmasTab() : adminTab==='social' ? adminSocialTab() : adminTab==='news' ? adminFeedTab() : adminTab==='unterstuetzer' ? adminSupportersTab() : adminTab==='jerry' ? adminJerryTab() : adminHappyTailsTab()}
+      ${adminTab==='interessenten' ? adminInteressentenTab() : adminTab==='hunde' ? adminHundeTab() : adminTab==='texte' ? adminTexteTab() : adminTab==='transporte' ? adminTransportsTab() : adminTab==='weihnachten' ? adminXmasTab() : adminTab==='social' ? adminSocialTab() : adminTab==='news' ? adminFeedTab() : adminTab==='unterstuetzer' ? adminSupportersTab() : adminTab==='jerry' ? adminJerryTab() : adminTab==='spenden' ? adminGivingTab() : adminHappyTailsTab()}
     </div>
   </div>
   ${adminDetailId ? adminDetailOverlay() : ''}
@@ -6744,6 +6774,10 @@ function adminDogFormOverlay(){
     adminDogFormFocusFor = mainFormPhoto;
   }
   const formFocus = focusPos({ photoFocus: adminDogFormFocus });
+  if(adminDogFormCert === undefined) adminDogFormCert = { photo: d.certPhoto || '', focus: d.certFocus || '' };
+  const formPhotos = adminDogFormPhotos.filter(Boolean);
+  const certUrl = formPhotos.includes(adminDogFormCert.photo) ? adminDogFormCert.photo : mainFormPhoto;
+  const certPos = certFocusPos(adminDogFormCert.focus);
   return `
   <div class="detail-overlay" data-action="close-dog-form">
     <div class="detail-panel">
@@ -6792,6 +6826,16 @@ function adminDogFormOverlay(){
           </div>
           <button type="button" class="btn-ghost btn-small" data-action="reset-focus" style="margin-top:8px;">${t('focus_reset')}</button>
           <input type="hidden" name="photoFocus" id="photoFocusInput" value="${esc(adminDogFormFocus||'')}">
+        </div>
+        <div class="field focus-editor cert-editor">
+          <label>${t('cert_photo_title')}</label>
+          <p class="hint" style="margin:0 0 10px;">${t('cert_photo_hint')}</p>
+          ${formPhotos.length > 1 ? `<div class="cert-pick">${formPhotos.map(u => `<button type="button" class="cert-pick-btn ${u === certUrl ? 'on' : ''}" data-action="cert-pick" data-url="${esc(u)}" aria-pressed="${u === certUrl}"><img src="${esc(thumbUrl(u))}" alt=""></button>`).join('')}</div>` : ''}
+          <div class="focus-layout">
+            <div class="focus-picker"><img src="${esc(certUrl)}" alt="" data-action="set-cert-focus" id="certPickerImg"><span class="focus-dot" id="certDot" style="left:${certPos.split(' ')[0]};top:${certPos.split(' ')[1]};"></span></div>
+            <figure class="cert-pv-fig"><div class="cert-pv"><div class="cert-pv-top">Paten<span>urkunde</span></div><div class="cert-pv-photo"><img id="certPvImg" src="${esc(thumbUrl(certUrl))}" alt="" style="object-position:${certPos}"></div><div class="cert-pv-lines"><span></span><span></span><span></span></div></div><figcaption>${t('cert_photo_pv')}</figcaption></figure>
+          </div>
+          <button type="button" class="btn-ghost btn-small" data-action="reset-cert-focus" style="margin-top:8px;">${t('focus_reset')}</button>
         </div>` : ''}
         <div class="field"><label>${t('field_name')}</label><input type="text" name="name" value="${esc(d.name)}" required></div>
         <div class="field"><label>${t('field_breed')}</label><input type="text" name="breed" value="${esc(d.breed)}"></div>
@@ -6920,6 +6964,7 @@ function renderInner(){
     case 'datenschutz': html = viewDatenschutz(); break;
     case 'aus-bihac': html = viewFeed(); break;
     case 'teilen': html = viewSocialMaker(); break;
+    case 'danke': html = viewThanks(); break;
     case 'unterstuetzen': html = session.applicantId ? viewMyArea() : viewSignup(); break;
     case 'mein-bereich': html = session.applicantId ? viewMyArea() : viewLogin(); break;
     case 'admin': html = viewAdmin(); break;
@@ -7071,7 +7116,6 @@ document.addEventListener('click', async (e) => {
   if(action === 'soc-open'){ const d = state.dogs.find(x => x.id === actionEl.getAttribute('data-id')); navigate('teilen'); if(d) socShowPreview(d); return; }
   if(action === 'soc-set'){
     const key = actionEl.getAttribute('data-key'), val = actionEl.getAttribute('data-val');
-    if(key === 'pubstyle' && socPub()){ if(socPubStyle() !== val){ socPubApply(val); socSave(); render(); socRefreshSoon(0); } return; }
     if(['format','layout','theme','pattern'].includes(key) && soc[key] !== val){ soc[key] = val; socSave(); render(); socRefreshSoon(0, key === 'format'); }
     return;
   }
@@ -7101,18 +7145,12 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if(action === 'soc-crop-reset'){ delete soc.crop[actionEl.getAttribute('data-id')]; socSave(); render(); socRefreshSoon(0); return; }
-  if(action === 'soc-vscene'){ const i = Number(actionEl.getAttribute('data-idx')); socVScene = i === socVScene ? -1 : i; socVSlot = 0; render(); return; }
-  if(action === 'soc-vedit-reset'){
-    const d = state.dogs.find(x => x.id === socPreview.id);
-    if(d && socVScene >= 0){ (soc.vcrop[d.id] = soc.vcrop[d.id] || {})[socVSceneKey(d, socVScene)] = {}; socSave(); render(); }
-    return;
-  }
   if(action === 'soc-vpick' || action === 'soc-vpick-reset'){
     if(socPreview.id){
       const d = state.dogs.find(x => x.id === socPreview.id), i = Number(actionEl.getAttribute('data-idx')) || 0;
       let pk = action === 'soc-vpick-reset' ? [] : socVPickList(d);
       if(action === 'soc-vpick') pk = pk.includes(i) ? pk.filter(j => j !== i) : pk.length >= 8 ? pk : [...pk, i];
-      soc.vpick[d.id] = pk; socVScene = -1; socSave(); render();
+      soc.vpick[d.id] = pk; socSave(); render();
     }
     return;
   }
@@ -7156,6 +7194,7 @@ document.addEventListener('click', async (e) => {
     if(adminTab === 'news') refreshAdminPosts().then(render);
     if(adminTab === 'unterstuetzer') refreshAdminSupporters().then(render);
     if(adminTab === 'jerry') refreshAdminJerry().then(render);
+    if(adminTab === 'spenden') refreshAdminGiving().then(render);
   }
   if(action === 'edit-story'){
     const st = (state.happyTailsAdmin||[]).find(x => x.id === actionEl.getAttribute('data-id'));
@@ -7252,30 +7291,30 @@ document.addEventListener('click', async (e) => {
     applyConfirmDogId = null;
     render();
   }
-  if(action === 'admin-logout'){ appLogoutHook(); session.admin = false; adminPassword = null; state.applicants = []; state.supportersAdmin = []; adminPosts = null; adminSupporters = null; adminIg = null; postEdit = null; adminJerry = null; navigate('admin'); }
+  if(action === 'admin-logout'){ appLogoutHook(); session.admin = false; adminPassword = null; state.applicants = []; state.supportersAdmin = []; adminPosts = null; adminSupporters = null; adminIg = null; postEdit = null; adminJerry = null; adminGiving = null; navigate('admin'); }
   if(action === 'open-applicant'){ adminDetailId = actionEl.getAttribute('data-id'); adminDetailTab = 'overview'; adminChat = { applicantId:null, messages:null }; adminNotes = { applicantId:null, notes:null }; render(); }
   if(action === 'close-overlay-bg' && e.target !== actionEl){
     /* click happened inside the panel on an element with no data-action of its own - ignore, don't close */
   }
   else if(action === 'close-detail' || action === 'close-overlay-bg'){
     adminDetailId = null; adminEditingDog = null;
-    adminDogFormCoat = null; adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
+    adminDogFormCoat = null; adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormCert = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
     render();
   }
   if(action === 'new-dog'){
     photoErrors.dog = '';
-    adminEditingDog = 'new'; adminDogFormCoat = null; adminDogFormPhotos = [null,null,null,null,null,null,null,null]; adminDogFormFocus = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
+    adminEditingDog = 'new'; adminDogFormCoat = null; adminDogFormPhotos = [null,null,null,null,null,null,null,null]; adminDogFormFocus = undefined; adminDogFormCert = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
     render();
   }
   if(action === 'edit-dog'){
     photoErrors.dog = '';
-    adminEditingDog = actionEl.getAttribute('data-id'); adminDogFormCoat = null; adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
+    adminEditingDog = actionEl.getAttribute('data-id'); adminDogFormCoat = null; adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormCert = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
     render();
   }
   if(action === 'close-dog-form' && e.target === actionEl){
     const hasUnsavedPhotos = Array.isArray(adminDogFormPhotos) && adminDogFormPhotos.some(Boolean);
     if(hasUnsavedPhotos && !confirm(t('discard_confirm'))) return;
-    adminEditingDog = null; adminDogFormCoat = null; adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
+    adminEditingDog = null; adminDogFormCoat = null; adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormCert = undefined; adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
     render();
   }
   if(action === 'print-my-contract'){
@@ -7311,6 +7350,14 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if(action === 'reset-focus'){ applyFocus(''); return; }
+  if(action === 'set-cert-focus'){
+    const r = actionEl.getBoundingClientRect();
+    const x = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)));
+    const y = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)));
+    applyCertFocus(`${x}% ${y}%`); return;
+  }
+  if(action === 'reset-cert-focus'){ applyCertFocus(''); return; }
+  if(action === 'cert-pick'){ adminDogFormCert = { photo: actionEl.getAttribute('data-url'), focus: '' }; render(); return; }
   if(action === 'remove-photo-slot'){
     const slot = Number(actionEl.getAttribute('data-slot'));
     adminDogFormPhotos[slot] = null;
@@ -7528,7 +7575,6 @@ document.addEventListener('click', async (e) => {
 });
 
 document.addEventListener('input', (e) => {
-  if(e.target && e.target.id === 'socSearch'){ socQ = e.target.value; let n = 0; document.querySelectorAll('.soc-row').forEach(r => { const d = state.dogs.find(x => x.id === r.getAttribute('data-id')); const ok = !!d && socMatch(d); r.hidden = !ok; if(ok) n++; }); const nh = document.querySelector('.soc-nohit'); if(nh) nh.hidden = n > 0; return; }
   const el = e.target;
   if(el.matches && el.matches('[data-xmas-wish]')){ xmas.wishes[el.getAttribute('data-xmas-wish')] = el.value; xmasSave(); if(xmasPreview.id === el.getAttribute('data-xmas-wish')) xmasRefreshPreviewSoon(); return; }
   if(el.id === 'xmasZoom' && xmasPreview.id){
@@ -7538,7 +7584,6 @@ document.addEventListener('input', (e) => {
   }
   if(el.matches && el.matches('[data-soc-note]') && !socPub()){ soc.notes[el.getAttribute('data-soc-note')] = el.value; socSave(); if(socPreview.id === el.getAttribute('data-soc-note')) socRefreshSoon(); return; }
   if(el.id === 'socZoom' && socPreview.id){ const id = socPreview.id; socSetSlot(id, socSlot, { ...(socSlotCrop(soc.crop[id], socSlot) || {}), z: Number(el.value) / 100 }); socSave(); socLiveDraw(); clearTimeout(socZoomEnd); socZoomEnd = setTimeout(() => { socRefreshSoon(0, true); }, 250); return; }
-  if(el.id === 'socVZoom' && socPreview.id && socVScene >= 0){ const d = state.dogs.find(x => x.id === socPreview.id); if(d){ socVSetCrop(d, socVScene, socVSlot, { ...(socSlotCrop(socVSceneCrop(d, socVScene), socVSlot) || {}), z: Number(el.value) / 100 }); socVEditDraw(); socVEditCommit(); } return; }
   if(el.id === 'socSecs'){ soc.secs = Number(el.value); socSave(); const v = document.getElementById('socSecsVal'); if(v) v.textContent = soc.secs + ' s'; return; }
   if(el.id === 'socVol'){ soc.vol = Number(el.value) / 100; socSave(); return; }
   if(['socTag','socCta','socUrl','socFeeAmount','socHashtags'].includes(el.id) && !socPub()){
@@ -8233,14 +8278,16 @@ document.addEventListener('submit', async (e) => {
       coat: f.get('coat')||'tan', photos: (adminDogFormPhotos||[]).filter(Boolean),
       birth_estimate: birth, sex: f.get('sex')||'', photo_focus: f.get('photoFocus')||null, neutered: f.get('neutered')||'',
       vaccinated: f.get('vaccinated')==='on', chipped: f.get('chipped')==='on', location: f.get('location')||'', location_city: (f.get('city')||'').trim(),
-      seeks_sponsor: f.get('seeksSponsor')==='on'
+      seeks_sponsor: f.get('seeksSponsor')==='on',
+      cert_photo: adminDogFormCert && (adminDogFormPhotos||[]).includes(adminDogFormCert.photo) ? adminDogFormCert.photo : null,
+      cert_focus: adminDogFormCert && adminDogFormCert.focus ? adminDogFormCert.focus : null
     };
     let error;
     ({ error } = await sb.rpc('admin_save_dog', { p_password: adminPassword, p_id: adminEditingDog === 'new' ? null : adminEditingDog, p_row: row }));
     if(error){ toast('Fehler: ' + error.message); return; }
     adminEditingDog = null;
     adminDogFormCoat = null;
-    adminDogFormPhotos = undefined; adminDogFormFocus = undefined;
+    adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormCert = undefined;
     adminDogFormPhotoLoading = [false,false,false,false,false,false,false,false];
     await refreshDogs();
     render();
@@ -8728,42 +8775,9 @@ async function downloadCertificatePdf(dogId, btn){
   const d = dogById(dogId); const s = (supporter.me.sponsorships || []).find(x => x.dog_id === dogId);
   if(!d || !s) return;
   const person = supporter.me.name || (sessionApplicant() || {}).name || '';
-  await withPdfButton(btn, async () => {
-    const { PDFDocument, StandardFonts, rgb } = await loadPdfLib();
-    const doc = await PDFDocument.create();
-    doc.setTitle(pdfSafe(t('cert_title') + ' ' + d.name)); doc.setAuthor('Ein Herz für Hunde');
-    const W = 841.89, H = 595.28;               // A4 landscape
-    const page = doc.addPage([W, H]);
-    const serif = await doc.embedFont(StandardFonts.TimesRoman), serifI = await doc.embedFont(StandardFonts.TimesRomanItalic),
-          serifB = await doc.embedFont(StandardFonts.TimesRomanBold), sans = await doc.embedFont(StandardFonts.Helvetica);
-    const ink = rgb(0.14, 0.2, 0.17), clay = rgb(0.65, 0.32, 0.18), soft = rgb(0.3, 0.35, 0.31), paper = rgb(0.937, 0.906, 0.847);
-    page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: paper });
-    page.drawRectangle({ x: 22, y: 22, width: W - 44, height: H - 44, borderColor: clay, borderWidth: 2 });
-    page.drawRectangle({ x: 30, y: 30, width: W - 60, height: H - 60, borderColor: clay, borderWidth: 0.6 });
-    // photo on the left in the arch frame
-    let photoW = 0;
-    try{
-      const blob = await archPhotoJpeg(mainPhoto(d), 600, 760);
-      if(blob){ const jpg = await doc.embedJpg(await blob.arrayBuffer()); photoW = 230; page.drawImage(jpg, { x: 70, y: 105, width: photoW, height: photoW * 760 / 600 }); }
-    }catch(_){ photoW = 0; }
-    try{ const logo = await doc.embedPng(await (await fetch(LOGO_DATA)).arrayBuffer()); const lw = 70; page.drawImage(logo, { x: W - 70 - lw, y: H - 60 - lw * logo.height / logo.width, width: lw, height: lw * logo.height / logo.width }); }catch(_){}
-    const left = photoW ? 70 + photoW + 50 : 90, right = W - 80, cx = (left + right) / 2;
-    const center = (text, y, font, size, color) => { const txt = pdfSafe(text); let sz = size; while(font.widthOfTextAtSize(txt, sz) > right - left && sz > 10) sz -= 1; page.drawText(txt, { x: cx - font.widthOfTextAtSize(txt, sz) / 2, y, size: sz, font, color }); };
-    center('Ein Herz für Hunde', H - 110, serifI, 20, clay);
-    center(t('cert_title').toUpperCase(), H - 160, serifB, 38, ink);
-    center(t('cert_line1', { tier: t('cert_tier_' + s.tier) }), H - 225, serif, 17, soft);
-    center(person, H - 275, serifB, 34, ink);
-    center(t('cert_line2', { date: fmtLongDate(s.since) }), H - 315, serif, 17, soft);
-    center(d.name, H - 370, serifB, 44, clay);
-    center(t('cert_thanks', { name: d.name }), H - 415, serifI, 15, soft);
-    page.drawLine({ start: { x: cx - 120, y: 120 }, end: { x: cx + 120, y: 120 }, thickness: 0.7, color: soft });
-    center('Ein Herz für Hunde · Muttendorf 18d · 8143 Dobl-Zwaring · ' + fmtLongDate(new Date()), 104, sans, 9, soft);
-    center(t('cert_note'), 66, sans, 8, soft);
-    const bytes = await doc.save();
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    const a = document.createElement('a'); a.href = url; a.download = pdfFileName(lang === 'de' ? 'Patenurkunde' : 'Sponsorship', d.name, Date.now());
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-  });
+  const cents = s.amount_cents || ({ klein: 3000, gross: 5000 })[s.tier];
+  return certificatePdf(certSponsorData({ ...certPhotoFor(d), dogName: d.name, person, line2: t('cert_since', { date: fmtLongDate(s.since) }),
+    boxTitle: t('cert_box_sponsor'), boxAmount: cents ? t('cert_per_month', { amount: fmtEuro(cents) }) : '' }), btn);
 }
 
 /* ---------- admin: "Aus Bihać" tab ---------- */
@@ -9451,48 +9465,666 @@ document.addEventListener('submit', async (e) => {
 });
 
 /* ---------------------------------------------------------
+   GIVING (SQL 21): Patenschaft + Wunschzettel with Stripe on the dog profile, checkout form,
+   thank-you page with animation + certificate (?view=danke&t=TOKEN), admin tab "Spenden & Wünsche".
+   Payments run on Stripe's own page (api/pay.js). Prices come only from the database; a gift
+   type without a price is never shown. Everything stays hidden if SQL 21 is not run yet.
+--------------------------------------------------------- */
+Object.assign(I18N.de, {
+  give_sponsor_eyebrow:'Patenschaft', give_sponsor_title:'Werden Sie Pate oder Patin von {name}',
+  give_sponsor_text:'Mit einer monatlichen Patenschaft begleiten Sie {name} bis ins neue Zuhause. Sie bekommen eine persönliche Urkunde und können jederzeit kündigen.',
+  give_sponsors_one:'{name} hat schon 1 Paten oder Patin.', give_sponsors_n:'{name} hat schon {n} Paten.',
+  give_per_month:' / Monat', give_sponsor_btn:'Pate werden',
+  give_wish_eyebrow:'Wunschzettel', give_wish_title:'Mach {name} eine Freude',
+  give_wish_text:'Jeder Wunsch ist etwas Echtes, das unser Team in Bosnien für {name} besorgt. Sobald es da ist, schicken wir Ihnen ein Foto.',
+  give_wish_btn:'Schenken', give_wish_funded:'Erfüllt, danke!', give_wish_done:'Erfüllt, mit Foto',
+  give_wish_note:'Jeder Wunsch kann nur einmal erfüllt werden. Ist er schon bezahlt, steht hier „Erfüllt“.',
+  give_for_monthly:'für {name} · {amount} im Monat', give_for_once:'für {name} · einmalig {amount}',
+  give_name:'Ihr Name', give_email:'Ihre E-Mail-Adresse (für die Dankes-E-Mail)', give_message:'Ein paar Worte an {name} (freiwillig)',
+  give_receipt:'Ich möchte eine Bestätigung über meine Spende per E-Mail.', give_first:'Vorname', give_last:'Nachname',
+  give_receipt_hint:'Die Bestätigung enthält Namen, Betrag, Datum und Zweck. Ein Herz für Hunde ist nicht in der Spendenliste des österreichischen Finanzministeriums. Ob Ihre Spende steuerlich berücksichtigt wird, entscheidet Ihr Finanzamt.',
+  give_consent:'Ich habe die Datenschutzerklärung gelesen. Name und E-Mail werden nur für diese Spende, die Dankes-E-Mail und, bei Patenschaften, deren Verwaltung verwendet.',
+  give_pay_btn:'Weiter zur sicheren Zahlung', give_redirecting:'Einen Moment …',
+  give_secure:'Sie zahlen sicher über Stripe (Karte, PayPal, SEPA-Lastschrift, Apple Pay oder Google Pay, je nachdem, was angeboten wird).',
+  give_secure_sponsor:'Sie zahlen sicher über Stripe, jeden Monat automatisch. Ändern oder kündigen können Sie jederzeit über den Link in Ihrer Dankes-E-Mail.',
+  give_err_missing:'Bitte Name, E-Mail und Zustimmung angeben.', give_err_receipt:'Bitte Vor- und Nachname für die Bestätigung angeben.',
+  give_err_funded:'Dieser Wunsch von {name} wurde gerade erfüllt. Danke trotzdem!', give_err_setup:'Die Online-Zahlung ist noch nicht eingerichtet. Bitte versuchen Sie es bald wieder.',
+  give_err_busy:'Gerade geht es nicht. Bitte in ein paar Minuten noch einmal.', give_err_dog:'Dieser Hund ist leider nicht mehr verfügbar.',
+  give_open_link:'Zur Zahlung bei Stripe',
+  thanks_loading:'Einen Moment, wir holen Ihr Dankeschön …', thanks_pending:'Ihre Zahlung wird gerade bestätigt …',
+  thanks_pending_late:'Die Bestätigung von Stripe dauert etwas länger, zum Beispiel bei einer Lastschrift. Sie bekommen eine E-Mail, sobald alles da ist.',
+  thanks_notfound:'Diesen Dankeschön-Link finden wir nicht.', thanks_failed:'Die Zahlung wurde nicht abgeschlossen. Es wurde nichts abgebucht.',
+  thanks_title:'Danke, {name}!', thanks_text_gift:'Ihr Geschenk „{gift}“ für {dog} ist angekommen. Unser Team besorgt es jetzt in Bosnien, und Sie bekommen ein Foto, sobald {dog} es hat.',
+  thanks_text_sponsor:'Ihre {gift} für {dog} ist aktiv. Sie bekommen eine Dankes-E-Mail mit allen Infos, Ihre Urkunde können Sie hier gleich herunterladen.',
+  thanks_text_fallback:'Ihre Spende ist angekommen, danke! Der Wunsch „{gift}“ von {dog} wurde kurz vor Ihnen schon erfüllt. Darum geht Ihre Spende in die Futterkasse für alle unsere Hunde. Möchten Sie das nicht, antworten Sie einfach auf die Dankes-E-Mail, dann erstatten wir den Betrag.',
+  thanks_cert:'Urkunde herunterladen (PDF)', thanks_manage:'Patenschaft verwalten', thanks_to_dog:'Zu {dog}', thanks_more_dogs:'Weitere Hunde ansehen',
+  thanks_real_photo:'So sieht es jetzt aus:', thanks_mail_hint:'Die Dankes-E-Mail geht an die Adresse, die Sie angegeben haben.',
+  cert_title_gift:'Dankeschön-Urkunde', cert_gift_line1:'Mit dem Geschenk „{gift}“ hat', cert_gift_line2:'am {date} eine Freude gemacht:', cert_gift_thanks:'Von Herzen danke, sagen {name} und das ganze Team.',
+  cert_tier_futter:'Futterpatenschaft',
+  cert_title_a:'Paten', cert_title_b:'urkunde', cert_gift_title_a:'Danke', cert_gift_title_b:'schön', cert_kicker:'Mit großer Freude bestätigen wir, dass',
+  cert_since:'seit dem {date} eine Patenschaft für', cert_took:'übernommen hat.', cert_box_sponsor:'Patenschaft', cert_box_futter:'Futterpatenschaft', cert_per_month:'{amount} pro Monat',
+  cert_thanks2:'Herzlichen Dank! Mit deiner Patenschaft begleitest du deinen Schützling auf den ersten Schritten in ein besseres Leben.',
+  cert_gift_since:'am {date} für', cert_gift_took:'einen Herzenswunsch erfüllt hat.', cert_gift_thanks2:'Von Herzen danke! {name} und das ganze Team freuen sich riesig.',
+  cert_board:'Vereinsvorstand · Ein Herz für Hunde',
+  admin_tab_giving:'Spenden & Wünsche', give_admin_title:'Spenden & Wünsche',
+  give_admin_intro:'Patenschaften und Wunschzettel laufen über Stripe. Hier öffnen Sie Wünsche für einzelne Hunde, laden das echte Foto hoch, sehen alle Spenden und legen die Preise fest.',
+  give_admin_needs_sql:'Für diesen Bereich fehlt noch das SQL-Update 21 in Supabase.',
+  give_admin_todo:'Bezahlt: bitte besorgen', give_admin_todo_hint:'Nach dem Kauf ein Foto vom Hund mit dem Geschenk hochladen. Die Spender:innen bekommen es automatisch per E-Mail.',
+  give_admin_photo:'Foto vom Hund mit dem Geschenk', give_admin_note:'Ein Satz dazu (freiwillig)', give_admin_send:'📷 Foto hochladen und verschicken',
+  give_admin_sending:'Wird hochgeladen …', give_admin_sent:'Foto an {n} Person(en) geschickt.', give_admin_need_photo:'Bitte ein Foto auswählen.',
+  give_admin_open_title:'Neuen Wunsch öffnen', give_admin_dog:'Hund', give_admin_gift:'Wunsch', give_admin_open_btn:'Wunsch öffnen',
+  give_admin_no_price:'Preis fehlt', give_admin_opened:'Wunsch ist jetzt auf dem Profil sichtbar.',
+  give_admin_open_list:'Offene Wünsche', give_admin_done_list:'Erledigt (mit Foto)', give_admin_cancel:'Zurücknehmen', give_admin_cancel_confirm:'Diesen Wunsch zurücknehmen? Er verschwindet vom Profil.',
+  give_admin_none:'Keine.', give_admin_donors:'Von', give_admin_fallback:'ging in die Futterkasse',
+  give_admin_donations:'Alle Spenden', give_admin_csv:'Als CSV (Excel) herunterladen', give_admin_no_donations:'Noch keine Spenden über Stripe.',
+  give_admin_col_date:'Datum', give_admin_col_donor:'Spender:in', give_admin_col_what:'Wofür', give_admin_col_amount:'Betrag', give_admin_col_status:'Status',
+  give_status_paid:'bezahlt', give_status_fallback:'Futterkasse', give_status_cancelled:'beendet', give_status_failed:'nicht bezahlt', give_status_pending:'offen',
+  give_admin_months:'{n} Monat(e)', give_admin_receipt:'Bestätigung',
+  give_admin_prices:'Preise und Texte', give_admin_prices_hint:'Ein Wunsch ohne Preis wird nirgends angezeigt. Geänderte Preise gelten für neu geöffnete Wünsche.',
+  give_admin_price:'Preis in €', give_admin_label_de:'Name (DE)', give_admin_label_en:'Name (EN)', give_admin_thanks_de:'Danke-Satz des Hundes (DE)', give_admin_thanks_en:'Danke-Satz (EN)',
+  give_admin_active:'aktiv', give_admin_save:'Speichern', give_admin_monthly:'monatlich', give_admin_once:'einmalig',
+  give_admin_settings:'Bestätigungen', give_admin_receipts_on:'Spender:innen können eine Bestätigung per E-Mail anfordern',
+  give_admin_receipt_note:'Eigener Zusatz auf der Bestätigung (freiwillig, z. B. vom Steuerberater)',
+  give_admin_stats_paten:'aktive Patenschaften', give_admin_stats_month:'Patenschaften pro Monat', give_admin_stats_gifts:'Geschenke (30 Tage)',
+  give_admin_setup:'Einrichtung: Stripe-Schlüssel STRIPE_SECRET_KEY und STRIPE_WEBHOOK_SECRET nur in Vercel eintragen (Anleitung docs/STRIPE-SETUP.md).',
+});
+Object.assign(I18N.en, {
+  give_sponsor_eyebrow:'Sponsorship', give_sponsor_title:'Become {name}\'s sponsor',
+  give_sponsor_text:'With a monthly sponsorship you walk with {name} all the way to a new home. You get a personal certificate and can cancel at any time.',
+  give_sponsors_one:'{name} already has 1 sponsor.', give_sponsors_n:'{name} already has {n} sponsors.',
+  give_per_month:' / month', give_sponsor_btn:'Become a sponsor',
+  give_wish_eyebrow:'Wish list', give_wish_title:'Make {name} happy',
+  give_wish_text:'Every wish is something real our team in Bosnia buys for {name}. As soon as it is there, we send you a photo.',
+  give_wish_btn:'Give', give_wish_funded:'Fulfilled, thank you!', give_wish_done:'Fulfilled, with photo',
+  give_wish_note:'Each wish can only be fulfilled once. Once it is paid, it says "Fulfilled".',
+  give_for_monthly:'for {name} · {amount} per month', give_for_once:'for {name} · {amount} once',
+  give_name:'Your name', give_email:'Your email (for the thank-you email)', give_message:'A few words to {name} (optional)',
+  give_receipt:'I would like a confirmation of my donation by email.', give_first:'First name', give_last:'Last name',
+  give_receipt_hint:'The confirmation shows name, amount, date and purpose. Ein Herz für Hunde is not on the donation list of the Austrian Ministry of Finance. Whether your donation counts for tax is decided by your tax office.',
+  give_consent:'I have read the privacy policy. Name and email are only used for this donation, the thank-you email and, for sponsorships, managing them.',
+  give_pay_btn:'Continue to secure payment', give_redirecting:'One moment …',
+  give_secure:'You pay securely via Stripe (card, PayPal, SEPA direct debit, Apple Pay or Google Pay, depending on what is offered).',
+  give_secure_sponsor:'You pay securely via Stripe, automatically every month. Change or cancel at any time with the link in your thank-you email.',
+  give_err_missing:'Please enter name, email and agree.', give_err_receipt:'Please enter first and last name for the confirmation.',
+  give_err_funded:'This wish of {name} was just fulfilled. Thank you anyway!', give_err_setup:'Online payment is not set up yet. Please try again soon.',
+  give_err_busy:'Not possible right now. Please try again in a few minutes.', give_err_dog:'Sorry, this dog is no longer available.',
+  give_open_link:'Go to the Stripe payment',
+  thanks_loading:'One moment, getting your thank-you …', thanks_pending:'Your payment is being confirmed …',
+  thanks_pending_late:'Stripe\'s confirmation takes a bit longer, for example for a direct debit. You will get an email as soon as everything is in.',
+  thanks_notfound:'We cannot find this thank-you link.', thanks_failed:'The payment was not completed. Nothing was charged.',
+  thanks_title:'Thank you, {name}!', thanks_text_gift:'Your gift "{gift}" for {dog} has arrived. Our team will now get it in Bosnia, and you will get a photo as soon as {dog} has it.',
+  thanks_text_sponsor:'Your {gift} for {dog} is active. You will get a thank-you email with all details, and you can download your certificate right here.',
+  thanks_text_fallback:'Your donation has arrived, thank you! {dog}\'s wish "{gift}" was fulfilled just before you. So your donation goes to the food fund for all our dogs. If you would rather not, simply reply to the thank-you email and we will refund it.',
+  thanks_cert:'Download certificate (PDF)', thanks_manage:'Manage sponsorship', thanks_to_dog:'To {dog}', thanks_more_dogs:'See more dogs',
+  thanks_real_photo:'This is how it looks now:', thanks_mail_hint:'The thank-you email goes to the address you entered.',
+  cert_title_gift:'Certificate of thanks', cert_gift_line1:'With the gift "{gift}"', cert_gift_line2:'made this dog happy on {date}:', cert_gift_thanks:'Thank you from the bottom of our hearts, say {name} and the whole team.',
+  cert_tier_futter:'food sponsorship',
+  cert_title_a:'Sponsor', cert_title_b:'ship', cert_gift_title_a:'Thank', cert_gift_title_b:'you', cert_kicker:'We are delighted to confirm that',
+  cert_since:'has been a sponsor since {date} for', cert_took:'Thank you!', cert_box_sponsor:'Sponsorship', cert_box_futter:'Food sponsorship', cert_per_month:'{amount} per month',
+  cert_thanks2:'Thank you so much! With your sponsorship you walk with your dog through the first steps into a better life.',
+  cert_gift_since:'on {date} made a wish come true for', cert_gift_took:'Thank you!', cert_gift_thanks2:'Thank you from the bottom of our hearts! {name} and the whole team are thrilled.',
+  cert_board:'Board · Ein Herz für Hunde',
+  admin_tab_giving:'Donations & wishes', give_admin_title:'Donations & wishes',
+  give_admin_intro:'Sponsorships and wish lists run through Stripe. Here you open wishes for single dogs, upload the real photo, see all donations and set the prices.',
+  give_admin_needs_sql:'This area still needs SQL update 21 in Supabase.',
+  give_admin_todo:'Paid: please buy', give_admin_todo_hint:'After buying, upload a photo of the dog with the gift. The donors get it by email automatically.',
+  give_admin_photo:'Photo of the dog with the gift', give_admin_note:'A sentence about it (optional)', give_admin_send:'📷 Upload photo and send',
+  give_admin_sending:'Uploading …', give_admin_sent:'Photo sent to {n} person(s).', give_admin_need_photo:'Please choose a photo.',
+  give_admin_open_title:'Open a new wish', give_admin_dog:'Dog', give_admin_gift:'Wish', give_admin_open_btn:'Open wish',
+  give_admin_no_price:'no price', give_admin_opened:'The wish is now visible on the profile.',
+  give_admin_open_list:'Open wishes', give_admin_done_list:'Done (with photo)', give_admin_cancel:'Withdraw', give_admin_cancel_confirm:'Withdraw this wish? It disappears from the profile.',
+  give_admin_none:'None.', give_admin_donors:'From', give_admin_fallback:'went to the food fund',
+  give_admin_donations:'All donations', give_admin_csv:'Download as CSV (Excel)', give_admin_no_donations:'No Stripe donations yet.',
+  give_admin_col_date:'Date', give_admin_col_donor:'Donor', give_admin_col_what:'For', give_admin_col_amount:'Amount', give_admin_col_status:'Status',
+  give_status_paid:'paid', give_status_fallback:'food fund', give_status_cancelled:'ended', give_status_failed:'not paid', give_status_pending:'open',
+  give_admin_months:'{n} month(s)', give_admin_receipt:'Confirmation',
+  give_admin_prices:'Prices and texts', give_admin_prices_hint:'A wish without a price is never shown. Changed prices apply to newly opened wishes.',
+  give_admin_price:'Price in €', give_admin_label_de:'Name (DE)', give_admin_label_en:'Name (EN)', give_admin_thanks_de:'Dog\'s thank-you line (DE)', give_admin_thanks_en:'Thank-you line (EN)',
+  give_admin_active:'active', give_admin_save:'Save', give_admin_monthly:'monthly', give_admin_once:'once',
+  give_admin_settings:'Confirmations', give_admin_receipts_on:'Donors can ask for a confirmation by email',
+  give_admin_receipt_note:'Own extra line on the confirmation (optional, e.g. from the tax advisor)',
+  give_admin_stats_paten:'active sponsorships', give_admin_stats_month:'sponsorships per month', give_admin_stats_gifts:'gifts (30 days)',
+  give_admin_setup:'Setup: enter the Stripe keys STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET only in Vercel (guide docs/STRIPE-SETUP.md).',
+});
+
+let giving = { byDog: {}, loading: {} };
+let giveForm = null;         // checkout form: { dogId, kind: 'sponsor'|'gift', key, wishId }
+let thanksPage = { token: null, data: null, error: false, polls: 0 };
+let adminGiving = null;
+
+const giftLabel = x => x ? ((lang === 'en' ? x.label_en : x.label_de) || x.label_de || '') : '';
+const giftThanks = x => x ? ((lang === 'en' ? x.thanks_en : x.thanks_de) || x.thanks_de || '') : '';
+function fmtEuro(cents){
+  const n = (Number(cents) || 0) / 100;
+  return n.toLocaleString(lang === 'de' ? 'de-AT' : 'en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+}
+function euroToCents(v){
+  const s = String(v == null ? '' : v).trim().replace(/[€\s]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+  if(!s) return '';
+  const n = Math.round(Number(s) * 100);
+  return isFinite(n) && n >= 100 && n <= 200000 ? n : NaN;
+}
+async function loadDogGiving(dogId){
+  if(giving.loading[dogId]) return;
+  giving.loading[dogId] = true;
+  try{
+    const { data, error } = await sb.rpc('public_dog_giving', { p_dog: dogId });
+    giving.byDog[dogId] = error || !data ? { error: true } : data;
+  }catch(_){ giving.byDog[dogId] = { error: true }; }
+  giving.loading[dogId] = false;
+}
+function givingPhotoHTML(photo, d, cls){
+  return `<div class="arch-photo ${cls || ''}">${photo ? `<img src="${esc(thumbUrl(photo))}" alt="${esc(d ? d.name : '')}" style="object-position:${d ? focusPos(d) : '50% 50%'}">` : dogAvatarSVG((d && d.coat) || 'tan')}</div>`;
+}
+
+/* ---------- dog profile: Patenschaft + Wunschzettel ---------- */
+function givingBoxHTML(d){
+  if(!d || d.status === 'vermittelt') return '';
+  const g = giving.byDog[d.id];
+  if(g === undefined){ loadDogGiving(d.id).then(() => { if(route.view === 'profil' && route.dogId === d.id) render(); }); return ''; }
+  if(!g || g.error) return '';
+  const sponsor = g.sponsor || [], wishes = g.wishes || [], name = esc(d.name);
+  if(!sponsor.length && !wishes.length) return '';
+  const nSp = Number(g.sponsors) || 0;
+  return `
+  <div class="wrap give-wrap" id="give-${d.id}">
+    ${sponsor.length ? `<div class="give-block">
+      <div class="give-eyebrow">${ic2.heart}<span>${t('give_sponsor_eyebrow')}</span></div>
+      <h2 class="give-h2">${t('give_sponsor_title', { name })}</h2>
+      <p class="give-text">${t('give_sponsor_text', { name })}${nSp ? ' ' + t(nSp === 1 ? 'give_sponsors_one' : 'give_sponsors_n', { n: nSp, name }) : ''}</p>
+      <div class="give-grid">${sponsor.map(s => `
+        <button type="button" class="give-card" data-action="give-open" data-id="${d.id}" data-kind="sponsor" data-key="${esc(s.key)}">
+          <span class="give-emoji" aria-hidden="true">${esc(s.emoji || '♥')}</span>
+          <span class="give-label">${esc(giftLabel(s))}</span>
+          <span class="give-price">${fmtEuro(s.amount_cents)}<small>${t('give_per_month')}</small></span>
+          <span class="give-cta">${t('give_sponsor_btn')}</span>
+        </button>`).join('')}</div>
+    </div>` : ''}
+    ${wishes.length ? `<div class="give-block">
+      <div class="give-eyebrow"><span aria-hidden="true">🎁</span><span>${t('give_wish_eyebrow')}</span></div>
+      <h2 class="give-h2">${t('give_wish_title', { name })}</h2>
+      <p class="give-text">${t('give_wish_text', { name })}</p>
+      <div class="give-grid">${wishes.map(w => w.status === 'open' ? `
+        <button type="button" class="give-card" data-action="give-open" data-id="${d.id}" data-kind="gift" data-wish="${esc(w.id)}">
+          <span class="give-emoji" aria-hidden="true">${esc(w.emoji || '🎁')}</span>
+          <span class="give-label">${esc(giftLabel(w))}</span>
+          <span class="give-price">${fmtEuro(w.amount_cents)}</span>
+          <span class="give-cta">${t('give_wish_btn')}</span>
+        </button>` : `
+        <div class="give-card is-done">
+          ${w.done_photo ? `<img class="give-done-photo" src="${esc(thumbUrl(w.done_photo))}" alt="${esc(giftLabel(w))}" loading="lazy" data-action="give-photo" data-src="${esc(w.done_photo)}">` : `<span class="give-emoji" aria-hidden="true">${esc(w.emoji || '🎁')}</span>`}
+          <span class="give-label">${esc(giftLabel(w))}</span>
+          <span class="give-done">${ic.check}<span>${t(w.done_photo ? 'give_wish_done' : 'give_wish_funded')}</span></span>
+        </div>`).join('')}</div>
+      <p class="give-note">${t('give_wish_note')}</p>
+    </div>` : ''}
+  </div>`;
+}
+
+function giveItem(){
+  if(!giveForm) return null;
+  const g = giving.byDog[giveForm.dogId] || {};
+  return giveForm.kind === 'sponsor' ? (g.sponsor || []).find(s => s.key === giveForm.key) : (g.wishes || []).find(w => w.id === giveForm.wishId && w.status === 'open');
+}
+function giveOverlayHTML(){
+  const f = giveForm, d = dogById(f.dogId), item = giveItem(), g = giving.byDog[f.dogId] || {};
+  if(!d || !item) return '';
+  const name = esc(d.name), me = sessionApplicant();
+  return `
+  <div class="detail-overlay" data-action="give-close-bg">
+    <div class="detail-panel give-panel" role="dialog" aria-modal="true" aria-labelledby="giveTitle">
+      <button class="detail-close" data-action="give-close">✕ ${t('back')}</button>
+      <div class="give-summary">
+        ${givingPhotoHTML(mainPhoto(d), d, 'small')}
+        <div>
+          <div class="give-eyebrow">${f.kind === 'sponsor' ? `${ic2.heart}<span>${t('give_sponsor_eyebrow')}</span>` : `<span>🎁</span><span>${t('give_wish_eyebrow')}</span>`}</div>
+          <h2 id="giveTitle">${esc(item.emoji || '')} ${esc(giftLabel(item))}</h2>
+          <p class="give-sum-line">${t(f.kind === 'sponsor' ? 'give_for_monthly' : 'give_for_once', { name, amount: fmtEuro(item.amount_cents) })}</p>
+        </div>
+      </div>
+      <form id="giveForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="giveName">${t('give_name')}</label><input id="giveName" type="text" name="name" maxlength="120" autocomplete="name" value="${esc(me ? me.name || '' : '')}"></div>
+          <div class="field"><label for="giveEmail">${t('give_email')}</label><input id="giveEmail" type="email" name="email" maxlength="200" autocomplete="email" value="${esc(me ? me.email || '' : '')}"></div>
+        </div>
+        <div class="field"><label for="giveMsg">${t('give_message', { name })}</label><textarea id="giveMsg" name="message" rows="2" maxlength="1000"></textarea></div>
+        ${g.receipts ? `
+        <label class="check-row give-receipt"><input type="checkbox" name="receipt"> <span>${t('give_receipt')}</span></label>
+        <div class="give-receipt-fields">
+          <div class="form-grid">
+            <div class="field"><label>${t('give_first')}</label><input type="text" name="tax_first" maxlength="80" autocomplete="given-name"></div>
+            <div class="field"><label>${t('give_last')}</label><input type="text" name="tax_last" maxlength="80" autocomplete="family-name"></div>
+          </div>
+          <p class="hint">${t('give_receipt_hint')}</p>
+        </div>` : ''}
+        <label class="check-row"><input type="checkbox" name="consent"> <span>${t('give_consent')} <a href="#" data-action="give-privacy">${t('footer_privacy')}</a></span></label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+        <div id="giveError" class="error-text" style="display:none;"></div>
+        <button type="submit" class="btn-primary give-submit">${ic.lock}<span>${t('give_pay_btn')}</span></button>
+        <p class="hint give-secure">${t(f.kind === 'sponsor' ? 'give_secure_sponsor' : 'give_secure')}</p>
+      </form>
+    </div>
+  </div>`;
+}
+// Stripe Checkout cannot run inside the website's iframe: open it in the whole window.
+function goToCheckout(url){
+  if(!/^https:\/\/checkout\.stripe\.com\//.test(String(url))) return false;
+  try{ if(window.top !== window.self){ window.top.location.href = url; return true; } }catch(_){}
+  try{ window.location.href = url; return true; }catch(_){}
+  return !!window.open(url, '_blank', 'noopener');
+}
+
+/* ---------- thank-you page ?view=danke&t=TOKEN ---------- */
+async function loadThanks(){
+  const tok = thanksPage.token;
+  let data = null, failed = false;
+  try{ const r = await sb.rpc('public_donation_thanks', { p_token: tok }); if(r.error || !r.data) failed = true; else data = r.data; }catch(_){ failed = true; }
+  if(thanksPage.token !== tok) return;
+  const was = thanksPage.data && thanksPage.data.status;
+  thanksPage.data = data; thanksPage.error = failed;
+  if(data && data.status === 'pending' && thanksPage.polls < 12){
+    thanksPage.polls++;
+    setTimeout(() => { if(route.view === 'danke' && thanksPage.token === tok) loadThanks(); }, 2500);
+  }
+  // only redraw when something visible changed (a redraw restarts the animation)
+  if(route.view === 'danke' && (!was || was !== (data && data.status) || failed)) render();
+}
+const THANKS_PROPS = {
+  bed: `<svg viewBox="0 0 240 70" aria-hidden="true"><ellipse cx="120" cy="44" rx="116" ry="24" fill="#A6512E"/><ellipse cx="120" cy="36" rx="96" ry="17" fill="#F1D9BE"/><path d="M40 36c20 8 140 8 160 0" stroke="#E2BE98" stroke-width="3" fill="none"/></svg>`,
+  meal: `<svg viewBox="0 0 140 90" aria-hidden="true"><g class="steam"><path d="M50 30c-8-10 8-14 0-26M70 30c-8-10 8-14 0-26M90 30c-8-10 8-14 0-26" stroke="#C9B8A0" stroke-width="4" fill="none" stroke-linecap="round"/></g><path d="M12 46h116a58 36 0 0 1-116 0z" fill="#A6512E"/><ellipse cx="70" cy="46" rx="58" ry="10" fill="#6B470F"/><circle cx="52" cy="42" r="9" fill="#C46A3C"/><circle cx="72" cy="39" r="10" fill="#D9A441"/><circle cx="90" cy="43" r="8" fill="#C46A3C"/></svg>`,
+  food: `<svg viewBox="0 0 140 70" aria-hidden="true"><path d="M12 26h116a58 36 0 0 1-116 0z" fill="#57684A"/><ellipse cx="70" cy="26" rx="58" ry="10" fill="#3E4A35"/><circle cx="48" cy="22" r="6" fill="#B07A3B"/><circle cx="62" cy="20" r="6" fill="#C08A4B"/><circle cx="76" cy="21" r="6" fill="#B07A3B"/><circle cx="90" cy="23" r="6" fill="#C08A4B"/><circle cx="69" cy="16" r="6" fill="#A06A2B"/></svg>`,
+  toy: `<svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="30" fill="#D2233F"/><path d="M8 26c18 8 36 8 54 0M8 44c18-8 36-8 54 0" stroke="#fff" stroke-width="5" fill="none"/></svg>`,
+  vet: `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#fff" stroke="#57684A" stroke-width="5"/><path d="M33 18h14v15h15v14H47v15H33V47H18V33h15z" fill="#57684A"/></svg>`,
+  gift: `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="44" width="76" height="50" rx="4" fill="#A6512E"/><rect x="44" y="44" width="12" height="50" fill="#D9A441"/><g class="lid"><rect x="6" y="30" width="88" height="16" rx="4" fill="#C46A3C"/><rect x="44" y="30" width="12" height="16" fill="#D9A441"/><path d="M50 30c-14-18-30-8-18 0M50 30c14-18 30-8 18 0" stroke="#D9A441" stroke-width="5" fill="none"/></g></svg>`,
+  heart: `<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86S4 58 4 28C4 12 16 2 30 2c9 0 16 5 20 12C54 7 61 2 70 2c14 0 26 10 26 26 0 30-46 58-46 58z" fill="#D2233F"/></svg>`
+};
+function thanksHeartsHTML(){
+  return Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.35}s;--s:${0.6 + (i % 4) * 0.25}"></i>`).join('');
+}
+function viewThanks(){
+  if(thanksPage.token !== route.token){ thanksPage = { token: route.token, data: null, error: false, polls: 0 }; loadThanks(); }
+  const x = thanksPage.data;
+  const box = inner => `<section class="section"><div class="wrap thanks-wrap">${inner}</div></section>`;
+  if(!x) return box(thanksPage.error ? `<p class="hint">${t('thanks_notfound')}</p><button class="btn-primary" data-nav="alle-hunde">${t('thanks_more_dogs')}</button>` : `<p class="hint">${t('thanks_loading')}</p>`);
+  const d = x.dog_id ? dogById(x.dog_id) : null, dog = esc(x.dog_name || (d && d.name) || ''), gift = esc(giftLabel(x));
+  const first = esc(String(x.donor_name || '').split(' ')[0]);
+  if(x.status === 'failed') return box(`<h1 class="page-title">${t('thanks_failed')}</h1>${d ? `<button class="btn-primary" data-action="open-profile" data-id="${d.id}">${t('thanks_to_dog', { dog })}</button>` : ''}`);
+  if(x.status === 'pending' && thanksPage.polls < 12) return box(`<div class="thanks-wait"><span class="spinner" aria-hidden="true"></span><p>${t('thanks_pending')}</p></div>`);
+  const fallback = x.status === 'fallback';
+  const anim = fallback ? 'heart' : (x.anim || 'heart');
+  const photo = x.dog_photo || (d && mainPhoto(d));
+  const text = fallback ? t('thanks_text_fallback', { gift, dog }) : t(x.kind === 'sponsor' ? 'thanks_text_sponsor' : 'thanks_text_gift', { gift, dog });
+  return box(`
+    <div class="thanks-stage anim-${esc(anim)}" aria-hidden="true">
+      <div class="thanks-hearts">${thanksHeartsHTML()}</div>
+      <div class="thanks-glow"></div>
+      ${givingPhotoHTML(photo, d || { name: x.dog_name, coat: 'tan', photo_focus: x.photo_focus }, 'thanks-dog')}
+      <div class="thanks-prop">${THANKS_PROPS[anim] || THANKS_PROPS.heart}</div>
+    </div>
+    ${!fallback ? `<blockquote class="thanks-bubble">„${esc(giftThanks(x))}“<cite>${dog}</cite></blockquote>` : ''}
+    <h1 class="page-title thanks-title">${t('thanks_title', { name: first })}</h1>
+    <p class="page-lede">${text}</p>
+    ${x.status === 'pending' ? `<p class="hint">${t('thanks_pending_late')}</p>` : `<p class="hint">${t('thanks_mail_hint')}</p>`}
+    <div class="hero-actions thanks-actions">
+      ${!fallback && x.status !== 'pending' ? `<button class="btn-primary" data-action="thanks-cert">${ic.download} ${t('thanks_cert')}</button>` : ''}
+      ${x.manageable ? `<a class="btn-secondary" href="${API_BASE || PORTAL_API_ORIGIN}/api/pay?action=manage&t=${encodeURIComponent(thanksPage.token)}&lang=${lang}" target="_top" rel="noopener">${t('thanks_manage')}</a>` : ''}
+      ${d && d.status !== 'vermittelt' ? `<button class="btn-secondary" data-action="open-profile" data-id="${d.id}">${t('thanks_to_dog', { dog })}</button>` : ''}
+      <button class="btn-ghost" data-nav="alle-hunde">${t('thanks_more_dogs')}</button>
+    </div>
+    ${x.done_photo ? `<div class="thanks-real"><h2 class="my-h2">${t('thanks_real_photo')}</h2><img src="${esc(x.done_photo)}" alt="${dog}" loading="lazy">${x.done_note ? `<p>${esc(x.done_note)}</p>` : ''}</div>` : ''}`);
+}
+
+/* ---------- certificates (shared by "Mein Patenhund" and the thank-you page) ----------
+   Portrait A4 in the website look (approved 1 Dec 2026): drawn on a canvas with the site fonts, then put into a PDF. */
+function certLoadImg(url){
+  return new Promise(res => { if(!url) return res(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
+}
+function certPaw(g, x, y, s, color, heart){
+  g.save(); g.translate(x, y); g.scale(s / 64, s / 64); g.fillStyle = color;
+  [[14,26],[26,14],[40,14],[52,26]].forEach(([cx, cy]) => { g.beginPath(); g.ellipse(cx, cy, 7, 9, 0, 0, Math.PI * 2); g.fill(); });
+  g.fill(new Path2D('M32 30c-12 0-20 14-18 22 2 7 10 6 18 4 8 2 16 3 18-4 2-8-6-22-18-22z'));
+  if(heart){ g.fillStyle = '#FFFFFF'; g.fill(new Path2D('M32 52l-7-7c-3-3 0-8 4-6l3 2 3-2c4-2 7 3 4 6z')); }
+  g.restore();
+}
+function certRoundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+let certFontsP = null;
+function certFonts(){   // the website fonts, bundled in portal/fonts so the certificate never falls back to a system font
+  if(!certFontsP) certFontsP = Promise.all([['CertHead', 'fonts/familjen.woff2', '400 800'], ['CertHand', 'fonts/pacifico.woff2', '400'], ['CertBody', 'fonts/publicsans.woff2', '400 700']]
+    .map(([fam, url, weight]) => new FontFace(fam, `url(${url})`, { weight }).load().then(f => document.fonts.add(f)).catch(() => {})));
+  return certFontsP;
+}
+async function certificateCanvas(o){
+  const W = 794, H = 1123, S = 2, RED = '#D2233F', INK = '#0E0D0B';
+  const HEAD = 'CertHead, "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif', HAND = 'CertHand, Pacifico, Georgia, serif', BODY = 'CertBody, "Public Sans", "Helvetica Neue", Arial, sans-serif';
+  await certFonts();
+  const [photo, logo, ill] = await Promise.all([certLoadImg(o.photo), certLoadImg(LOGO_DATA), certLoadImg('ill/stempel.webp')]);
+  const c = document.createElement('canvas'); c.width = W * S; c.height = H * S;
+  const g = c.getContext('2d'); g.scale(S, S); g.textBaseline = 'alphabetic';
+  g.fillStyle = '#FAF9F6'; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.fillRect(0, 0, W, 385);
+  const fit = (txt, font, size, max) => { let s = size; g.font = font.replace('{s}', s); while(g.measureText(txt).width > max && s > 10){ s -= 1; g.font = font.replace('{s}', s); } return s; };
+  const centerText = (txt, y, font, size, color, max) => { fit(txt, font, size, max || W - 120); g.fillStyle = color; g.textAlign = 'center'; g.fillText(txt, W / 2, y); };
+  // header: logo | name, centred
+  g.font = `700 30px ${HEAD}`; const nameW = g.measureText('Ein Herz für Hunde').width, lw = 96, lh = logo ? lw * logo.height / logo.width : 92;
+  const hx = (W - (lw + 18 + 2 + 18 + nameW)) / 2;
+  if(logo) g.drawImage(logo, hx, 18, lw, lh);
+  g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(hx + lw + 18, 30, 2, 68);
+  g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.fillText('Ein Herz für Hunde', hx + lw + 38, 75);
+  // title: "Paten" + red script "urkunde"
+  g.font = `700 82px ${HEAD}`; const t1 = o.titleA, w1 = g.measureText(t1).width;
+  g.font = `400 66px ${HAND}`; const w2 = g.measureText(o.titleB).width;
+  const tx = (W - (w1 + 8 + w2)) / 2;
+  g.font = `700 82px ${HEAD}`; g.fillStyle = '#FFFFFF'; g.fillText(t1, tx, 190);
+  g.font = `400 66px ${HAND}`; g.fillStyle = RED; g.fillText(o.titleB, tx + w1 + 8, 190);
+  // photo in a white rounded frame
+  const px = 56, py = 222, pw = W - 112, ph = 350;
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.25)'; g.shadowBlur = 40; g.shadowOffsetY = 18; certRoundRect(g, px, py, pw, ph, 34); g.fillStyle = '#FFFFFF'; g.fill(); g.restore();
+  g.save(); certRoundRect(g, px + 6, py + 6, pw - 12, ph - 12, 28); g.clip();
+  if(photo){ const s = Math.max((pw - 12) / photo.width, (ph - 12) / photo.height), dw = photo.width * s, dh = photo.height * s; const [fx, fy] = certFocusPos(o.focus).split(' ').map(v => parseFloat(v) / 100); g.drawImage(photo, px + 6 + (pw - 12 - dw) * fx, py + 6 + (ph - 12 - dh) * fy, dw, dh); }
+  else { g.fillStyle = '#E9E6DF'; g.fillRect(px, py, pw, ph); }
+  g.restore();
+  // text block
+  let y = 620;
+  g.save(); g.font = `700 19px ${HEAD}`; if('letterSpacing' in g) g.letterSpacing = '1px'; g.fillStyle = RED; g.textAlign = 'center'; g.fillText(o.kicker.toUpperCase(), W / 2, y); g.restore();
+  y += 54; centerText(o.person, y, `700 {s}px ${HEAD}`, 56, INK);
+  y += 34; centerText(o.line2, y, `400 {s}px ${BODY}`, 20, INK);
+  y += 74; const ds = fit(o.dogName, `400 {s}px ${HAND}`, 76, W - 260); g.fillStyle = RED; g.textAlign = 'center'; g.fillText(o.dogName, W / 2, y);
+  const dw = g.measureText(o.dogName).width; certPaw(g, W / 2 - dw / 2 - 72, y - 48, 40, RED); certPaw(g, W / 2 + dw / 2 + 32, y - 48, 40, RED);
+  y += 38; centerText(o.line3, y, `700 {s}px ${HEAD}`, 21, INK);
+  // paw trail
+  [.3, .45, .6, .75, .9, 1].forEach((a, i) => { g.save(); g.globalAlpha = a; g.translate(W / 2 - 92 + i * 31 + 8, y + 22 + (i % 2 ? -5 : 5)); g.rotate(Math.PI / 2); certPaw(g, -8, -8, 17, RED); g.restore(); });
+  // amount box + drawing
+  const bw = 430, bh = 82, bx = (W - bw) / 2 - 60, by = y + 42;
+  certRoundRect(g, bx, by, bw, bh, 22); g.fillStyle = '#F1E9E0'; g.fill();
+  certPaw(g, bx + 70, by + 12, 58, INK, true);
+  g.fillStyle = INK; g.fillRect(bx + 158, by + 15, 2, 52);
+  g.textAlign = 'left'; g.font = `700 25px ${HEAD}`; g.fillStyle = INK; g.fillText(o.boxTitle, bx + 184, by + (o.boxAmount ? 36 : 50));
+  if(o.boxAmount){ g.fillStyle = RED; g.fillText(o.boxAmount, bx + 184, by + 66); }
+  if(ill){ const iw = 150, ih = iw * ill.height / ill.width; g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(ill, bx + bw + 20, by + bh + 14 - ih, iw, ih); g.restore(); }
+  // thank-you text, wrapped
+  g.font = `400 18.5px ${BODY}`; g.fillStyle = INK; g.textAlign = 'center';
+  const words = o.thanks.split(' '), lines = []; let cur = '';
+  words.forEach(w => { const test = cur ? cur + ' ' + w : w; if(g.measureText(test).width > W - 130 && cur){ lines.push(cur); cur = w; } else cur = test; }); if(cur) lines.push(cur);
+  lines.slice(0, 3).forEach((l, i) => g.fillText(l, W / 2, by + bh + 34 + i * 26));
+  // footer
+  const fy = H - 92; g.fillStyle = INK; g.fillRect(56, fy, W - 112, 2);
+  g.textAlign = 'left'; g.font = `700 24px ${HEAD}`; g.fillText('Amra & Michael Midzan', 100, fy + 46);
+  g.font = `400 14px ${BODY}`; g.fillStyle = '#666666'; g.fillText(o.board, 100, fy + 68);
+  g.fillStyle = INK; g.fillRect(W / 2 - 1, fy + 22, 2, 48);
+  g.font = `700 20px ${HEAD}`; const ww = g.measureText('einherzfuerhunde.com').width, wx = W - 100 - ww;
+  g.fillText('einherzfuerhunde.com', wx, fy + 54);
+  g.save(); g.translate(wx - 44, fy + 32); g.strokeStyle = RED; g.lineWidth = 3; g.lineJoin = 'round'; g.stroke(new Path2D('M17 29 L4 15 C-3 6 9-3 17 7 C25-3 37 6 30 15 Z')); g.restore();
+  return c;
+}
+async function certificatePdf(o, btn){
+  await withPdfButton(btn, async () => {
+    const { PDFDocument } = await loadPdfLib();
+    const c = await certificateCanvas(o);
+    const jpgBlob = await new Promise(res => c.toBlob(b => res(b), 'image/jpeg', 0.9));
+    const doc = await PDFDocument.create();
+    doc.setTitle(pdfSafe(o.titleA + o.titleB + ' ' + o.dogName)); doc.setAuthor('Ein Herz für Hunde');
+    const W = 595.28, H = 841.89;               // A4 portrait
+    const page = doc.addPage([W, H]);
+    const jpg = await doc.embedJpg(await jpgBlob.arrayBuffer());
+    page.drawImage(jpg, { x: 0, y: 0, width: W, height: H });
+    const bytes = await doc.save();
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    const a = document.createElement('a'); a.href = url; a.download = pdfFileName(o.fileBase, o.dogName, Date.now());
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+}
+function certSponsorData(o){
+  return Object.assign({ titleA: t('cert_title_a'), titleB: t('cert_title_b'), kicker: t('cert_kicker'), line3: t('cert_took'), board: t('cert_board'),
+    thanks: t('cert_thanks2'), fileBase: lang === 'de' ? 'Patenurkunde' : 'Sponsorship' }, o);
+}
+function thanksCertificate(btn){
+  const x = thanksPage.data; if(!x) return;
+  const d = x.dog_id ? dogById(x.dog_id) : null, dogName = x.dog_name || (d && d.name) || '';
+  const { photo, focus } = d ? certPhotoFor(d, x.dog_photo) : { photo: x.dog_photo, focus: '' }, date = fmtLongDate(x.paid_at || x.created_at);
+  if(x.kind === 'sponsor'){
+    return certificatePdf(certSponsorData({ photo, focus, dogName, person: x.donor_name, line2: t('cert_since', { date }),
+      boxTitle: x.tier ? t('cert_box_sponsor') : t('cert_box_futter'), boxAmount: x.amount_cents ? t('cert_per_month', { amount: fmtEuro(x.amount_cents) }) : '' }), btn);
+  }
+  return certificatePdf({ titleA: t('cert_gift_title_a'), titleB: t('cert_gift_title_b'), kicker: t('cert_kicker'), board: t('cert_board'),
+    photo, focus, dogName, person: x.donor_name, line2: t('cert_gift_since', { date }), line3: t('cert_gift_took'),
+    boxTitle: giftLabel(x), boxAmount: x.amount_cents ? fmtEuro(x.amount_cents) : '',
+    thanks: t('cert_gift_thanks2', { name: dogName }), fileBase: lang === 'de' ? 'Dankeschoen' : 'Thank-you' }, btn);
+}
+
+/* ---------- admin tab "Spenden & Wünsche" ---------- */
+async function refreshAdminGiving(){
+  if(!adminPassword) return;
+  try{
+    const { data, error } = await sb.rpc('admin_giving_list', { p_password: adminPassword });
+    adminGiving = error ? { error: error.message || 'error' } : (data || { types: [], wishes: [], donations: [] });
+  }catch(e){ adminGiving = { error: e.message || 'error' }; }
+}
+function givingFundedCount(){ return adminGiving && Array.isArray(adminGiving.wishes) ? adminGiving.wishes.filter(w => w.status === 'funded').length : 0; }
+function adminGivingTab(){
+  if(adminGiving === null){ refreshAdminGiving().then(render); return `<p class="hint">${t('working')}</p>`; }
+  if(adminGiving.error) return `<h2>${t('give_admin_title')}</h2><p class="hint">${/function|schema cache|does not exist/i.test(adminGiving.error) ? t('give_admin_needs_sql') : esc(adminGiving.error)}</p>`;
+  const G = adminGiving, types = G.types || [], wishes = G.wishes || [], dons = G.donations || [];
+  const typeOf = k => types.find(x => x.key === k) || { key: k, label_de: k, label_en: k };
+  const dogName = (id, fallback) => esc((dogById(id) || {}).name || fallback || '?');
+  const funded = wishes.filter(w => w.status === 'funded'), open = wishes.filter(w => w.status === 'open'), done = wishes.filter(w => w.status === 'done');
+  const activeSp = dons.filter(x => x.kind === 'sponsor' && x.recurring && x.status === 'paid');
+  const monthSum = activeSp.reduce((s, x) => s + (Number(x.amount_cents) || 0), 0);
+  const since = Date.now() - 30 * 864e5;
+  const gifts30 = dons.filter(x => x.kind === 'gift' && ['paid','fallback'].includes(x.status) && new Date(x.paid_at).getTime() > since);
+  const gifts30Sum = gifts30.reduce((s, x) => s + (Number(x.amount_cents) || 0), 0);
+  const wishLine = w => `${esc(typeOf(w.gift_key).emoji || '')} <b>${esc(giftLabel(typeOf(w.gift_key)))}</b> · ${dogName(w.dog_id)} · ${fmtEuro(w.amount_cents)}`;
+  const donorsLine = w => (w.donors || []).length ? `<div class="hint">${t('give_admin_donors')}: ${(w.donors || []).map(x => `${esc(x.name)}${x.status === 'fallback' ? ` (${t('give_admin_fallback')})` : ''}${x.message ? ` „${esc(x.message)}“` : ''}`).join(', ')}</div>` : '';
+  const dogs = state.dogs.filter(d => d.status !== 'vermittelt').slice().sort((a, b) => a.name.localeCompare(b.name));
+  const gifts = types.filter(x => x.kind === 'gift' && x.active);
+  return `
+  <div class="give-admin">
+    <h2 style="margin-bottom:6px;">${t('give_admin_title')}</h2>
+    <p class="hint" style="max-width:720px;">${t('give_admin_intro')}</p>
+    <div class="give-stats">
+      <div><b>${activeSp.length}</b><span>${t('give_admin_stats_paten')}</span></div>
+      <div><b>${fmtEuro(monthSum)}</b><span>${t('give_admin_stats_month')}</span></div>
+      <div><b>${fmtEuro(gifts30Sum)}</b><span>${t('give_admin_stats_gifts')} (${gifts30.length})</span></div>
+    </div>
+
+    <h3 class="my-h2">${t('give_admin_todo')} (${funded.length})</h3>
+    ${funded.length ? `<p class="hint">${t('give_admin_todo_hint')}</p>` + funded.map(w => `
+      <div class="card give-todo">
+        <div>${wishLine(w)}</div>${donorsLine(w)}
+        <form id="wishDone-${esc(w.id)}" class="give-todo-form" novalidate>
+          <div class="field"><label>${t('give_admin_photo')}</label><input type="file" name="photo" accept="image/*"></div>
+          <div class="field"><label>${t('give_admin_note')}</label><input type="text" name="note" maxlength="500"></div>
+          <button type="submit" class="btn-primary btn-small">${t('give_admin_send')}</button>
+        </form>
+      </div>`).join('') : `<p class="hint">${t('give_admin_none')}</p>`}
+
+    <h3 class="my-h2">${t('give_admin_open_title')}</h3>
+    <form id="wishOpenForm" class="give-open-form" novalidate>
+      <div class="field"><label>${t('give_admin_dog')}</label><select name="dog" required><option value=""></option>${dogs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('give_admin_gift')}</label><select name="gift" required><option value=""></option>${gifts.map(x => `<option value="${esc(x.key)}" ${x.amount_cents == null ? 'disabled' : ''}>${esc(x.emoji || '')} ${esc(giftLabel(x))} · ${x.amount_cents == null ? '[' + t('give_admin_no_price') + ']' : fmtEuro(x.amount_cents)}</option>`).join('')}</select></div>
+      <button type="submit" class="btn-primary btn-small">${t('give_admin_open_btn')}</button>
+    </form>
+    <h4 class="give-h4">${t('give_admin_open_list')} (${open.length})</h4>
+    ${open.length ? `<ul class="give-list">${open.map(w => `<li><span>${wishLine(w)}</span><button class="btn-ghost btn-small" data-action="give-cancel-wish" data-id="${esc(w.id)}">${t('give_admin_cancel')}</button></li>`).join('')}</ul>` : `<p class="hint">${t('give_admin_none')}</p>`}
+    ${done.length ? `<h4 class="give-h4">${t('give_admin_done_list')} (${done.length})</h4><ul class="give-list">${done.map(w => `<li>${w.done_photo ? `<img src="${esc(thumbUrl(w.done_photo))}" alt="" loading="lazy">` : ''}<span>${wishLine(w)}${donorsLine(w)}</span></li>`).join('')}</ul>` : ''}
+
+    <h3 class="my-h2">${t('give_admin_donations')} (${dons.filter(x => x.status !== 'pending').length})</h3>
+    ${dons.length ? `<p><button class="btn-secondary btn-small" data-action="give-csv">${ic.download} ${t('give_admin_csv')}</button></p>
+    <div class="give-table-wrap"><table class="give-table">
+      <thead><tr><th>${t('give_admin_col_date')}</th><th>${t('give_admin_col_donor')}</th><th>${t('give_admin_col_what')}</th><th>${t('give_admin_col_amount')}</th><th>${t('give_admin_col_status')}</th></tr></thead>
+      <tbody>${dons.map(x => `<tr>
+        <td>${esc(fmtLongDate(x.paid_at || x.created_at))}</td>
+        <td>${esc(x.donor_name)}<div class="hint">${esc(x.donor_email)}${x.receipt ? ` · ${t('give_admin_receipt')}: ${esc([x.tax_first, x.tax_last].filter(Boolean).join(' '))}` : ''}</div>${x.message ? `<div class="hint">„${esc(x.message)}“</div>` : ''}</td>
+        <td>${esc(typeOf(x.gift_key).emoji || '')} ${esc(giftLabel(typeOf(x.gift_key)))}<div class="hint">${dogName(x.dog_id, x.dog_name)}</div></td>
+        <td>${fmtEuro(x.amount_cents)}${x.recurring ? `<div class="hint">${t('give_admin_monthly')} · ${t('give_admin_months', { n: x.months_paid || 0 })}</div>` : ''}</td>
+        <td><span class="give-status st-${esc(x.status)}">${t('give_status_' + x.status)}</span></td></tr>`).join('')}</tbody>
+    </table></div>` : `<p class="hint">${t('give_admin_no_donations')}</p>`}
+
+    <h3 class="my-h2">${t('give_admin_prices')}</h3>
+    <p class="hint">${t('give_admin_prices_hint')}</p>
+    <div class="give-types">${types.map(x => `
+      <form id="gt-${esc(x.key)}" class="card give-type" novalidate>
+        <div class="give-type-head"><span class="give-type-kind">${x.kind === 'sponsor' ? t('give_admin_monthly') : t('give_admin_once')}</span>
+          <label class="check-row" style="margin:0;"><input type="checkbox" name="active" ${x.active ? 'checked' : ''}> <span>${t('give_admin_active')}</span></label></div>
+        <div class="give-type-grid">
+          <div class="field"><label>Emoji</label><input type="text" name="emoji" maxlength="16" value="${esc(x.emoji || '')}"></div>
+          <div class="field"><label>${t('give_admin_price')}</label><input type="text" name="price" inputmode="decimal" placeholder="[${t('give_admin_no_price')}]" value="${x.amount_cents == null ? '' : String(x.amount_cents / 100).replace('.', lang === 'de' ? ',' : '.')}"></div>
+          <div class="field"><label>${t('give_admin_label_de')}</label><input type="text" name="label_de" maxlength="80" value="${esc(x.label_de)}"></div>
+          <div class="field"><label>${t('give_admin_label_en')}</label><input type="text" name="label_en" maxlength="80" value="${esc(x.label_en)}"></div>
+          <div class="field"><label>${t('give_admin_thanks_de')}</label><input type="text" name="thanks_de" maxlength="200" value="${esc(x.thanks_de || '')}"></div>
+          <div class="field"><label>${t('give_admin_thanks_en')}</label><input type="text" name="thanks_en" maxlength="200" value="${esc(x.thanks_en || '')}"></div>
+        </div>
+        <button type="submit" class="btn-secondary btn-small">${t('give_admin_save')}</button>
+      </form>`).join('')}</div>
+
+    <h3 class="my-h2">${t('give_admin_settings')}</h3>
+    <form id="givingConfigForm" class="card" novalidate>
+      <label class="check-row"><input type="checkbox" name="receipts" ${G.config && G.config.receipts ? 'checked' : ''}> <span>${t('give_admin_receipts_on')}</span></label>
+      <p class="hint">${t('give_receipt_hint')}</p>
+      <div class="form-grid">
+        <div class="field"><label>${t('give_admin_receipt_note')} (DE)</label><textarea name="receipt_note_de" rows="2" maxlength="1000">${esc((G.config && G.config.receipt_note_de) || '')}</textarea></div>
+        <div class="field"><label>${t('give_admin_receipt_note')} (EN)</label><textarea name="receipt_note_en" rows="2" maxlength="1000">${esc((G.config && G.config.receipt_note_en) || '')}</textarea></div>
+      </div>
+      <button type="submit" class="btn-secondary btn-small">${t('give_admin_save')}</button>
+    </form>
+    <p class="hint" style="margin-top:18px;">${t('give_admin_setup')}</p>
+  </div>`;
+}
+function givingCsv(){
+  const rows = (adminGiving && adminGiving.donations || []).filter(x => x.status !== 'pending');
+  const types = adminGiving.types || [];
+  const cell = v => { const s = String(v == null ? '' : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const head = ['Datum','Name','E-Mail','Art','Wofür','Hund','Betrag EUR','monatlich','Monate bezahlt','Status','Bestätigung','Vorname','Nachname','Nachricht'];
+  const lines = rows.map(x => { const ty = types.find(y => y.key === x.gift_key) || {};
+    return [String(x.paid_at || x.created_at || '').slice(0, 10), x.donor_name, x.donor_email, x.kind === 'sponsor' ? 'Patenschaft' : 'Geschenk', ty.label_de || x.gift_key,
+      x.dog_name || (dogById(x.dog_id) || {}).name || '', ((Number(x.amount_cents) || 0) / 100).toFixed(2).replace('.', ','), x.recurring ? 'ja' : 'nein',
+      x.recurring ? x.months_paid || 0 : '', t('give_status_' + x.status), x.receipt ? 'ja' : 'nein', x.tax_first || '', x.tax_last || '', x.message || ''].map(cell).join(';'); });
+  const blob = new Blob(['﻿' + [head.join(';')].concat(lines).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'spenden-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const a = el.getAttribute('data-action'), id = el.getAttribute('data-id');
+  if(a === 'give-open'){
+    e.preventDefault();
+    giveForm = { dogId: id, kind: el.getAttribute('data-kind'), key: el.getAttribute('data-key'), wishId: el.getAttribute('data-wish') };
+    dropKeptForms.add('giveForm'); render();
+    setTimeout(() => { const n = document.getElementById('giveName'); if(n && !n.value) n.focus(); }, 30);
+    return;
+  }
+  if(a === 'give-close' || (a === 'give-close-bg' && e.target === el)){ giveForm = null; render(); return; }
+  if(a === 'give-privacy'){ e.preventDefault(); giveForm = null; navigate('datenschutz'); return; }
+  if(a === 'give-photo'){ openLightbox([el.getAttribute('data-src')], 0, ''); return; }
+  if(a === 'thanks-cert'){ thanksCertificate(el); return; }
+  if(!session.admin) return;
+  if(a === 'give-csv'){ givingCsv(); return; }
+  if(a === 'give-cancel-wish'){
+    if(!confirm(t('give_admin_cancel_confirm'))) return;
+    const { error } = await sb.rpc('admin_cancel_wish', { p_password: adminPassword, p_id: id });
+    if(error){ toast(error.message); return; }
+    giving.byDog = {}; await refreshAdminGiving(); render(); toast(t('toast_saved')); return;
+  }
+});
+document.addEventListener('submit', async (e) => {
+  const f = e.target;
+  if(f.id === 'giveForm'){
+    e.preventDefault();
+    const fd = new FormData(f), err = document.getElementById('giveError');
+    const show = m => { err.textContent = m; err.style.display = 'block'; };
+    const name = String(fd.get('name') || '').trim(), email = String(fd.get('email') || '').trim();
+    if(name.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !fd.get('consent')) return show(t('give_err_missing'));
+    const receipt = !!fd.get('receipt'), first = String(fd.get('tax_first') || '').trim(), last = String(fd.get('tax_last') || '').trim();
+    if(receipt && (!first || !last)) return show(t('give_err_receipt'));
+    const gf = giveForm, d = dogById(gf.dogId);
+    const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.lastElementChild.textContent = t('give_redirecting');
+    const r = await apiPost('/api/pay?action=checkout', { kind: gf.kind, dog_id: gf.dogId, wish_id: gf.wishId || null, gift_key: gf.key || null,
+      name, email, lang, message: String(fd.get('message') || '').trim(), receipt, tax_first: first, tax_last: last, consent: true,
+      website: fd.get('website') || '', slug: d ? dogSlug(d) : '' });
+    if(r.ok && r.data && r.data.url){
+      if(!goToCheckout(r.data.url)){
+        btn.disabled = false; btn.lastElementChild.textContent = t('give_pay_btn');
+        err.innerHTML = `<a href="${esc(r.data.url)}" target="_blank" rel="noopener">${t('give_open_link')} ↗</a>`; err.style.display = 'block';
+      }
+      return;
+    }
+    btn.disabled = false; btn.lastElementChild.textContent = t('give_pay_btn');
+    if(r.ok){ giveForm = null; render(); return; }       // honeypot answer
+    const code = r.data && r.data.code;
+    if(code === 'funded'){ delete giving.byDog[gf.dogId]; giveForm = null; await loadDogGiving(gf.dogId); render(); toast(t('give_err_funded', { name: d ? d.name : '' })); return; }
+    return show(t(code === 'not_configured' ? 'give_err_setup' : code === 'busy' ? 'give_err_busy' : code === 'tax' ? 'give_err_receipt' : code === 'dog' ? 'give_err_dog' : code === 'missing' ? 'give_err_missing' : 'form_error'));
+  }
+  if(!session.admin) return;
+  if(f.id === 'wishOpenForm'){
+    e.preventDefault();
+    const fd = new FormData(f), dog = fd.get('dog'), gift = fd.get('gift');
+    if(!dog || !gift) return;
+    const { error } = await sb.rpc('admin_open_wish', { p_password: adminPassword, p_dog: dog, p_gift_key: gift });
+    if(error){ toast(error.message); return; }
+    delete giving.byDog[dog]; dropKeptForms.add('wishOpenForm');
+    await refreshAdminGiving(); render(); toast(t('give_admin_opened')); return;
+  }
+  if(f.id && f.id.startsWith('wishDone-')){
+    e.preventDefault();
+    const wishId = f.id.slice(9), file = f.querySelector('input[type=file]').files[0], note = String(new FormData(f).get('note') || '').trim();
+    if(!file){ toast(t('give_admin_need_photo')); return; }
+    const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = t('give_admin_sending');
+    try{
+      const photo = await uploadPhoto('dog-photos', file);
+      const r = await apiPost('/api/pay?action=wish-done', { password: adminPassword, wish_id: wishId, photo, note });
+      if(!r.ok) throw new Error((r.data && r.data.error) || t('form_error'));
+      giving.byDog = {}; await refreshAdminGiving(); render(); toast(t('give_admin_sent', { n: r.data.sent || 0 }));
+    }catch(err){ btn.disabled = false; btn.textContent = t('give_admin_send'); toast(err.code === 'decode' ? t('photo_err_decode') : (err.message || t('form_error'))); }
+    return;
+  }
+  if(f.id && f.id.startsWith('gt-')){
+    e.preventDefault();
+    const fd = new FormData(f), cents = euroToCents(fd.get('price'));
+    if(Number.isNaN(cents)){ toast(t('give_admin_price') + ': 1 – 2000'); return; }
+    const row = { emoji: fd.get('emoji') || '', label_de: fd.get('label_de') || '', label_en: fd.get('label_en') || '', thanks_de: fd.get('thanks_de') || '',
+                  thanks_en: fd.get('thanks_en') || '', amount_cents: cents === '' ? '' : String(cents), active: !!fd.get('active') };
+    const { error } = await sb.rpc('admin_save_gift_type', { p_password: adminPassword, p_key: f.id.slice(3), p_row: row });
+    if(error){ toast(error.message); return; }
+    giving.byDog = {}; dropKeptForms.add(f.id); await refreshAdminGiving(); render(); toast(t('toast_saved')); return;
+  }
+  if(f.id === 'givingConfigForm'){
+    e.preventDefault();
+    const fd = new FormData(f);
+    const { error } = await sb.rpc('admin_save_giving_config', { p_password: adminPassword, p_row: { receipts: !!fd.get('receipts'),
+      receipt_note_de: fd.get('receipt_note_de') || '', receipt_note_en: fd.get('receipt_note_en') || '' } });
+    if(error){ toast(error.message); return; }
+    giving.byDog = {}; dropKeptForms.add(f.id); await refreshAdminGiving(); render(); toast(t('toast_saved')); return;
+  }
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && giveForm){ giveForm = null; render(); } });
+
+
+/* ---------------------------------------------------------
    INIT
 --------------------------------------------------------- */
-/* Deep links (?view=, &status=, ?hundeprofil=) -> route. Used on first load and when the website
-   asks the iframe to switch page without reloading (postMessage 'ehfh-open'). Returns null = keep default. */
-const DEEP_LINK_VIEWS = { hunde:'alle-hunde', 'happy-ends':'happy-tails', selbstauskunft:'bewerbung', zugang:'login', start:'home',
-  'happy-end-einreichen':'submit-happytail', geschichte:'submit-happytail', nachrichten:'nachrichten',
-  'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', teilen:'teilen', 'bilder-teilen':'teilen' };
-function routeFromQuery(search){
-  const qs = new URLSearchParams(search || '');
-  let r = null;
-  const viewParam = qs.get('view');
-  if(viewParam && DEEP_LINK_VIEWS[viewParam]) r = { view: DEEP_LINK_VIEWS[viewParam] };
-  const statusParam = qs.get('status');
-  if(r && r.view === 'alle-hunde') publicDogStatus = ['verfuegbar','reserviert'].includes(statusParam) ? statusParam : 'all';
-  if(r && r.view === 'nachrichten') r = { view: 'login', after: 'nachrichten' };
-  if(r && r.view === 'mein-bereich') r = { view: 'login', after: 'mein-bereich' };
+(async function init(){
+  await loadState();
+  const viewParam = new URLSearchParams(window.location.search).get('view');
+  const deepLinkMap = { hunde:'alle-hunde', 'happy-ends':'happy-tails', selbstauskunft:'bewerbung', zugang:'login', start:'home' };
+  const deepLinkMap2 = Object.assign(deepLinkMap, { 'happy-end-einreichen':'submit-happytail', geschichte:'submit-happytail', nachrichten:'nachrichten',
+    'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', teilen:'teilen', 'bilder-teilen':'teilen' });
+  if(viewParam && deepLinkMap2[viewParam]){ route = { view: deepLinkMap2[viewParam] }; }
+  const statusParam = new URLSearchParams(window.location.search).get('status');
+  if(route.view === 'alle-hunde' && ['verfuegbar','reserviert'].includes(statusParam)) publicDogStatus = statusParam;
+  if(route.view === 'nachrichten'){ route = { view: 'login', after: 'nachrichten' }; }
+  if(route.view === 'mein-bereich'){ route = { view: 'login', after: 'mein-bereich' }; }
+  const qs = new URLSearchParams(window.location.search);
+  if(viewParam === 'danke' && qs.get('t')) route = { view: 'danke', token: String(qs.get('t')).slice(0, 100) };
   const dogParam = qs.get('hundeprofil') || qs.get('hund');
   if(dogParam){
     const d = findDogBySlug(dogParam);
-    r = d ? { view:'profil', dogId: d.id } : { view:'alle-hunde' };
+    route = d ? { view:'profil', dogId: d.id } : { view:'alle-hunde' };
   }
-  return r;
-}
-const portalReady = (async function init(){
-  await loadState();
-  const r = routeFromQuery(window.location.search);
-  if(r) route = r;
   render();
 })();
-
-/* The website's /vermittlung/ page switches portal pages through this message instead of reloading the iframe. */
-const EHFH_PARENT_ORIGIN = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app|[a-z0-9-]+-yavuz16\.vercel\.app)$/;
-window.addEventListener('message', async e => {
-  const d = e.data;
-  if(!d || d.type !== 'ehfh-open' || typeof d.query !== 'string') return;
-  if(!EHFH_PARENT_ORIGIN.test(e.origin)) return;
-  await portalReady;
-  const r = routeFromQuery(d.query) || { view: 'home' };
-  const { view, ...params } = r;
-  navigate(view, params);
-  try{ e.source && e.source.postMessage({ type:'ehfh-open-ok' }, e.origin); }catch(_){}
-});
 
 // ---------- Photo lightbox: full size, zoom (wheel / double-click / pinch), drag to pan, swipe ----------
 function openLightbox(list, startIdx, altText){
