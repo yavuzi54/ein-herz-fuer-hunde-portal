@@ -1,0 +1,171 @@
+import { rpc, sendEmail, cors, page, isEmail, lang2, API_ORIGIN } from './_lib.js';
+import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink } from './_giving.js';
+
+// Patenschaft + gift wishes with Stripe (SQL 21). ONE function for everything, because the Vercel Hobby
+// plan allows 12 functions per deployment.
+//   POST ?action=checkout   JSON from the portal           -> { url } of the Stripe Checkout page
+//   POST ?action=webhook    from Stripe (signed)           -> records the payment, emails donor + team
+//   GET  ?action=manage&t=  link in the Paten email        -> Stripe customer portal (change card / end)
+//   POST ?action=wish-done  admin: real photo uploaded     -> emails the photo to the donors
+// Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
+// Optional: GIVING_TEAM_EMAIL (default CONTRACT_COPY_TO / vermittlung@), PORTAL_PAGE_URL.
+
+// Stripe signs the exact bytes it sent, so the body must not be parsed before we check it.
+export const config = { api: { bodyParser: false } };
+
+async function rawBody(req) {
+  if (typeof req.rawBody === 'string' || Buffer.isBuffer(req.rawBody)) return String(req.rawBody);
+  const chunks = [];
+  for await (const c of req) chunks.push(typeof c === 'string' ? Buffer.from(c) : c);
+  return Buffer.concat(chunks).toString('utf8');
+}
+const parseJson = s => { try { return s ? JSON.parse(s) : {}; } catch (_) { return {}; } };
+const slugOk = s => (/^[a-z0-9-]{1,80}$/.test(String(s || '')) ? s : '');
+
+export default async function handler(req, res) {
+  const q = req.query || {};
+  const action = String(q.action || '');
+  try {
+    if (action === 'webhook') return await webhook(req, res);
+    if (action === 'manage') return await manage(req, res, q);
+    if (cors(req, res)) return;
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    const body = parseJson(await rawBody(req));
+    if (action === 'checkout') return await checkout(req, res, body);
+    if (action === 'wish-done') return await wishDone(req, res, body);
+    return res.status(404).json({ error: 'unknown action' });
+  } catch (e) {
+    console.error('pay', action, e.message);
+    return res.status(e.status || 500).json({ error: e.status === 503 ? 'not_configured' : 'server' });
+  }
+}
+
+// ---------- 1. Checkout ----------
+async function checkout(req, res, b) {
+  if (String(b.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
+  const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
+  if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
+  if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'not_configured', code: 'not_configured' });
+  const lang = lang2(b.lang);
+  let p;
+  try {
+    p = await rpc('server_giving_prepare', { p_row: {
+      kind: b.kind, dog_id: b.dog_id, wish_id: b.wish_id || null, gift_key: b.gift_key || null, name, email, lang,
+      message: String(b.message || '').slice(0, 1000), receipt: !!b.receipt,
+      tax_first: b.tax_first || '', tax_last: b.tax_last || '' } });
+  } catch (e) {
+    const m = e.message || '';
+    const code = /erfüllt/.test(m) ? 'funded' : /später/.test(m) ? 'busy' : /Spendenbestätigung/.test(m) ? 'tax' : /Hund nicht/.test(m) ? 'dog' : 'invalid';
+    return res.status(code === 'busy' ? 429 : 400).json({ error: code, code });
+  }
+  const en = p.lang === 'en';
+  const label = en ? p.label_en : p.label_de;
+  const product = { name: p.recurring ? `${label}: ${p.dog_name}` : (en ? `${label} for ${p.dog_name}` : `${label} für ${p.dog_name}`) };
+  if (/^https:\/\//.test(p.dog_photo || '')) product.images = { 0: String(p.dog_photo).replace(/\.jpg$/, /\/opt\//.test(p.dog_photo) ? '-t.jpg' : '.jpg') };
+  const slug = slugOk(b.slug);
+  const params = {
+    mode: p.recurring ? 'subscription' : 'payment',
+    locale: en ? 'en' : 'de',
+    customer_email: p.email,
+    client_reference_id: p.id,
+    metadata: { donation_id: p.id },
+    line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: p.amount_cents, product_data: product,
+      recurring: p.recurring ? { interval: 'month' } : undefined } } },
+    success_url: thanksLink(p.token),
+    cancel_url: PORTAL_URL() + (slug ? `?hundeprofil=${slug}` : '?view=hunde')
+  };
+  if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id }, description: product.name };
+  else { params.submit_type = 'donate'; params.payment_intent_data = { metadata: { donation_id: p.id }, description: product.name }; }
+  const s = await stripe('checkout/sessions', params, 'ehfh-' + p.id);
+  await rpc('server_giving_set_session', { p_id: p.id, p_session: s.id });
+  return res.status(200).json({ ok: true, url: s.url });
+}
+
+// ---------- 2. Webhook ----------
+async function webhook(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  const raw = await rawBody(req);
+  if (!verifyStripeSignature(raw, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) {
+    console.error('pay webhook: bad signature (check STRIPE_WEBHOOK_SECRET)');
+    return res.status(400).json({ error: 'signature' });
+  }
+  const ev = parseJson(raw), o = (ev.data && ev.data.object) || {};
+  try {
+    switch (ev.type) {
+      case 'checkout.session.completed':
+        if (o.payment_status === 'paid' || o.payment_status === 'no_payment_required') await paid(o);
+        break;                                          // SEPA etc.: wait for async_payment_succeeded
+      case 'checkout.session.async_payment_succeeded': await paid(o); break;
+      case 'checkout.session.async_payment_failed':
+      case 'checkout.session.expired': {
+        const id = (o.metadata && o.metadata.donation_id) || o.client_reference_id;
+        if (id) await rpc('server_giving_failed', { p_id: id });
+        break;
+      }
+      case 'invoice.paid': {
+        const sub = o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription);
+        if (sub && o.billing_reason === 'subscription_cycle') await rpc('server_giving_subscription', { p_subscription: String(sub), p_event: 'renewed', p_invoice: o.id ? String(o.id) : null });
+        break;
+      }
+      case 'customer.subscription.deleted': {
+        const i = await rpc('server_giving_subscription', { p_subscription: o.id, p_event: 'cancelled' });
+        if (i) await sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email });
+        break;
+      }
+      default: break;
+    }
+  } catch (e) {
+    // A database "raise" (wrong amount, unknown donation) will not get better by retrying: log and say OK.
+    // Anything else (network, Supabase down): 500, so Stripe tries again later.
+    console.error('pay webhook', ev.type, e.message);
+    if (e.status && e.status < 500) return res.status(200).json({ received: true, ignored: e.message });
+    return res.status(500).json({ error: 'retry' });
+  }
+  return res.status(200).json({ received: true });
+}
+
+async function paid(s) {
+  const id = (s.metadata && s.metadata.donation_id) || s.client_reference_id;
+  if (!id) return;
+  const i = await rpc('server_giving_paid', {
+    p_id: id, p_session: s.id, p_subscription: s.subscription ? String(s.subscription) : null,
+    p_customer: s.customer ? String(s.customer) : null, p_amount: s.amount_total == null ? null : Number(s.amount_total) });
+  if (!i || !i.first_time) return;                    // Stripe sent the same event twice
+  const results = await Promise.allSettled([
+    sendEmail(i.email, givingTemplates.donorThanks(i, API_ORIGIN())),
+    sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })
+  ]);
+  results.forEach(r => { if (r.status === 'rejected') console.error('pay email', r.reason && r.reason.message); });
+}
+
+// ---------- 3. "Patenschaft verwalten" ----------
+async function manage(req, res, q) {
+  const en = q.lang === 'en';
+  const token = String(q.t || '').slice(0, 100);
+  let customer = null;
+  try { customer = token.length >= 20 ? await rpc('server_giving_customer', { p_token: token }) : null; } catch (e) { console.error('manage', e.message); }
+  if (!customer) return page(res, 404, { lang: q.lang, title: en ? 'Link not valid' : 'Link nicht gültig',
+    text: en ? 'We could not find this sponsorship. Please reply to your thank-you email and we will help.'
+             : 'Wir finden diese Patenschaft nicht. Bitte antworten Sie auf Ihre Dankes-E-Mail, dann helfen wir weiter.' });
+  const s = await stripe('billing_portal/sessions', { customer, return_url: thanksLink(token) });
+  res.setHeader('Cache-Control', 'no-store');
+  res.statusCode = 303; res.setHeader('Location', s.url);
+  return res.end ? res.end() : res.send('');
+}
+
+// ---------- 4. Team uploaded the real photo ----------
+async function wishDone(req, res, b) {
+  let r;
+  try {
+    r = await rpc('admin_complete_wish', { p_password: String(b.password || ''), p_id: b.wish_id, p_photo: b.photo || null, p_note: b.note || null });
+  } catch (e) {
+    return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message });
+  }
+  const sent = [];
+  for (const d of r.donors || []) {
+    try { await sendEmail(d.email, givingTemplates.photo(r, d)); sent.push(d.id); }
+    catch (e) { console.error('photo email', e.message); }
+  }
+  if (sent.length) await rpc('admin_mark_photo_sent', { p_password: String(b.password || ''), p_ids: sent });
+  return res.status(200).json({ ok: true, sent: sent.length, failed: (r.donors || []).length - sent.length });
+}
