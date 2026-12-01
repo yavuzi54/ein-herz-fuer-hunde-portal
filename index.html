@@ -10623,28 +10623,50 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && giveForm){ 
 /* ---------------------------------------------------------
    INIT
 --------------------------------------------------------- */
-(async function init(){
-  await loadState();
-  const viewParam = new URLSearchParams(window.location.search).get('view');
-  const deepLinkMap = { hunde:'alle-hunde', 'happy-ends':'happy-tails', selbstauskunft:'bewerbung', zugang:'login', start:'home' };
-  const deepLinkMap2 = Object.assign(deepLinkMap, { 'happy-end-einreichen':'submit-happytail', geschichte:'submit-happytail', nachrichten:'nachrichten',
-    'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', partner:'partner', 'partner-zugang':'partner', teilen:'teilen', 'bilder-teilen':'teilen' });
-  if(viewParam && deepLinkMap2[viewParam]){ route = { view: deepLinkMap2[viewParam] }; }
-  const coopParam = new URLSearchParams(window.location.search).get('kooperation');
-  if(coopParam && coopBySlug(coopParam) && (!viewParam || route.view === 'alle-hunde')){ route = { view: 'alle-hunde' }; publicCoop = coopBySlug(coopParam).slug; }
-  const statusParam = new URLSearchParams(window.location.search).get('status');
-  if(route.view === 'alle-hunde' && ['verfuegbar','reserviert'].includes(statusParam)) publicDogStatus = statusParam;
-  if(route.view === 'nachrichten'){ route = { view: 'login', after: 'nachrichten' }; }
-  if(route.view === 'mein-bereich'){ route = { view: 'login', after: 'mein-bereich' }; }
-  const qs = new URLSearchParams(window.location.search);
-  if(viewParam === 'danke' && qs.get('t')) route = { view: 'danke', token: String(qs.get('t')).slice(0, 100) };
+/* Deep links (?view=, &status=, ?hundeprofil=) -> route. Used on first load and when the website
+   asks the iframe to switch page without reloading (postMessage 'ehfh-open'). Returns null = keep default. */
+const DEEP_LINK_VIEWS = { hunde:'alle-hunde', 'happy-ends':'happy-tails', selbstauskunft:'bewerbung', zugang:'login', start:'home',
+  'happy-end-einreichen':'submit-happytail', geschichte:'submit-happytail', nachrichten:'nachrichten',
+  'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', teilen:'teilen', 'bilder-teilen':'teilen', partner:'partner', 'partner-zugang':'partner' };
+function routeFromQuery(search){
+  const qs = new URLSearchParams(search || '');
+  let r = null;
+  const viewParam = qs.get('view');
+  if(viewParam && DEEP_LINK_VIEWS[viewParam]) r = { view: DEEP_LINK_VIEWS[viewParam] };
+  const statusParam = qs.get('status');
+  if(r && r.view === 'alle-hunde') publicDogStatus = ['verfuegbar','reserviert'].includes(statusParam) ? statusParam : 'all';
+  if(r && r.view === 'nachrichten') r = { view: 'login', after: 'nachrichten' };
+  if(r && r.view === 'mein-bereich') r = { view: 'login', after: 'mein-bereich' };
+  const coopParam = qs.get('kooperation');
+  if(coopParam && coopBySlug(coopParam) && (!viewParam || (r && r.view === 'alle-hunde'))){ r = { view: 'alle-hunde' }; publicCoop = coopBySlug(coopParam).slug; }
+  else if(r && r.view === 'alle-hunde') publicCoop = '';
+  if(viewParam === 'danke' && qs.get('t')) r = { view: 'danke', token: String(qs.get('t')).slice(0, 100) };
   const dogParam = qs.get('hundeprofil') || qs.get('hund');
   if(dogParam){
     const d = findDogBySlug(dogParam);
-    route = d ? { view:'profil', dogId: d.id } : { view:'alle-hunde' };
+    r = d ? { view:'profil', dogId: d.id } : { view:'alle-hunde' };
   }
+  return r;
+}
+const portalReady = (async function init(){
+  await loadState();
+  const r = routeFromQuery(window.location.search);
+  if(r) route = r;
   render();
 })();
+
+/* The website's /vermittlung/ page switches portal pages through this message instead of reloading the iframe. */
+const EHFH_PARENT_ORIGIN = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app|[a-z0-9-]+-yavuz16\.vercel\.app)$/;
+window.addEventListener('message', async e => {
+  const d = e.data;
+  if(!d || d.type !== 'ehfh-open' || typeof d.query !== 'string') return;
+  if(!EHFH_PARENT_ORIGIN.test(e.origin)) return;
+  await portalReady;
+  const r = routeFromQuery(d.query) || { view: 'home' };
+  const { view, ...params } = r;
+  navigate(view, params);
+  try{ e.source && e.source.postMessage({ type:'ehfh-open-ok' }, e.origin); }catch(_){}
+});
 
 // ---------- Photo lightbox: full size, zoom (wheel / double-click / pinch), drag to pan, swipe ----------
 function openLightbox(list, startIdx, altText){
