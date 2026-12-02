@@ -7,6 +7,9 @@ import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL,
 //   POST ?action=webhook    from Stripe (signed)           -> records the payment, emails donor + team
 //   GET  ?action=manage&t=  link in the Paten email        -> Stripe customer portal (change card / end)
 //   POST ?action=wish-done  admin: real photo uploaded     -> emails the photo to the donors
+//   POST ?action=message    admin writes to a sponsor (SQL 25) -> stored + emailed (link to answer on the thank-you page)
+//   POST ?action=reply      sponsor answers on the thank-you page -> stored + team email
+//   POST ?action=welcome    admin added a sponsor by hand -> thank-you email with the Urkunde link
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
 // Optional: GIVING_TEAM_EMAIL (default CONTRACT_COPY_TO / vermittlung@), PORTAL_PAGE_URL.
 
@@ -33,6 +36,9 @@ export default async function handler(req, res) {
     const body = parseJson(await rawBody(req));
     if (action === 'checkout') return await checkout(req, res, body);
     if (action === 'wish-done') return await wishDone(req, res, body);
+    if (action === 'message') return await teamMessage(req, res, body);
+    if (action === 'reply') return await sponsorReply(req, res, body);
+    if (action === 'welcome') return await manualWelcome(req, res, body);
     return res.status(404).json({ error: 'unknown action' });
   } catch (e) {
     console.error('pay', action, e.message);
@@ -58,6 +64,7 @@ async function checkout(req, res, b) {
     const code = /erfüllt/.test(m) ? 'funded' : /später/.test(m) ? 'busy' : /Spendenbestätigung/.test(m) ? 'tax' : /Hund nicht/.test(m) ? 'dog' : 'invalid';
     return res.status(code === 'busy' ? 429 : 400).json({ error: code, code });
   }
+  if (b.public_name) { try { await rpc('server_giving_set_public', { p_id: p.id, p_public: true }); } catch (e) { console.error('set_public', e.message); } }
   const en = p.lang === 'en';
   const label = en ? p.label_en : p.label_de;
   const product = { name: p.recurring ? `${label}: ${p.dog_name}` : (en ? `${label} for ${p.dog_name}` : `${label} für ${p.dog_name}`) };
@@ -168,4 +175,40 @@ async function wishDone(req, res, b) {
   }
   if (sent.length) await rpc('admin_mark_photo_sent', { p_password: String(b.password || ''), p_ids: sent });
   return res.status(200).json({ ok: true, sent: sent.length, failed: (r.donors || []).length - sent.length });
+}
+
+// ---------- 5. Messages with a sponsor (SQL 25) ----------
+async function teamMessage(req, res, b) {
+  const text = String(b.body || '').trim().slice(0, 4000);
+  let i;
+  try { i = await rpc('admin_donation_message_add', { p_password: String(b.password || ''), p_id: b.donation_id, p_body: text }); }
+  catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
+  if (!isEmail(i.email)) return res.status(200).json({ ok: true, emailed: false });
+  try { await sendEmail(i.email, { ...givingTemplates.teamMessage(i, text), replyTo: TEAM_EMAIL() }); }
+  catch (e) { console.error('message email', e.message); return res.status(200).json({ ok: true, emailed: false }); }
+  return res.status(200).json({ ok: true, emailed: true });
+}
+
+async function sponsorReply(req, res, b) {
+  if (String(b.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
+  const text = String(b.body || '').trim().slice(0, 4000);
+  let i;
+  try { i = await rpc('server_donation_reply', { p_token: String(b.token || '').slice(0, 100), p_body: text }); }
+  catch (e) { return res.status(/später/.test(e.message) ? 429 : 400).json({ error: /später/.test(e.message) ? 'busy' : 'invalid' }); }
+  try { await sendEmail(TEAM_EMAIL(), { ...givingTemplates.sponsorReply(i, text), replyTo: isEmail(i.email) ? i.email : undefined }); }
+  catch (e) { console.error('reply email', e.message); }
+  return res.status(200).json({ ok: true });
+}
+
+async function manualWelcome(req, res, b) {
+  let i;
+  try {
+    const list = await rpc('admin_dog_sponsors', { p_password: String(b.password || ''), p_dog: b.dog_id });
+    const d = (list || []).find(x => x.id === b.donation_id);
+    if (!d) return res.status(404).json({ error: 'not found' });
+    i = await rpc('giving_info', { p_id: d.id });
+  } catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
+  if (!i || !isEmail(i.email)) return res.status(400).json({ error: 'no email' });
+  await sendEmail(i.email, givingTemplates.donorThanks({ ...i, manual: true, receipt: false }, API_ORIGIN()));
+  return res.status(200).json({ ok: true });
 }

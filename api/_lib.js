@@ -29,24 +29,13 @@ export async function rpc(fn, args) {
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const brand = { ink: '#24322B', clay: '#A6512E', paper: '#EFE7D8', soft: '#4C5A50' };
-
-const wrap = (title, bodyHtml) => `
-  <div style="background:${brand.paper};padding:32px 16px;font-family:Georgia,serif;">
-    <div style="max-width:640px;margin:0 auto;background:#FBF8F2;border-radius:10px;padding:32px 28px;">
-      <div style="font-size:1.3rem;font-weight:bold;color:${brand.ink};margin-bottom:4px;">Ein Herz <em>für Hunde</em></div>
-      <div style="height:1px;background:#ddd6c4;margin:16px 0 24px;"></div>
-      <h2 style="color:${brand.ink};font-size:1.2rem;margin:0 0 16px;">${title}</h2>
-      <div style="color:${brand.soft};font-size:0.95rem;line-height:1.6;">${bodyHtml}</div>
-      <div style="height:1px;background:#ddd6c4;margin:28px 0 16px;"></div>
-      <p style="color:${brand.soft};font-size:0.78rem;margin:0;line-height:1.5;">Ein Herz für Hunde · Muttendorf 18d, 8143 Dobl-Zwaring, Österreich<br>
-      Dies ist eine automatische Nachricht unseres Vermittlungsportals. Bei Fragen antworten Sie einfach auf diese E-Mail oder schreiben an vermittlung@einherzfuerhunde.com.<br>
-      <a href="https://einherzfuerhunde.com" style="color:${brand.soft};">einherzfuerhunde.com</a></p>
-    </div>
-  </div>`;
+import { mailShell, mailBtn, MAIL } from './_mail.js';
+const brand = { ink: MAIL.ink, clay: MAIL.red, paper: MAIL.paper, soft: MAIL.soft };
+const PORTAL_NOTE = 'Fragen? Einfach auf diese E-Mail antworten.';
+const wrap = (title, bodyHtml, note = PORTAL_NOTE) => mailShell({ title, body: bodyHtml, note });
 
 const credBox = (email, password) => `
-  <p style="background:#F1E0BE;padding:12px 16px;border-radius:6px;">
+  <p style="background:#F2F2F2;padding:14px 18px;border-radius:16px;">
     <b>E-Mail:</b> ${esc(email)}<br>
     <b>Passwort:</b> <span style="font-family:monospace;font-size:1.05rem;">${esc(password)}</span>
   </p>`;
@@ -78,14 +67,14 @@ const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 export function contractHTML(c) {
   const h = c.holder || {}, d = c.dog || {}, f = c.fees || {};
   const rest = (Number(f.total) || 0) - (Number(f.deposit) || 0);
-  const row = (a, b) => `<tr><td style="font-size:13px;padding:4px 10px 4px 0;color:#6b7068;white-space:nowrap;vertical-align:top;">${a}</td><td style="font-size:13px;padding:4px 0;color:#24322B;"><b>${esc(b) || '-'}</b></td></tr>`;
+  const row = (a, b) => `<tr><td style="font-size:13px;padding:4px 10px 4px 0;color:#555555;white-space:nowrap;vertical-align:top;">${a}</td><td style="font-size:13px;padding:4px 0;color:#111111;"><b>${esc(b) || '-'}</b></td></tr>`;
   const signed = new Date(c.signedAt);
   const signedTxt = isNaN(signed) ? '' : signed.toLocaleString('de-AT', { timeZone: 'Europe/Vienna', dateStyle: 'long', timeStyle: 'short' });
   return `
-  <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#24322B;">
-    <div style="font-size:11px;color:#6b7068;">${SHELTER.name} · ${SHELTER.street} · ${SHELTER.city} · ${SHELTER.web} · ${SHELTER.email}</div>
+  <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#111111;">
+    <div style="font-size:11px;color:#555555;">${SHELTER.name} · ${SHELTER.street} · ${SHELTER.city} · ${SHELTER.web} · ${SHELTER.email}</div>
     <h2 style="text-align:center;letter-spacing:4px;margin:18px 0 2px;font-size:20px;">SCHUTZVERTRAG</h2>
-    <div style="text-align:center;color:#6b7068;margin-bottom:18px;">Verbindliche Erklärung zur Übernahme eines Tieres · Fassung ${esc(c.version)}</div>
+    <div style="text-align:center;color:#555555;margin-bottom:18px;">Verbindliche Erklärung zur Übernahme eines Tieres · Fassung ${esc(c.version)}</div>
     <h3 style="font-size:14px;margin:14px 0 6px;">Angaben zum neuen Halter des Tieres</h3>
     <table style="border-collapse:collapse;">
       ${row('Zuname', h.lastName)}${row('Vorname', h.firstName)}${row('PLZ/Ort', h.zipCity)}${row('Straße/Nr.', h.street)}
@@ -104,8 +93,8 @@ export function contractHTML(c) {
       <li style="margin-bottom:6px;">Der Übernehmer entrichtet eine Schutzgebühr von insgesamt <b>${money(f.total)}</b>.<br>Anzahlung: <b>${money(f.deposit)}</b><br>Restbetrag bei Übergabe: <b>${money(rest)}</b></li>
     </ol>
     <p style="margin:14px 0;">Anzahlung auf das Vereinskonto: ${SHELTER.name}, ${SHELTER.bank}<br>IBAN: <b>${SHELTER.iban}</b> · BIC: ${SHELTER.bic}<br>PayPal: ${SHELTER.paypal}</p>
-    <p style="font-size:12px;color:#6b7068;">Unsere Kooperation mit der Tierpension Schandl erlaubt uns nach §31a des österreichischen Tierschutzgesetzes Hunde anzubieten und zu vermitteln.</p>
-    <div style="border-top:1px solid #ddd6c4;margin-top:14px;padding-top:10px;">
+    <p style="font-size:12px;color:#555555;">Unsere Kooperation mit der Tierpension Schandl erlaubt uns nach §31a des österreichischen Tierschutzgesetzes Hunde anzubieten und zu vermitteln.</p>
+    <div style="border-top:1px solid #E6E6E6;margin-top:14px;padding-top:10px;">
       Elektronisch unterschrieben von <b>${esc(c.signature)}</b>${c.place ? ` in ${esc(c.place)}` : ''} am ${esc(signedTxt)}
     </div>
   </div>`;
@@ -146,7 +135,7 @@ export const templates = {
     return {
       subject: forShelter ? `Schutzvertrag unterschrieben: ${d.name} / ${name}` : `Ihr Schutzvertrag für ${d.name}`,
       html: wrap(forShelter ? 'Neuer Schutzvertrag' : 'Schutzvertrag erhalten', `${intro}
-        <div style="margin-top:22px;padding:18px;background:#fff;border:1px solid #ddd6c4;border-radius:8px;">${contractHTML(c)}</div>`)
+        <div style="margin-top:22px;padding:18px;background:#fff;border:1px solid #E6E6E6;border-radius:8px;">${contractHTML(c)}</div>`)
     };
   },
   messageToApplicant: ({ name }) => ({
@@ -262,17 +251,16 @@ export const PORTAL_PAGE = 'https://einherzfuerhunde.com/vermittlung/';
 
 export const isEmail = e => typeof e === 'string' && e.length <= 200 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 export const lang2 = l => (l === 'en' ? 'en' : 'de');
-const btn = (href, text) => `<p><a href="${esc(href)}" style="display:inline-block;background:${brand.clay};color:#fff;text-decoration:none;padding:11px 20px;border-radius:6px;font-weight:bold;">${esc(text)}</a></p>`;
+const btn = (href, text) => `<p>${mailBtn(href, text)}</p>`;
 
 // Small photo version made by uploadPhoto() ("…/opt/x.jpg" -> "…/opt/x-t.jpg")
 export const thumbOf = u => (/\/opt\/[^/?]+\.jpg$/.test(String(u || '')) ? String(u).replace(/\.jpg$/, '-t.jpg') : u);
 
 // Footer for supporter emails (the portal footer talks about applications)
-const wrapSupporter = (title, bodyHtml, lang, unsubscribeUrl) => wrap(title, bodyHtml).replace(
-  /Dies ist eine automatische Nachricht unseres Vermittlungsportals\.[^<]*<br>/,
+const wrapSupporter = (title, bodyHtml, lang, unsubscribeUrl) => wrap(title, bodyHtml,
   lang === 'en'
-    ? `You get this email because you signed up at Ein Herz für Hunde.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Unsubscribe from the Herzensbrief</a>.` : ''}<br>`
-    : `Sie erhalten diese E-Mail, weil Sie sich bei Ein Herz für Hunde angemeldet haben.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Herzensbrief abbestellen</a>.` : ''}<br>`);
+    ? `You get this email because you signed up at Ein Herz für Hunde.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Unsubscribe from the Herzensbrief</a>.` : ''}`
+    : `Sie erhalten diese E-Mail, weil Sie sich bei Ein Herz für Hunde angemeldet haben.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Herzensbrief abbestellen</a>.` : ''}`);
 
 export const supporterTemplates = {
   signupConfirm: ({ name, lang, link, newsletter }) => lang === 'en' ? {
@@ -365,11 +353,13 @@ export function page(res, status, { title, text, form, lang }) {
   res.setHeader('X-Robots-Tag', 'noindex');
   res.status(status).send(`<!doctype html><html lang="${lang === 'en' ? 'en' : 'de'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
-<style>body{margin:0;background:${brand.paper};font-family:Georgia,serif;color:${brand.ink};}
-.c{max-width:520px;margin:60px auto;background:#FBF8F2;border-radius:12px;padding:32px 26px;}
-h1{font-size:1.4rem;margin:0 0 12px;}p{color:${brand.soft};line-height:1.6;}
-button,a.b{display:inline-block;background:${brand.clay};color:#fff;border:0;border-radius:6px;padding:12px 20px;font:bold 1rem Georgia,serif;text-decoration:none;cursor:pointer;}</style></head>
-<body><div class="c"><div style="font-weight:bold;margin-bottom:18px;">Ein Herz <em>für Hunde</em></div><h1>${esc(title)}</h1><p>${esc(text)}</p>
+<style>body{margin:0;background:${brand.paper};font-family:${MAIL.font};color:${brand.ink};}
+.h{max-width:520px;margin:48px auto 0;background:#111;border-radius:22px 22px 0 0;padding:18px 26px;color:#fff;font-weight:700;font-size:18px;}
+.h img{width:44px;height:42px;vertical-align:middle;margin-right:12px;}
+.c{max-width:520px;margin:0 auto 60px;background:#fff;border-radius:0 0 22px 22px;padding:30px 26px;}
+h1{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 12px;}p{color:${brand.soft};line-height:1.6;}
+button,a.b{display:inline-block;background:${brand.clay};color:#fff;border:0;border-radius:999px;padding:13px 24px;font:700 1rem ${MAIL.font};text-decoration:none;cursor:pointer;}</style></head>
+<body><div class="h"><img src="${MAIL.logo()}" alt="">Ein Herz für Hunde</div><div class="c"><h1>${esc(title)}</h1><p>${esc(text)}</p>
 ${form ? `<form method="post" action="${esc(form.action)}">${Object.entries(form.fields).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('')}<button type="submit">${esc(form.button)}</button></form>`
        : `<p><a class="b" href="${PORTAL_PAGE}">${lang === 'en' ? 'To the portal' : 'Zum Portal'}</a></p>`}
 </div></body></html>`);
