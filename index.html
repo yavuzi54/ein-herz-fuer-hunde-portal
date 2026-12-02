@@ -1392,6 +1392,14 @@
   .give-eyebrow svg{width:16px;height:16px;}
   .give-h2{font-family:var(--serif);font-size:1.6rem;line-height:1.2;margin:0 0 8px;color:var(--ink);}
   .give-text{color:var(--ink-soft);line-height:1.6;margin:0 0 16px;max-width:640px;}
+  .give-names{margin:-6px 0 16px;color:var(--ink);font-size:.95rem;} .give-names svg{color:#D2223E;vertical-align:-2px;width:16px;height:16px;}
+  .thanks-msgs{margin:34px auto 0;max-width:620px;text-align:left;} .sp-reply{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .sp-reply textarea,.sp-msg-form textarea{width:100%;border:1px solid var(--line,#ddd);border-radius:14px;padding:12px;font:inherit;}
+  .sp-chat{display:flex;flex-direction:column;gap:8px;margin:12px 0;} .sp-msg{max-width:85%;background:#F2F2F2;border-radius:16px;padding:10px 14px;}
+  .sp-msg.is-own{align-self:flex-end;background:#FBEFF1;} .sp-msg-who{font-size:.75rem;color:var(--ink-soft);margin-bottom:3px;} .sp-msg-body{white-space:pre-line;}
+  .sp-admin{margin-top:26px;padding-top:18px;border-top:1px solid var(--line,#e6e6e6);} .sp-row{border:1px solid var(--line,#e6e6e6);border-radius:16px;padding:12px 14px;margin:10px 0;}
+  .sp-row.is-ended{opacity:.6;} .sp-row-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;} .sp-row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .sp-chat-wrap{margin-top:10px;} .sp-msg-form{display:flex;flex-direction:column;gap:8px;} .sp-add{margin-top:12px;border:1px dashed var(--line,#ccc);border-radius:16px;padding:14px;}
   .give-note{font-size:0.8rem;color:var(--ink-soft);margin:12px 0 0;}
   .give-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:12px;}
   .give-grid > *{min-width:0;}
@@ -1649,7 +1657,7 @@ function rowToDog(r){
     status: r.status, coat: r.coat || 'tan', photos: r.photos || [], desc: r.description || '',
     birthEstimate: r.birth_estimate || '', sex: r.sex || '', photoFocus: r.photo_focus || '', neutered: r.neutered || '',
     vaccinated: !!r.vaccinated, chipped: !!r.chipped, location: r.location || '', city: r.location_city || '',
-    seeksSponsor: !!r.seeks_sponsor, certPhoto: r.cert_photo || '', certFocus: r.cert_focus || '', cooperation: r.cooperation || ''
+    seeksSponsor: !!r.seeks_sponsor, certPhoto: r.cert_photo || '', certFocus: r.cert_focus || '', cooperation: r.cooperation || '', adoptable: r.adoptable !== false
   };
 }
 function dogToRow(d){
@@ -1658,7 +1666,7 @@ function dogToRow(d){
     kids_ok: d.kidsOk, needs_garden: d.needsGarden, min_experience: d.minExperience,
     status: d.status, coat: d.coat, description: d.desc, photos: d.photos || [],
     birth_estimate: d.birthEstimate, sex: d.sex, photo_focus: d.photoFocus, neutered: d.neutered, vaccinated: d.vaccinated,
-    chipped: d.chipped, location: d.location, location_city: d.city, seeks_sponsor: !!d.seeksSponsor,
+    chipped: d.chipped, location: d.location, location_city: d.city, seeks_sponsor: !!d.seeksSponsor, adoptable: d.adoptable !== false,
     cert_photo: d.certPhoto || null, cert_focus: d.certFocus || null, cooperation: d.cooperation || null
   };
 }
@@ -2626,7 +2634,7 @@ function viewBewerbung(){
         <div class="field full"><label>${t('label_dog_interest')}</label>
           <select name="dogInterest">
             <option value="">${t('opt_dog_interest_open')}</option>
-            ${state.dogs.filter(d => d.status !== 'vermittelt').map(d => `<option value="${esc(d.name)}" ${route.dogId===d.id?'selected':''}>${esc(d.name)}${d.breed ? ' ('+esc(d.breed)+')' : ''}</option>`).join('')}
+            ${state.dogs.filter(d => d.status !== 'vermittelt' && d.adoptable !== false).map(d => `<option value="${esc(d.name)}" ${route.dogId===d.id?'selected':''}>${esc(d.name)}${d.breed ? ' ('+esc(d.breed)+')' : ''}</option>`).join('')}
           </select>
         </div>
         <div class="field full"><label>${t('label_dog_interest_reason')}</label><textarea name="dogInterestReason"></textarea></div>
@@ -3227,7 +3235,7 @@ function locationBadge(d){
 function dogCard(d){
   const applicant = state.applicants.find(a => a.id === session.applicantId);
   const requested = applicant && applicant.chosenDogId === d.id && stageOf(applicant) !== 'rejected';
-  const canApply = d.status === 'verfuegbar';
+  const canApply = d.status === 'verfuegbar' && d.adoptable !== false;
   return `
   <div class="dog-card">
     ${photoBlock(d)}
@@ -3522,7 +3530,7 @@ function viewDogProfile(){
       <div class="hero-actions">
         <button class="btn-secondary share-btn" data-action="share-dog" data-id="${d.id}">${ic.share} ${t('share_dog')}</button>
         <button class="btn-secondary share-btn" data-action="soc-open" data-id="${d.id}">${t('pub_soc_open')}</button>
-        ${session.applicantId && !isSupporterAccount(sessionApplicant())
+        ${d.adoptable === false ? `<div class="applied-note">${ic2.heart}<span>${t('not_adoptable_note', {name: esc(d.name)})}</span></div>` : session.applicantId && !isSupporterAccount(sessionApplicant())
           ? (state.applicants.find(a => a.id === session.applicantId && a.chosenDogId === d.id && stageOf(a) !== 'rejected')
               ? `<div class="applied-note">${ic.check}<span>${t('apply_requested')}</span></div>`
               : `<button class="btn-primary" data-action="apply-for-dog" data-id="${d.id}">${t('apply_named', {name: esc(d.name)})}</button>`)
@@ -6527,7 +6535,7 @@ function adminHundeTab(){
         <div class="dog-badges"><span class="badge status-${d.status}">${statusLabel[d.status]}</span>${locationBadge(d)}${coopBadge(d)}</div>
         <button type="button" class="link-btn copy-link" data-action="copy-dog-link" data-id="${d.id}">${ic.share} ${t('copy_dog_link')}</button>
         <div class="action-row">
-          <button class="btn-secondary btn-small" data-action="edit-dog" data-id="${d.id}">${t('admin_edit')}</button>
+          <button class="btn-secondary btn-small" data-action="edit-dog" data-id="${d.id}">${t('admin_edit')}</button>${sponsorUnreadFor(d.id) ? `<span class="badge badge-sponsor">${sponsorUnreadFor(d.id)} ${t('sp_unread_msgs')}</span>` : ''}
           <button class="btn-secondary btn-small" data-action="open-dog-file" data-id="${d.id}">${t('dogfile_btn')}</button>
           <button class="btn-danger-outline" data-action="delete-dog" data-id="${d.id}">${t('admin_delete')}</button>
         </div>
@@ -7096,10 +7104,12 @@ function adminDogFormOverlay(){
         <div class="checkbox-row" style="margin-bottom:10px;"><input type="checkbox" name="vaccinated" id="vaccinatedChk" ${d.vaccinated?'checked':''}><label for="vaccinatedChk">${t('field_vaccinated')}</label></div>
         <div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="chipped" id="chippedChk" ${d.chipped?'checked':''}><label for="chippedChk">${t('field_chipped')}</label></div>
         ${isPartnerMode() ? '' : `<div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="seeksSponsor" id="seeksSponsorChk" ${d.seeksSponsor?'checked':''}><label for="seeksSponsorChk">♥ ${t('seeks_sponsor')}</label></div>`}
+        <div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="adoptable" id="adoptableChk" ${d.adoptable!==false?'checked':''}><label for="adoptableChk">${t('adoptable_chk')}</label></div>
         ${coopSelectHTML(d)}
         <div class="field full"><label>${t('field_desc')}</label><textarea name="desc" style="min-height:160px;">${esc(d.desc)}</textarea></div>
         <div class="form-actions"><button type="submit" class="btn-primary">${editing?t('save'):t('create_dog')}</button></div>
       </form>
+      ${editing && !isPartnerMode() ? adminSponsorsHTML(d) : ''}
     </div>
   </div>`;
 }
@@ -7245,6 +7255,7 @@ document.addEventListener('click', async (e) => {
     }
   }
   if(action === 'apply-for-dog-public'){
+    { const dd = dogById(actionEl.getAttribute('data-id')); if(dd && dd.adoptable === false) return; }
     navigate('bewerbung', { dogId: actionEl.getAttribute('data-id') });
     return;
   }
@@ -8550,7 +8561,7 @@ document.addEventListener('submit', async (e) => {
       coat: f.get('coat')||'tan', photos: (adminDogFormPhotos||[]).filter(Boolean),
       birth_estimate: birth, sex: f.get('sex')||'', photo_focus: f.get('photoFocus')||null, neutered: f.get('neutered')||'',
       vaccinated: f.get('vaccinated')==='on', chipped: f.get('chipped')==='on', location: f.get('location')||'', location_city: (f.get('city')||'').trim(),
-      seeks_sponsor: f.get('seeksSponsor')==='on',
+      seeks_sponsor: f.get('seeksSponsor')==='on', adoptable: f.get('adoptable')==='on',
       cert_photo: adminDogFormCert && (adminDogFormPhotos||[]).includes(adminDogFormCert.photo) ? adminDogFormCert.photo : null,
       cert_focus: adminDogFormCert && adminDogFormCert.focus ? adminDogFormCert.focus : null
     };
@@ -8603,7 +8614,7 @@ Object.assign(I18N.de, {
   hb_box_title:'Der Herzensbrief', hb_box_text:'Einmal im Monat die schönsten Neuigkeiten aus Bihać per E-Mail.', hb_box_email:'Ihre E-Mail-Adresse', hb_box_btn:'Anmelden',
   hb_box_done:'Danke! Bitte bestätigen Sie die Anmeldung über den Link in der E-Mail.', hb_box_err:'Bitte eine gültige E-Mail-Adresse angeben.',
   follow:'Folgen', following:'Sie folgen', follow_done:'Sie folgen jetzt {name}. Neuigkeiten erscheinen unter „Meine Hunde“.', unfollow_done:'Sie folgen {name} nicht mehr.',
-  seeks_sponsor:'sucht Paten', sponsor_box_title:'{name} sucht Paten', sponsor_box_text:'Mit einer Patenschaft begleiten Sie {name} bis zum Happy End und sind über alle Neuigkeiten als Erste:r informiert. Alle Infos zu den Patenschaften finden Sie auf unserer Patenschaftsseite.',
+  seeks_sponsor:'sucht Paten', adoptable_chk:'Zur Vermittlung (adoptierbar). Aus: nur Patenschaft, kein Bewerbungs-Button', badge_sponsor_only:'Lebt in Bosnien · sucht Paten', not_adoptable_note:'{name} bleibt bei uns in Bosnien und ist nicht zur Vermittlung, sucht aber Paten.', sponsor_box_title:'{name} sucht Paten', sponsor_box_text:'Mit einer Patenschaft begleiten Sie {name} bis zum Happy End und sind über alle Neuigkeiten als Erste:r informiert. Alle Infos zu den Patenschaften finden Sie auf unserer Patenschaftsseite.',
   sponsor_page_link:'Zur Patenschaftsseite', sponsor_tier_klein:'Kleine Patenschaft', sponsor_tier_gross:'Große Patenschaft', sponsor_tier_unsure:'Weiß ich noch nicht',
   sponsor_msg:'Nachricht an das Team (optional)', sponsor_request_btn:'Patenschaft anfragen', sponsor_requested:'Danke! Ihre Anfrage ist bei uns. Wir melden uns mit allen Details.',
   sponsor_already_requested:'Ihre Anfrage für {name} ist bei uns, wir melden uns.', sponsor_you_are:'Sie sind Pate oder Patin von {name}. Danke!', sponsor_login_first:'Konto anlegen und Patenschaft anfragen',
@@ -8669,7 +8680,7 @@ Object.assign(I18N.en, {
   hb_box_title:'The Herzensbrief', hb_box_text:'Once a month, the best news from Bihać by email.', hb_box_email:'Your email address', hb_box_btn:'Sign up',
   hb_box_done:'Thank you! Please confirm with the link in the email.', hb_box_err:'Please enter a valid email address.',
   follow:'Follow', following:'Following', follow_done:'You now follow {name}. News shows up under “My dogs”.', unfollow_done:'You no longer follow {name}.',
-  seeks_sponsor:'needs a sponsor', sponsor_box_title:'{name} needs a sponsor', sponsor_box_text:'With a sponsorship you walk with {name} all the way to the happy end and are the first to hear the news. All details about sponsorships are on our sponsorship page.',
+  seeks_sponsor:'needs a sponsor', adoptable_chk:'Up for adoption. Off: sponsorship only, no apply button', badge_sponsor_only:'Lives in Bosnia · needs sponsors', not_adoptable_note:'{name} stays with us in Bosnia and is not up for adoption, but is looking for sponsors.', sponsor_box_title:'{name} needs a sponsor', sponsor_box_text:'With a sponsorship you walk with {name} all the way to the happy end and are the first to hear the news. All details about sponsorships are on our sponsorship page.',
   sponsor_page_link:'Sponsorship page', sponsor_tier_klein:'Small sponsorship', sponsor_tier_gross:'Large sponsorship', sponsor_tier_unsure:'Not sure yet',
   sponsor_msg:'Message to the team (optional)', sponsor_request_btn:'Ask about sponsoring', sponsor_requested:'Thank you! We have your request and will get back to you with all details.',
   sponsor_already_requested:'We have your request for {name} and will get back to you.', sponsor_you_are:'You sponsor {name}. Thank you!', sponsor_login_first:'Create an account and ask',
@@ -9049,7 +9060,7 @@ Object.assign(I18N.en, {
   coop_login_on:'Partner access active', coop_login_off:'No partner access', coop_login_remove:'Remove access', coop_login_removed:'Partner access removed'
 });
 
-function seeksSponsorBadge(d){ return d && d.seeksSponsor && d.status !== 'vermittelt' ? `<span class="badge badge-sponsor">${ic2.heart} ${t('seeks_sponsor')}</span>` : ''; }
+function seeksSponsorBadge(d){ if(d && d.adoptable === false && d.status !== 'vermittelt') return `<span class="badge badge-sponsor">${ic2.heart} ${t('badge_sponsor_only')}</span>`; return d && d.seeksSponsor && d.status !== 'vermittelt' ? `<span class="badge badge-sponsor">${ic2.heart} ${t('seeks_sponsor')}</span>` : ''; }
 function followBtnHTML(d, small){
   if(!d || d.status === 'vermittelt' && !isFollowing(d.id)) return '';
   const on = isFollowing(d.id);
@@ -9991,7 +10002,7 @@ document.addEventListener('submit', async (e) => {
 Object.assign(I18N.de, {
   give_sponsor_eyebrow:'Patenschaft', give_sponsor_title:'Werden Sie Pate oder Patin von {name}',
   give_sponsor_text:'Mit einer monatlichen Patenschaft begleiten Sie {name} bis ins neue Zuhause. Sie bekommen eine persönliche Urkunde und können jederzeit kündigen.',
-  give_sponsors_one:'{name} hat schon 1 Paten oder Patin.', give_sponsors_n:'{name} hat schon {n} Paten.',
+  give_anon_one:'1 Pate oder Patin anonym', give_anon_n:'{n} Paten anonym', give_names_label:'Paten:', give_public_name:'Meinen Namen bei {name} zeigen (z. B. „Maria M.“). Ohne Haken bleiben Sie anonym.', thanks_share:'Patenschaft teilen', thanks_share_text:'Ich bin jetzt Pate oder Patin von {name}! Vielleicht magst du auch helfen:', sp_chat_empty:'Noch keine Nachrichten.', sp_from_team:'Ein Herz für Hunde', sp_from_sponsor:'Pate/Patin', sp_thanks_msgs_title:'Nachrichten zu {dog}', sp_thanks_msgs_hint:'Hier schreibt Ihnen unser Team Neuigkeiten. Sie können direkt antworten.', sp_reply_ph:'Ihre Nachricht an das Team …', sp_reply_sent:'Danke! Ihre Nachricht ist bei uns angekommen.', sp_needs_sql:'Paten-Bereich noch nicht eingerichtet (SQL 25 fehlt).', sp_none:'Noch keine Paten für diesen Hund.', sp_no_email:'keine E-Mail', sp_src_manual:'manuell', sp_src_stripe:'online', sp_since:'seit', sp_public:'Name sichtbar', sp_anonymous:'anonym', sp_ended:'beendet', sp_unread:'neu', sp_unread_msgs:'neue Paten-Nachrichten', sp_messages:'Nachrichten', sp_welcome_btn:'Willkommens-Mail', sp_end_btn:'Beenden', sp_msg_note:'Die Person bekommt Ihre Nachricht per E-Mail und kann auf ihrer Danke-Seite antworten.', sp_no_email_chat:'Ohne E-Mail-Adresse können keine Nachrichten geschickt werden.', sp_admin_title:'Paten', sp_admin_hint:'Online-Paten kommen automatisch. Bestehende Paten, die per Überweisung zahlen, tragen Sie hier ein.', sp_email_opt:'E-Mail (optional)', sp_type:'Patenschaft', sp_amount:'Betrag pro Monat in €', sp_amount_ph:'leer = Standard', sp_since_field:'Pate seit', sp_lang:'Sprache', sp_note:'Notiz (nur intern)', sp_public_chk:'Namen auf der Hundeseite zeigen (z. B. „Maria M.“)', sp_welcome_chk:'Willkommens-Mail mit Urkunde schicken', sp_no_types:'Für diesen Hund ist noch keine Patenschaft angelegt (Tab Spenden).', sp_cancel:'Abbrechen', sp_add_save:'Pate speichern', sp_add_btn:'Pate hinzufügen', sp_welcome_sent:'Willkommens-Mail verschickt', sp_welcome_confirm:'Willkommens-Mail mit Link zur Urkunde jetzt schicken?', sp_end_confirm:'Diese Patenschaft als beendet markieren?', sp_msg_sent:'Nachricht verschickt', sp_msg_saved:'Gespeichert, aber die E-Mail ging nicht raus', sp_error:'Das hat nicht geklappt. Bitte noch einmal versuchen.', give_sponsors_one:'{name} hat schon 1 Paten oder Patin.', give_sponsors_n:'{name} hat schon {n} Paten.',
   give_per_month:' / Monat', give_sponsor_btn:'Pate werden',
   give_wish_eyebrow:'Wunschzettel', give_wish_title:'Mach {name} eine Freude',
   give_wish_text:'Jeder Wunsch ist etwas Echtes, das unser Team in Bosnien für {name} besorgt. Sobald es da ist, schicken wir Ihnen ein Foto.',
@@ -10049,7 +10060,7 @@ Object.assign(I18N.de, {
 Object.assign(I18N.en, {
   give_sponsor_eyebrow:'Sponsorship', give_sponsor_title:'Become {name}\'s sponsor',
   give_sponsor_text:'With a monthly sponsorship you walk with {name} all the way to a new home. You get a personal certificate and can cancel at any time.',
-  give_sponsors_one:'{name} already has 1 sponsor.', give_sponsors_n:'{name} already has {n} sponsors.',
+  give_anon_one:'1 anonymous sponsor', give_anon_n:'{n} anonymous sponsors', give_names_label:'Sponsors:', give_public_name:'Show my name with {name} (e.g. “Maria M.”). Unticked, you stay anonymous.', thanks_share:'Share your sponsorship', thanks_share_text:'I just became a sponsor of {name}! Maybe you would like to help too:', sp_chat_empty:'No messages yet.', sp_from_team:'Ein Herz für Hunde', sp_from_sponsor:'Sponsor', sp_thanks_msgs_title:'Messages about {dog}', sp_thanks_msgs_hint:'Our team sends you news here. You can reply directly.', sp_reply_ph:'Your message to the team …', sp_reply_sent:'Thank you! Your message has reached us.', sp_needs_sql:'Sponsor section not set up yet (SQL 25 missing).', sp_none:'No sponsors for this dog yet.', sp_no_email:'no email', sp_src_manual:'manual', sp_src_stripe:'online', sp_since:'since', sp_public:'name shown', sp_anonymous:'anonymous', sp_ended:'ended', sp_unread:'new', sp_unread_msgs:'new sponsor messages', sp_messages:'Messages', sp_welcome_btn:'Welcome email', sp_end_btn:'End', sp_msg_note:'The person gets your message by email and can reply on their thank-you page.', sp_no_email_chat:'Without an email address no messages can be sent.', sp_admin_title:'Sponsors', sp_admin_hint:'Online sponsors appear automatically. Add existing sponsors who pay by bank transfer here.', sp_email_opt:'Email (optional)', sp_type:'Sponsorship', sp_amount:'Amount per month in €', sp_amount_ph:'empty = default', sp_since_field:'Sponsor since', sp_lang:'Language', sp_note:'Note (internal only)', sp_public_chk:'Show the name on the dog page (e.g. “Maria M.”)', sp_welcome_chk:'Send welcome email with certificate', sp_no_types:'No sponsorship is set up for this dog yet (Giving tab).', sp_cancel:'Cancel', sp_add_save:'Save sponsor', sp_add_btn:'Add sponsor', sp_welcome_sent:'Welcome email sent', sp_welcome_confirm:'Send the welcome email with the certificate link now?', sp_end_confirm:'Mark this sponsorship as ended?', sp_msg_sent:'Message sent', sp_msg_saved:'Saved, but the email did not go out', sp_error:'That did not work. Please try again.', give_sponsors_one:'{name} already has 1 sponsor.', give_sponsors_n:'{name} already has {n} sponsors.',
   give_per_month:' / month', give_sponsor_btn:'Become a sponsor',
   give_wish_eyebrow:'Wish list', give_wish_title:'Make {name} happy',
   give_wish_text:'Every wish is something real our team in Bosnia buys for {name}. As soon as it is there, we send you a photo.',
@@ -10126,8 +10137,9 @@ async function loadDogGiving(dogId){
   if(giving.loading[dogId]) return;
   giving.loading[dogId] = true;
   try{
-    const { data, error } = await sb.rpc('public_dog_giving', { p_dog: dogId });
-    giving.byDog[dogId] = error || !data ? { error: true } : data;
+    const [{ data, error }, names] = await Promise.all([sb.rpc('public_dog_giving', { p_dog: dogId }),
+      sb.rpc('public_dog_sponsors', { p_dog: dogId }).then(r => r.error ? null : r.data, () => null)]);
+    giving.byDog[dogId] = error || !data ? { error: true } : Object.assign(data, { publicNames: names });
   }catch(_){ giving.byDog[dogId] = { error: true }; }
   giving.loading[dogId] = false;
 }
@@ -10150,6 +10162,7 @@ function givingBoxHTML(d){
       <div class="give-eyebrow">${ic2.heart}<span>${t('give_sponsor_eyebrow')}</span></div>
       <h2 class="give-h2">${t('give_sponsor_title', { name })}</h2>
       <p class="give-text">${t('give_sponsor_text', { name })}${nSp ? ' ' + t(nSp === 1 ? 'give_sponsors_one' : 'give_sponsors_n', { n: nSp, name }) : ''}</p>
+      ${sponsorNamesHTML(g.publicNames)}
       <div class="give-grid">${sponsor.map(s => `
         <button type="button" class="give-card" data-action="give-open" data-id="${d.id}" data-kind="sponsor" data-key="${esc(s.key)}">
           <span class="give-emoji" aria-hidden="true">${esc(s.emoji || '♥')}</span>
@@ -10215,6 +10228,7 @@ function giveOverlayHTML(){
           </div>
           <p class="hint">${t('give_receipt_hint')}</p>
         </div>` : ''}
+        ${f.kind === 'sponsor' ? `<label class="check-row"><input type="checkbox" name="public_name" checked> <span>${t('give_public_name', { name })}</span></label>` : ''}
         <label class="check-row"><input type="checkbox" name="consent"> <span>${t('give_consent')} <a href="#" data-action="give-privacy">${t('footer_privacy')}</a></span></label>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
         <div id="giveError" class="error-text" style="display:none;"></div>
@@ -10245,6 +10259,7 @@ async function loadThanks(){
     setTimeout(() => { if(route.view === 'danke' && thanksPage.token === tok) loadThanks(); }, 2500);
   }
   // only redraw when something visible changed (a redraw restarts the animation)
+  if(data && data.kind === 'sponsor' && thanksPage.msgs === undefined) await loadThanksMessages();
   if(route.view === 'danke' && (!was || was !== (data && data.status) || failed)) render();
 }
 const THANKS_PROPS = {
@@ -10287,8 +10302,10 @@ function viewThanks(){
       ${!fallback && x.status !== 'pending' ? `<button class="btn-primary" data-action="thanks-cert">${ic.download} ${t('thanks_cert')}</button>` : ''}
       ${x.manageable ? `<a class="btn-secondary" href="${API_BASE || PORTAL_API_ORIGIN}/api/pay?action=manage&t=${encodeURIComponent(thanksPage.token)}&lang=${lang}" target="_top" rel="noopener">${t('thanks_manage')}</a>` : ''}
       ${d && d.status !== 'vermittelt' ? `<button class="btn-secondary" data-action="open-profile" data-id="${d.id}">${t('thanks_to_dog', { dog })}</button>` : ''}
+      ${d && d.status !== 'vermittelt' && x.kind === 'sponsor' && !fallback ? `<button class="btn-secondary" data-action="thanks-share" data-id="${d.id}">${ic.share} ${t('thanks_share')}</button>` : ''}
       <button class="btn-ghost" data-nav="alle-hunde">${t('thanks_more_dogs')}</button>
     </div>
+    ${x.kind === 'sponsor' && x.status !== 'pending' && !fallback ? thanksMessagesHTML(x) : ''}
     ${x.done_photo ? `<div class="thanks-real"><h2 class="my-h2">${t('thanks_real_photo')}</h2><img src="${esc(x.done_photo)}" alt="${dog}" loading="lazy">${x.done_note ? `<p>${esc(x.done_note)}</p>` : ''}</div>` : ''}`);
 }
 
@@ -10522,6 +10539,183 @@ function givingCsv(){
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
+/* ---------- sponsors plus (SQL 25): public names, thank-you chat + share, admin Paten section ---------- */
+function sponsorNamesHTML(p){
+  if(!p) return '';
+  const names = Array.isArray(p.names) ? p.names : [], anon = Number(p.anonymous) || 0;
+  if(!names.length && !anon) return '';
+  const parts = names.map(n => esc(n));
+  if(anon) parts.push(t(anon === 1 ? 'give_anon_one' : 'give_anon_n', { n: anon }));
+  return `<p class="give-names">${ic2.heartFull} <b>${t('give_names_label')}</b> ${parts.join(', ')}</p>`;
+}
+async function loadThanksMessages(){
+  const tok = thanksPage.token;
+  try{ const r = await sb.rpc('public_donation_messages', { p_token: tok }); if(thanksPage.token === tok) thanksPage.msgs = r.error ? null : (r.data || []); }
+  catch(_){ thanksPage.msgs = null; }
+}
+function sponsorChatHTML(msgs, mine){   // mine = 'team' (admin view) or 'sponsor'
+  if(!msgs || !msgs.length) return `<p class="hint">${t('sp_chat_empty')}</p>`;
+  return `<div class="sp-chat">${msgs.map(m => {
+    const own = mine === 'team' ? m.from_team : !m.from_team;
+    return `<div class="sp-msg ${own ? 'is-own' : ''}"><div class="sp-msg-who">${m.from_team ? t('sp_from_team') : (mine === 'team' ? t('sp_from_sponsor') : t('chat_you'))} · ${fmtDateTime(m.created_at)}</div><div class="sp-msg-body">${esc(m.body)}</div></div>`;
+  }).join('')}</div>`;
+}
+function thanksMessagesHTML(x){
+  if(thanksPage.msgs === null) return '';        // SQL 25 not run yet
+  const msgs = thanksPage.msgs || [];
+  return `<div class="thanks-msgs" id="nachrichten">
+    <h2 class="my-h2">${t('sp_thanks_msgs_title', { dog: esc(x.dog_name || '') })}</h2>
+    <p class="hint">${t('sp_thanks_msgs_hint')}</p>
+    ${msgs.length ? sponsorChatHTML(msgs, 'sponsor') : ''}
+    ${thanksPage.sent ? `<div class="applied-note">${ic.check}<span>${t('sp_reply_sent')}</span></div>` : ''}
+    <form id="sponsorReplyForm" class="sp-reply">
+      <textarea name="body" rows="3" maxlength="4000" placeholder="${t('sp_reply_ph')}"></textarea>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+      <button type="submit" class="btn-primary">${t('chat_send')}</button>
+    </form>
+  </div>`;
+}
+async function shareSponsorship(d){
+  const url = dogShareUrl(d), text = t('thanks_share_text', { name: d.name });
+  if(navigator.share){ try{ await navigator.share({ title: d.name, text, url }); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+  copyText(text + ' ' + url);
+}
+
+let sponsorUnread;   // [{donation_id, dog_id, ...}] from admin_unread_sponsor_messages
+function sponsorUnreadFor(dogId){
+  if(sponsorUnread === undefined){ sponsorUnread = null; sb.rpc('admin_unread_sponsor_messages', { p_password: adminPassword }).then(r => { sponsorUnread = r.error ? [] : (r.data || []); if((sponsorUnread || []).length) render(); }, () => { sponsorUnread = []; }); }
+  return (sponsorUnread || []).filter(x => x.dog_id === dogId).reduce((n, x) => n + (Number(x.unread) || 1), 0);
+}
+let sponsorAdmin = { byDog: {}, loading: {}, open: null, msgs: {}, adding: false };
+async function loadAdminSponsors(dogId){
+  if(sponsorAdmin.loading[dogId]) return;
+  sponsorAdmin.loading[dogId] = true;
+  const { data, error } = await sb.rpc('admin_dog_sponsors', { p_password: adminPassword, p_dog: dogId });
+  sponsorAdmin.byDog[dogId] = error ? { error: error.message } : (data || []);
+  sponsorAdmin.loading[dogId] = false;
+}
+async function loadAdminSponsorMsgs(id){
+  const { data, error } = await sb.rpc('admin_donation_messages', { p_password: adminPassword, p_id: id });
+  sponsorAdmin.msgs[id] = error ? [] : (data || []);
+}
+function rerenderDogForm(dogId){ if(adminEditingDog === dogId) render(); }
+function adminSponsorsHTML(d){
+  const list = sponsorAdmin.byDog[d.id];
+  if(list === undefined){ loadAdminSponsors(d.id).then(() => rerenderDogForm(d.id)); }
+  const g = giving.byDog[d.id];
+  if(g === undefined) loadDogGiving(d.id).then(() => rerenderDogForm(d.id));
+  const types = (g && g.sponsor) || [];
+  let body;
+  if(list === undefined) body = `<p class="hint">${t('thanks_loading')}</p>`;
+  else if(list.error) body = `<p class="hint">${t('sp_needs_sql')}</p>`;
+  else if(!list.length) body = `<p class="hint">${t('sp_none')}</p>`;
+  else body = list.map(x => {
+    const active = x.status === 'paid' || x.status === 'fallback';
+    const open = sponsorAdmin.open === x.id;
+    return `<div class="sp-row ${active ? '' : 'is-ended'}">
+      <div class="sp-row-head">
+        <div><b>${esc(x.donor_name || '')}</b> ${x.donor_email ? `<a href="mailto:${esc(x.donor_email)}">${esc(x.donor_email)}</a>` : `<span class="hint">${t('sp_no_email')}</span>`}
+          <div class="hint">${esc(x.label_de || x.gift_key || '')} · ${fmtEuro(x.amount_cents)}${x.recurring ? t('give_per_month') : ''} · ${t(x.source === 'manual' ? 'sp_src_manual' : 'sp_src_stripe')} · ${t('sp_since')} ${fmtDateDE(x.paid_at || x.created_at)}${x.public_name ? ' · ' + t('sp_public') : ' · ' + t('sp_anonymous')}${active ? '' : ' · ' + t('sp_ended')}</div></div>
+        ${x.unread ? `<span class="badge badge-sponsor">${x.unread} ${t('sp_unread')}</span>` : ''}
+      </div>
+      <div class="sp-row-actions">
+        <button type="button" class="btn-secondary btn-small" data-action="sp-chat" data-id="${x.id}" data-dog="${d.id}">${t('sp_messages')}${x.messages ? ' (' + x.messages + ')' : ''}</button>
+        ${x.source === 'manual' && x.donor_email && active ? `<button type="button" class="btn-ghost btn-small" data-action="sp-welcome" data-id="${x.id}" data-dog="${d.id}">${t('sp_welcome_btn')}</button>` : ''}
+        ${x.source === 'manual' && active ? `<button type="button" class="btn-ghost btn-small" data-action="sp-end" data-id="${x.id}" data-dog="${d.id}">${t('sp_end_btn')}</button>` : ''}
+      </div>
+      ${open ? `<div class="sp-chat-wrap">${sponsorAdmin.msgs[x.id] === undefined ? `<p class="hint">${t('thanks_loading')}</p>` : sponsorChatHTML(sponsorAdmin.msgs[x.id], 'team')}
+        ${x.donor_email ? `<form class="sp-msg-form" id="spMsgForm" data-id="${x.id}" data-dog="${d.id}"><textarea name="body" rows="3" maxlength="4000" placeholder="${t('chat_ph_team', { name: esc(x.donor_name || '') })}"></textarea><button type="submit" class="btn-primary btn-small">${t('chat_send')}</button><p class="hint">${t('sp_msg_note')}</p></form>` : `<p class="hint">${t('sp_no_email_chat')}</p>`}</div>` : ''}
+    </div>`;
+  }).join('');
+  const today = new Date().toISOString().slice(0, 10);
+  return `<div class="sp-admin">
+    <div class="form-section-label">♥ ${t('sp_admin_title')}</div>
+    <p class="hint">${t('sp_admin_hint')}</p>
+    ${body}
+    ${list && !list.error ? (sponsorAdmin.adding ? `<form id="spAddForm" class="sp-add" data-dog="${d.id}">
+      <div class="form-grid">
+        <div class="field"><label>${t('give_name')}</label><input type="text" name="name" maxlength="120" required></div>
+        <div class="field"><label>${t('sp_email_opt')}</label><input type="email" name="email" maxlength="200"></div>
+        <div class="field"><label>${t('sp_type')}</label><select name="gift_key" required>${types.map(s => `<option value="${esc(s.key)}" data-cents="${s.amount_cents}">${esc(giftLabel(s))} (${fmtEuro(s.amount_cents)})</option>`).join('')}</select></div>
+        <div class="field"><label>${t('sp_amount')}</label><input type="number" name="amount" min="1" step="0.01" placeholder="${t('sp_amount_ph')}"></div>
+        <div class="field"><label>${t('sp_since_field')}</label><input type="date" name="since" value="${today}"></div>
+        <div class="field"><label>${t('sp_lang')}</label><select name="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+      </div>
+      <div class="field"><label>${t('sp_note')}</label><input type="text" name="note" maxlength="1000"></div>
+      <label class="check-row"><input type="checkbox" name="public_name"> <span>${t('sp_public_chk')}</span></label>
+      <label class="check-row"><input type="checkbox" name="welcome"> <span>${t('sp_welcome_chk')}</span></label>
+      ${types.length ? '' : `<p class="error-text">${t('sp_no_types')}</p>`}
+      <div class="form-actions"><button type="button" class="btn-ghost" data-action="sp-add-cancel">${t('sp_cancel')}</button><button type="submit" class="btn-primary" ${types.length ? '' : 'disabled'}>${t('sp_add_save')}</button></div>
+    </form>` : `<button type="button" class="btn-secondary" data-action="sp-add-open">+ ${t('sp_add_btn')}</button>`) : ''}
+  </div>`;
+}
+async function spWelcome(dogId, id){
+  const r = await apiPost('/api/pay?action=welcome', { password: adminPassword, dog_id: dogId, donation_id: id });
+  toast(r.ok ? t('sp_welcome_sent') : t('sp_error'));
+}
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const a = el.getAttribute('data-action'), id = el.getAttribute('data-id'), dog = el.getAttribute('data-dog');
+  if(a === 'thanks-share'){ const d = dogById(id); if(d) shareSponsorship(d); return; }
+  if(!session.admin || !a.startsWith('sp-')) return;
+  if(a === 'sp-add-open'){ sponsorAdmin.adding = true; render(); return; }
+  if(a === 'sp-add-cancel'){ sponsorAdmin.adding = false; render(); return; }
+  if(a === 'sp-chat'){
+    if(sponsorAdmin.open === id){ sponsorAdmin.open = null; render(); return; }
+    sponsorAdmin.open = id; delete sponsorAdmin.msgs[id]; render();
+    await loadAdminSponsorMsgs(id); sponsorUnread = undefined; delete sponsorAdmin.byDog[dog]; await loadAdminSponsors(dog); render(); return;
+  }
+  if(a === 'sp-welcome'){ if(!confirm(t('sp_welcome_confirm'))) return; el.disabled = true; await spWelcome(dog, id); el.disabled = false; return; }
+  if(a === 'sp-end'){
+    if(!confirm(t('sp_end_confirm'))) return;
+    const { error } = await sb.rpc('admin_end_sponsor', { p_password: adminPassword, p_id: id });
+    if(error){ toast(error.message); return; }
+    delete sponsorAdmin.byDog[dog]; delete giving.byDog[dog]; await loadAdminSponsors(dog); render(); toast(t('toast_saved')); return;
+  }
+});
+document.addEventListener('submit', async (e) => {
+  const f = e.target;
+  if(f.id === 'sponsorReplyForm'){
+    e.preventDefault();
+    const fd = new FormData(f), body = String(fd.get('body') || '').trim();
+    if(!body) return;
+    const btn = f.querySelector('button'); btn.disabled = true;
+    const r = await apiPost('/api/pay?action=reply', { token: thanksPage.token, body, website: fd.get('website') || '' });
+    btn.disabled = false;
+    if(!r.ok){ toast(r.status === 429 ? t('give_err_busy') : t('sp_error')); return; }
+    thanksPage.sent = true; await loadThanksMessages(); dropKeptForms.add('sponsorReplyForm'); render(); return;
+  }
+  if(!session.admin) return;
+  if(f.id === 'spMsgForm'){
+    e.preventDefault();
+    const id = f.getAttribute('data-id'), dog = f.getAttribute('data-dog'), body = String(new FormData(f).get('body') || '').trim();
+    if(!body) return;
+    const btn = f.querySelector('button'); btn.disabled = true;
+    const r = await apiPost('/api/pay?action=message', { password: adminPassword, donation_id: id, body });
+    btn.disabled = false;
+    if(!r.ok){ toast((r.data && r.data.error) || t('sp_error')); return; }
+    toast(r.data && r.data.emailed ? t('sp_msg_sent') : t('sp_msg_saved'));
+    await loadAdminSponsorMsgs(id); delete sponsorAdmin.byDog[dog]; await loadAdminSponsors(dog);
+    dropKeptForms.add('spMsgForm'); render(); return;
+  }
+  if(f.id === 'spAddForm'){
+    e.preventDefault();
+    const fd = new FormData(f), dog = f.getAttribute('data-dog');
+    const amount = String(fd.get('amount') || '').replace(',', '.').trim();
+    const row = { dog_id: dog, gift_key: fd.get('gift_key'), name: String(fd.get('name') || '').trim(), email: String(fd.get('email') || '').trim(),
+      since: fd.get('since') || '', amount_cents: amount ? String(Math.round(parseFloat(amount) * 100)) : '', public_name: !!fd.get('public_name'),
+      note: String(fd.get('note') || '').trim(), lang: fd.get('lang') || 'de' };
+    const btn = f.querySelector('button[type="submit"]'); btn.disabled = true;
+    const { data, error } = await sb.rpc('admin_add_sponsor', { p_password: adminPassword, p_row: row });
+    btn.disabled = false;
+    if(error){ toast(error.message); return; }
+    if(fd.get('welcome') && row.email && data && data.id) await spWelcome(dog, data.id);
+    sponsorAdmin.adding = false; delete sponsorAdmin.byDog[dog]; delete giving.byDog[dog];
+    await loadAdminSponsors(dog); dropKeptForms.add('spAddForm'); render(); toast(t('toast_saved')); return;
+  }
+});
+
 /* ---------- events ---------- */
 document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-action]');
@@ -10561,7 +10755,7 @@ document.addEventListener('submit', async (e) => {
     const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.lastElementChild.textContent = t('give_redirecting');
     const r = await apiPost('/api/pay?action=checkout', { kind: gf.kind, dog_id: gf.dogId, wish_id: gf.wishId || null, gift_key: gf.key || null,
       name, email, lang, message: String(fd.get('message') || '').trim(), receipt, tax_first: first, tax_last: last, consent: true,
-      website: fd.get('website') || '', slug: d ? dogSlug(d) : '' });
+      website: fd.get('website') || '', slug: d ? dogSlug(d) : '', public_name: gf.kind === 'sponsor' && !!fd.get('public_name') });
     if(r.ok && r.data && r.data.url){
       if(!goToCheckout(r.data.url)){
         btn.disabled = false; btn.lastElementChild.textContent = t('give_pay_btn');
