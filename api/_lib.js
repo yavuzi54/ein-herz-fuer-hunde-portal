@@ -45,11 +45,15 @@ const credBox = (email, password) => `
 export async function withCertPhoto(i) {
   if (!i || !i.dog_id || !/^[0-9a-f-]{36}$/.test(String(i.dog_id))) return i;
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/dogs?id=eq.${i.dog_id}&select=cert_photo,photos`, {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/dogs?id=eq.${i.dog_id}&select=cert_photo,cert_focus,photos`, {
       headers: { apikey: SUPABASE_SECRET, Authorization: `Bearer ${SUPABASE_SECRET}` } });
     const row = r.ok ? (await r.json())[0] : null;
-    const src = row && (row.cert_photo || (row.photos || [])[0]);
-    return src ? { ...i, dog_photo: src } : i;
+    if (!row) return i;
+    const photos = (row.photos || []).filter(Boolean), own = row.cert_photo && photos.includes(row.cert_photo);
+    const src = own ? row.cert_photo : photos[0];
+    // same rule as certPhotoFor() in index.html: the focus belongs to the chosen photo
+    const focus = own || !row.cert_photo ? (row.cert_focus || '') : '';
+    return src ? { ...i, dog_photo: src, cert_focus: focus } : i;
   } catch (e) { console.error('cert photo', e.message); return i; }
 }
 
