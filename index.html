@@ -10154,7 +10154,7 @@ function givingPhotoHTML(photo, d, cls){
 function givingBoxHTML(d){
   if(!d || d.status === 'vermittelt') return '';
   const g = giving.byDog[d.id];
-  if(g === undefined){ loadDogGiving(d.id).then(() => { if(route.view === 'profil' && route.dogId === d.id) render(); }); return ''; }
+  if(g === undefined){ if(!giving.loading[d.id]) loadDogGiving(d.id).then(() => { if(route.view === 'profil' && route.dogId === d.id) render(); }); return ''; }
   if(!g || g.error) return '';
   const sponsor = g.sponsor || [], wishes = g.wishes || [], name = esc(d.name);
   if(!sponsor.length && !wishes.length) return '';
@@ -10604,9 +10604,9 @@ async function loadAdminSponsorMsgs(id){
 function rerenderDogForm(dogId){ if(adminEditingDog === dogId) render(); }
 function adminSponsorsHTML(d){
   const list = sponsorAdmin.byDog[d.id];
-  if(list === undefined){ loadAdminSponsors(d.id).then(() => rerenderDogForm(d.id)); }
+  if(list === undefined && !sponsorAdmin.loading[d.id]){ loadAdminSponsors(d.id).then(() => rerenderDogForm(d.id)); }
   const g = giving.byDog[d.id];
-  if(g === undefined) loadDogGiving(d.id).then(() => rerenderDogForm(d.id));
+  if(g === undefined && !giving.loading[d.id]) loadDogGiving(d.id).then(() => rerenderDogForm(d.id));
   const types = (g && g.sponsor) || [];
   let body;
   if(list === undefined) body = `<p class="hint">${t('thanks_loading')}</p>`;
