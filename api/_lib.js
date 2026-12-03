@@ -41,6 +41,18 @@ const credBox = (email, password) => `
   </p>`;
 
 // ---------- Schutzvertrag ----------
+// The dog's Urkunde photo (SQL 23: cert_photo, null = main photo), so emails show the same picture as the certificate.
+export async function withCertPhoto(i) {
+  if (!i || !i.dog_id || !/^[0-9a-f-]{36}$/.test(String(i.dog_id))) return i;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/dogs?id=eq.${i.dog_id}&select=cert_photo,photos`, {
+      headers: { apikey: SUPABASE_SECRET, Authorization: `Bearer ${SUPABASE_SECRET}` } });
+    const row = r.ok ? (await r.json())[0] : null;
+    const src = row && (row.cert_photo || (row.photos || [])[0]);
+    return src ? { ...i, dog_photo: src } : i;
+  } catch (e) { console.error('cert photo', e.message); return i; }
+}
+
 export const SHELTER = {
   name: 'Ein Herz für Hunde', street: 'Muttendorf 18d', city: '8143 Dobl-Zwaring',
   web: 'www.einherzfuerhunde.com', email: 'vermittlung@einherzfuerhunde.com',

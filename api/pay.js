@@ -1,4 +1,4 @@
-import { rpc, sendEmail, cors, page, isEmail, lang2, API_ORIGIN } from './_lib.js';
+import { rpc, sendEmail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
 import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink } from './_giving.js';
 
 // Patenschaft + gift wishes with Stripe (SQL 21). ONE function for everything, because the Vercel Hobby
@@ -134,9 +134,9 @@ async function webhook(req, res) {
 async function paid(s) {
   const id = (s.metadata && s.metadata.donation_id) || s.client_reference_id;
   if (!id) return;
-  const i = await rpc('server_giving_paid', {
+  const i = await withCertPhoto(await rpc('server_giving_paid', {
     p_id: id, p_session: s.id, p_subscription: s.subscription ? String(s.subscription) : null,
-    p_customer: s.customer ? String(s.customer) : null, p_amount: s.amount_total == null ? null : Number(s.amount_total) });
+    p_customer: s.customer ? String(s.customer) : null, p_amount: s.amount_total == null ? null : Number(s.amount_total) }));
   if (!i || !i.first_time) return;                    // Stripe sent the same event twice
   const results = await Promise.allSettled([
     sendEmail(i.email, givingTemplates.donorThanks(i, API_ORIGIN())),
@@ -206,7 +206,7 @@ async function manualWelcome(req, res, b) {
     const list = await rpc('admin_dog_sponsors', { p_password: String(b.password || ''), p_dog: b.dog_id });
     const d = (list || []).find(x => x.id === b.donation_id);
     if (!d) return res.status(404).json({ error: 'not found' });
-    i = await rpc('giving_info', { p_id: d.id });
+    i = await withCertPhoto(await rpc('giving_info', { p_id: d.id }));
   } catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
   if (!i || !isEmail(i.email)) return res.status(400).json({ error: 'no email' });
   await sendEmail(i.email, givingTemplates.donorThanks({ ...i, manual: true, receipt: false }, API_ORIGIN()));

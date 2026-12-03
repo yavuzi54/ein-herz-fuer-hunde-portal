@@ -28,10 +28,10 @@ const btn = (href, text) => mailBtn(href, text);
 const ghost = (href, text) => mailLink(href, text);
 const archImg = (src, alt, w = 260) => src
   ? `<div style="text-align:center;margin:6px 0 18px;"><img src="${esc(src)}" alt="${esc(alt)}" width="${w}" style="width:${w}px;max-width:80%;border-radius:22px;border:3px solid ${brand.ink};display:inline-block;"></div>` : '';
-// Urkunde look: black panel, dog photo in a white rounded frame, white title + red dog name
+// Urkunde look: title, the dog's Urkunde photo uncropped (never cut), red dog name
 const hero = (src, title, who, focus) => `<div style="text-align:center;margin:0 0 18px;">
   <div style="font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${esc(title)}</div>
-  ${src ? `<div role="img" aria-label="${esc(who)}" style="width:100%;height:320px;border-radius:22px;background-color:#EEE;background-image:url('${esc(src)}');background-size:cover;background-position:${/^\d{1,3}% \d{1,3}%$/.test(focus || '') ? focus : '50% 35%'};background-repeat:no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.16);"></div>` : ''}
+  ${src ? `<img src="${esc(src)}" alt="${esc(who)}" width="504" style="display:block;width:100%;max-width:504px;height:auto;margin:0 auto;border:0;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.16);">` : ''}
   <div style="font-family:${MAIL.font};font-weight:700;font-size:22px;color:${MAIL.red};margin:12px 0 0;">${esc(who)}</div></div>`;
 const quote = (text, who) => `<p style="font-family:${MAIL.font};font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.3;color:${brand.ink};text-align:center;margin:0 0 6px;">„${esc(text)}“</p>
   <p style="text-align:center;color:${brand.clay};font-weight:bold;margin:0 0 20px;">${esc(who)}</p>`;
