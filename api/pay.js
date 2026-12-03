@@ -159,6 +159,10 @@ async function webhook(req, res) {
       case 'customer.subscription.deleted': {
         const i = await rpc('server_giving_subscription', { p_subscription: o.id, p_event: 'cancelled' });
         if (i) await sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email });
+        // and a warm goodbye to the donor, with the dog's picture (only for Stripe subscriptions, never for manual ones)
+        if (i && i.email && i.recurring && !i.manual) {
+          try { await sendEmail(i.email, givingTemplates.donorGoodbye(await withCertPhoto(i))); } catch (e) { console.error('goodbye mail', e.message); }
+        }
         break;
       }
       default: break;

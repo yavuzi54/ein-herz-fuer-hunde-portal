@@ -118,6 +118,38 @@ export const givingTemplates = {
     };
   },
 
+  // To the donor when a monthly Patenschaft / monthly donation ends in Stripe (3 Dec 2026)
+  donorGoodbye(i) {
+    const en = i.lang === 'en', dog = i.dog_name || '', first = String(i.donor_name || '').split(' ')[0];
+    const n = Number(i.months_paid) || 0;
+    if (i.kind === 'sponsor') {
+      const tier = { pate_klein: 'klein', pate_gross: 'gross', futterpate: 'futter' }[i.gift_key] || 'klein';
+      const again = `${PORTAL_URL()}?hund=${encodeURIComponent(i.dog_id || '')}&pate=${tier}`;
+      const months = n > 1 ? (en ? ` For ${n} months you were there for ${esc(dog)}.` : ` ${n} Monate lang waren Sie für ${esc(dog)} da.`) : '';
+      const text = en
+        ? `<p style="text-align:center;">Dear ${esc(first)}, your sponsorship for ${esc(dog)} has now ended.${months} Thank you from the bottom of our hearts for every month you stood by ${esc(dog)}'s side.</p>
+           <p style="text-align:center;">If this was a mistake, or you would like to come back one day, you are always welcome. And if you want to tell us something, simply reply to this email.</p>`
+        : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre Patenschaft für ${esc(dog)} ist jetzt beendet.${months} Von Herzen danke für jeden Monat, in dem Sie an ${esc(dog)}s Seite waren.</p>
+           <p style="text-align:center;">Falls das ein Versehen war oder Sie irgendwann wiederkommen möchten: Sie sind jederzeit willkommen. Und wenn Sie uns etwas sagen möchten, antworten Sie einfach auf diese E-Mail.</p>`;
+      return {
+        subject: en ? `${dog} says thank you for your time as a sponsor` : `${dog} sagt Danke für Ihre Zeit als Pate`,
+        html: wrap('', `${hero(i.dog_photo, en ? 'Thank you for everything!' : 'Danke für alles!', dog, i.cert_focus)}${text}
+          <p style="text-align:center;">${btn(again, en ? `Sponsor ${dog} again` : `Wieder Pate von ${dog} werden`)}${ghost(thanksLink(i.token), en ? 'Your thank-you page' : 'Ihre Dankeschön-Seite')}</p>`, i.lang)
+      };
+    }
+    const site = process.env.SITE_URL || 'https://website-yavuz16.vercel.app';
+    const text = en
+      ? `<p style="text-align:center;">Dear ${esc(first)}, your monthly donation has now ended.${n > 1 ? ` For ${n} months you helped our dogs in Bihać.` : ''} Thank you so much for that!</p>
+         <p style="text-align:center;">You are always welcome back. And if you want to tell us something, simply reply to this email.</p>`
+      : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre monatliche Spende ist jetzt beendet.${n > 1 ? ` ${n} Monate lang haben Sie unseren Hunden in Bihać geholfen.` : ''} Dafür sagen wir von Herzen Danke!</p>
+         <p style="text-align:center;">Sie sind jederzeit wieder willkommen. Und wenn Sie uns etwas sagen möchten, antworten Sie einfach auf diese E-Mail.</p>`;
+    return {
+      subject: en ? 'Thank you for your monthly donation' : 'Danke für Ihre monatliche Spende',
+      html: wrap('', `<div style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${en ? 'Thank you for everything!' : 'Danke für alles!'}</div>${text}
+        <p style="text-align:center;">${btn(site + '/spenden/#formular', en ? 'Donate again' : 'Wieder spenden')}</p>`, i.lang)
+    };
+  },
+
   // Team wrote to a sponsor (SQL 25): the text + a button to answer on the thank-you page
   teamMessage(i, text) {
     const en = i.lang === 'en', first = String(i.donor_name || '').split(' ')[0], dog = i.dog_name || '';
