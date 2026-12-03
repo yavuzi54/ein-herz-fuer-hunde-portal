@@ -10052,9 +10052,9 @@ Object.assign(I18N.de, {
   thanks_pending_late:'Die Bestätigung von Stripe dauert etwas länger, zum Beispiel bei einer Lastschrift. Sie bekommen eine E-Mail, sobald alles da ist.',
   thanks_notfound:'Diesen Dankeschön-Link finden wir nicht.', thanks_failed:'Die Zahlung wurde nicht abgeschlossen. Es wurde nichts abgebucht.',
   thanks_title:'Danke, {name}!', thanks_text_gift:'Ihr Geschenk „{gift}“ für {dog} ist angekommen. Unser Team besorgt es jetzt in Bosnien, und Sie bekommen ein Foto, sobald {dog} es hat.',
-  thanks_text_sponsor:'Ihre {gift} für {dog} ist aktiv. Sie bekommen eine Dankes-E-Mail mit allen Infos, Ihre Urkunde können Sie hier gleich herunterladen.',
+  give_admin_website:'Spende über die Website', thanks_text_donation:'Ihre Spende von {amount} ({gift}) ist angekommen. Sie kommt direkt bei unseren Hunden in Bihać an. Danke!', thanks_text_donation_monthly:'Ihre monatliche Spende von {amount} ist eingerichtet. Damit planen wir Futter und Tierarzt für unsere Hunde in Bihać. Danke!', thanks_text_sponsor:'Ihre {gift} für {dog} ist aktiv. Sie bekommen eine Dankes-E-Mail mit allen Infos, Ihre Urkunde können Sie hier gleich herunterladen.',
   thanks_text_fallback:'Ihre Spende ist angekommen, danke! Der Wunsch „{gift}“ von {dog} wurde kurz vor Ihnen schon erfüllt. Darum geht Ihre Spende in die Futterkasse für alle unsere Hunde. Möchten Sie das nicht, antworten Sie einfach auf die Dankes-E-Mail, dann erstatten wir den Betrag.',
-  thanks_cert:'Urkunde herunterladen (PDF)', thanks_manage:'Patenschaft verwalten', thanks_to_dog:'Zu {dog}', thanks_more_dogs:'Weitere Hunde ansehen',
+  thanks_cert:'Urkunde herunterladen (PDF)', thanks_manage:'Patenschaft verwalten', thanks_manage_donation:'Monatliche Spende verwalten', thanks_to_dog:'Zu {dog}', thanks_more_dogs:'Weitere Hunde ansehen',
   thanks_real_photo:'So sieht es jetzt aus:', thanks_mail_hint:'Die Dankes-E-Mail geht an die Adresse, die Sie angegeben haben.',
   cert_title_gift:'Dankeschön-Urkunde', cert_gift_line1:'Mit dem Geschenk „{gift}“ hat', cert_gift_line2:'am {date} eine Freude gemacht:', cert_gift_thanks:'Von Herzen danke, sagen {name} und das ganze Team.',
   cert_tier_futter:'Futterpatenschaft',
@@ -10110,9 +10110,9 @@ Object.assign(I18N.en, {
   thanks_pending_late:'Stripe\'s confirmation takes a bit longer, for example for a direct debit. You will get an email as soon as everything is in.',
   thanks_notfound:'We cannot find this thank-you link.', thanks_failed:'The payment was not completed. Nothing was charged.',
   thanks_title:'Thank you, {name}!', thanks_text_gift:'Your gift "{gift}" for {dog} has arrived. Our team will now get it in Bosnia, and you will get a photo as soon as {dog} has it.',
-  thanks_text_sponsor:'Your {gift} for {dog} is active. You will get a thank-you email with all details, and you can download your certificate right here.',
+  give_admin_website:'Donation via the website', thanks_text_donation:'Your donation of {amount} ({gift}) has arrived. It goes straight to our dogs in Bihać. Thank you!', thanks_text_donation_monthly:'Your monthly donation of {amount} is set up. It helps us plan food and vet care for our dogs in Bihać. Thank you!', thanks_text_sponsor:'Your {gift} for {dog} is active. You will get a thank-you email with all details, and you can download your certificate right here.',
   thanks_text_fallback:'Your donation has arrived, thank you! {dog}\'s wish "{gift}" was fulfilled just before you. So your donation goes to the food fund for all our dogs. If you would rather not, simply reply to the thank-you email and we will refund it.',
-  thanks_cert:'Download certificate (PDF)', thanks_manage:'Manage sponsorship', thanks_to_dog:'To {dog}', thanks_more_dogs:'See more dogs',
+  thanks_cert:'Download certificate (PDF)', thanks_manage:'Manage sponsorship', thanks_manage_donation:'Manage monthly donation', thanks_to_dog:'To {dog}', thanks_more_dogs:'See more dogs',
   thanks_real_photo:'This is how it looks now:', thanks_mail_hint:'The thank-you email goes to the address you entered.',
   cert_title_gift:'Certificate of thanks', cert_gift_line1:'With the gift "{gift}"', cert_gift_line2:'made this dog happy on {date}:', cert_gift_thanks:'Thank you from the bottom of our hearts, say {name} and the whole team.',
   cert_tier_futter:'food sponsorship',
@@ -10314,7 +10314,8 @@ function viewThanks(){
   const fallback = x.status === 'fallback';
   const anim = fallback ? 'heart' : (x.anim || 'heart');
   const photo = x.dog_photo || (d && mainPhoto(d));
-  const text = fallback ? t('thanks_text_fallback', { gift, dog }) : t(x.kind === 'sponsor' ? 'thanks_text_sponsor' : 'thanks_text_gift', { gift, dog });
+  const donation = x.kind === 'donation';   // general website donation (SQL 28): no dog, no certificate
+  const text = fallback ? t('thanks_text_fallback', { gift, dog }) : donation ? t(x.recurring ? 'thanks_text_donation_monthly' : 'thanks_text_donation', { gift, amount: fmtEuro(x.amount_cents) }) : t(x.kind === 'sponsor' ? 'thanks_text_sponsor' : 'thanks_text_gift', { gift, dog });
   return box(`
     <div class="thanks-stage anim-${esc(anim)}" aria-hidden="true">
       <div class="thanks-hearts">${thanksHeartsHTML()}</div>
@@ -10322,13 +10323,13 @@ function viewThanks(){
       ${givingPhotoHTML(photo, d || { name: x.dog_name, coat: 'tan', photo_focus: x.photo_focus }, 'thanks-dog')}
       <div class="thanks-prop">${THANKS_PROPS[anim] || THANKS_PROPS.heart}</div>
     </div>
-    ${!fallback ? `<blockquote class="thanks-bubble">„${esc(giftThanks(x))}“<cite>${dog}</cite></blockquote>` : ''}
+    ${!fallback ? `<blockquote class="thanks-bubble">„${esc(giftThanks(x))}“<cite>${dog || 'Ein Herz für Hunde'}</cite></blockquote>` : ''}
     <h1 class="page-title thanks-title">${t('thanks_title', { name: first })}</h1>
     <p class="page-lede">${text}</p>
     ${x.status === 'pending' ? `<p class="hint">${t('thanks_pending_late')}</p>` : `<p class="hint">${t('thanks_mail_hint')}</p>`}
     <div class="hero-actions thanks-actions">
-      ${!fallback && x.status !== 'pending' ? `<button class="btn-primary" data-action="thanks-cert">${ic.download} ${t('thanks_cert')}</button>` : ''}
-      ${x.manageable ? `<a class="btn-secondary" href="${API_BASE || PORTAL_API_ORIGIN}/api/pay?action=manage&t=${encodeURIComponent(thanksPage.token)}&lang=${lang}" target="_top" rel="noopener">${t('thanks_manage')}</a>` : ''}
+      ${!fallback && !donation && x.status !== 'pending' ? `<button class="btn-primary" data-action="thanks-cert">${ic.download} ${t('thanks_cert')}</button>` : ''}
+      ${x.manageable ? `<a class="btn-secondary" href="${API_BASE || PORTAL_API_ORIGIN}/api/pay?action=manage&t=${encodeURIComponent(thanksPage.token)}&lang=${lang}" target="_top" rel="noopener">${t(donation ? 'thanks_manage_donation' : 'thanks_manage')}</a>` : ''}
       ${d && d.status !== 'vermittelt' ? `<button class="btn-secondary" data-action="open-profile" data-id="${d.id}">${t('thanks_to_dog', { dog })}</button>` : ''}
       ${d && d.status !== 'vermittelt' && x.kind === 'sponsor' && !fallback ? `<button class="btn-secondary" data-action="thanks-share" data-id="${d.id}">${ic.share} ${t('thanks_share')}</button>` : ''}
       <button class="btn-ghost" data-nav="alle-hunde">${t('thanks_more_dogs')}</button>
@@ -10468,7 +10469,7 @@ function adminGivingTab(){
   if(adminGiving.error) return `<h2>${t('give_admin_title')}</h2><p class="hint">${/function|schema cache|does not exist/i.test(adminGiving.error) ? t('give_admin_needs_sql') : esc(adminGiving.error)}</p>`;
   const G = adminGiving, types = G.types || [], wishes = G.wishes || [], dons = G.donations || [];
   const typeOf = k => types.find(x => x.key === k) || { key: k, label_de: k, label_en: k };
-  const dogName = (id, fallback) => esc((dogById(id) || {}).name || fallback || '?');
+  const dogName = (id, fallback) => id || fallback ? esc((dogById(id) || {}).name || fallback || '?') : t('give_admin_website');
   const funded = wishes.filter(w => w.status === 'funded'), open = wishes.filter(w => w.status === 'open'), done = wishes.filter(w => w.status === 'done');
   const activeSp = dons.filter(x => x.kind === 'sponsor' && x.recurring && x.status === 'paid');
   const monthSum = activeSp.reduce((s, x) => s + (Number(x.amount_cents) || 0), 0);
@@ -10867,8 +10868,24 @@ function routeFromQuery(search){
   if(dogParam){
     const d = findDogBySlug(dogParam);
     r = d ? { view:'profil', dogId: d.id } : { view:'alle-hunde' };
+    // ?pate=klein|gross|futter (website "Pate werden" buttons): open the Stripe checkout for that sponsorship right away
+    const pk = { klein: 'pate_klein', gross: 'pate_gross', futter: 'futterpate' }[String(qs.get('pate') || '')];
+    pendingGive = d && pk ? { dogId: d.id, key: pk } : null;
   }
   return r;
+}
+let pendingGive = null;
+async function applyPendingGive(){
+  const p = pendingGive; pendingGive = null;
+  if(!p) return;
+  for(let i = 0; i < 60 && giving.byDog[p.dogId] === undefined; i++){   // the profile may already be loading it
+    if(!giving.loading[p.dogId]) await loadDogGiving(p.dogId); else await new Promise(r => setTimeout(r, 100));
+  }
+  const g = giving.byDog[p.dogId], types = (g && !g.error && g.sponsor) || [];
+  const key = types.some(x => x.key === p.key) ? p.key : (types[0] && types[0].key);
+  if(!key || route.view !== 'profil' || route.dogId !== p.dogId) return;
+  giveForm = { dogId: p.dogId, kind: 'sponsor', key, wishId: null };
+  dropKeptForms.add('giveForm'); render();
 }
 const portalReady = (async function init(){
   await loadState();
@@ -10876,6 +10893,7 @@ const portalReady = (async function init(){
   if(r) route = r;
   render();
   document.documentElement.classList.remove('deeplink-wait');
+  applyPendingGive();
 })();
 
 /* The website's /vermittlung/ page switches portal pages through this message instead of reloading the iframe. */
@@ -10888,6 +10906,7 @@ window.addEventListener('message', async e => {
   const r = routeFromQuery(d.query) || { view: 'home' };
   const { view, ...params } = r;
   navigate(view, params);
+  applyPendingGive();
   try{ e.source && e.source.postMessage({ type:'ehfh-open-ok' }, e.origin); }catch(_){}
 });
 
