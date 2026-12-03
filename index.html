@@ -1568,6 +1568,9 @@
     .coop-hero .coop-logo{width:92px;right:-6px;}
   }
 </style>
+<script>/* Deep link (e.g. ?view=hunde from the website menu): hide the built-in start page until the right page is drawn, so the start page never flashes first. */
+if(/[?&](view=(?!start(&|$))|hundeprofil=|hund=|kooperation=)/.test(location.search))document.documentElement.classList.add('deeplink-wait');</script>
+<style>.deeplink-wait #app{visibility:hidden}</style>
 </head>
 <body>
 <div class="topbar is-hidden" id="topbar">
@@ -10847,6 +10850,7 @@ const portalReady = (async function init(){
   const r = routeFromQuery(window.location.search);
   if(r) route = r;
   render();
+  document.documentElement.classList.remove('deeplink-wait');
 })();
 
 /* The website's /vermittlung/ page switches portal pages through this message instead of reloading the iframe. */
