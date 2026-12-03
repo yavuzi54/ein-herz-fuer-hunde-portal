@@ -59,7 +59,7 @@ function receiptBlock(i) {
       ${row(en ? 'Donor' : 'Spender:in', [i.tax_first, i.tax_last].filter(Boolean).join(' '))}
       ${row(en ? 'Amount' : 'Betrag', eur(i.amount_cents, i.lang) + (i.recurring ? (en ? ' (first monthly payment)' : ' (erste Monatszahlung)') : ''))}
       ${row(en ? 'Date' : 'Datum', fmtDay(i.paid_at, i.lang))}
-      ${row(en ? 'Purpose' : 'Zweck', `${L(i, 'label', i.lang)}: ${i.dog_name || ''}`)}
+      ${row(en ? 'Purpose' : 'Zweck', i.dog_name ? `${L(i, 'label', i.lang)}: ${i.dog_name}` : L(i, 'label', i.lang))}
     </table>
     <p style="margin:10px 0 0;color:#555555;">${en
       ? 'Ein Herz für Hunde is not on the list of donation-privileged organisations of the Austrian Ministry of Finance. Whether your donation is taken into account for tax is decided by your tax office.'
@@ -84,6 +84,10 @@ export const givingTemplates = {
     } else if (i.kind === 'sponsor') {
       text = en ? `<p style="text-align:center;">Dear ${esc(first)}, your sponsorship for ${esc(dog)} is active. Your certificate is ready!</p>`
         : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre Patenschaft für ${esc(dog)} ist aktiv. Ihre Urkunde ist fertig!</p>`;
+    } else if (i.kind === 'donation') {
+      text = en
+        ? `<p style="text-align:center;">Dear ${esc(first)}, your ${i.recurring ? 'monthly ' : ''}donation of ${amount} (${esc(label)}) has arrived. It goes straight to our dogs in Bihać.</p>`
+        : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre ${i.recurring ? 'monatliche ' : ''}Spende von ${amount} (${esc(label)}) ist angekommen. Sie kommt direkt bei unseren Hunden in Bihać an.</p>`;
     } else if (i.status === 'fallback') {
       text = en
         ? `<p>Dear ${esc(first)},</p><p>your donation of ${amount} has arrived, thank you! ${esc(dog)}'s wish "<b>${esc(label)}</b>" was fulfilled by someone else just before you. So we will use your donation for food for all our dogs in Bihać.</p>
@@ -98,7 +102,13 @@ export const givingTemplates = {
            <p>Sobald ${esc(dog)} es hat, schicken wir Ihnen ein echtes Foto.</p>`;
     }
     const buttons = btn(thanksLink(i.token), i.kind === 'sponsor' ? (en ? 'Thank-you page and certificate' : 'Dankeschön und Urkunde') : (en ? 'Open your thank-you' : 'Ihr Dankeschön ansehen'))
-      + (i.kind === 'sponsor' && i.recurring && !i.manual ? ghost(manageLink(origin, i.token), en ? 'Manage sponsorship' : 'Patenschaft verwalten') : '');
+      + (i.kind === 'sponsor' && i.recurring && !i.manual ? ghost(manageLink(origin, i.token), en ? 'Manage sponsorship' : 'Patenschaft verwalten') : '')
+      + (i.kind === 'donation' && i.recurring ? ghost(manageLink(origin, i.token), en ? 'Manage monthly donation' : 'Monatliche Spende verwalten') : '');
+    if (i.kind === 'donation') return {
+      subject: en ? 'Thank you for your donation!' : 'Danke für Ihre Spende!',
+      html: wrap('', `<div style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${en ? 'Thank you!' : 'Danke!'}</div>${text}<p style="text-align:center;">${buttons}</p>
+        ${receiptBlock(i)}`, i.lang)
+    };
     return {
       subject: i.kind === 'sponsor'
         ? (en ? `${dog} says thank you for your sponsorship!` : `${dog} sagt Danke für Ihre Patenschaft!`)
@@ -132,6 +142,11 @@ export const givingTemplates = {
     const dog = i.dog_name || '?', label = i.label_de || i.gift_key, amount = eur(i.amount_cents, 'de');
     const who = `<p><b>${esc(i.donor_name)}</b> (${esc(i.email)})${i.message ? `<br>Nachricht: „${esc(i.message)}“` : ''}</p>`;
     const tax = i.receipt ? `<p>Wollte eine Bestätigung auf den Namen <b>${esc([i.tax_first, i.tax_last].filter(Boolean).join(' '))}</b>. Sie ging automatisch mit der Dankes-E-Mail mit.</p>` : '<p>Keine Bestätigung gewünscht.</p>';
+    if (i.kind === 'donation') return {
+      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
+      html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : 'Neue Spende über die Website', `${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.event === 'cancelled' ? '' : tax}
+        <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
+    };
     if (i.event === 'cancelled') return {
       subject: `Patenschaft beendet: ${dog} / ${i.donor_name}`,
       html: wrap('Eine Patenschaft wurde beendet', `${who}<p>${esc(label)} für <b>${esc(dog)}</b> (${amount} im Monat) wurde in Stripe beendet, nach ${Number(i.months_paid) || 0} bezahlten Monat(en).</p>`, 'de')

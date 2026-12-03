@@ -231,10 +231,12 @@ export async function sendEmail(to, { subject, html, replyTo }) {
 // https://localhost on Android) and calls these functions with absolute URLs.
 // Only these origins get CORS headers; the website itself is same-origin and needs none.
 const APP_ORIGINS = ['capacitor://localhost', 'https://localhost', 'http://localhost'];
+// The public website (Stripe donation form on Spenden + Helfen, SQL 28) and its Vercel previews
+const SITE_ORIGIN = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app|website-[a-z0-9-]+-yavuz16\.vercel\.app)$/;
 
 export function cors(req, res) {
   const origin = req.headers && req.headers.origin;
-  if (origin && APP_ORIGINS.includes(origin)) {
+  if (origin && (APP_ORIGINS.includes(origin) || SITE_ORIGIN.test(origin))) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');

@@ -4,6 +4,7 @@ import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL,
 // Patenschaft + gift wishes with Stripe (SQL 21). ONE function for everything, because the Vercel Hobby
 // plan allows 12 functions per deployment.
 //   POST ?action=checkout   JSON from the portal           -> { url } of the Stripe Checkout page
+//   POST ?action=donate     JSON from the website (SQL 28) -> { url }: general donation, no dog (any amount once/monthly, Kastration, Impfung)
 //   POST ?action=webhook    from Stripe (signed)           -> records the payment, emails donor + team
 //   GET  ?action=manage&t=  link in the Paten email        -> Stripe customer portal (change card / end)
 //   POST ?action=wish-done  admin: real photo uploaded     -> emails the photo to the donors
@@ -35,6 +36,7 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
     const body = parseJson(await rawBody(req));
     if (action === 'checkout') return await checkout(req, res, body);
+    if (action === 'donate') return await donate(req, res, body);
     if (action === 'wish-done') return await wishDone(req, res, body);
     if (action === 'message') return await teamMessage(req, res, body);
     if (action === 'reply') return await sponsorReply(req, res, body);
@@ -80,6 +82,46 @@ async function checkout(req, res, b) {
       recurring: p.recurring ? { interval: 'month' } : undefined } } },
     success_url: thanksLink(p.token),
     cancel_url: PORTAL_URL() + (slug ? `?hundeprofil=${slug}` : '?view=hunde')
+  };
+  if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id }, description: product.name };
+  else { params.submit_type = 'donate'; params.payment_intent_data = { metadata: { donation_id: p.id }, description: product.name }; }
+  const s = await stripe('checkout/sessions', params, 'ehfh-' + p.id);
+  await rpc('server_giving_set_session', { p_id: p.id, p_session: s.id });
+  return res.status(200).json({ ok: true, url: s.url });
+}
+
+// ---------- 1b. General donation from the website (no dog) ----------
+const SITE_BACK = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app|website-[a-z0-9-]+-yavuz16\.vercel\.app)\/[a-z0-9\-\/]*$/;
+async function donate(req, res, b) {
+  if (String(b.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
+  const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
+  if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
+  if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'not_configured', code: 'not_configured' });
+  const lang = lang2(b.lang);
+  let p;
+  try {
+    p = await rpc('server_donation_prepare', { p_row: {
+      gift_key: String(b.gift_key || 'spende'), amount_cents: String(Math.round(Number(b.amount_cents) || 0)), recurring: !!b.recurring,
+      name, email, lang, message: String(b.message || '').slice(0, 1000), receipt: !!b.receipt,
+      tax_first: b.tax_first || '', tax_last: b.tax_last || '' } });
+  } catch (e) {
+    const m = e.message || '';
+    const code = /Betrag/.test(m) ? 'amount' : /später/.test(m) ? 'busy' : /Spendenbestätigung/.test(m) ? 'tax' : 'invalid';
+    return res.status(code === 'busy' ? 429 : 400).json({ error: code, code });
+  }
+  const en = p.lang === 'en';
+  const product = { name: `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
+  const back = SITE_BACK.test(String(b.back || '')) ? String(b.back) : PORTAL_URL().replace(/\/vermittlung\/?$/, '/spenden/');
+  const params = {
+    mode: p.recurring ? 'subscription' : 'payment',
+    locale: en ? 'en' : 'de',
+    customer_email: p.email,
+    client_reference_id: p.id,
+    metadata: { donation_id: p.id },
+    line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: p.amount_cents, product_data: product,
+      recurring: p.recurring ? { interval: 'month' } : undefined } } },
+    success_url: thanksLink(p.token),
+    cancel_url: back
   };
   if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id }, description: product.name };
   else { params.submit_type = 'donate'; params.payment_intent_data = { metadata: { donation_id: p.id }, description: product.name }; }
