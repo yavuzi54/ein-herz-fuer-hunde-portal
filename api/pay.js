@@ -14,7 +14,7 @@ import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL,
 //   POST ?action=campaign   someone starts a Spendenaktion (SQL 29) -> stored as pending, emails organizer + team
 //   POST ?action=campaign-save  admin approves/ends/edits a Spendenaktion -> on approval the organizer gets the link
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
-// Optional: GIVING_TEAM_EMAIL (default CONTRACT_COPY_TO / vermittlung@), PORTAL_PAGE_URL.
+// Optional: GIVING_TEAM_EMAIL (default spende@einherzfuerhunde.com), PORTAL_PAGE_URL.
 
 // Stripe signs the exact bytes it sent, so the body must not be parsed before we check it.
 export const config = { api: { bodyParser: false } };

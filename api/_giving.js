@@ -8,7 +8,7 @@ const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const brand = { ink: MAIL.ink, clay: MAIL.red, paper: MAIL.paper, soft: MAIL.soft };
 
-export const TEAM_EMAIL = () => process.env.GIVING_TEAM_EMAIL || process.env.CONTRACT_COPY_TO || 'vermittlung@einherzfuerhunde.com';
+export const TEAM_EMAIL = () => process.env.GIVING_TEAM_EMAIL || 'spende@einherzfuerhunde.com';
 // Where Stripe sends people back to: the page that shows the portal (website iframe), overridable for tests
 export const PORTAL_URL = () => process.env.PORTAL_PAGE_URL || PORTAL_PAGE;
 
