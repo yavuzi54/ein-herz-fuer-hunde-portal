@@ -11,6 +11,8 @@ import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL,
 //   POST ?action=message    admin writes to a sponsor (SQL 25) -> stored + emailed (link to answer on the thank-you page)
 //   POST ?action=reply      sponsor answers on the thank-you page -> stored + team email
 //   POST ?action=welcome    admin added a sponsor by hand -> thank-you email with the Urkunde link
+//   POST ?action=campaign   someone starts a Spendenaktion (SQL 29) -> stored as pending, emails organizer + team
+//   POST ?action=campaign-save  admin approves/ends/edits a Spendenaktion -> on approval the organizer gets the link
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
 // Optional: GIVING_TEAM_EMAIL (default CONTRACT_COPY_TO / vermittlung@), PORTAL_PAGE_URL.
 
@@ -41,6 +43,8 @@ export default async function handler(req, res) {
     if (action === 'message') return await teamMessage(req, res, body);
     if (action === 'reply') return await sponsorReply(req, res, body);
     if (action === 'welcome') return await manualWelcome(req, res, body);
+    if (action === 'campaign') return await campaignNew(req, res, body);
+    if (action === 'campaign-save') return await campaignSave(req, res, body);
     return res.status(404).json({ error: 'unknown action' });
   } catch (e) {
     console.error('pay', action, e.message);
@@ -109,9 +113,18 @@ async function donate(req, res, b) {
     const code = /Betrag/.test(m) ? 'amount' : /später/.test(m) ? 'busy' : /Spendenbestätigung/.test(m) ? 'tax' : 'invalid';
     return res.status(code === 'busy' ? 429 : 400).json({ error: code, code });
   }
+  // a donation for a Spendenaktion (SQL 29): one-off only, linked before Stripe so the bar counts it once paid
+  let camp = null;
+  const campSlug = slugOk(b.campaign);
+  if (campSlug) {
+    try { camp = await rpc('server_donation_set_campaign', { p_id: p.id, p_slug: campSlug }); }
+    catch (e) { await rpc('server_giving_failed', { p_id: p.id }).catch(() => {}); return res.status(400).json({ error: 'campaign', code: 'campaign' }); }
+    if (b.public_name) { try { await rpc('server_giving_set_public', { p_id: p.id, p_public: true }); } catch (e) { console.error('set_public', e.message); } }
+  }
   const en = p.lang === 'en';
-  const product = { name: `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
-  const back = SITE_BACK.test(String(b.back || '')) ? String(b.back) : PORTAL_URL().replace(/\/vermittlung\/?$/, '/spenden/');
+  const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}` : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
+  const back = camp ? `${PORTAL_URL()}?aktion=${encodeURIComponent(camp.slug)}`
+    : SITE_BACK.test(String(b.back || '')) ? String(b.back) : PORTAL_URL().replace(/\/vermittlung\/?$/, '/spenden/');
   const params = {
     mode: p.recurring ? 'subscription' : 'payment',
     locale: en ? 'en' : 'de',
@@ -189,6 +202,10 @@ async function paid(s) {
     sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })
   ]);
   results.forEach(r => { if (r.status === 'rejected') console.error('pay email', r.reason && r.reason.message); });
+  if (i.kind === 'donation' && !i.recurring) {          // part of a Spendenaktion? tell the organizer
+    try { const c = await rpc('server_campaign_for_donation', { p_id: i.id }); if (c && isEmail(c.organizer_email)) await sendEmail(c.organizer_email, givingTemplates.campaignDonation(c)); }
+    catch (e) { console.error('campaign mail', e.message); }
+  }
 }
 
 // ---------- 3. "Patenschaft verwalten" ----------
@@ -257,4 +274,38 @@ async function manualWelcome(req, res, b) {
   if (!i || !isEmail(i.email)) return res.status(400).json({ error: 'no email' });
   await sendEmail(i.email, givingTemplates.donorThanks({ ...i, manual: true, receipt: false }, API_ORIGIN()));
   return res.status(200).json({ ok: true });
+}
+
+// ---------- 6. Spendenaktionen (SQL 29) ----------
+async function campaignNew(req, res, b) {
+  if (String(b.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
+  const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
+  if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
+  let c;
+  try {
+    c = await rpc('server_campaign_create', { p_row: { name, email, lang: lang2(b.lang), title: String(b.title || '').slice(0, 80),
+      occasion: String(b.occasion || ''), story: String(b.story || '').slice(0, 1500), dog_id: /^[0-9a-f-]{36}$/.test(String(b.dog_id || '')) ? String(b.dog_id) : '',
+      goal_cents: String(Math.round(Number(b.goal_cents) || 0)), ends_on: String(b.ends_on || '').slice(0, 10) } });
+  } catch (e) {
+    const m = e.message || '';
+    const code = /Ziel/.test(m) ? 'goal' : /Titel/.test(m) ? 'title' : /später/.test(m) ? 'busy' : 'invalid';
+    return res.status(code === 'busy' ? 429 : 400).json({ error: code, code });
+  }
+  const results = await Promise.allSettled([
+    sendEmail(c.organizer_email, givingTemplates.campaignReceived(c)),
+    sendEmail(TEAM_EMAIL(), { ...givingTemplates.campaignTeam(c), replyTo: c.organizer_email })
+  ]);
+  results.forEach(r => { if (r.status === 'rejected') console.error('campaign email', r.reason && r.reason.message); });
+  return res.status(200).json({ ok: true });
+}
+
+async function campaignSave(req, res, b) {
+  let c;
+  try { c = await rpc('admin_save_campaign', { p_password: String(b.password || ''), p_id: b.id, p_row: b.row || {} }); }
+  catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
+  let emailed = false;
+  if (c.status === 'live' && c.old_status === 'pending' && isEmail(c.organizer_email)) {
+    try { await sendEmail(c.organizer_email, givingTemplates.campaignLive(c)); emailed = true; } catch (e) { console.error('campaign live mail', e.message); }
+  }
+  return res.status(200).json({ ok: true, emailed, campaign: c });
 }

@@ -150,6 +150,57 @@ export const givingTemplates = {
     };
   },
 
+  // ---------- Spendenaktionen (SQL 29) ----------
+  // organizer started a campaign: we check it first
+  campaignReceived(c) {
+    const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
+    return {
+      subject: en ? `Your fundraiser "${c.title}" has arrived` : `Ihre Spendenaktion „${c.title}“ ist angekommen`,
+      html: wrap(en ? 'Thank you for your fundraiser!' : 'Danke für Ihre Spendenaktion!', en
+        ? `<p>Dear ${esc(first)},</p><p>thank you so much for starting <b>${esc(c.title)}</b> for our dogs in Bihać! We will have a short look and switch it on, usually within a day. Then you get your own link to share.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank, dass Sie <b>${esc(c.title)}</b> für unsere Hunde in Bihać starten! Wir schauen kurz drüber und schalten die Aktion frei, meistens innerhalb eines Tages. Dann bekommen Sie Ihren eigenen Link zum Teilen.</p>`, c.lang)
+    };
+  },
+  campaignTeam(c) {
+    return {
+      subject: `Neue Spendenaktion zum Freigeben: ${c.title}`,
+      html: wrap('Neue Spendenaktion', `<p><b>${esc(c.organizer_name)}</b> (${esc(c.organizer_email)}) möchte eine Spendenaktion starten:</p>
+        <p><b>${esc(c.title)}</b><br>Ziel: ${eur(c.goal_cents, 'de')}${c.ends_on ? `<br>Bis: ${fmtDay(c.ends_on, 'de')}` : ''}</p>
+        ${c.story ? `<p style="white-space:pre-line;">${esc(c.story)}</p>` : ''}
+        <p>Freigeben oder ablehnen: Interner Zugang → Spenden &amp; Wünsche → Spendenaktionen.</p>`, 'de')
+    };
+  },
+  // approved: the share link
+  campaignLive(c) {
+    const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
+    const link = `${PORTAL_URL()}?aktion=${encodeURIComponent(c.slug)}`;
+    return {
+      subject: en ? `Your fundraiser is live: ${c.title}` : `Ihre Spendenaktion ist online: ${c.title}`,
+      html: wrap(en ? 'Your fundraiser is live!' : 'Ihre Spendenaktion ist online!', `${en
+        ? `<p>Dear ${esc(first)},</p><p><b>${esc(c.title)}</b> is now online. Share this link with your friends, family or colleagues. The bar fills with every donation, and we send you a short note each time.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p><b>${esc(c.title)}</b> ist jetzt online. Teilen Sie diesen Link mit Freunden, Familie oder Kollegen. Der Balken füllt sich mit jeder Spende, und wir schicken Ihnen jedes Mal eine kurze Nachricht.</p>`}
+        <p style="text-align:center;">${btn(link, en ? 'Open your fundraiser' : 'Zur Spendenaktion')}</p>
+        <p style="text-align:center;font-size:13px;color:#555555;word-break:break-all;">${esc(link)}</p>`, c.lang)
+    };
+  },
+  // a donation came in
+  campaignDonation(c) {
+    const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
+    const link = `${PORTAL_URL()}?aktion=${encodeURIComponent(c.slug)}`;
+    const who = c.donor ? esc(c.donor) : (en ? 'Someone' : 'Jemand');
+    const pct = Math.round((Number(c.raised_cents) || 0) * 100 / Math.max(1, Number(c.goal_cents) || 1));
+    return {
+      subject: en ? `New donation for "${c.title}": ${eur(c.amount_cents, 'en')}` : `Neue Spende für „${c.title}“: ${eur(c.amount_cents, 'de')}`,
+      html: wrap(en ? 'A new donation!' : 'Eine neue Spende!', `${en
+        ? `<p>Dear ${esc(first)},</p><p>${who} just gave <b>${eur(c.amount_cents, 'en')}</b> to <b>${esc(c.title)}</b>.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>${who} hat gerade <b>${eur(c.amount_cents, 'de')}</b> für <b>${esc(c.title)}</b> gespendet.</p>`}
+        ${c.message ? quote(c.message, c.donor || '') : ''}
+        <p>${en ? `Together: <b>${eur(c.raised_cents, 'en')}</b> of ${eur(c.goal_cents, 'en')} (${pct} %) from ${Number(c.donors) || 0} donations.`
+                : `Gemeinsam: <b>${eur(c.raised_cents, 'de')}</b> von ${eur(c.goal_cents, 'de')} (${pct} %) aus ${Number(c.donors) || 0} Spenden.`}</p>
+        <p style="text-align:center;">${btn(link, en ? 'See your fundraiser' : 'Zur Spendenaktion')}</p>`, c.lang)
+    };
+  },
+
   // Team wrote to a sponsor (SQL 25): the text + a button to answer on the thank-you page
   teamMessage(i, text) {
     const en = i.lang === 'en', first = String(i.donor_name || '').split(' ')[0], dog = i.dog_name || '';
