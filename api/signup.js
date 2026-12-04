@@ -10,7 +10,7 @@ export default async function handler(req, res) {
     const en = q.lang === 'en';
     return page(res, 200, {
       lang: q.lang, title: en ? 'Confirm your email' : 'E-Mail bestätigen',
-      text: en ? 'One last click and your account is ready.' : 'Noch ein Klick, dann ist Ihr Konto bereit.',
+      text: en ? 'One last click and your account is ready.' : 'Noch ein Klick, dann ist dein Konto bereit.',
       form: { action: '/api/signup', fields: { confirm: String(q.confirm).slice(0, 100), lang: en ? 'en' : 'de' }, button: en ? 'Confirm' : 'Bestätigen' }
     });
   }
@@ -20,13 +20,13 @@ export default async function handler(req, res) {
     let r = null;
     try { r = await rpc('server_confirm_email', { p_token: String(body.confirm) }); } catch (e) { console.error('confirm', e.message); }
     if (r && r.ok) {
-      return page(res, 200, { lang: r.lang, title: r.lang === 'en' ? 'Thank you, you are in!' : 'Danke, Sie sind dabei!',
+      return page(res, 200, { lang: r.lang, title: r.lang === 'en' ? 'Thank you, you are in!' : 'Danke, du bist dabei!',
         text: r.lang === 'en' ? 'Your account is active. Log in with your email and password to follow dogs and read the news from Bihać.'
-                              : 'Ihr Konto ist aktiv. Melden Sie sich mit E-Mail und Passwort an, um Hunden zu folgen und die Neuigkeiten aus Bihać zu lesen.' });
+                              : 'Dein Konto ist aktiv. Melde dich mit E-Mail und Passwort an, um Hunden zu folgen und die Neuigkeiten aus Bihać zu lesen.' });
     }
     return page(res, 400, { lang: body.lang, title: en ? 'This link no longer works' : 'Dieser Link ist nicht mehr gültig',
       text: en ? 'It may have been used already or be older than 7 days. Just sign up again or log in.'
-               : 'Er wurde vielleicht schon benutzt oder ist älter als 7 Tage. Melden Sie sich einfach neu an oder loggen Sie sich ein.' });
+               : 'Er wurde vielleicht schon benutzt oder ist älter als 7 Tage. Melde dich einfach neu an oder logge dich ein.' });
   }
 
   if (!onlyPost(req, res)) return;

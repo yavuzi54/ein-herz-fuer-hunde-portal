@@ -216,7 +216,7 @@ async function manage(req, res, q) {
   try { customer = token.length >= 20 ? await rpc('server_giving_customer', { p_token: token }) : null; } catch (e) { console.error('manage', e.message); }
   if (!customer) return page(res, 404, { lang: q.lang, title: en ? 'Link not valid' : 'Link nicht gültig',
     text: en ? 'We could not find this sponsorship. Please reply to your thank-you email and we will help.'
-             : 'Wir finden diese Patenschaft nicht. Bitte antworten Sie auf Ihre Dankes-E-Mail, dann helfen wir weiter.' });
+             : 'Wir finden diese Patenschaft nicht. Bitte antworte auf deine Dankes-E-Mail, dann helfen wir weiter.' });
   const s = await stripe('billing_portal/sessions', { customer, return_url: thanksLink(token) });
   res.setHeader('Cache-Control', 'no-store');
   res.statusCode = 303; res.setHeader('Location', s.url);

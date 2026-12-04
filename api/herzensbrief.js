@@ -21,7 +21,7 @@ export default async function handler(req, res) {
       lang: en ? 'en' : 'de',
       title: isConfirm ? (en ? 'Confirm the Herzensbrief' : 'Herzensbrief bestätigen') : (en ? 'Unsubscribe' : 'Herzensbrief abbestellen'),
       text: isConfirm ? (en ? 'Once a month, news from our dogs in Bihać.' : 'Einmal im Monat Neuigkeiten von unseren Hunden aus Bihać.')
-                      : (en ? 'You will not get any more Herzensbriefe. Your email address is deleted from the list.' : 'Sie bekommen dann keinen Herzensbrief mehr. Ihre E-Mail-Adresse wird aus der Liste gelöscht.'),
+                      : (en ? 'You will not get any more Herzensbriefe. Your email address is deleted from the list.' : 'Du bekommst dann keinen Herzensbrief mehr. Deine E-Mail-Adresse wird aus der Liste gelöscht.'),
       form: { action: '/api/herzensbrief', fields: isConfirm ? { confirm: String(q.confirm).slice(0, 100), lang: en ? 'en' : 'de' } : { unsubscribe: String(q.unsubscribe).slice(0, 100), lang: en ? 'en' : 'de' },
               button: isConfirm ? (en ? 'Yes, confirm' : 'Ja, bestätigen') : (en ? 'Unsubscribe' : 'Abbestellen') }
     });
@@ -31,13 +31,13 @@ export default async function handler(req, res) {
     try { r = await rpc('server_newsletter_unsubscribe', { p_token: String(body.unsubscribe || q.unsubscribe) }); } catch (e) { console.error('unsubscribe', e.message); }
     if (q.unsubscribe && !body.unsubscribe) return res.status(200).json({ ok: true });   // one-click from the mail program
     return page(res, 200, { lang: (r && r.lang) || (en ? 'en' : 'de'), title: en ? 'Unsubscribed' : 'Abbestellt',
-      text: en ? 'You will not get any more Herzensbriefe. Thank you for your support!' : 'Sie bekommen keinen Herzensbrief mehr. Danke für Ihre Unterstützung!' });
+      text: en ? 'You will not get any more Herzensbriefe. Thank you for your support!' : 'Du bekommst keinen Herzensbrief mehr. Danke für deine Unterstützung!' });
   }
   if (req.method === 'POST' && body.confirm) {
     let r = null;
     try { r = await rpc('server_newsletter_confirm', { p_token: String(body.confirm) }); } catch (e) { console.error('nl confirm', e.message); }
     if (r && r.ok) return page(res, 200, { lang: r.lang, title: r.lang === 'en' ? 'Thank you!' : 'Danke!',
-      text: r.lang === 'en' ? 'The next Herzensbrief comes to you.' : 'Der nächste Herzensbrief kommt zu Ihnen.' });
+      text: r.lang === 'en' ? 'The next Herzensbrief comes to you.' : 'Der nächste Herzensbrief kommt zu dir.' });
     return page(res, 400, { lang: en ? 'en' : 'de', title: en ? 'This link no longer works' : 'Dieser Link ist nicht mehr gültig',
       text: en ? 'It may have been used already or be older than 7 days.' : 'Er wurde vielleicht schon benutzt oder ist älter als 7 Tage.' });
   }

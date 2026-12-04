@@ -118,20 +118,20 @@ export function contractHTML(c) {
 
 export const templates = {
   approved: ({ name, email, password }) => ({
-    subject: 'Ihre Zugangsdaten zum Vermittlungsportal',
-    html: wrap('Ihre Selbstauskunft wurde freigegeben!', `
+    subject: 'Deine Zugangsdaten zum Vermittlungsportal',
+    html: wrap('Deine Selbstauskunft wurde freigegeben!', `
       <p>Hallo ${esc(name)},</p>
-      <p>gute Nachrichten: Ihre Selbstauskunft wurde geprüft und freigegeben. Sie können sich jetzt auf unserer Vermittlungsseite unter „Ich habe Zugang“ anmelden:</p>
+      <p>gute Nachrichten: Deine Selbstauskunft wurde geprüft und freigegeben. Du kannst dich jetzt auf unserer Vermittlungsseite unter „Ich habe Zugang“ anmelden:</p>
       ${credBox(email, password)}
-      <p>Nach der Anmeldung sehen Sie die Hunde, die zu Ihrer Situation passen.</p>`)
+      <p>Nach der Anmeldung siehst du die Hunde, die zu deiner Situation passen.</p>`)
   }),
   reset: ({ name, email, password }) => ({
-    subject: 'Ihre neuen Zugangsdaten',
+    subject: 'Deine neuen Zugangsdaten',
     html: wrap('Neues Passwort angefordert', `
       <p>Hallo ${esc(name)},</p>
-      <p>für Ihr Konto wurde ein neues Passwort angefordert. Ihre neuen Zugangsdaten:</p>
+      <p>für dein Konto wurde ein neues Passwort angefordert. Deine neuen Zugangsdaten:</p>
       ${credBox(email, password)}
-      <p>Falls Sie diese Anfrage nicht gestellt haben, melden Sie sich bitte bei uns.</p>`)
+      <p>Falls du diese Anfrage nicht gestellt hast, melde dich bitte bei uns.</p>`)
   }),
   contractSigned: ({ name, contract }, forShelter) => {
     const c = contract, d = c.dog || {}, h = c.holder || {};
@@ -139,28 +139,28 @@ export const templates = {
     const intro = forShelter
       ? `<p><b>${esc(name)}</b> hat soeben den Schutzvertrag für <b>${esc(d.name)}</b> im Portal unterschrieben. Hier die vollständige Kopie für eure Unterlagen.</p>`
       : `<p>Hallo ${esc(name)},</p>
-         <p>vielen Dank, Ihr Schutzvertrag für <b>${esc(d.name)}</b> ist bei uns eingegangen. Diese E-Mail ist Ihre Kopie, bitte bewahren Sie sie auf.</p>
+         <p>vielen Dank, dein Schutzvertrag für <b>${esc(d.name)}</b> ist bei uns eingegangen. Diese E-Mail ist deine Kopie, bitte bewahre sie auf.</p>
          <p><b>Die nächsten Schritte:</b></p>
          <ol style="padding-left:20px;">
-           <li>Bitte überweisen Sie die Anzahlung von <b>${money(c.fees && c.fees.deposit)}</b> an:<br>
+           <li>Bitte überweise die Anzahlung von <b>${money(c.fees && c.fees.deposit)}</b> an:<br>
              ${SHELTER.name}, ${SHELTER.bank}<br>IBAN: <b>${SHELTER.iban}</b> · BIC: ${SHELTER.bic}<br>
              Verwendungszweck: <b>${esc(ref)}</b><br>(oder per PayPal an ${SHELTER.paypal})</li>
-           <li>Bitte senden Sie uns eine Kopie Ihres Ausweises: Antworten Sie einfach auf diese E-Mail und hängen Sie ein Foto oder einen Scan an.</li>
+           <li>Bitte sende uns eine Kopie deines Ausweises: Antworte einfach auf diese E-Mail und hänge ein Foto oder einen Scan an.</li>
            <li>Sobald beides da ist, organisieren wir die Reise von ${esc(d.name)} und melden uns mit dem Abholtermin.</li>
          </ol>`;
     return {
-      subject: forShelter ? `Schutzvertrag unterschrieben: ${d.name} / ${name}` : `Ihr Schutzvertrag für ${d.name}`,
+      subject: forShelter ? `Schutzvertrag unterschrieben: ${d.name} / ${name}` : `Dein Schutzvertrag für ${d.name}`,
       html: wrap(forShelter ? 'Neuer Schutzvertrag' : 'Schutzvertrag erhalten', `${intro}
         <div style="margin-top:22px;padding:18px;background:#fff;border:1px solid #E6E6E6;border-radius:8px;">${contractHTML(c)}</div>`)
     };
   },
   messageToApplicant: ({ name }) => ({
     subject: 'Neue Nachricht vom Vermittlungsteam',
-    html: wrap('Sie haben eine neue Nachricht', `
+    html: wrap('Du hast eine neue Nachricht', `
       <p>Hallo ${esc(name)},</p>
-      <p>unser Vermittlungsteam hat Ihnen im Vermittlungsportal eine Nachricht geschrieben.</p>
+      <p>unser Vermittlungsteam hat dir im Vermittlungsportal eine Nachricht geschrieben.</p>
       <p><a href="https://einherzfuerhunde.com/vermittlung/?view=nachrichten" style="display:inline-block;background:${brand.clay};color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;font-weight:bold;">Nachricht lesen</a></p>
-      <p style="font-size:0.85rem;">Bitte melden Sie sich unter „Ich habe Zugang“ an und antworten Sie dort, damit alles an einem Ort bleibt.</p>`)
+      <p style="font-size:0.85rem;">Bitte melde dich unter „Ich habe Zugang“ an und antworte dort, damit alles an einem Ort bleibt.</p>`)
   }),
   messageToTeam: ({ name, email }) => ({
     subject: `Neue Nachricht von ${name || email}`,
@@ -169,14 +169,14 @@ export const templates = {
       <p>Zum Lesen und Antworten: Interner Zugang → Interessenten → ${esc(name)} → Nachrichten.</p>`)
   }),
   accountDeleted: ({ name, mode }) => ({
-    subject: 'Ihr Konto wurde gelöscht',
-    html: wrap('Ihr Konto wurde gelöscht', `
+    subject: 'Dein Konto wurde gelöscht',
+    html: wrap('Dein Konto wurde gelöscht', `
       <p>Hallo ${esc(name)},</p>
-      <p>wie gewünscht haben wir Ihr Konto im Vermittlungsportal gelöscht. Sie können sich nicht mehr anmelden.</p>
+      <p>wie gewünscht haben wir dein Konto im Vermittlungsportal gelöscht. Du kannst dich nicht mehr anmelden.</p>
       ${mode === 'retained'
-        ? '<p>Ihr unterschriebener Schutzvertrag und die dazugehörige Selbstauskunft müssen wir aus rechtlichen Gründen noch aufbewahren. Sie werden nach Ablauf der Aufbewahrungsfrist gelöscht.</p>'
-        : '<p>Ihre Selbstauskunft und Ihre Nachrichten wurden gelöscht.</p>'}
-      <p>Falls Sie das nicht selbst veranlasst haben, melden Sie sich bitte sofort bei uns.</p>`)
+        ? '<p>Deinen unterschriebenen Schutzvertrag und die dazugehörige Selbstauskunft müssen wir aus rechtlichen Gründen noch aufbewahren. Sie werden nach Ablauf der Aufbewahrungsfrist gelöscht.</p>'
+        : '<p>Deine Selbstauskunft und deine Nachrichten wurden gelöscht.</p>'}
+      <p>Falls du das nicht selbst veranlasst hast, melde dich bitte sofort bei uns.</p>`)
   }),
   accountDeletedTeam: ({ name, email, mode }) => ({
     subject: `Konto gelöscht: ${name || email}`,
@@ -187,10 +187,10 @@ export const templates = {
         : 'Selbstauskunft, Nachrichten und Notizen sind vollständig gelöscht.'}</p>`)
   }),
   contract: ({ name, dogName }) => ({
-    subject: `Schutzvertrag für ${dogName || 'Ihren Wunschhund'} freigeschaltet`,
-    html: wrap('Ihr Schutzvertrag ist bereit', `
+    subject: `Schutzvertrag für ${dogName || 'deinen Wunschhund'} freigeschaltet`,
+    html: wrap('Dein Schutzvertrag ist bereit', `
       <p>Hallo ${esc(name)},</p>
-      <p>der Schutzvertrag für <b>${esc(dogName || 'Ihren Wunschhund')}</b> wurde für Sie freigeschaltet. Bitte melden Sie sich im Portal an und füllen Sie ihn dort aus, um die Vermittlung verbindlich abzuschließen.</p>`)
+      <p>der Schutzvertrag für <b>${esc(dogName || 'deinen Wunschhund')}</b> wurde für dich freigeschaltet. Bitte melde dich im Portal an und fülle ihn dort aus, um die Vermittlung verbindlich abzuschließen.</p>`)
   })
 };
 
@@ -278,7 +278,7 @@ export const thumbOf = u => (/\/opt\/[^/?]+\.jpg$/.test(String(u || '')) ? Strin
 const wrapSupporter = (title, bodyHtml, lang, unsubscribeUrl) => wrap(title, bodyHtml,
   lang === 'en'
     ? `You get this email because you signed up at Ein Herz für Hunde.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Unsubscribe from the Herzensbrief</a>.` : ''}`
-    : `Sie erhalten diese E-Mail, weil Sie sich bei Ein Herz für Hunde angemeldet haben.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Herzensbrief abbestellen</a>.` : ''}`);
+    : `Du erhältst diese E-Mail, weil du dich bei Ein Herz für Hunde angemeldet haben.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Herzensbrief abbestellen</a>.` : ''}`);
 
 export const supporterTemplates = {
   signupConfirm: ({ name, lang, link, newsletter }) => lang === 'en' ? {
@@ -289,12 +289,12 @@ export const supporterTemplates = {
       ${btn(link, 'Confirm email')}
       <p style="font-size:0.85rem;">The link is valid for 7 days. If you did not sign up, simply ignore this email.</p>`, 'en')
   } : {
-    subject: 'Bitte bestätigen Sie Ihre E-Mail-Adresse',
+    subject: 'Bitte bestätige deine E-Mail-Adresse',
     html: wrapSupporter('Willkommen bei Ein Herz für Hunde!', `
       <p>Hallo ${esc(name)},</p>
-      <p>danke, dass Sie unsere Hunde aus Bihać unterstützen. Bitte bestätigen Sie Ihre E-Mail-Adresse, damit Ihr Konto aktiv wird${newsletter ? ' und der monatliche Herzensbrief Sie erreicht' : ''}:</p>
+      <p>danke, dass du unsere Hunde aus Bihać unterstützt. Bitte bestätige deine E-Mail-Adresse, damit dein Konto aktiv wird${newsletter ? ' und der monatliche Herzensbrief dich erreicht' : ''}:</p>
       ${btn(link, 'E-Mail bestätigen')}
-      <p style="font-size:0.85rem;">Der Link gilt 7 Tage. Falls Sie sich nicht angemeldet haben, ignorieren Sie diese E-Mail einfach.</p>`, 'de')
+      <p style="font-size:0.85rem;">Der Link gilt 7 Tage. Falls du dich nicht angemeldet hast, ignoriere diese E-Mail einfach.</p>`, 'de')
   },
   signupExists: ({ name, lang }) => lang === 'en' ? {
     subject: 'You already have an account',
@@ -304,10 +304,10 @@ export const supporterTemplates = {
       ${btn(PORTAL_PAGE + '?view=zugang', 'Log in')}
       <p style="font-size:0.85rem;">Forgot your password? Use "Forgot password" on the login page.</p>`, 'en')
   } : {
-    subject: 'Sie haben schon ein Konto',
-    html: wrapSupporter('Sie haben schon ein Konto', `
+    subject: 'Du hast schon ein Konto',
+    html: wrapSupporter('Du hast schon ein Konto', `
       <p>Hallo ${esc(name)},</p>
-      <p>mit dieser E-Mail-Adresse wurde gerade erneut eine Anmeldung versucht (wahrscheinlich von Ihnen). Sie haben bereits ein Konto und können sich einfach anmelden:</p>
+      <p>mit dieser E-Mail-Adresse wurde gerade erneut eine Anmeldung versucht (wahrscheinlich von dir). Du hast bereits ein Konto und kannst dich einfach anmelden:</p>
       ${btn(PORTAL_PAGE + '?view=zugang', 'Anmelden')}
       <p style="font-size:0.85rem;">Passwort vergessen? Auf der Anmeldeseite unter „Passwort vergessen“.</p>`, 'de')
   },
@@ -320,11 +320,11 @@ export const supporterTemplates = {
       <p style="font-size:0.85rem;">If you did not ask for this, ignore this email and nothing will be sent.</p>`, 'en')
   } : {
     subject: 'Bitte bestätigen: Herzensbrief',
-    html: wrapSupporter('Ein Klick, und Sie sind dabei', `
+    html: wrapSupporter('Ein Klick, und du bist dabei', `
       <p>Hallo,</p>
-      <p>bitte bestätigen Sie, dass Sie den Herzensbrief erhalten möchten: einmal im Monat Neuigkeiten von unseren Hunden aus Bihać.</p>
+      <p>bitte bestätige, dass du den Herzensbrief erhalten möchtest: einmal im Monat Neuigkeiten von unseren Hunden aus Bihać.</p>
       ${btn(link, 'Ja, Herzensbrief erhalten')}
-      <p style="font-size:0.85rem;">Falls Sie das nicht angefordert haben, ignorieren Sie diese E-Mail. Es wird dann nichts verschickt.</p>`, 'de')
+      <p style="font-size:0.85rem;">Falls du das nicht angefordert hast, ignoriere diese E-Mail. Es wird dann nichts verschickt.</p>`, 'de')
   },
   // The monthly letter. Posts are written by the team (German); intro/subject come in both languages.
   herzensbrief: ({ lang, subject, intro, posts, unsubscribeUrl }) => {

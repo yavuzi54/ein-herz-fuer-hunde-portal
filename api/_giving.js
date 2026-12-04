@@ -45,15 +45,14 @@ const wrap = (title, body, lang) => mailShell({ title, body, note: lang === 'en'
   ? 'Questions? Simply reply to this email.'
   : 'Fragen? Einfach auf diese E-Mail antworten.' });
 
-// Confirmation of receipt (only if the donor asked). The Verein is not on the Austrian BMF list
-// (Michael, 24 Nov 2026) and most donors live in Germany: we never promise a tax deduction, the donor's tax office decides.
+// Confirmation of receipt (only if the donor asked). No tax note here: the Verein handles that itself (Patlican, 4 Dec 2026).
 function receiptBlock(i) {
   if (!i.receipt) return '';
   const en = i.lang === 'en';
   const row = (a, b) => `<tr><td style="padding:3px 12px 3px 0;color:#555555;vertical-align:top;">${a}</td><td style="padding:3px 0;color:${brand.ink};"><b>${esc(b)}</b></td></tr>`;
   const note = L(i, 'receipt_note', i.lang);
   return `<div style="margin:24px 0 0;padding:16px 18px;background:#F2F2F2;border:0;border-radius:16px;font-family:${MAIL.font};font-size:13px;">
-    <div style="font-weight:bold;color:${brand.ink};font-size:14px;margin-bottom:8px;">${en ? 'Confirmation of your donation' : 'Bestätigung über den Erhalt Ihrer Spende'}</div>
+    <div style="font-weight:bold;color:${brand.ink};font-size:14px;margin-bottom:8px;">${en ? 'Confirmation of your donation' : 'Bestätigung über den Erhalt deiner Spende'}</div>
     <table style="border-collapse:collapse;">
       ${row(en ? 'Received by' : 'Empfänger', 'Ein Herz für Hunde, Muttendorf 18d, 8143 Dobl-Zwaring, ZVR 1111221788')}
       ${row(en ? 'Donor' : 'Spender:in', [i.tax_first, i.tax_last].filter(Boolean).join(' '))}
@@ -61,12 +60,14 @@ function receiptBlock(i) {
       ${row(en ? 'Date' : 'Datum', fmtDay(i.paid_at, i.lang))}
       ${row(en ? 'Purpose' : 'Zweck', i.dog_name ? `${L(i, 'label', i.lang)}: ${i.dog_name}` : L(i, 'label', i.lang))}
     </table>
-    <p style="margin:10px 0 0;color:#555555;">${en
-      ? 'Ein Herz für Hunde is not on the list of donation-privileged organisations of the Austrian Ministry of Finance. Whether your donation is taken into account for tax is decided by your tax office.'
-      : 'Ein Herz für Hunde ist nicht in der Liste der spendenbegünstigten Einrichtungen des österreichischen Finanzministeriums. Ob Ihre Spende steuerlich berücksichtigt wird, entscheidet Ihr Finanzamt.'}</p>
     ${note ? `<p style="margin:10px 0 0;color:#555555;white-space:pre-line;">${esc(note)}</p>` : ''}
   </div>`;
 }
+
+const HOPE = lang => `<p style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:18px;color:${MAIL.red};margin:18px 0 0;">${lang === 'en' ? 'Our greatest hope is people with a heart like yours.' : 'Unsere größte Hoffnung sind Menschen mit einem Herzen wie deinem.'}</p>`;
+const STREET = lang => lang === 'en'
+  ? 'We did not choose our life on the street. All the more wonderful that you decided to help us today.'
+  : 'Wir haben uns unser Leben auf der Straße nicht ausgesucht. Umso schöner ist es, dass du dich heute entschieden hast, uns zu helfen.';
 
 export const givingTemplates = {
   // To the donor right after the payment
@@ -79,41 +80,41 @@ export const givingTemplates = {
       text = en
         ? `<p>Dear ${esc(first)},</p><p>thank you for being ${esc(dog)}'s sponsor! We now keep your <b>${esc(label)}</b> in our new online system too.</p>
            <p>Your sponsorship certificate is ready on your thank-you page, and there you can also write to us at any time.</p>`
-        : `<p>Liebe:r ${esc(first)},</p><p>danke, dass Sie Pate oder Patin von ${esc(dog)} sind! Ihre <b>${esc(label)}</b> führen wir jetzt auch in unserem neuen Online-System.</p>
-           <p>Ihre Paten-Urkunde wartet auf Ihrer Dankeschön-Seite. Dort können Sie uns auch jederzeit schreiben.</p>`;
+        : `<p>Liebe:r ${esc(first)},</p><p>danke, dass du Pate oder Patin von ${esc(dog)} bist! Deine <b>${esc(label)}</b> führen wir jetzt auch in unserem neuen Online-System.</p>
+           <p>Deine Paten-Urkunde wartet auf deiner Dankeschön-Seite. Dort kannst du uns auch jederzeit schreiben.</p>`;
     } else if (i.kind === 'sponsor') {
       text = en ? `<p style="text-align:center;">Dear ${esc(first)}, your sponsorship for ${esc(dog)} is active. Your certificate is ready!</p>`
-        : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre Patenschaft für ${esc(dog)} ist aktiv. Ihre Urkunde ist fertig!</p>`;
+        : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Patenschaft für ${esc(dog)} ist aktiv. Deine Urkunde ist fertig!</p>`;
     } else if (i.kind === 'donation') {
       text = en
-        ? `<p style="text-align:center;">Dear ${esc(first)}, your ${i.recurring ? 'monthly ' : ''}donation of ${amount} (${esc(label)}) has arrived. It goes straight to our dogs in Bihać.</p>`
-        : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre ${i.recurring ? 'monatliche ' : ''}Spende von ${amount} (${esc(label)}) ist angekommen. Sie kommt direkt bei unseren Hunden in Bihać an.</p>`;
+        ? `<p style="text-align:center;">Dear ${esc(first)}, your ${i.recurring ? 'monthly ' : ''}donation of ${amount} (${esc(label)}) has arrived.</p><p style="text-align:center;">${STREET('en')}</p>`
+        : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine ${i.recurring ? 'monatliche ' : ''}Spende von ${amount} (${esc(label)}) ist angekommen.</p><p style="text-align:center;">${STREET('de')}</p>`;
     } else if (i.status === 'fallback') {
       text = en
-        ? `<p>Dear ${esc(first)},</p><p>your donation of ${amount} has arrived, thank you! ${esc(dog)}'s wish "<b>${esc(label)}</b>" was fulfilled by someone else just before you. So we will use your donation for food for all our dogs in Bihać.</p>
-           <p>If you would rather have your money back, simply reply to this email and we will refund it.</p>`
-        : `<p>Liebe:r ${esc(first)},</p><p>Ihre Spende von ${amount} ist angekommen, danke! ${esc(dog)}s Wunsch „<b>${esc(label)}</b>“ wurde allerdings kurz vor Ihnen schon erfüllt. Darum verwenden wir Ihre Spende für Futter für alle unsere Hunde in Bihać.</p>
-           <p>Wenn Sie das nicht möchten, antworten Sie einfach auf diese E-Mail, dann erstatten wir Ihnen den Betrag.</p>`;
+        ? `<p>Dear ${esc(first)},</p><p>thank you so much for your donation of ${amount} and for wanting to make a small wish come true for one of our dogs. ❤️</p>
+           <p>Luckily, ${esc(dog)}'s wish for <b>${esc(label)}</b> was already fulfilled just before your donation. If that is okay for you, we would love to use your donation for the next open wish of one of our dogs and bring joy to another four-legged friend.</p>
+           <p>Thank you for giving our dogs a piece of happiness!</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank für deine Spende von ${amount} und dafür, dass du einem unserer Hunde einen kleinen Wunsch erfüllen möchtest. ❤️</p>
+           <p>${esc(dog)}s Wunsch nach <b>${esc(label)}</b> wurde glücklicherweise kurz vor deiner Spende bereits erfüllt. Wenn das für dich in Ordnung ist, würden wir mit deiner Spende gerne den nächsten offenen Wunsch eines unserer Hunde erfüllen und damit einem anderen Vierbeiner eine Freude bereiten.</p>
+           <p>Danke, dass du unseren Hunden ein Stück Glück schenkst!</p>`;
     } else {
       text = en
-        ? `<p>Dear ${esc(first)},</p><p>your donation of ${amount} for <b>${esc(label)}</b> has arrived. Thank you! Our team in Bosnia will now get it for ${esc(dog)}.</p>
-           <p>As soon as ${esc(dog)} has it, we will send you a real photo.</p>`
-        : `<p>Liebe:r ${esc(first)},</p><p>Ihre Spende von ${amount} für <b>${esc(label)}</b> ist angekommen. Danke! Unser Team in Bosnien besorgt es jetzt für ${esc(dog)}.</p>
-           <p>Sobald ${esc(dog)} es hat, schicken wir Ihnen ein echtes Foto.</p>`;
+        ? `<p>Dear ${esc(first)},</p><p>your donation of ${amount} for <b>${esc(label)}</b> has arrived. Thank you! Our team in Bosnia will now get it for ${esc(dog)}.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>deine Spende von ${amount} für <b>${esc(label)}</b> ist angekommen. Danke! Unser Team in Bosnien besorgt es jetzt für ${esc(dog)}.</p>`;
     }
-    const buttons = btn(thanksLink(i.token), i.kind === 'sponsor' ? (en ? 'Thank-you page and certificate' : 'Dankeschön und Urkunde') : (en ? 'Open your thank-you' : 'Ihr Dankeschön ansehen'))
+    const buttons = btn(thanksLink(i.token), i.kind === 'sponsor' ? (en ? 'Thank-you page and certificate' : 'Dankeschön und Urkunde') : (en ? 'Open your thank-you' : 'Dein Dankeschön ansehen'))
       + (i.kind === 'sponsor' && i.recurring && !i.manual ? ghost(manageLink(origin, i.token), en ? 'Manage sponsorship' : 'Patenschaft verwalten') : '')
       + (i.kind === 'donation' && i.recurring ? ghost(manageLink(origin, i.token), en ? 'Manage monthly donation' : 'Monatliche Spende verwalten') : '');
     if (i.kind === 'donation') return {
-      subject: en ? 'Thank you for your donation!' : 'Danke für Ihre Spende!',
-      html: wrap('', `<div style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${en ? 'Thank you!' : 'Danke!'}</div>${text}<p style="text-align:center;">${buttons}</p>
+      subject: en ? 'Thank you for your donation!' : 'Danke für deine Spende!',
+      html: wrap('', `<div style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${en ? 'Thank you!' : 'Danke!'}</div>${text}<p style="text-align:center;">${buttons}</p>${HOPE(i.lang)}
         ${receiptBlock(i)}`, i.lang)
     };
     return {
       subject: i.kind === 'sponsor'
-        ? (en ? `${dog} says thank you for your sponsorship!` : `${dog} sagt Danke für Ihre Patenschaft!`)
+        ? (en ? `${dog} says thank you for your sponsorship!` : `${dog} sagt Danke für deine Patenschaft!`)
         : (en ? `${dog} says thank you!` : `${dog} sagt Danke!`),
-      html: wrap('', `${i.status === 'fallback' ? photo : hero(i.dog_photo, i.kind === 'sponsor' ? (en ? 'Thank you!' : 'Danke!') : L(i, 'thanks', i.lang), dog, i.cert_focus)}${text}<p style="text-align:center;">${buttons}</p>
+      html: wrap('', `${i.status === 'fallback' ? photo : hero(i.dog_photo, i.kind === 'sponsor' ? (en ? 'Thank you!' : 'Danke!') : L(i, 'thanks', i.lang), dog, i.cert_focus)}${text}<p style="text-align:center;">${buttons}</p>${HOPE(i.lang)}
         ${receiptBlock(i)}`, i.lang)
     };
   },
@@ -125,26 +126,26 @@ export const givingTemplates = {
     if (i.kind === 'sponsor') {
       const tier = { pate_klein: 'klein', pate_gross: 'gross', futterpate: 'futter' }[i.gift_key] || 'klein';
       const again = `${PORTAL_URL()}?hund=${encodeURIComponent(i.dog_id || '')}&pate=${tier}`;
-      const months = n > 1 ? (en ? ` For ${n} months you were there for ${esc(dog)}.` : ` ${n} Monate lang waren Sie für ${esc(dog)} da.`) : '';
+      const months = n > 1 ? (en ? ` For ${n} months you were there for ${esc(dog)}.` : ` ${n} Monate lang warst du für ${esc(dog)} da.`) : '';
       const text = en
         ? `<p style="text-align:center;">Dear ${esc(first)}, your sponsorship for ${esc(dog)} has now ended.${months} Thank you from the bottom of our hearts for every month you stood by ${esc(dog)}'s side.</p>
            <p style="text-align:center;">If this was a mistake, or you would like to come back one day, you are always welcome. And if you want to tell us something, simply reply to this email.</p>`
-        : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre Patenschaft für ${esc(dog)} ist jetzt beendet.${months} Von Herzen danke für jeden Monat, in dem Sie an ${esc(dog)}s Seite waren.</p>
-           <p style="text-align:center;">Falls das ein Versehen war oder Sie irgendwann wiederkommen möchten: Sie sind jederzeit willkommen. Und wenn Sie uns etwas sagen möchten, antworten Sie einfach auf diese E-Mail.</p>`;
+        : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Patenschaft für ${esc(dog)} ist jetzt beendet.${months} Von Herzen danke für jeden Monat, in dem du an ${esc(dog)}s Seite waren.</p>
+           <p style="text-align:center;">Falls das ein Versehen war oder du irgendwann wiederkommen möchtest: Du bist jederzeit willkommen. Und wenn du uns etwas sagen möchtest, antworte einfach auf diese E-Mail.</p>`;
       return {
-        subject: en ? `${dog} says thank you for your time as a sponsor` : `${dog} sagt Danke für Ihre Zeit als Pate`,
+        subject: en ? `${dog} says thank you for your time as a sponsor` : `${dog} sagt Danke für deine Zeit als Pate`,
         html: wrap('', `${hero(i.dog_photo, en ? 'Thank you for everything!' : 'Danke für alles!', dog, i.cert_focus)}${text}
-          <p style="text-align:center;">${btn(again, en ? `Sponsor ${dog} again` : `Wieder Pate von ${dog} werden`)}${ghost(thanksLink(i.token), en ? 'Your thank-you page' : 'Ihre Dankeschön-Seite')}</p>`, i.lang)
+          <p style="text-align:center;">${btn(again, en ? `Sponsor ${dog} again` : `Wieder Pate von ${dog} werden`)}${ghost(thanksLink(i.token), en ? 'Your thank-you page' : 'Deine Dankeschön-Seite')}</p>`, i.lang)
       };
     }
     const site = process.env.SITE_URL || 'https://website-yavuz16.vercel.app';
     const text = en
       ? `<p style="text-align:center;">Dear ${esc(first)}, your monthly donation has now ended.${n > 1 ? ` For ${n} months you helped our dogs in Bihać.` : ''} Thank you so much for that!</p>
          <p style="text-align:center;">You are always welcome back. And if you want to tell us something, simply reply to this email.</p>`
-      : `<p style="text-align:center;">Liebe:r ${esc(first)}, Ihre monatliche Spende ist jetzt beendet.${n > 1 ? ` ${n} Monate lang haben Sie unseren Hunden in Bihać geholfen.` : ''} Dafür sagen wir von Herzen Danke!</p>
-         <p style="text-align:center;">Sie sind jederzeit wieder willkommen. Und wenn Sie uns etwas sagen möchten, antworten Sie einfach auf diese E-Mail.</p>`;
+      : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine monatliche Spende ist jetzt beendet.${n > 1 ? ` ${n} Monate lang hast du unseren Hunden in Bihać geholfen.` : ''} Dafür sagen wir von Herzen Danke!</p>
+         <p style="text-align:center;">Du bist jederzeit wieder willkommen. Und wenn du uns etwas sagen möchtest, antworte einfach auf diese E-Mail.</p>`;
     return {
-      subject: en ? 'Thank you for your monthly donation' : 'Danke für Ihre monatliche Spende',
+      subject: en ? 'Thank you for your monthly donation' : 'Danke für deine monatliche Spende',
       html: wrap('', `<div style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${en ? 'Thank you for everything!' : 'Danke für alles!'}</div>${text}
         <p style="text-align:center;">${btn(site + '/spenden/#formular', en ? 'Donate again' : 'Wieder spenden')}</p>`, i.lang)
     };
@@ -155,10 +156,10 @@ export const givingTemplates = {
   campaignReceived(c) {
     const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
     return {
-      subject: en ? `Your fundraiser "${c.title}" has arrived` : `Ihre Spendenaktion „${c.title}“ ist angekommen`,
-      html: wrap(en ? 'Thank you for your fundraiser!' : 'Danke für Ihre Spendenaktion!', en
+      subject: en ? `Your fundraiser "${c.title}" has arrived` : `Deine Spendenaktion „${c.title}“ ist angekommen`,
+      html: wrap(en ? 'Thank you for your fundraiser!' : 'Danke für deine Spendenaktion!', en
         ? `<p>Dear ${esc(first)},</p><p>thank you so much for starting <b>${esc(c.title)}</b> for our dogs in Bihać! We will have a short look and switch it on, usually within a day. Then you get your own link to share.</p>`
-        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank, dass Sie <b>${esc(c.title)}</b> für unsere Hunde in Bihać starten! Wir schauen kurz drüber und schalten die Aktion frei, meistens innerhalb eines Tages. Dann bekommen Sie Ihren eigenen Link zum Teilen.</p>`, c.lang)
+        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank, dass du <b>${esc(c.title)}</b> für unsere Hunde in Bihać startest! Wir schauen kurz drüber und schalten die Aktion frei, meistens innerhalb eines Tages. Dann bekommst du deinen eigenen Link zum Teilen.</p>`, c.lang)
     };
   },
   campaignTeam(c) {
@@ -174,13 +175,19 @@ export const givingTemplates = {
   campaignLive(c) {
     const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
     const link = `${PORTAL_URL()}?aktion=${encodeURIComponent(c.slug)}`;
+    const cover = c.cover || c.photo;
     return {
-      subject: en ? `Your fundraiser is live: ${c.title}` : `Ihre Spendenaktion ist online: ${c.title}`,
-      html: wrap(en ? 'Your fundraiser is live!' : 'Ihre Spendenaktion ist online!', `${en
-        ? `<p>Dear ${esc(first)},</p><p><b>${esc(c.title)}</b> is now online. Share this link with your friends, family or colleagues. The bar fills with every donation, and we send you a short note each time.</p>`
-        : `<p>Liebe:r ${esc(first)},</p><p><b>${esc(c.title)}</b> ist jetzt online. Teilen Sie diesen Link mit Freunden, Familie oder Kollegen. Der Balken füllt sich mit jeder Spende, und wir schicken Ihnen jedes Mal eine kurze Nachricht.</p>`}
-        <p style="text-align:center;">${btn(link, en ? 'Open your fundraiser' : 'Zur Spendenaktion')}</p>
-        <p style="text-align:center;font-size:13px;color:#555555;word-break:break-all;">${esc(link)}</p>`, c.lang)
+      subject: en ? `Your fundraiser is live: ${c.title}` : `Deine Spendenaktion ist online: ${c.title}`,
+      html: wrap(en ? 'Your fundraiser is live! ❤️' : 'Deine Spendenaktion ist online! ❤️', `${cover ? `<div style="margin:0 0 18px;"><div role="img" aria-label="${esc(c.title)}" style="width:100%;height:0;padding-top:52%;border-radius:22px;background-color:#EEE;background-image:url('${esc(cover)}');background-size:cover;background-position:50% 35%;"></div></div>` : `<div style="text-align:center;margin:0 0 18px;"><img src="${MAIL.logo()}" alt="Ein Herz für Hunde" width="180" style="width:180px;max-width:60%;height:auto;border:0;display:inline-block;"></div>`}${en
+        ? `<p>Hello ${esc(first)},</p><p>how wonderful that you decided to help our dogs with your own fundraiser <b>${esc(c.title)}</b>!</p>
+           <p>From now on you can share your fundraiser with friends, family and colleagues and do something good together. Every donation brings you a bit closer to your goal. As soon as someone supports your fundraiser, we will let you know.</p>
+           <p>Thank you for giving our dogs a piece of hope!</p>`
+        : `<p>Hallo ${esc(first)},</p><p>wie schön, dass du dich dazu entschieden hast, mit deiner eigenen Spendenaktion <b>${esc(c.title)}</b> unseren Hunden zu helfen!</p>
+           <p>Ab sofort kannst du deine Spendenaktion mit Freunden, Familie und Kollegen teilen und gemeinsam mit ihnen etwas Gutes bewirken. Mit jeder Spende kommst du deinem Spendenziel ein Stück näher. Sobald jemand deine Aktion unterstützt, erhältst du eine Benachrichtigung von uns.</p>
+           <p>Danke, dass du unseren Hunden ein Stück Hoffnung schenkst!</p>`}
+        <p style="text-align:center;">${btn(link, en ? 'Go to your fundraiser' : 'Zu deiner Spendenaktion')}</p>
+        <p style="text-align:center;font-size:13px;color:#555555;word-break:break-all;">${esc(link)}</p>
+        <p>${en ? 'With love,<br>your team of Ein Herz für Hunde' : 'Alles Liebe,<br>dein Team von Ein Herz für Hunde'}</p>${HOPE(c.lang)}`, c.lang)
     };
   },
   // a donation came in
@@ -206,7 +213,7 @@ export const givingTemplates = {
     const en = i.lang === 'en', first = String(i.donor_name || '').split(' ')[0], dog = i.dog_name || '';
     const body = `<p>${en ? 'Dear' : 'Liebe:r'} ${esc(first)},</p>
       <div style="background:${MAIL.paper};border-radius:16px;padding:18px 20px;white-space:pre-line;margin:0 0 16px;">${esc(text)}</div>
-      <p>${en ? 'Simply answer here or on your thank-you page:' : 'Antworten Sie einfach hier oder auf Ihrer Dankeschön-Seite:'}</p>
+      <p>${en ? 'Simply answer here or on your thank-you page:' : 'Antworte einfach hier oder auf deiner Dankeschön-Seite:'}</p>
       <p>${btn(thanksLink(i.token) + '#nachrichten', en ? 'Answer' : 'Antworten')}</p>`;
     return { subject: en ? `News from ${dog} and the team` : `Neues von ${dog} und dem Team`,
       html: wrap(en ? `A message about ${esc(dog)}` : `Eine Nachricht zu ${esc(dog)}`, body, i.lang) };
@@ -246,7 +253,7 @@ export const givingTemplates = {
     return {
       subject: `Tolle Nachricht! ${dog} hat eine Spende für „${label}“ bekommen!`,
       html: wrap(`${esc(i.emoji || '')} ${esc(dog)} bekommt „${esc(label)}“!`, `${who}<p>Betrag: <b>${amount}</b> per Stripe.</p>${tax}
-        <p><b>Nächster Schritt:</b> Bitte für ${esc(dog)} besorgen und ein Foto machen. Dann im Portal: Interner Zugang → Spenden &amp; Wünsche → „Foto hochladen“. Die Person bekommt das Foto automatisch.</p>`, 'de')
+        <p><b>Nächster Schritt:</b> Bitte für ${esc(dog)} besorgen und ein Foto machen. Dann im Portal: Interner Zugang → Spenden &amp; Wünsche → „Foto hochladen“.</p>`, 'de')
     };
   },
 
@@ -254,13 +261,13 @@ export const givingTemplates = {
   photo({ dog_name, label_de, label_en, photo, note }, donor) {
     const en = donor.lang === 'en', label = en ? label_en : label_de, first = String(donor.name || '').split(' ')[0];
     return {
-      subject: en ? `Look! ${dog_name} got the gift you gave` : `Schauen Sie mal: ${dog_name} hat Ihr Geschenk bekommen!`,
+      subject: en ? `Look! ${dog_name} got the gift you gave` : `Schau mal: ${dog_name} hat dein Geschenk bekommen!`,
       html: wrap('', `<div style="text-align:center;margin:0 0 18px;"><img src="${esc(photo)}" alt="${esc(dog_name)}" width="560" style="width:100%;max-width:560px;border-radius:140px 140px 10px 10px;display:block;"></div>
         <p>${en ? `Dear ${esc(first)},` : `Liebe:r ${esc(first)},`}</p>
-        <p>${en ? `here it is: <b>${esc(label)}</b> for ${esc(dog_name)}, made possible by you.` : `hier ist es: <b>${esc(label)}</b> für ${esc(dog_name)}, möglich gemacht von Ihnen.`}</p>
+        <p>${en ? `here it is: <b>${esc(label)}</b> for ${esc(dog_name)}, made possible by you.` : `hier ist es: <b>${esc(label)}</b> für ${esc(dog_name)}, möglich gemacht von dir.`}</p>
         ${note ? `<p style="white-space:pre-line;font-style:italic;">${esc(note)}</p>` : ''}
         <p>${en ? 'Thank you from all of us in Bihać!' : 'Danke von uns allen aus Bihać!'}</p>
-        <p>${btn(thanksLink(donor.token), en ? 'Open your thank-you page' : 'Zu Ihrer Dankeschön-Seite')}</p>`, donor.lang)
+        <p>${btn(thanksLink(donor.token), en ? 'Open your thank-you page' : 'Zu deiner Dankeschön-Seite')}</p>`, donor.lang)
     };
   }
 };

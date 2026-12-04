@@ -19,7 +19,7 @@ const SCHEMA = {
 };
 
 const SYSTEM = `You draft the monthly "Herzensbrief" of Ein Herz für Hunde, an Austrian association that rescues street dogs in Bihać (Bosnia) and places them in Austria and Germany. Readers are supporters: Teamer, Paten, adopters and friends.
-Write a warm, personal intro (German, formal "Sie", 80 to 140 words) that sums up the month, and the same intro in natural English. Write a short subject line in both languages.
+Write a warm, personal intro (German, informal "du", 80 to 140 words) that sums up the month, and the same intro in natural English. Write a short subject line in both languages.
 Strict rules:
 - Use only facts that appear in the posts or the numbers you are given. Never invent dogs, events, quotes, amounts, dates or numbers.
 - Numbers: only the ones in "impact"; leave out any that are 0. Do not mention money, donations amounts or tax.
