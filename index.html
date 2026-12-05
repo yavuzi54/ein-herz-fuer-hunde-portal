@@ -1600,7 +1600,7 @@
   .ca-cover-frame{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 30px 50px -34px rgba(0,0,0,.6);background:#F4F1EC;}
   .ca-cover-frame img,.ca-fit img{width:100%;height:100%;object-fit:cover;display:block;}
   .ca-fit{display:block;overflow:hidden;background:#F4F1EC;}
-  .ca-fit.whole{background:#FFFFFF;} .ca-fit.whole img{object-fit:contain;} .ca-fit.whole img[style*=scale]{object-fit:cover;}
+  .ca-fit.whole{background:#FFFFFF;} .ca-fit.whole img{object-fit:contain;}
   .ca-cover .wl-tag{left:18px;bottom:18px;}
   .ca-cover-ill{position:absolute;right:-26px;top:-46px;width:clamp(110px,13vw,150px);height:auto;mix-blend-mode:normal;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12));background:#fff;border-radius:50%;padding:6px;}
   .ca-info .page-title{margin:6px 0 4px;} .ca-info .ca-bar-wrap{margin:22px 0 18px;}
@@ -1616,7 +1616,7 @@
   .ca-n{display:inline-block;background:#FBEFF1;color:#A3162D;border-radius:999px;font-size:.9rem;padding:2px 10px;vertical-align:middle;}
   .ca-donors{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));max-width:1000px;}
   .ca-card{padding:0;overflow:hidden;} .ca-card > *:not(.ca-card-pic){margin-left:16px;margin-right:16px;} .ca-card .ca-bar-wrap{width:auto;margin-bottom:16px;}
-  .ca-card-pic{position:relative;display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px;} .ca-card-pic > .ca-fit{width:100%;height:100%;}
+  .ca-card-pic{position:relative;display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px;} .ca-card-pic > .ca-fit, .ca-cover-frame > .ca-fit{width:100%;height:100%;}
   .ca-card-pic .ca-card-ill{position:absolute;right:8px;bottom:-14px;width:76px;margin:0;background:#fff;border-radius:50%;padding:4px;mix-blend-mode:normal;}
   .ca-overlay .ca-amts{margin-top:14px;} .ca-admin-pic{width:44px;height:44px;object-fit:cover;border-radius:8px;margin-right:10px;}
   /* campaign pictures (SQL 31, 5 Dec 2026): gallery, cover pick, crop, email preview */
@@ -10636,7 +10636,7 @@ const CA_PHOTO = { geburtstag:'b21', hochzeit:'b23', gedenken:'b25', firma:'b04'
 function caLook(c, o){ o = o || {}; return { fit: o.fit || c.cover_fit || 'cover', pos: o.pos || c.cover_pos || '', zoom: Math.max(50, Math.min(300, Number(o.zoom || c.cover_zoom) || 100)) }; }
 function caFitHTML(c, src, o, alt, dog){
   const L = caLook(c, o), pos = L.pos || (dog ? focusPos(dog) : '50% 35%');
-  const st = L.fit === 'contain' ? '' : `object-position:${pos};transform:scale(${L.zoom / 100});transform-origin:${pos};`;
+  const st = L.fit === 'contain' ? '' : L.zoom < 100 ? `transform:scale(${L.zoom / 100});transform-origin:center;` : `object-position:${pos};transform:scale(${L.zoom / 100});transform-origin:${pos};`;
   return `<span class="ca-fit ${L.fit === 'contain' || L.zoom < 100 ? 'whole' : ''}"><img src="${esc(src)}" alt="${esc(alt || '')}" style="${esc(st)}" loading="lazy"></span>`;
 }
 function campaignPhoto(c){ return c.photo ? thumbUrl(c.photo) : `${FILM_BASE}/assets/g/${CA_PHOTO[c.occasion] || 'b24'}.webp`; }
@@ -10953,7 +10953,7 @@ document.addEventListener('input', (e) => {
   zoom = (Number(z && z.value) || 100) / 100;
   campPics.pos[id] = { pos, zoom: Math.round(zoom * 100) };
   box.querySelectorAll('.ca-crop-prev .ca-fit').forEach(f => f.classList.toggle('whole', zoom < 1));
-  box.querySelectorAll('.ca-crop-prev img').forEach(img => { img.style.objectPosition = pos; img.style.transformOrigin = pos; img.style.transform = `scale(${zoom})`; });
+  box.querySelectorAll('.ca-crop-prev img').forEach(img => { img.style.objectPosition = pos; img.style.transformOrigin = zoom < 1 ? 'center' : pos; img.style.transform = `scale(${zoom})`; });
 });
 document.addEventListener('input', (e) => {
   if(e.target.name === 'own' && e.target.closest('#caGiveForm')){
