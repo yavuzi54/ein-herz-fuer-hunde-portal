@@ -1616,6 +1616,33 @@
   .ca-card-pic{position:relative;display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px;} .ca-card-pic img{width:100%;height:100%;object-fit:cover;display:block;}
   .ca-card-pic .ca-card-ill{position:absolute;right:8px;bottom:-14px;width:76px;margin:0;background:#fff;border-radius:50%;padding:4px;mix-blend-mode:normal;}
   .ca-overlay .ca-amts{margin-top:14px;} .ca-admin-pic{width:44px;height:44px;object-fit:cover;border-radius:8px;margin-right:10px;}
+  /* campaign pictures (SQL 31, 5 Dec 2026): gallery, cover pick, crop, email preview */
+  .ca-pics{margin:12px 0 4px;padding:14px;border-radius:12px;background:#FBF8F4;border:1px solid #EFE7DE;}
+  .ca-pics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:8px 0 12px;}
+  .ca-pic{position:relative;border-radius:10px;overflow:hidden;background:#fff;border:2px solid transparent;}
+  .ca-pic.cover{border-color:#C8102E;}
+  .ca-pic img{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+  .ca-pic-badge{position:absolute;left:6px;top:6px;background:#C8102E;color:#fff;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:99px;}
+  .ca-pic-tools{display:flex;gap:2px;justify-content:space-between;padding:4px;}
+  .ca-pic-tools button{border:0;background:#F4EEE7;border-radius:6px;padding:4px 7px;font:inherit;font-size:.78rem;cursor:pointer;}
+  .ca-pic-tools button:disabled{opacity:.35;cursor:default;}
+  .ca-crop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center;margin:6px 0 12px;}
+  .ca-crop-prev{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;}
+  .ca-crop-prev figure{margin:0;font-size:.75rem;color:#666;text-align:center;}
+  .ca-crop-prev img{width:100%;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px;}
+  .ca-crop-prev .page img{aspect-ratio:4/3;} .ca-crop-prev .mail img{aspect-ratio:100/52;}
+  .ca-crop input[type=range]{width:100%;}
+  .ca-mail-frame{width:100%;height:min(70vh,760px);border:1px solid #EEE;border-radius:12px;background:#fff;}
+  .ca-gallery{max-width:960px;margin:34px auto 0;}
+  .ca-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+  .ca-gallery-grid button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;}
+  .ca-gallery-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .3s;}
+  .ca-gallery-grid button:hover img{transform:scale(1.04);}
+  .ca-lb{position:fixed;inset:0;z-index:300;background:rgba(20,14,12,.88);display:flex;align-items:center;justify-content:center;padding:20px;}
+  .ca-lb img{max-width:100%;max-height:86vh;border-radius:10px;}
+  .ca-lb button{position:absolute;border:0;background:rgba(255,255,255,.92);border-radius:99px;width:44px;height:44px;font-size:1.3rem;cursor:pointer;}
+  .ca-lb .x{top:16px;right:16px;} .ca-lb .prev{left:14px;top:50%;} .ca-lb .next{right:14px;top:50%;}
+  @media (max-width:820px){ .ca-crop{grid-template-columns:1fr;} }
   .ca-admin-head{justify-content:flex-start;} .ca-admin-head .give-status{margin-left:auto;} .ca-photo-btn{cursor:pointer;}
   @media (max-width:820px){ .ca-top{grid-template-columns:1fr;gap:26px;} .ca-cover-ill{right:-6px;top:-30px;width:96px;} .ca-why-grid{grid-template-columns:1fr;} .ca-story-box{padding:84px 20px 20px;} .ca-story-ill{left:50%;transform:translateX(-50%);top:-20px;width:96px;} }
 
@@ -10195,7 +10222,7 @@ Object.assign(I18N.de, {
   ca_donors:'Wer schon mitgemacht hat', ca_anon:'Anonym', ca_no_donors:'Sei die erste Person, die spendet!', ca_share:'Aktion teilen', ca_copied:'Link kopiert', ca_not_found:'Diese Spendenaktion gibt es nicht (mehr).', ca_err_amount:'Bitte einen Betrag zwischen 5 € und 5.000 € wählen.', ca_err_campaign:'Diese Aktion nimmt gerade keine Spenden an.', ca_start_own:'Eigene Aktion starten', ca_back_all:'Alle Spendenaktionen',
   ca_occ_geburtstag:'Geburtstag', ca_occ_hochzeit:'Hochzeit', ca_occ_gedenken:'Im Gedenken', ca_occ_firma:'Firma', ca_occ_schule:'Schule', ca_occ_sport:'Sport', ca_occ_andere:'Einfach so',
   ca_form_title:'Deine Spendenaktion', ca_step1:'Deine Aktion', ca_step2:'Über dich', ca_f_story_ph:'Warum sammelst du? Zum Beispiel: Ich werde 30 und wünsche mir statt Geschenken, dass die Hunde in Bihać satt werden.',
-  ca_give_now:'Jetzt spenden', ca_why_title:'Dafür sammeln wir', ca_why_1:'Futter für die Hunde an der Mülldeponie von Bihać', ca_why_2:'Hütten, Decken und Wärme für den Winter', ca_why_3:'Tierarzt, Impfungen und Kastrationen', ca_f_dog:'Für einen bestimmten Hund? (freiwillig)', ca_f_dog_none:'Für alle Hunde', ca_f_dog_hint:'Dann zeigt deine Aktionsseite das Foto dieses Hundes.', ca_admin_photo:'Foto hochladen', ca_admin_photo_change:'Foto ändern',
+  ca_give_now:'Jetzt spenden', ca_why_title:'Dafür sammeln wir', ca_why_1:'Futter für die Hunde an der Mülldeponie von Bihać', ca_why_2:'Hütten, Decken und Wärme für den Winter', ca_why_3:'Tierarzt, Impfungen und Kastrationen', ca_f_dog:'Für einen bestimmten Hund? (freiwillig)', ca_f_dog_none:'Für alle Hunde', ca_f_dog_hint:'Dann zeigt deine Aktionsseite das Foto dieses Hundes.', ca_admin_photo:'Foto hochladen', ca_admin_photo_change:'Foto ändern', ca_pics_btn:'Bilder', ca_pics_title:'Bilder der Aktion', ca_pics_hint:'Bis zu {n} Bilder. ★ = Titelbild oben auf der Seite und Bild in der E-Mail. Mit ← → änderst du die Reihenfolge.', ca_pics_add:'Bilder hinzufügen', ca_pics_max:'Maximal {n} Bilder pro Aktion.', ca_pics_none:'Noch keine Bilder. Ohne Bild zeigt die Seite ein Foto aus Bihać und die E-Mail unser Logo.', ca_pics_none_dog:'Noch keine eigenen Bilder. Die Aktion nutzt das Foto des Hundes.', ca_pic_cover:'Titelbild', ca_pic_make_cover:'Als Titelbild und E-Mail-Bild nehmen', ca_pic_cover_done:'Titelbild geändert. Die E-Mail nutzt jetzt dieses Bild.', ca_pic_del:'Bild entfernen', ca_pic_del_q:'Dieses Bild aus der Aktion entfernen?', ca_crop_title:'Bildausschnitt', ca_crop_hint:'Schieben, bis das Wichtige zu sehen ist.', ca_crop_page:'Aktionsseite', ca_crop_mail:'E-Mail', ca_mail_preview:'E-Mail-Vorschau', ca_mail_to:'An:', ca_mail_subject:'Betreff:', ca_mail_note:'So sieht die Person die E-Mail „Deine Spendenaktion ist online“, wenn du die Aktion freigibst.', ca_edit:'Titel, Text, Ziel und Hund bearbeiten', ca_gallery_title:'Eindrücke', ca_gallery_open:'Bild groß ansehen',
   ca_admin_new:'Eigene Spendenaktion anlegen', ca_admin_new_hint:'ist sofort online, Spenden-Nachrichten gehen an vermittlung@', ca_admin_new_ph:'z. B. Neues Dach für das Tierheim', ca_admin_new_btn:'Anlegen und online stellen', ca_admin_created:'Online! Der Link ist kopiert.',
   ca_admin_title:'Spendenaktionen', ca_admin_none:'Noch keine Spendenaktionen.', ca_admin_approve:'Freigeben', ca_admin_reject:'Ablehnen', ca_admin_end:'Beenden', ca_admin_extra:'Zusätzlich eingegangen (Überweisung, bar):', ca_admin_extra_save:'Balken aktualisieren', ca_admin_extra_hint:'Wird zum Spendenstand dazugezählt.', ca_admin_reopen:'Wieder öffnen', ca_admin_open:'Seite öffnen', ca_admin_approved:'Freigegeben, der Link ging per E-Mail raus.',
   ca_st_pending:'wartet auf Freigabe', ca_st_live:'läuft', ca_st_ended:'beendet', ca_st_rejected:'abgelehnt',
@@ -10276,7 +10303,7 @@ Object.assign(I18N.en, {
   ca_donors:'Who has joined in', ca_anon:'Anonymous', ca_no_donors:'Be the first to donate!', ca_share:'Share fundraiser', ca_copied:'Link copied', ca_not_found:'This fundraiser does not exist (any more).', ca_err_amount:'Please choose an amount between €5 and €5,000.', ca_err_campaign:'This fundraiser is not taking donations right now.', ca_start_own:'Start your own', ca_back_all:'All fundraisers',
   ca_occ_geburtstag:'Birthday', ca_occ_hochzeit:'Wedding', ca_occ_gedenken:'In memory', ca_occ_firma:'Company', ca_occ_schule:'School', ca_occ_sport:'Sports', ca_occ_andere:'Just because',
   ca_form_title:'Your fundraiser', ca_step1:'Your fundraiser', ca_step2:'About you', ca_f_story_ph:'Why are you collecting? For example: I turn 30 and instead of presents I wish for full bowls for the dogs in Bihać.',
-  ca_give_now:'Donate now', ca_why_title:'What we collect for', ca_why_1:'Food for the dogs at the Bihać rubbish dump', ca_why_2:'Dog houses, blankets and warmth for winter', ca_why_3:'Vet care, vaccinations and neutering', ca_f_dog:'For a particular dog? (optional)', ca_f_dog_none:'For all dogs', ca_f_dog_hint:'Your page then shows this dog\'s photo.', ca_admin_photo:'Upload photo', ca_admin_photo_change:'Change photo',
+  ca_give_now:'Donate now', ca_why_title:'What we collect for', ca_why_1:'Food for the dogs at the Bihać rubbish dump', ca_why_2:'Dog houses, blankets and warmth for winter', ca_why_3:'Vet care, vaccinations and neutering', ca_f_dog:'For a particular dog? (optional)', ca_f_dog_none:'For all dogs', ca_f_dog_hint:'Your page then shows this dog\'s photo.', ca_admin_photo:'Upload photo', ca_admin_photo_change:'Change photo', ca_pics_btn:'Pictures', ca_pics_title:'Fundraiser pictures', ca_pics_hint:'Up to {n} pictures. ★ = cover at the top of the page and picture in the email. Use ← → to change the order.', ca_pics_add:'Add pictures', ca_pics_max:'At most {n} pictures per fundraiser.', ca_pics_none:'No pictures yet. Without one the page shows a photo from Bihać and the email shows our logo.', ca_pics_none_dog:'No own pictures yet. The fundraiser uses the dog\'s photo.', ca_pic_cover:'Cover', ca_pic_make_cover:'Use as cover and email picture', ca_pic_cover_done:'Cover changed. The email now uses this picture.', ca_pic_del:'Remove picture', ca_pic_del_q:'Remove this picture from the fundraiser?', ca_crop_title:'Picture crop', ca_crop_hint:'Slide until the important part shows.', ca_crop_page:'Fundraiser page', ca_crop_mail:'Email', ca_mail_preview:'Email preview', ca_mail_to:'To:', ca_mail_subject:'Subject:', ca_mail_note:'This is the "Your fundraiser is live" email the person gets when you approve it.', ca_edit:'Edit title, text, goal and dog', ca_gallery_title:'Impressions', ca_gallery_open:'View picture large',
   ca_admin_new:'Create your own fundraiser', ca_admin_new_hint:'goes live at once, donation notes go to vermittlung@', ca_admin_new_ph:'e.g. New roof for the shelter', ca_admin_new_btn:'Create and publish', ca_admin_created:'Live! The link is copied.',
   ca_admin_title:'Fundraisers', ca_admin_none:'No fundraisers yet.', ca_admin_approve:'Approve', ca_admin_reject:'Reject', ca_admin_end:'End', ca_admin_extra:'Also received (bank transfer, cash):', ca_admin_extra_save:'Update bar', ca_admin_extra_hint:'Added to the amount raised.', ca_admin_reopen:'Reopen', ca_admin_open:'Open page', ca_admin_approved:'Approved, the link was emailed.',
   ca_st_pending:'waiting for approval', ca_st_live:'running', ca_st_ended:'ended', ca_st_rejected:'rejected',
@@ -10492,7 +10519,8 @@ function viewWishlist(){
 const CA_OCC = ['geburtstag','hochzeit','gedenken','firma','schule','sport','andere'];
 const CA_EMOJI = { geburtstag:'🎂', hochzeit:'💍', gedenken:'🕯️', firma:'🏢', schule:'🎒', sport:'🏃', andere:'💛' };
 const CA_ILL = { geburtstag:'ballon', hochzeit:'herzglas', gedenken:'schlaf-herz', firma:'aktion', schule:'brief', sport:'i-lauf', andere:'aktion' };
-const camp = { bySlug: {}, loading: {}, list: null, listLoading: false, started: false, amount: 2500, own: false };
+const camp = { bySlug: {}, loading: {}, list: null, listLoading: false, started: false, amount: 2500, own: false, lb: -1 };
+const campPics = { open: {}, pos: {}, mail: null };   // admin: which campaign's picture panel is open, crop being dragged, email preview
 async function loadCampaign(slug){
   if(camp.loading[slug]) return;
   camp.loading[slug] = true;
@@ -10614,7 +10642,7 @@ function viewCampaign(){
     <div class="wrap ca-page">
       <div class="ca-top">
         <div class="ca-cover">
-          <img src="${esc(campaignPhoto(c))}" alt="${esc(c.dog_name || c.title)}" ${dog ? `style="object-position:${focusPos(dog)}"` : ''}>
+          <img src="${esc(campaignPhoto(c))}" alt="${esc(c.dog_name || c.title)}" ${c.cover_pos ? `style="object-position:${esc(c.cover_pos)}"` : dog ? `style="object-position:${focusPos(dog)}"` : ''}>
           ${c.dog_name ? `<span class="wl-tag">${esc(c.dog_name)}</span>` : ''}
           ${wlIll(CA_ILL[occ] || 'aktion', 'ca-cover-ill')}
         </div>
@@ -10631,6 +10659,7 @@ function viewCampaign(){
         </div>
       </div>
       ${c.story ? `<div class="ca-story-box">${wlIll('brief', 'ca-story-ill')}<p class="ca-story">${esc(c.story)}</p><p class="ca-story-by">${esc(c.organizer || '')}</p></div>` : ''}
+      ${campaignGalleryHTML(c)}
       <div class="ca-why">
         <h2 class="wl-done-h">${t('ca_why_title')}</h2>
         <div class="ca-why-grid">
@@ -10642,7 +10671,25 @@ function viewCampaign(){
       <div class="hero-actions" style="justify-content:center;margin-top:30px;">${live ? `<button class="btn-primary" data-action="ca-give">${ic2.heart}<span>${t('ca_give_now')}</span></button>` : ''}<button class="btn-secondary" data-nav="aktion-starten">${t('ca_start_own')}</button></div>
     </div>
   </section>
-  ${live && camp.giveOpen ? campaignGiveHTML(c) : ''}`;
+  ${live && camp.giveOpen ? campaignGiveHTML(c) : ''}
+  ${campaignLightboxHTML(c)}`;
+}
+// extra pictures on the campaign page (everything in the gallery except the cover)
+function campaignGalleryPics(c){ return (Array.isArray(c.gallery) ? c.gallery : []).filter(u => u && u !== c.photo); }
+function campaignGalleryHTML(c){
+  const g = campaignGalleryPics(c);
+  if(!g.length) return '';
+  return `<div class="ca-gallery"><h2 class="wl-done-h">${t('ca_gallery_title')}</h2>
+    <div class="ca-gallery-grid">${g.map((u, i) => `<button type="button" data-action="ca-lb" data-i="${i}" aria-label="${esc(t('ca_gallery_open'))}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
+}
+function campaignLightboxHTML(c){
+  const g = campaignGalleryPics(c), i = camp.lb;
+  if(i < 0 || i >= g.length) return '';
+  return `<div class="ca-lb" data-action="ca-lb-close" role="dialog" aria-modal="true">
+    <img src="${esc(g[i])}" alt="">
+    <button type="button" class="x" data-action="ca-lb-close" aria-label="${esc(t('back'))}">✕</button>
+    ${g.length > 1 ? `<button type="button" class="prev" data-action="ca-lb" data-i="${(i - 1 + g.length) % g.length}" aria-label="←">‹</button><button type="button" class="next" data-action="ca-lb" data-i="${(i + 1) % g.length}" aria-label="→">›</button>` : ''}
+  </div>`;
 }
 let adminCampaigns = null;
 async function refreshAdminCampaigns(){
@@ -10675,14 +10722,72 @@ function adminCampaignsHTML(){
       <div class="hint">${esc(c.organizer_name)} · ${esc(c.organizer_email)} · ${t('ca_occ_' + c.occasion)}${c.ends_on ? ' · ' + t('ca_until', { date: esc(fmtLongDate(c.ends_on)) }) : ''}</div>
       ${c.story ? `<p class="ca-story" style="margin:8px 0;">${esc(c.story)}</p>` : ''}
       ${campaignBarHTML(c)}
+      <details class="ca-edit"><summary class="hint" style="cursor:pointer;">✏️ ${t('ca_edit')}</summary>
+        <form data-ca-edit="${esc(c.id)}" novalidate>
+          <div class="field"><label>${t('ca_f_title')}</label><input name="title" maxlength="80" value="${esc(c.title)}"></div>
+          <div class="form-grid">
+            <div class="field"><label>${t('ca_f_goal')}</label><input name="goal" type="number" min="20" max="100000" inputmode="numeric" value="${Math.round((c.goal_cents || 0) / 100)}"></div>
+            <div class="field"><label>${t('ca_f_end')}</label><input name="ends_on" type="date" value="${esc(c.ends_on || '')}"></div>
+            <div class="field"><label>${t('ca_f_dog')}</label><select name="dog_id"><option value="">${t('ca_f_dog_none')}</option>${state.dogs.filter(d => d.status !== 'vermittelt' || d.id === c.dog_id).slice().sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}" ${d.id === c.dog_id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></div>
+          </div>
+          <div class="field"><label>${t('ca_f_story')}</label><textarea name="story" rows="4" maxlength="1500">${esc(c.story || '')}</textarea></div>
+          <button type="submit" class="btn-primary btn-small">${t('ca_admin_extra_save')}</button>
+        </form>
+      </details>
       <form class="ca-extra" data-ca-extra="${esc(c.id)}" novalidate><label>${t('ca_admin_extra')} <span class="ca-extra-in"><input name="extra" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="${Math.round((c.extra_cents || 0) / 100)}"><i>€</i></span></label><button type="submit" class="btn-ghost btn-small">${t('ca_admin_extra_save')}</button><span class="hint">${t('ca_admin_extra_hint')}</span></form>
       <div class="sp-row-actions">
         ${c.status === 'pending' ? `<button class="btn-primary btn-small" data-action="ca-admin" data-id="${esc(c.id)}" data-st="live">${t('ca_admin_approve')}</button><button class="btn-ghost btn-small" data-action="ca-admin" data-id="${esc(c.id)}" data-st="rejected">${t('ca_admin_reject')}</button>` : ''}
         ${c.status === 'live' ? `<button class="btn-ghost btn-small" data-action="ca-admin" data-id="${esc(c.id)}" data-st="ended">${t('ca_admin_end')}</button>` : ''}
         ${c.status === 'ended' || c.status === 'rejected' ? `<button class="btn-ghost btn-small" data-action="ca-admin" data-id="${esc(c.id)}" data-st="live">${t('ca_admin_reopen')}</button>` : ''}
-        <label class="btn-ghost btn-small ca-photo-btn">${c.photo ? '🖼 ' + t('ca_admin_photo_change') : '🖼 ' + t('ca_admin_photo')}<input type="file" accept="image/*" data-ca-photo="${esc(c.id)}" hidden></label>
+        <button type="button" class="btn-ghost btn-small" data-action="ca-pics" data-id="${esc(c.id)}">🖼 ${t('ca_pics_btn')} (${caAdminPics(c).length})</button>
+        <button type="button" class="btn-ghost btn-small" data-action="ca-mail" data-id="${esc(c.id)}">✉️ ${t('ca_mail_preview')}</button>
         ${c.status === 'live' || c.status === 'ended' ? `<a class="btn-ghost btn-small" href="${esc(campaignShareUrl(c.slug))}" target="_blank" rel="noopener">${t('ca_admin_open')}</a>` : ''}
-      </div></div>`).join('')}</div>` : `<p class="hint">${t('ca_admin_none')}</p>`}`;
+      </div>${campPics.open[c.id] ? caAdminPicsHTML(c) : ''}</div>`).join('')}</div>` : `<p class="hint">${t('ca_admin_none')}</p>`}
+    ${campPics.mail ? caMailOverlayHTML() : ''}`;
+}
+const CA_MAX_PICS = 8;
+// all pictures of a campaign: the gallery, plus an older cover that is not in it yet
+function caAdminPics(c){ const g = Array.isArray(c.gallery) ? c.gallery.slice() : []; if(c.photo && !g.includes(c.photo)) g.unshift(c.photo); return g; }
+function caCoverPos(c){ return campPics.pos[c.id] || c.cover_pos || '50% 35%'; }
+function caAdminPicsHTML(c){
+  const pics = caAdminPics(c), y = parseInt(caCoverPos(c).split(' ')[1], 10) || 35;
+  const dog = c.dog_id ? dogById(c.dog_id) : null, cover = c.photo || (dog && dog.photos && dog.photos[0]) || '';
+  return `<div class="ca-pics" data-ca-pics="${esc(c.id)}">
+    <b>${t('ca_pics_title')}</b> <span class="hint">${t('ca_pics_hint', { n: CA_MAX_PICS })}</span>
+    ${pics.length ? `<div class="ca-pics-grid">${pics.map((u, i) => `<div class="ca-pic ${u === c.photo ? 'cover' : ''}">
+        <img src="${esc(thumbUrl(u))}" alt="">${u === c.photo ? `<span class="ca-pic-badge">★ ${t('ca_pic_cover')}</span>` : ''}
+        <div class="ca-pic-tools">
+          <button type="button" data-action="ca-pic" data-op="left" data-id="${esc(c.id)}" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="←">←</button>
+          ${u === c.photo ? '' : `<button type="button" data-action="ca-pic" data-op="cover" data-id="${esc(c.id)}" data-i="${i}" title="${esc(t('ca_pic_make_cover'))}">★</button>`}
+          <button type="button" data-action="ca-pic" data-op="del" data-id="${esc(c.id)}" data-i="${i}" title="${esc(t('ca_pic_del'))}" aria-label="${esc(t('ca_pic_del'))}">✕</button>
+          <button type="button" data-action="ca-pic" data-op="right" data-id="${esc(c.id)}" data-i="${i}" ${i === pics.length - 1 ? 'disabled' : ''} aria-label="→">→</button>
+        </div></div>`).join('')}</div>` : `<p class="hint">${t(dog ? 'ca_pics_none_dog' : 'ca_pics_none')}</p>`}
+    ${pics.length < CA_MAX_PICS ? `<label class="btn-secondary btn-small ca-photo-btn">＋ ${t('ca_pics_add')}<input type="file" accept="image/*" multiple data-ca-add="${esc(c.id)}" hidden></label>` : ''}
+    ${cover ? `<div class="ca-crop">
+      <label><b>${t('ca_crop_title')}</b><br><span class="hint">${t('ca_crop_hint')}</span><br>
+        <input type="range" min="0" max="100" step="5" value="${y}" data-ca-crop="${esc(c.id)}" aria-label="${esc(t('ca_crop_title'))}"></label>
+      <div class="ca-crop-prev">
+        <figure class="page"><img src="${esc(thumbUrl(cover))}" alt="" style="object-position:${esc(caCoverPos(c))}"><figcaption>${t('ca_crop_page')}</figcaption></figure>
+        <figure class="mail"><img src="${esc(thumbUrl(cover))}" alt="" style="object-position:${esc(caCoverPos(c))}"><figcaption>${t('ca_crop_mail')}</figcaption></figure>
+      </div></div>` : ''}
+  </div>`;
+}
+function caMailOverlayHTML(){
+  const m = campPics.mail;
+  return `<div class="detail-overlay" data-action="ca-mail-close" role="dialog" aria-modal="true">
+    <div class="detail-panel" style="max-width:760px;">
+      <button class="detail-close" data-action="ca-mail-close">✕ ${t('back')}</button>
+      <h2 class="my-h2" style="margin-top:0;">${t('ca_mail_preview')}</h2>
+      ${m.loading ? `<p class="hint">${t('working')}</p>` : m.error ? `<p class="error-text">${esc(m.error)}</p>` : `
+        <p class="hint">${t('ca_mail_to')} <b>${esc(m.to || '')}</b><br>${t('ca_mail_subject')} <b>${esc(m.subject || '')}</b></p>
+        <iframe class="ca-mail-frame" sandbox="" title="${esc(t('ca_mail_preview'))}" srcdoc="${esc(m.html || '')}"></iframe>
+        <p class="hint">${t('ca_mail_note')}</p>`}
+    </div></div>`;
+}
+async function caSavePics(id, row){
+  const r = await apiPost('/api/pay?action=campaign-save', { password: adminPassword, id, row });
+  if(!r.ok){ toast((r.data && r.data.error) || t('ca_err')); return false; }
+  await refreshAdminCampaigns(); camp.bySlug = {}; camp.list = null; render(); return true;
 }
 document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-action^="ca-"]');
@@ -10692,6 +10797,36 @@ document.addEventListener('click', async (e) => {
   if(a === 'ca-goal'){ const i = document.getElementById('caGoal'); if(i) i.value = el.getAttribute('data-v'); return; }
   if(a === 'ca-give'){ camp.giveOpen = true; render(); setTimeout(() => { const n = document.getElementById('caGName'); if(n) n.focus(); }, 30); return; }
   if(a === 'ca-close' || (a === 'ca-close-bg' && e.target === el)){ camp.giveOpen = false; render(); return; }
+  if(a === 'ca-lb'){ camp.lb = Number(el.getAttribute('data-i')) || 0; render(); return; }
+  if(a === 'ca-lb-close' && (e.target === el || el.tagName === 'BUTTON')){ camp.lb = -1; render(); return; }
+  if(a === 'ca-pics'){ const id = el.getAttribute('data-id'); campPics.open[id] = !campPics.open[id]; render(); return; }
+  if(a === 'ca-mail-close' && (e.target === el || el.tagName === 'BUTTON')){ campPics.mail = null; render(); return; }
+  if(a === 'ca-mail'){
+    if(!session.admin) return;
+    campPics.mail = { loading: true }; render();
+    const r = await apiPost('/api/pay?action=campaign-preview', { password: adminPassword, id: el.getAttribute('data-id') });
+    if(!campPics.mail) return;
+    campPics.mail = r.ok && r.data ? r.data : { error: (r.data && r.data.error) || t('ca_err') }; render(); return;
+  }
+  if(a === 'ca-pic'){
+    if(!session.admin || !Array.isArray(adminCampaigns)) return;
+    const id = el.getAttribute('data-id'), i = Number(el.getAttribute('data-i')), op = el.getAttribute('data-op');
+    const c = adminCampaigns.find(x => x.id === id); if(!c) return;
+    const pics = caAdminPics(c), u = pics[i]; if(!u) return;
+    const row = {};
+    if(op === 'cover') row.photo = u;
+    if(op === 'left' && i > 0){ [pics[i - 1], pics[i]] = [pics[i], pics[i - 1]]; row.gallery = pics; }
+    if(op === 'right' && i < pics.length - 1){ [pics[i + 1], pics[i]] = [pics[i], pics[i + 1]]; row.gallery = pics; }
+    if(op === 'del'){
+      if(!confirm(t('ca_pic_del_q'))) return;
+      pics.splice(i, 1); row.gallery = pics;
+      if(u === c.photo){ row.photo = pics[0] || ''; row.cover_pos = ''; }
+    }
+    if(!Object.keys(row).length) return;
+    el.disabled = true;
+    if(await caSavePics(id, row) && op === 'cover') toast(t('ca_pic_cover_done'));
+    return;
+  }
   if(a === 'ca-amt'){ camp.amount = Number(el.getAttribute('data-v')); camp.own = false; render(); return; }
   if(a === 'ca-share'){
     const url = campaignShareUrl(el.getAttribute('data-slug')), c = camp.bySlug[el.getAttribute('data-slug')] || {};
@@ -10708,14 +10843,33 @@ document.addEventListener('click', async (e) => {
   }
 });
 document.addEventListener('change', async (e) => {
-  const id = e.target.getAttribute && e.target.getAttribute('data-ca-photo');
-  if(!id || !session.admin || !e.target.files[0]) return;
+  const cropId = e.target.getAttribute && e.target.getAttribute('data-ca-crop');
+  if(cropId && session.admin){
+    const pos = `50% ${Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)))}%`;
+    campPics.pos[cropId] = pos;
+    if(await caSavePics(cropId, { cover_pos: pos })){ delete campPics.pos[cropId]; toast(t('toast_saved')); }
+    return;
+  }
+  const id = e.target.getAttribute && e.target.getAttribute('data-ca-add');
+  if(!id || !session.admin || !e.target.files.length || !Array.isArray(adminCampaigns)) return;
+  const c = adminCampaigns.find(x => x.id === id); if(!c) return;
+  const pics = caAdminPics(c), files = [...e.target.files].slice(0, Math.max(0, CA_MAX_PICS - pics.length));
+  if(files.length < e.target.files.length) toast(t('ca_pics_max', { n: CA_MAX_PICS }));
+  if(!files.length) return;
+  toast(t('working'));
   try{
-    const photo = await uploadPhoto('dog-photos', e.target.files[0]);
-    const r = await apiPost('/api/pay?action=campaign-save', { password: adminPassword, id, row: { photo } });
-    if(!r.ok) throw new Error('save');
-    await refreshAdminCampaigns(); camp.bySlug = {}; camp.list = null; render(); toast(t('toast_saved'));
+    for(const f of files) pics.push(await uploadPhoto('dog-photos', f));
+    const row = { gallery: pics };
+    if(!c.photo) row.photo = pics[0];          // first picture becomes the cover + email picture
+    if(await caSavePics(id, row)) toast(t('toast_saved'));
   }catch(_){ toast(t('ca_err')); }
+});
+// live crop preview while dragging (saved on release via 'change')
+document.addEventListener('input', (e) => {
+  const id = e.target.getAttribute && e.target.getAttribute('data-ca-crop');
+  if(!id) return;
+  const pos = `50% ${Math.round(Number(e.target.value) || 0)}%`;
+  const box = e.target.closest('.ca-pics'); if(box) box.querySelectorAll('.ca-crop-prev img').forEach(img => { img.style.objectPosition = pos; });
 });
 document.addEventListener('input', (e) => {
   if(e.target.name === 'own' && e.target.closest('#caGiveForm')){
@@ -10736,6 +10890,17 @@ document.addEventListener('submit', async (e) => {
     const r = await apiPost('/api/pay?action=campaign-save', { password: adminPassword, id: f.getAttribute('data-ca-extra'), row: { extra_cents: String(v * 100) } });
     if(!r.ok){ toast((r.data && r.data.error) || t('ca_err')); return; }
     await refreshAdminCampaigns(); camp.list = null; camp.bySlug = {}; dropKeptForms.add('ca-extra'); render(); toast(t('toast_saved'));
+    return;
+  }
+  if(f.matches && f.matches('form[data-ca-edit]')){
+    e.preventDefault();
+    if(!session.admin) return;
+    const g = n => String(f.elements[n].value || '').trim(), goal = Math.round(Number(g('goal')) || 0);
+    if(g('title').length < 3) return toast(t('ca_err_title'));
+    if(goal < 20 || goal > 100000) return toast(t('ca_err_goal'));
+    const id = f.getAttribute('data-ca-edit');
+    dropKeptForms.add('ca-edit');
+    if(await caSavePics(id, { title: g('title'), story: g('story'), goal_cents: String(goal * 100), ends_on: g('ends_on'), dog_id: g('dog_id') })) toast(t('toast_saved'));
     return;
   }
   if(f.id === 'caAdminForm'){
@@ -11400,6 +11565,7 @@ document.addEventListener('submit', async (e) => {
   }
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && giveForm){ giveForm = null; render(); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && (camp.lb >= 0 || campPics.mail)){ camp.lb = -1; campPics.mail = null; render(); } });
 
 
 /* ---------------------------------------------------------
