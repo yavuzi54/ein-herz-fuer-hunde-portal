@@ -9522,7 +9522,8 @@ async function downloadCertificatePdf(dogId, btn){
   if(!d || !s) return;
   const person = supporter.me.name || (sessionApplicant() || {}).name || '';
   const cents = s.amount_cents || ({ klein: 3000, gross: 5000 })[s.tier];
-  return certificatePdf(certSponsorData({ ...certPhotoFor(d), dogName: d.name, person, line2: t('cert_since', { date: fmtLongDate(s.since) }),
+  let win = null; if(pdfNeedsWindow()){ try{ win = window.open('', '_blank'); if(win) win.document.write('<p style="font:16px sans-serif;padding:24px">' + t('working') + '</p>'); }catch(_){ win = null; } }
+  return certificatePdf(certSponsorData({ win, ...certPhotoFor(d), dogName: d.name, person, line2: t('cert_since', { date: fmtLongDate(s.since) }),
     boxTitle: t('cert_box_sponsor'), boxAmount: cents ? t('cert_per_month', { amount: fmtEuro(cents) }) : '' }), btn);
 }
 
@@ -10265,7 +10266,7 @@ Object.assign(I18N.de, {
   thanks_real_photo:'So sieht es jetzt aus:', thanks_mail_hint:'Die Dankes-E-Mail geht an die Adresse, die du angegeben hast.',
   cert_title_gift:'Dankeschön-Urkunde', cert_gift_line1:'Mit dem Geschenk „{gift}“ hat', cert_gift_line2:'am {date} eine Freude gemacht:', cert_gift_thanks:'Von Herzen danke, sagen {name} und das ganze Team.',
   cert_tier_futter:'Futterpatenschaft',
-  cert_title_a:'Paten', cert_title_b:'urkunde', cert_gift_title_a:'Danke', cert_gift_title_b:'schön', cert_kicker:'Mit großer Freude bestätigen wir, dass',
+  cert_title_a:'Paten', cert_title_b:'urkunde', cert_gift_title_a:'Danke', cert_wish_title:'Persönliche Dankesurkunde', cert_wish_sub:'Für einen erfüllten Wunsch und ein Stück geschenktes Glück.', cert_open_link:'Urkunde öffnet sich nicht? Hier tippen', cert_gift_title_b:'schön', cert_kicker:'Mit großer Freude bestätigen wir, dass',
   cert_since:'seit dem {date} eine Patenschaft für', cert_took:'übernommen hat.', cert_box_sponsor:'Patenschaft', cert_box_futter:'Futterpatenschaft', cert_per_month:'{amount} pro Monat',
   thanks_bubble_donation:'Danke, dass du ein Herz für uns hast! 🐾', thanks_title_donation:'Von Herzen danke, {name}! ❤️',
   thanks_text_donation2:'Dank Menschen wie dir können wir jeden Tag für Hunde da sein, die sonst niemanden haben. Du hilfst uns dabei, ihnen Schutz, Fürsorge und die Chance auf ein besseres Leben zu schenken.',
@@ -10346,7 +10347,7 @@ Object.assign(I18N.en, {
   thanks_real_photo:'This is how it looks now:', thanks_mail_hint:'The thank-you email goes to the address you entered.',
   cert_title_gift:'Certificate of thanks', cert_gift_line1:'With the gift "{gift}"', cert_gift_line2:'made this dog happy on {date}:', cert_gift_thanks:'Thank you from the bottom of our hearts, say {name} and the whole team.',
   cert_tier_futter:'food sponsorship',
-  cert_title_a:'Sponsor', cert_title_b:'ship', cert_gift_title_a:'Thank', cert_gift_title_b:'you', cert_kicker:'We are delighted to confirm that',
+  cert_title_a:'Sponsor', cert_title_b:'ship', cert_gift_title_a:'Thank', cert_wish_title:'Personal certificate of thanks', cert_wish_sub:'For a wish come true and a little gift of happiness.', cert_open_link:'Certificate not opening? Tap here', cert_gift_title_b:'you', cert_kicker:'We are delighted to confirm that',
   cert_since:'has been a sponsor since {date} for', cert_took:'Thank you!', cert_box_sponsor:'Sponsorship', cert_box_futter:'Food sponsorship', cert_per_month:'{amount} per month',
   thanks_bubble_donation:'Thank you for having a heart for us! 🐾', thanks_title_donation:'Thank you from the heart, {name}! ❤️',
   thanks_text_donation2:'Thanks to people like you, we can be there every day for dogs who would otherwise have no one. You help us give them protection, care and the chance of a better life.',
@@ -11188,11 +11189,12 @@ async function certificateCanvas(o){
   g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(hx + lw + 18, 30, 2, 68);
   g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.fillText('Ein Herz für Hunde', hx + lw + 38, 75);
   // title: "Paten" + red script "urkunde"
-  g.font = `700 82px ${HEAD}`; const t1 = o.titleA, w1 = g.measureText(t1).width;
+  let tfs = 82; g.font = `700 ${tfs}px ${HEAD}`; const t1 = o.titleA; while(!o.titleB && g.measureText(t1).width > W - 100 && tfs > 40){ tfs -= 2; g.font = `700 ${tfs}px ${HEAD}`; } const w1 = g.measureText(t1).width;
   g.font = `400 66px ${HAND}`; const w2 = g.measureText(o.titleB).width;
-  const tx = (W - (w1 + 8 + w2)) / 2;
-  g.font = `700 82px ${HEAD}`; g.fillStyle = '#FFFFFF'; g.fillText(t1, tx, 190);
-  g.font = `400 66px ${HAND}`; g.fillStyle = RED; g.fillText(o.titleB, tx + w1 + 8, 190);
+  const tx = (W - (w1 + (w2 ? 8 + w2 : 0))) / 2, ty = o.subtitle ? 160 : 190;
+  g.font = `700 ${tfs}px ${HEAD}`; g.fillStyle = '#FFFFFF'; g.fillText(t1, tx, ty);
+  g.font = `400 66px ${HAND}`; g.fillStyle = RED; g.fillText(o.titleB, tx + w1 + 8, ty);
+  if(o.subtitle){ g.save(); g.textAlign = 'center'; let fs = 40; g.font = `400 ${fs}px ${HAND}`; while(g.measureText(o.subtitle).width > W - 120 && fs > 22){ fs -= 2; g.font = `400 ${fs}px ${HAND}`; } g.fillStyle = RED; g.fillText(o.subtitle, W / 2, 206); g.restore(); }
   // photo in a white rounded frame
   const px = 56, py = 222, pw = W - 112, ph = 336;
   g.save(); g.shadowColor = 'rgba(0,0,0,0.25)'; g.shadowBlur = 40; g.shadowOffsetY = 18; certRoundRect(g, px, py, pw, ph, 34); g.fillStyle = '#FFFFFF'; g.fill(); g.restore();
@@ -11248,25 +11250,34 @@ async function certificatePdf(o, btn){
     const bytes = await doc.save();
     const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     const a = document.createElement('a'); a.href = url; a.download = pdfFileName(o.fileBase, o.dogName, Date.now());
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-  });
+    if(o.win && !o.win.closed){ try{ o.win.location.href = url; }catch(_){ o.win = null; } }
+    if(!o.win || o.win.closed){ document.body.appendChild(a); a.click(); a.remove(); }
+    // a link stays on the page in case the browser blocked both
+    const box = btn && btn.parentElement; if(box && !box.querySelector('.cert-open')){ const l = document.createElement('a'); l.className = 'cert-open hint'; l.href = url; l.target = '_blank'; l.rel = 'noopener'; l.download = a.download; l.textContent = t('cert_open_link'); l.style.display = 'block'; l.style.marginTop = '8px'; box.appendChild(l); }
+    setTimeout(() => URL.revokeObjectURL(url), 600000);
+  }).then(() => { try{ if(o.win && !o.win.closed && o.win.location.href === 'about:blank') o.win.close(); }catch(_){} });
 }
 function certSponsorData(o){
   return Object.assign({ titleA: t('cert_title_a'), titleB: t('cert_title_b'), kicker: t('cert_kicker'), line3: t('cert_took'), board: t('cert_board'),
     thanks: t('cert_thanks2'), hope: t('hope_line'), fileBase: lang === 'de' ? 'Patenurkunde' : 'Sponsorship' }, o);
 }
+function pdfNeedsWindow(){
+  let framed = false; try{ framed = window.top !== window.self; }catch(_){ framed = true; }
+  return framed || /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
 function thanksCertificate(btn){
   const x = thanksPage.data; if(!x) return;
+  let win = null; if(pdfNeedsWindow()){ try{ win = window.open('', '_blank'); if(win) win.document.write('<p style="font:16px sans-serif;padding:24px">' + t('working') + '</p>'); }catch(_){ win = null; } }
   const d = x.dog_id ? dogById(x.dog_id) : null, dogName = x.dog_name || (d && d.name) || '';
   const { photo, focus } = d ? certPhotoFor(d, x.dog_photo) : { photo: x.dog_photo, focus: '' }, date = fmtLongDate(x.paid_at || x.created_at);
   if(x.kind === 'sponsor'){
-    return certificatePdf(certSponsorData({ photo, focus, dogName, person: x.donor_name, line2: t('cert_since', { date }),
+    return certificatePdf(certSponsorData({ win, photo, focus, dogName, person: x.donor_name, line2: t('cert_since', { date }),
       boxTitle: x.tier ? t('cert_box_sponsor') : t('cert_box_futter'), boxAmount: x.amount_cents ? t('cert_per_month', { amount: fmtEuro(x.amount_cents) }) : '' }), btn);
   }
-  return certificatePdf({ titleA: t('cert_gift_title_a'), titleB: t('cert_gift_title_b'), kicker: t('cert_kicker'), board: t('cert_board'),
+  return certificatePdf({ titleA: t('cert_wish_title'), titleB: '', subtitle: t('cert_wish_sub'), kicker: t('cert_kicker'), board: t('cert_board'), win,
     photo, focus, dogName, person: x.donor_name, line2: t('cert_gift_since', { date }), line3: t('cert_gift_took'),
     boxTitle: giftLabel(x), boxAmount: x.amount_cents ? fmtEuro(x.amount_cents) : '',
-    thanks: t('cert_gift_thanks2', { name: dogName }), hope: t('hope_line'), fileBase: lang === 'de' ? 'Dankeschoen' : 'Thank-you' }, btn);
+    thanks: t('cert_gift_thanks2', { name: dogName }), hope: t('hope_line'), fileBase: lang === 'de' ? 'Urkunde' : 'Certificate' }, btn);
 }
 
 /* ---------- admin tab "Spenden & Wünsche" ---------- */
