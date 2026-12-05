@@ -12,6 +12,7 @@ import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL,
 //   POST ?action=reply      sponsor answers on the thank-you page -> stored + team email
 //   POST ?action=welcome    admin added a sponsor by hand -> thank-you email with the Urkunde link
 //   POST ?action=campaign   someone starts a Spendenaktion (SQL 29) -> stored as pending, emails organizer + team
+//   POST ?action=campaign-preview  admin sees the "is online" email as the organizer will get it (SQL 31)
 //   POST ?action=campaign-save  admin approves/ends/edits a Spendenaktion -> on approval the organizer gets the link
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
 // Optional: GIVING_TEAM_EMAIL (default spende@einherzfuerhunde.com), PORTAL_PAGE_URL.
@@ -45,6 +46,7 @@ export default async function handler(req, res) {
     if (action === 'welcome') return await manualWelcome(req, res, body);
     if (action === 'campaign') return await campaignNew(req, res, body);
     if (action === 'campaign-save') return await campaignSave(req, res, body);
+    if (action === 'campaign-preview') return await campaignPreview(req, res, body);
     return res.status(404).json({ error: 'unknown action' });
   } catch (e) {
     console.error('pay', action, e.message);
@@ -308,4 +310,13 @@ async function campaignSave(req, res, b) {
     try { await sendEmail(c.organizer_email, givingTemplates.campaignLive(c)); emailed = true; } catch (e) { console.error('campaign live mail', e.message); }
   }
   return res.status(200).json({ ok: true, emailed, campaign: c });
+}
+
+// admin preview of the "your fundraiser is live" email (saves nothing: empty row)
+async function campaignPreview(req, res, b) {
+  let c;
+  try { c = await rpc('admin_save_campaign', { p_password: String(b.password || ''), p_id: b.id, p_row: {} }); }
+  catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
+  const m = givingTemplates.campaignLive(c);
+  return res.status(200).json({ ok: true, subject: m.subject, html: m.html, to: c.organizer_email });
 }
