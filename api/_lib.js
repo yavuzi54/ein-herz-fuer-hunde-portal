@@ -285,14 +285,14 @@ export const supporterTemplates = {
     subject: 'Please confirm your email',
     html: wrapSupporter('Welcome to Ein Herz für Hunde!', `
       <p>Hello ${esc(name)},</p>
-      <p>thank you for supporting our dogs from Bihać. Please confirm your email address so your account is switched on${newsletter ? ' and the monthly Herzensbrief can reach you' : ''}:</p>
+      <p>thank you for supporting our dogs from Bihać / Bosnia. Please confirm your email address so your account is switched on${newsletter ? ' and the monthly Herzensbrief can reach you' : ''}:</p>
       ${btn(link, 'Confirm email')}
       <p style="font-size:0.85rem;">The link is valid for 7 days. If you did not sign up, simply ignore this email.</p>`, 'en')
   } : {
     subject: 'Bitte bestätige deine E-Mail-Adresse',
     html: wrapSupporter('Willkommen bei Ein Herz für Hunde!', `
       <p>Hallo ${esc(name)},</p>
-      <p>danke, dass du unsere Hunde aus Bihać unterstützt. Bitte bestätige deine E-Mail-Adresse, damit dein Konto aktiv wird${newsletter ? ' und der monatliche Herzensbrief dich erreicht' : ''}:</p>
+      <p>danke, dass du unsere Hunde aus Bihać / Bosnien unterstützt. Bitte bestätige deine E-Mail-Adresse, damit dein Konto aktiv wird${newsletter ? ' und der monatliche Herzensbrief dich erreicht' : ''}:</p>
       ${btn(link, 'E-Mail bestätigen')}
       <p style="font-size:0.85rem;">Der Link gilt 7 Tage. Falls du dich nicht angemeldet hast, ignoriere diese E-Mail einfach.</p>`, 'de')
   },
@@ -315,14 +315,14 @@ export const supporterTemplates = {
     subject: 'Please confirm: Herzensbrief',
     html: wrapSupporter('One click and you are in', `
       <p>Hello,</p>
-      <p>please confirm that you would like to receive the Herzensbrief: once a month, news from our dogs in Bihać.</p>
+      <p>please confirm that you would like to receive the Herzensbrief: once a month, news from our dogs in Bihać / Bosnia.</p>
       ${btn(link, 'Yes, send me the Herzensbrief')}
       <p style="font-size:0.85rem;">If you did not ask for this, ignore this email and nothing will be sent.</p>`, 'en')
   } : {
     subject: 'Bitte bestätigen: Herzensbrief',
     html: wrapSupporter('Ein Klick, und du bist dabei', `
       <p>Hallo,</p>
-      <p>bitte bestätige, dass du den Herzensbrief erhalten möchtest: einmal im Monat Neuigkeiten von unseren Hunden aus Bihać.</p>
+      <p>bitte bestätige, dass du den Herzensbrief erhalten möchtest: einmal im Monat Neuigkeiten von unseren Hunden aus Bihać / Bosnien.</p>
       ${btn(link, 'Ja, Herzensbrief erhalten')}
       <p style="font-size:0.85rem;">Falls du das nicht angefordert hast, ignoriere diese E-Mail. Es wird dann nichts verschickt.</p>`, 'de')
   },
@@ -339,11 +339,11 @@ export const supporterTemplates = {
         <div style="white-space:pre-line;">${esc(text)}</div></div>`;
     }).join('');
     return {
-      subject: subject || (en ? 'Herzensbrief from Bihać' : 'Herzensbrief aus Bihać'),
+      subject: subject || (en ? 'Herzensbrief from Bihać / Bosnia' : 'Herzensbrief aus Bihać / Bosnien'),
       html: wrapSupporter(esc(subject || 'Herzensbrief'), `
         <p style="white-space:pre-line;">${esc(intro || '')}</p>
         ${postHtml}
-        ${btn(more, en ? 'More news from Bihać' : 'Mehr aus Bihać')}`, lang, unsubscribeUrl)
+        ${btn(more, en ? 'More news from Bihać / Bosnia' : 'Mehr aus Bihać / Bosnien')}`, lang, unsubscribeUrl)
     };
   }
 };

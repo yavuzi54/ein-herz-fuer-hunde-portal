@@ -64,7 +64,7 @@ function receiptBlock(i) {
   </div>`;
 }
 
-const HOPE = lang => `<p style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:18px;color:${MAIL.red};margin:18px 0 0;">${lang === 'en' ? 'Our greatest hope is people with a heart like yours.' : 'Unsere größte Hoffnung sind Menschen mit einem Herzen wie deinem.'}</p>`;
+const HOPE = lang => `<p style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:18px;color:${MAIL.red};margin:18px 0 0;">${lang === 'en' ? 'Our greatest hope is<br>people with a heart like yours.' : 'Unsere größte Hoffnung sind<br>Menschen mit einem Herzen wie deinem.'}</p>`;
 const STREET = lang => lang === 'en'
   ? 'We did not choose our life on the street. All the more wonderful that you decided to help us today.'
   : 'Wir haben uns unser Leben auf der Straße nicht ausgesucht. Umso schöner ist es, dass du dich heute entschieden hast, uns zu helfen.';
@@ -140,9 +140,9 @@ export const givingTemplates = {
     }
     const site = process.env.SITE_URL || 'https://website-yavuz16.vercel.app';
     const text = en
-      ? `<p style="text-align:center;">Dear ${esc(first)}, your monthly donation has now ended.${n > 1 ? ` For ${n} months you helped our dogs in Bihać.` : ''} Thank you so much for that!</p>
+      ? `<p style="text-align:center;">Dear ${esc(first)}, your monthly donation has now ended.${n > 1 ? ` For ${n} months you helped our dogs in Bihać / Bosnia.` : ''} Thank you so much for that!</p>
          <p style="text-align:center;">You are always welcome back. And if you want to tell us something, simply reply to this email.</p>`
-      : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine monatliche Spende ist jetzt beendet.${n > 1 ? ` ${n} Monate lang hast du unseren Hunden in Bihać geholfen.` : ''} Dafür sagen wir von Herzen Danke!</p>
+      : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine monatliche Spende ist jetzt beendet.${n > 1 ? ` ${n} Monate lang hast du unseren Hunden in Bihać / Bosnien geholfen.` : ''} Dafür sagen wir von Herzen Danke!</p>
          <p style="text-align:center;">Du bist jederzeit wieder willkommen. Und wenn du uns etwas sagen möchtest, antworte einfach auf diese E-Mail.</p>`;
     return {
       subject: en ? 'Thank you for your monthly donation' : 'Danke für deine monatliche Spende',
@@ -158,8 +158,8 @@ export const givingTemplates = {
     return {
       subject: en ? `Your fundraiser "${c.title}" has arrived` : `Deine Spendenaktion „${c.title}“ ist angekommen`,
       html: wrap(en ? 'Thank you for your fundraiser!' : 'Danke für deine Spendenaktion!', en
-        ? `<p>Dear ${esc(first)},</p><p>thank you so much for starting <b>${esc(c.title)}</b> for our dogs in Bihać! We will have a short look and switch it on, usually within a day. Then you get your own link to share.</p>`
-        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank, dass du <b>${esc(c.title)}</b> für unsere Hunde in Bihać startest! Wir schauen kurz drüber und schalten die Aktion frei, meistens innerhalb eines Tages. Dann bekommst du deinen eigenen Link zum Teilen.</p>`, c.lang)
+        ? `<p>Dear ${esc(first)},</p><p>thank you so much for starting <b>${esc(c.title)}</b> for our dogs in Bihać / Bosnia! We will have a short look and switch it on, usually within a day. Then you get your own link to share.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank, dass du <b>${esc(c.title)}</b> für unsere Hunde in Bihać / Bosnien startest! Wir schauen kurz drüber und schalten die Aktion frei, meistens innerhalb eines Tages. Dann bekommst du deinen eigenen Link zum Teilen.</p>`, c.lang)
     };
   },
   campaignTeam(c) {
@@ -266,7 +266,7 @@ export const givingTemplates = {
         <p>${en ? `Dear ${esc(first)},` : `Liebe:r ${esc(first)},`}</p>
         <p>${en ? `here it is: <b>${esc(label)}</b> for ${esc(dog_name)}, made possible by you.` : `hier ist es: <b>${esc(label)}</b> für ${esc(dog_name)}, möglich gemacht von dir.`}</p>
         ${note ? `<p style="white-space:pre-line;font-style:italic;">${esc(note)}</p>` : ''}
-        <p>${en ? 'Thank you from all of us in Bihać!' : 'Danke von uns allen aus Bihać!'}</p>
+        <p>${en ? 'Thank you from all of us in Bihać / Bosnia!' : 'Danke von uns allen aus Bihać / Bosnien!'}</p>
         <p>${btn(thanksLink(donor.token), en ? 'Open your thank-you page' : 'Zu deiner Dankeschön-Seite')}</p>`, donor.lang)
     };
   }

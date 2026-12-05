@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     return page(res, 200, {
       lang: en ? 'en' : 'de',
       title: isConfirm ? (en ? 'Confirm the Herzensbrief' : 'Herzensbrief bestätigen') : (en ? 'Unsubscribe' : 'Herzensbrief abbestellen'),
-      text: isConfirm ? (en ? 'Once a month, news from our dogs in Bihać.' : 'Einmal im Monat Neuigkeiten von unseren Hunden aus Bihać.')
+      text: isConfirm ? (en ? 'Once a month, news from our dogs in Bihać / Bosnia.' : 'Einmal im Monat Neuigkeiten von unseren Hunden aus Bihać / Bosnien.')
                       : (en ? 'You will not get any more Herzensbriefe. Your email address is deleted from the list.' : 'Du bekommst dann keinen Herzensbrief mehr. Deine E-Mail-Adresse wird aus der Liste gelöscht.'),
       form: { action: '/api/herzensbrief', fields: isConfirm ? { confirm: String(q.confirm).slice(0, 100), lang: en ? 'en' : 'de' } : { unsubscribe: String(q.unsubscribe).slice(0, 100), lang: en ? 'en' : 'de' },
               button: isConfirm ? (en ? 'Yes, confirm' : 'Ja, bestätigen') : (en ? 'Unsubscribe' : 'Abbestellen') }
