@@ -1597,7 +1597,10 @@
   /* campaign page v2 (4 Dec 2026): photo hero, bar next to it, donate form in a panel */
   .ca-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center;margin-bottom:34px;}
   .ca-cover{position:relative;}
-  .ca-cover > img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;transform:rotate(-1.5deg);box-shadow:0 30px 50px -34px rgba(0,0,0,.6);background:#F4F1EC;}
+  .ca-cover-frame{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 30px 50px -34px rgba(0,0,0,.6);background:#F4F1EC;}
+  .ca-cover-frame img,.ca-fit img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ca-fit{display:block;overflow:hidden;background:#F4F1EC;}
+  .ca-fit.whole{background:#FFFFFF;} .ca-fit.whole img{object-fit:contain;}
   .ca-cover .wl-tag{left:18px;bottom:18px;}
   .ca-cover-ill{position:absolute;right:-26px;top:-46px;width:clamp(110px,13vw,150px);height:auto;mix-blend-mode:normal;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12));background:#fff;border-radius:50%;padding:6px;}
   .ca-info .page-title{margin:6px 0 4px;} .ca-info .ca-bar-wrap{margin:22px 0 18px;}
@@ -1613,7 +1616,7 @@
   .ca-n{display:inline-block;background:#FBEFF1;color:#A3162D;border-radius:999px;font-size:.9rem;padding:2px 10px;vertical-align:middle;}
   .ca-donors{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));max-width:1000px;}
   .ca-card{padding:0;overflow:hidden;} .ca-card > *:not(.ca-card-pic){margin-left:16px;margin-right:16px;} .ca-card .ca-bar-wrap{width:auto;margin-bottom:16px;}
-  .ca-card-pic{position:relative;display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px;} .ca-card-pic img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ca-card-pic{position:relative;display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px;} .ca-card-pic > .ca-fit{width:100%;height:100%;}
   .ca-card-pic .ca-card-ill{position:absolute;right:8px;bottom:-14px;width:76px;margin:0;background:#fff;border-radius:50%;padding:4px;mix-blend-mode:normal;}
   .ca-overlay .ca-amts{margin-top:14px;} .ca-admin-pic{width:44px;height:44px;object-fit:cover;border-radius:8px;margin-right:10px;}
   /* campaign pictures (SQL 31, 5 Dec 2026): gallery, cover pick, crop, email preview */
@@ -1629,8 +1632,11 @@
   .ca-crop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center;margin:6px 0 12px;}
   .ca-crop-prev{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;}
   .ca-crop-prev figure{margin:0;font-size:.75rem;color:#666;text-align:center;}
-  .ca-crop-prev img{width:100%;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px;}
-  .ca-crop-prev .page img{aspect-ratio:4/3;} .ca-crop-prev .mail img{aspect-ratio:100/52;}
+  .ca-crop-prev{grid-template-columns:1.2fr .8fr 1.3fr;align-items:end;}
+  .ca-crop-prev .ca-fit{border-radius:8px;margin-bottom:4px;border:1px solid #EEE;}
+  .ca-crop-prev .page .ca-fit{aspect-ratio:4/3;} .ca-crop-prev .phone .ca-fit{aspect-ratio:16/10;} .ca-crop-prev .mail .ca-fit{aspect-ratio:100/52;}
+  .ca-fit-btns{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap;} .ca-fit-btns button{border:1.5px solid #DDD;background:#fff;color:#111;border-radius:99px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;} .ca-fit-btns button.on{border-color:#111;font-weight:700;}
+  .ca-crop label{display:block;margin-bottom:8px;}
   .ca-crop input[type=range]{width:100%;}
   .ca-mail-frame{width:100%;height:min(70vh,760px);border:1px solid #EEE;border-radius:12px;background:#fff;}
   .ca-gallery{max-width:960px;margin:34px auto 0;}
@@ -10229,7 +10235,7 @@ Object.assign(I18N.de, {
   ca_donors:'Wer schon mitgemacht hat', ca_anon:'Anonym', ca_no_donors:'Sei die erste Person, die spendet!', ca_share:'Aktion teilen', ca_copied:'Link kopiert', ca_not_found:'Diese Spendenaktion gibt es nicht (mehr).', ca_err_amount:'Bitte einen Betrag zwischen 5 € und 5.000 € wählen.', ca_err_campaign:'Diese Aktion nimmt gerade keine Spenden an.', ca_start_own:'Eigene Aktion starten', ca_back_all:'Alle Spendenaktionen',
   ca_occ_geburtstag:'Geburtstag', ca_occ_hochzeit:'Hochzeit', ca_occ_gedenken:'Im Gedenken', ca_occ_firma:'Firma', ca_occ_schule:'Schule', ca_occ_sport:'Sport', ca_occ_andere:'Einfach so',
   ca_form_title:'Deine Spendenaktion', ca_step1:'Deine Aktion', ca_step2:'Über dich', ca_f_story_ph:'Warum sammelst du? Zum Beispiel: Ich werde 30 und wünsche mir statt Geschenken, dass die Hunde in Bihać satt werden.',
-  ca_give_now:'Jetzt spenden', ca_why_title:'Dafür sammeln wir', ca_why_1:'Futter für die Hunde an der Mülldeponie von Bihać', ca_why_2:'Hütten, Decken und Wärme für den Winter', ca_why_3:'Tierarzt, Impfungen und Kastrationen', ca_f_dog:'Für einen bestimmten Hund? (freiwillig)', ca_f_dog_none:'Für alle Hunde', ca_f_dog_hint:'Dann zeigt deine Aktionsseite das Foto dieses Hundes.', ca_admin_photo:'Foto hochladen', ca_admin_photo_change:'Foto ändern', give_tier_pick:'Welche Patenschaft?', give_admin_all_dogs:'Alle Hunde (für jeden Hund öffnen)', give_admin_pick_both:'Bitte Hund und Wunsch auswählen.', give_admin_opened_all:'Wunsch für {n} Hunde geöffnet.', ca_pics_btn:'Bilder', ca_pics_title:'Bilder der Aktion', ca_pics_hint:'Bis zu {n} Bilder. ★ = Titelbild oben auf der Seite und Bild in der E-Mail. Mit ← → änderst du die Reihenfolge.', ca_pics_add:'Bilder hinzufügen', ca_pics_max:'Maximal {n} Bilder pro Aktion.', ca_pics_none:'Noch keine Bilder. Ohne Bild zeigt die Seite ein Foto aus Bihać und die E-Mail unser Logo.', ca_pics_none_dog:'Noch keine eigenen Bilder. Die Aktion nutzt das Foto des Hundes.', ca_pic_cover:'Titelbild', ca_pic_make_cover:'Als Titelbild und E-Mail-Bild nehmen', ca_pic_cover_done:'Titelbild geändert. Die E-Mail nutzt jetzt dieses Bild.', ca_pic_del:'Bild entfernen', ca_pic_del_q:'Dieses Bild aus der Aktion entfernen?', ca_crop_title:'Bildausschnitt', ca_crop_hint:'Schieben, bis das Wichtige zu sehen ist.', ca_crop_page:'Aktionsseite', ca_crop_mail:'E-Mail', ca_mail_preview:'E-Mail-Vorschau', ca_mail_to:'An:', ca_mail_subject:'Betreff:', ca_mail_note:'So sieht die Person die E-Mail „Deine Spendenaktion ist online“, wenn du die Aktion freigibst.', ca_edit:'Titel, Text, Ziel und Hund bearbeiten', ca_gallery_title:'Eindrücke', ca_gallery_open:'Bild groß ansehen',
+  ca_give_now:'Jetzt spenden', ca_why_title:'Dafür sammeln wir', ca_why_1:'Futter für die Hunde an der Mülldeponie von Bihać', ca_why_2:'Hütten, Decken und Wärme für den Winter', ca_why_3:'Tierarzt, Impfungen und Kastrationen', ca_f_dog:'Für einen bestimmten Hund? (freiwillig)', ca_f_dog_none:'Für alle Hunde', ca_f_dog_hint:'Dann zeigt deine Aktionsseite das Foto dieses Hundes.', ca_admin_photo:'Foto hochladen', ca_admin_photo_change:'Foto ändern', give_tier_pick:'Welche Patenschaft?', give_admin_all_dogs:'Alle Hunde (für jeden Hund öffnen)', give_admin_free:'Ohne Hund (eigener Text, z. B. Straßenhunde)', give_admin_for:'Für wen? (nur bei „Ohne Hund“)', give_admin_for_hint:'Steht so auf dem Wunschzettel, z. B. „Straßenhunde“ (wird zu „1 Tag Deponie-Fütterung für Straßenhunde“).', wl_free_default:'Straßenhunde', wl_free_alt:'Fütterung der Straßenhunde in Bihać', give_admin_pick_both:'Bitte Hund und Wunsch auswählen.', give_admin_opened_all:'Wunsch für {n} Hunde geöffnet.', ca_pics_btn:'Bilder', ca_pics_title:'Bilder der Aktion', ca_pics_hint:'Bis zu {n} Bilder. ★ = Titelbild oben auf der Seite und Bild in der E-Mail. Mit ← → änderst du die Reihenfolge.', ca_pics_add:'Bilder hinzufügen', ca_pics_max:'Maximal {n} Bilder pro Aktion.', ca_pics_none:'Noch keine Bilder. Ohne Bild zeigt die Seite ein Foto aus Bihać und die E-Mail unser Logo.', ca_pics_none_dog:'Noch keine eigenen Bilder. Die Aktion nutzt das Foto des Hundes.', ca_pic_cover:'Titelbild', ca_pic_make_cover:'Als Titelbild und E-Mail-Bild nehmen', ca_pic_cover_done:'Titelbild geändert. Die E-Mail nutzt jetzt dieses Bild.', ca_pic_del:'Bild entfernen', ca_pic_del_q:'Dieses Bild aus der Aktion entfernen?', ca_crop_title:'Bildausschnitt', ca_crop_hint:'Schieben, bis das Wichtige zu sehen ist.', ca_crop_page:'Aktionsseite', ca_crop_mail:'E-Mail', ca_crop_phone:'Handy-Karte', ca_fit_cover:'Ausschnitt', ca_fit_whole:'Ganzes Bild', ca_fit_whole_hint:'Das ganze Bild wird gezeigt, nichts wird abgeschnitten (gut für Logos und Plakate).', ca_zoom:'Zoom', ca_mail_preview:'E-Mail-Vorschau', ca_mail_to:'An:', ca_mail_subject:'Betreff:', ca_mail_note:'So sieht die Person die E-Mail „Deine Spendenaktion ist online“, wenn du die Aktion freigibst.', ca_edit:'Titel, Text, Ziel und Hund bearbeiten', ca_gallery_title:'Eindrücke', ca_gallery_open:'Bild groß ansehen',
   ca_admin_new:'Eigene Spendenaktion anlegen', ca_admin_new_hint:'ist sofort online, Spenden-Nachrichten gehen an vermittlung@', ca_admin_new_ph:'z. B. Neues Dach für das Tierheim', ca_admin_new_btn:'Anlegen und online stellen', ca_admin_created:'Online! Der Link ist kopiert.',
   ca_admin_title:'Spendenaktionen', ca_admin_none:'Noch keine Spendenaktionen.', ca_admin_approve:'Freigeben', ca_admin_reject:'Ablehnen', ca_admin_end:'Beenden', ca_admin_extra:'Zusätzlich eingegangen (Überweisung, bar):', ca_admin_extra_save:'Balken aktualisieren', ca_admin_extra_hint:'Wird zum Spendenstand dazugezählt.', ca_admin_reopen:'Wieder öffnen', ca_admin_open:'Seite öffnen', ca_admin_approved:'Freigegeben, der Link ging per E-Mail raus.',
   ca_st_pending:'wartet auf Freigabe', ca_st_live:'läuft', ca_st_ended:'beendet', ca_st_rejected:'abgelehnt',
@@ -10310,7 +10316,7 @@ Object.assign(I18N.en, {
   ca_donors:'Who has joined in', ca_anon:'Anonymous', ca_no_donors:'Be the first to donate!', ca_share:'Share fundraiser', ca_copied:'Link copied', ca_not_found:'This fundraiser does not exist (any more).', ca_err_amount:'Please choose an amount between €5 and €5,000.', ca_err_campaign:'This fundraiser is not taking donations right now.', ca_start_own:'Start your own', ca_back_all:'All fundraisers',
   ca_occ_geburtstag:'Birthday', ca_occ_hochzeit:'Wedding', ca_occ_gedenken:'In memory', ca_occ_firma:'Company', ca_occ_schule:'School', ca_occ_sport:'Sports', ca_occ_andere:'Just because',
   ca_form_title:'Your fundraiser', ca_step1:'Your fundraiser', ca_step2:'About you', ca_f_story_ph:'Why are you collecting? For example: I turn 30 and instead of presents I wish for full bowls for the dogs in Bihać.',
-  ca_give_now:'Donate now', ca_why_title:'What we collect for', ca_why_1:'Food for the dogs at the Bihać rubbish dump', ca_why_2:'Dog houses, blankets and warmth for winter', ca_why_3:'Vet care, vaccinations and neutering', ca_f_dog:'For a particular dog? (optional)', ca_f_dog_none:'For all dogs', ca_f_dog_hint:'Your page then shows this dog\'s photo.', ca_admin_photo:'Upload photo', ca_admin_photo_change:'Change photo', give_tier_pick:'Which sponsorship?', give_admin_all_dogs:'All dogs (open for every dog)', give_admin_pick_both:'Please choose a dog and a wish.', give_admin_opened_all:'Wish opened for {n} dogs.', ca_pics_btn:'Pictures', ca_pics_title:'Fundraiser pictures', ca_pics_hint:'Up to {n} pictures. ★ = cover at the top of the page and picture in the email. Use ← → to change the order.', ca_pics_add:'Add pictures', ca_pics_max:'At most {n} pictures per fundraiser.', ca_pics_none:'No pictures yet. Without one the page shows a photo from Bihać and the email shows our logo.', ca_pics_none_dog:'No own pictures yet. The fundraiser uses the dog\'s photo.', ca_pic_cover:'Cover', ca_pic_make_cover:'Use as cover and email picture', ca_pic_cover_done:'Cover changed. The email now uses this picture.', ca_pic_del:'Remove picture', ca_pic_del_q:'Remove this picture from the fundraiser?', ca_crop_title:'Picture crop', ca_crop_hint:'Slide until the important part shows.', ca_crop_page:'Fundraiser page', ca_crop_mail:'Email', ca_mail_preview:'Email preview', ca_mail_to:'To:', ca_mail_subject:'Subject:', ca_mail_note:'This is the "Your fundraiser is live" email the person gets when you approve it.', ca_edit:'Edit title, text, goal and dog', ca_gallery_title:'Impressions', ca_gallery_open:'View picture large',
+  ca_give_now:'Donate now', ca_why_title:'What we collect for', ca_why_1:'Food for the dogs at the Bihać rubbish dump', ca_why_2:'Dog houses, blankets and warmth for winter', ca_why_3:'Vet care, vaccinations and neutering', ca_f_dog:'For a particular dog? (optional)', ca_f_dog_none:'For all dogs', ca_f_dog_hint:'Your page then shows this dog\'s photo.', ca_admin_photo:'Upload photo', ca_admin_photo_change:'Change photo', give_tier_pick:'Which sponsorship?', give_admin_all_dogs:'All dogs (open for every dog)', give_admin_free:'No dog (own text, e.g. street dogs)', give_admin_for:'For whom? (only for “No dog”)', give_admin_for_hint:'Shown like this on the wish list, e.g. “street dogs”.', wl_free_default:'Street dogs', wl_free_alt:'Feeding the street dogs in Bihać', give_admin_pick_both:'Please choose a dog and a wish.', give_admin_opened_all:'Wish opened for {n} dogs.', ca_pics_btn:'Pictures', ca_pics_title:'Fundraiser pictures', ca_pics_hint:'Up to {n} pictures. ★ = cover at the top of the page and picture in the email. Use ← → to change the order.', ca_pics_add:'Add pictures', ca_pics_max:'At most {n} pictures per fundraiser.', ca_pics_none:'No pictures yet. Without one the page shows a photo from Bihać and the email shows our logo.', ca_pics_none_dog:'No own pictures yet. The fundraiser uses the dog\'s photo.', ca_pic_cover:'Cover', ca_pic_make_cover:'Use as cover and email picture', ca_pic_cover_done:'Cover changed. The email now uses this picture.', ca_pic_del:'Remove picture', ca_pic_del_q:'Remove this picture from the fundraiser?', ca_crop_title:'Picture crop', ca_crop_hint:'Slide until the important part shows.', ca_crop_page:'Fundraiser page', ca_crop_mail:'Email', ca_crop_phone:'Phone card', ca_fit_cover:'Crop', ca_fit_whole:'Whole picture', ca_fit_whole_hint:'The whole picture is shown, nothing is cut off (good for logos and posters).', ca_zoom:'Zoom', ca_mail_preview:'Email preview', ca_mail_to:'To:', ca_mail_subject:'Subject:', ca_mail_note:'This is the "Your fundraiser is live" email the person gets when you approve it.', ca_edit:'Edit title, text, goal and dog', ca_gallery_title:'Impressions', ca_gallery_open:'View picture large',
   ca_admin_new:'Create your own fundraiser', ca_admin_new_hint:'goes live at once, donation notes go to vermittlung@', ca_admin_new_ph:'e.g. New roof for the shelter', ca_admin_new_btn:'Create and publish', ca_admin_created:'Live! The link is copied.',
   ca_admin_title:'Fundraisers', ca_admin_none:'No fundraisers yet.', ca_admin_approve:'Approve', ca_admin_reject:'Reject', ca_admin_end:'End', ca_admin_extra:'Also received (bank transfer, cash):', ca_admin_extra_save:'Update bar', ca_admin_extra_hint:'Added to the amount raised.', ca_admin_reopen:'Reopen', ca_admin_open:'Open page', ca_admin_approved:'Approved, the link was emailed.',
   ca_st_pending:'waiting for approval', ca_st_live:'running', ca_st_ended:'ended', ca_st_rejected:'rejected',
@@ -10390,10 +10396,14 @@ function euroToCents(v){
   const n = Math.round(Number(s) * 100);
   return isFinite(n) && n >= 100 && n <= 200000 ? n : NaN;
 }
+// wishes without a dog (SQL 34): kept under a pseudo id, shown with a Deponie feeding picture
+const FREE_DOG = '__free', FREE_PIC = () => `${FILM_BASE}/assets/help-feeding-van.webp`;
+function freeDog(w){ return { id: FREE_DOG, name: (w && w.for_text) || t('wl_free_default'), photos: [], coat: 'tan' }; }
 async function loadDogGiving(dogId){
   if(giving.loading[dogId]) return;
   giving.loading[dogId] = true;
   try{
+    if(dogId === FREE_DOG){ const { data, error } = await sb.rpc('public_free_wishes'); giving.byDog[dogId] = error || !data ? { error: true } : data; giving.loading[dogId] = false; return; }
     const [{ data, error }, names] = await Promise.all([sb.rpc('public_dog_giving', { p_dog: dogId }),
       sb.rpc('public_dog_sponsors', { p_dog: dogId }).then(r => r.error ? null : r.data, () => null)]);
     giving.byDog[dogId] = error || !data ? { error: true } : Object.assign(data, { publicNames: names });
@@ -10457,7 +10467,7 @@ async function loadWishlist(){
   try{
     const { data, error } = await sb.rpc('public_wish_dogs');
     const ids = (!error && Array.isArray(data) ? data : []).filter(id => { const d = dogById(id); return d && d.status !== 'vermittelt'; }).slice(0, 40);
-    await Promise.all(ids.filter(id => giving.byDog[id] === undefined).map(id => loadDogGiving(id)));
+    await Promise.all(ids.concat(FREE_DOG).filter(id => giving.byDog[id] === undefined).map(id => loadDogGiving(id)));
     wishlist.ids = ids;
   }catch(_){ wishlist.ids = []; }
   wishlist.loading = false; wishlist.loaded = true;
@@ -10474,7 +10484,20 @@ function viewWishlist(){
   const nWishes = cards.reduce((n, c) => n + c.open.length, 0);
   const done = [];
   cards.forEach(c => c.done.forEach(w => done.push({ d: c.d, w })));
-  const overlayDog = giveForm && cards.some(c => c.d.id === giveForm.dogId);
+  const free = ((giving.byDog[FREE_DOG] || {}).wishes || []).filter(w => w.status === 'open');
+  const overlayDog = giveForm && (giveForm.dogId === FREE_DOG || cards.some(c => c.d.id === giveForm.dogId));
+  const freeCards = free.map(w => `
+        <article class="wl-card">
+          <div class="wl-photo"><img src="${esc(FREE_PIC())}" alt="${esc(t('wl_free_alt'))}" loading="lazy"><span class="wl-tag">${esc(w.for_text || t('wl_free_default'))}</span></div>
+          <div class="wl-body">
+            <button type="button" class="wl-wish" data-action="give-open" data-id="${FREE_DOG}" data-kind="gift" data-wish="${esc(w.id)}">
+              <span class="give-emoji" aria-hidden="true">${esc(w.emoji || '🎁')}</span>
+              <span class="wl-wish-label">${esc(giftLabel(w))}</span>
+              <span class="wl-wish-price">${fmtEuro(w.amount_cents)}</span>
+              <span class="wl-wish-go">${t('wl_fulfil')}</span>
+            </button>
+          </div>
+        </article>`).join('');
   return `
   <section class="section">
     <div class="wrap">
@@ -10490,9 +10513,9 @@ function viewWishlist(){
           <img src="${FILM_BASE}/assets/g/b23.webp" alt="${esc(t('wl_hero_alt'))}" width="480" height="640">
         </div>
       </div>
-      ${!wishlist.loaded ? `<p class="hint" style="text-align:center;">${t('working')}</p>` : !cards.length ? `
+      ${!wishlist.loaded ? `<p class="hint" style="text-align:center;">${t('working')}</p>` : !cards.length && !free.length ? `
       <div class="wl-empty">${wlIll('napf-voll', 'wl-ill-mid')}<p>${t('wl_empty')}</p><div class="hero-actions"><button class="btn-primary" data-nav="alle-hunde">${t('wl_empty_btn')}</button></div></div>` : `
-      <div class="wl-grid">${cards.map(({ d, open }) => { const photo = mainPhoto(d), name = esc(d.name); return `
+      <div class="wl-grid">${freeCards}${cards.map(({ d, open }) => { const photo = mainPhoto(d), name = esc(d.name); return `
         <article class="wl-card">
           <div class="wl-photo" data-action="open-profile" data-id="${d.id}" data-from="wunschzettel">
             ${photo ? `<img src="${esc(thumbUrl(photo))}" alt="${name}" loading="lazy" style="object-position:${focusPos(d)}">` : dogAvatarSVG(d.coat || 'tan')}
@@ -10552,7 +10575,7 @@ function campaignBarHTML(c, big){
 }
 function campaignCardHTML(c){
   return `<button type="button" class="ca-card" data-action="ca-open" data-slug="${esc(c.slug)}">
-    <span class="ca-card-pic"><img src="${esc(campaignPhoto(c))}" alt="" loading="lazy">${wlIll(CA_ILL[c.occasion] || 'aktion', 'ca-card-ill')}</span>
+    <span class="ca-card-pic">${caFitHTML(c, campaignPhoto(c))}${wlIll(CA_ILL[c.occasion] || 'aktion', 'ca-card-ill')}</span>
     <span class="ca-card-occ">${t('ca_occ_' + (CA_OCC.includes(c.occasion) ? c.occasion : 'andere'))}</span>
     <b class="ca-card-title">${esc(c.title)}</b>
     <span class="ca-card-by">${t('ca_by', { name: esc(c.organizer || '') })}</span>
@@ -10609,6 +10632,13 @@ function viewCampaignStart(){
 }
 // a real Bihać photo per occasion when the campaign has no photo and no dog (website gallery, not Supabase)
 const CA_PHOTO = { geburtstag:'b21', hochzeit:'b23', gedenken:'b25', firma:'b04', schule:'b14', sport:'b20', andere:'b24' };
+// cover look (SQL 33): whole picture or crop with position + zoom; same on page, card, admin previews
+function caLook(c, o){ o = o || {}; return { fit: o.fit || c.cover_fit || 'cover', pos: o.pos || c.cover_pos || '', zoom: Math.max(100, Math.min(300, Number(o.zoom || c.cover_zoom) || 100)) }; }
+function caFitHTML(c, src, o, alt, dog){
+  const L = caLook(c, o), pos = L.pos || (dog ? focusPos(dog) : '50% 35%');
+  const st = L.fit === 'contain' ? '' : `object-position:${pos};transform:scale(${L.zoom / 100});transform-origin:${pos};`;
+  return `<span class="ca-fit ${L.fit === 'contain' ? 'whole' : ''}"><img src="${esc(src)}" alt="${esc(alt || '')}" style="${esc(st)}" loading="lazy"></span>`;
+}
 function campaignPhoto(c){ return c.photo ? thumbUrl(c.photo) : `${FILM_BASE}/assets/g/${CA_PHOTO[c.occasion] || 'b24'}.webp`; }
 function campaignGiveHTML(c){
   const a = camp.amount;
@@ -10649,7 +10679,7 @@ function viewCampaign(){
     <div class="wrap ca-page">
       <div class="ca-top">
         <div class="ca-cover">
-          <img src="${esc(campaignPhoto(c))}" alt="${esc(c.dog_name || c.title)}" ${c.cover_pos ? `style="object-position:${esc(c.cover_pos)}"` : dog ? `style="object-position:${focusPos(dog)}"` : ''}>
+          <div class="ca-cover-frame">${caFitHTML(c, campaignPhoto(c), null, c.dog_name || c.title, dog)}</div>
           ${c.dog_name ? `<span class="wl-tag">${esc(c.dog_name)}</span>` : ''}
           ${wlIll(CA_ILL[occ] || 'aktion', 'ca-cover-ill')}
         </div>
@@ -10755,9 +10785,9 @@ function adminCampaignsHTML(){
 const CA_MAX_PICS = 8;
 // all pictures of a campaign: the gallery, plus an older cover that is not in it yet
 function caAdminPics(c){ const g = Array.isArray(c.gallery) ? c.gallery.slice() : []; if(c.photo && !g.includes(c.photo)) g.unshift(c.photo); return g; }
-function caCoverPos(c){ return campPics.pos[c.id] || c.cover_pos || '50% 35%'; }
+
 function caAdminPicsHTML(c){
-  const pics = caAdminPics(c), y = parseInt(caCoverPos(c).split(' ')[1], 10) || 35;
+  const pics = caAdminPics(c);
   const dog = c.dog_id ? dogById(c.dog_id) : null, cover = c.photo || (dog && dog.photos && dog.photos[0]) || '';
   return `<div class="ca-pics" data-ca-pics="${esc(c.id)}">
     <b>${t('ca_pics_title')}</b> <span class="hint">${t('ca_pics_hint', { n: CA_MAX_PICS })}</span>
@@ -10770,13 +10800,20 @@ function caAdminPicsHTML(c){
           <button type="button" data-action="ca-pic" data-op="right" data-id="${esc(c.id)}" data-i="${i}" ${i === pics.length - 1 ? 'disabled' : ''} aria-label="→">→</button>
         </div></div>`).join('')}</div>` : `<p class="hint">${t(dog ? 'ca_pics_none_dog' : 'ca_pics_none')}</p>`}
     ${pics.length < CA_MAX_PICS ? `<label class="btn-secondary btn-small ca-photo-btn">＋ ${t('ca_pics_add')}<input type="file" accept="image/*" multiple data-ca-add="${esc(c.id)}" hidden></label>` : ''}
-    ${cover ? `<div class="ca-crop">
-      <label><b>${t('ca_crop_title')}</b><br><span class="hint">${t('ca_crop_hint')}</span><br>
-        <input type="range" min="0" max="100" step="5" value="${y}" data-ca-crop="${esc(c.id)}" aria-label="${esc(t('ca_crop_title'))}"></label>
+    ${cover ? (() => { const L = caLook(c, campPics.pos[c.id]); const y = parseInt((L.pos || '50% 35%').split(' ')[1], 10); const prev = cls => caFitHTML(c, thumbUrl(cover), campPics.pos[c.id]); return `<div class="ca-crop" data-ca-look="${esc(c.id)}">
+      <div><b>${t('ca_crop_title')}</b>
+        <div class="ca-fit-btns">
+          <button type="button" class="${L.fit === 'cover' ? 'on' : ''}" data-action="ca-fit" data-id="${esc(c.id)}" data-fit="cover">✂️ ${t('ca_fit_cover')}</button>
+          <button type="button" class="${L.fit === 'contain' ? 'on' : ''}" data-action="ca-fit" data-id="${esc(c.id)}" data-fit="contain">🖼 ${t('ca_fit_whole')}</button>
+        </div>
+        ${L.fit === 'cover' ? `<label>${t('ca_crop_hint')}<input type="range" min="0" max="100" step="5" value="${isNaN(y) ? 35 : y}" data-ca-crop="${esc(c.id)}" data-k="y" aria-label="${esc(t('ca_crop_title'))}"></label>
+        <label>${t('ca_zoom')}<input type="range" min="100" max="250" step="10" value="${L.zoom}" data-ca-crop="${esc(c.id)}" data-k="zoom" aria-label="${esc(t('ca_zoom'))}"></label>` : `<p class="hint">${t('ca_fit_whole_hint')}</p>`}
+      </div>
       <div class="ca-crop-prev">
-        <figure class="page"><img src="${esc(thumbUrl(cover))}" alt="" style="object-position:${esc(caCoverPos(c))}"><figcaption>${t('ca_crop_page')}</figcaption></figure>
-        <figure class="mail"><img src="${esc(thumbUrl(cover))}" alt="" style="object-position:${esc(caCoverPos(c))}"><figcaption>${t('ca_crop_mail')}</figcaption></figure>
-      </div></div>` : ''}
+        <figure class="page">${prev()}<figcaption>${t('ca_crop_page')}</figcaption></figure>
+        <figure class="phone">${prev()}<figcaption>${t('ca_crop_phone')}</figcaption></figure>
+        <figure class="mail">${prev()}<figcaption>${t('ca_crop_mail')}</figcaption></figure>
+      </div></div>`; })() : ''}
   </div>`;
 }
 function caMailOverlayHTML(){
@@ -10806,6 +10843,12 @@ document.addEventListener('click', async (e) => {
   if(a === 'ca-close' || (a === 'ca-close-bg' && e.target === el)){ camp.giveOpen = false; render(); return; }
   if(a === 'ca-lb'){ camp.lb = Number(el.getAttribute('data-i')) || 0; render(); return; }
   if(a === 'ca-lb-close' && (e.target === el || el.tagName === 'BUTTON')){ camp.lb = -1; render(); return; }
+  if(a === 'ca-fit'){
+    if(!session.admin) return;
+    const id = el.getAttribute('data-id');
+    if(await caSavePics(id, { cover_fit: el.getAttribute('data-fit') })) toast(t('toast_saved'));
+    return;
+  }
   if(a === 'ca-pics'){ const id = el.getAttribute('data-id'); campPics.open[id] = !campPics.open[id]; render(); return; }
   if(a === 'ca-mail-close' && (e.target === el || el.tagName === 'BUTTON')){ campPics.mail = null; render(); return; }
   if(a === 'ca-mail'){
@@ -10852,9 +10895,9 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('change', async (e) => {
   const cropId = e.target.getAttribute && e.target.getAttribute('data-ca-crop');
   if(cropId && session.admin){
-    const pos = `50% ${Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)))}%`;
-    campPics.pos[cropId] = pos;
-    if(await caSavePics(cropId, { cover_pos: pos })){ delete campPics.pos[cropId]; toast(t('toast_saved')); }
+    const v = Math.round(Number(e.target.value) || 0), k = e.target.getAttribute('data-k');
+    const row = k === 'zoom' ? { cover_zoom: String(Math.max(100, Math.min(300, v))) } : { cover_pos: `50% ${Math.max(0, Math.min(100, v))}%` };
+    if(await caSavePics(cropId, row)){ delete campPics.pos[cropId]; toast(t('toast_saved')); }
     return;
   }
   const id = e.target.getAttribute && e.target.getAttribute('data-ca-add');
@@ -10875,8 +10918,11 @@ document.addEventListener('change', async (e) => {
 document.addEventListener('input', (e) => {
   const id = e.target.getAttribute && e.target.getAttribute('data-ca-crop');
   if(!id) return;
-  const pos = `50% ${Math.round(Number(e.target.value) || 0)}%`;
-  const box = e.target.closest('.ca-pics'); if(box) box.querySelectorAll('.ca-crop-prev img').forEach(img => { img.style.objectPosition = pos; });
+  const box = e.target.closest('.ca-crop'); if(!box) return;
+  const y = box.querySelector('[data-k=y]'), z = box.querySelector('[data-k=zoom]');
+  const pos = `50% ${Math.round(Number(y && y.value) || 35)}%`, zoom = (Number(z && z.value) || 100) / 100;
+  campPics.pos[id] = { pos, zoom: Math.round(zoom * 100) };
+  box.querySelectorAll('.ca-crop-prev img').forEach(img => { img.style.objectPosition = pos; img.style.transformOrigin = pos; img.style.transform = `scale(${zoom})`; });
 });
 document.addEventListener('input', (e) => {
   if(e.target.name === 'own' && e.target.closest('#caGiveForm')){
@@ -10960,7 +11006,7 @@ document.addEventListener('click', (e) => {
   giveForm.key = el.getAttribute('data-key'); render();
 });
 function giveOverlayHTML(){
-  const f = giveForm, d = dogById(f.dogId), item = giveItem(), g = giving.byDog[f.dogId] || {};
+  const f = giveForm, item = giveItem(), d = f.dogId === FREE_DOG ? freeDog(item) : dogById(f.dogId), g = giving.byDog[f.dogId] || {};
   if(!d || !item) return '';
   const name = esc(d.name), me = sessionApplicant();
   return `
@@ -10968,7 +11014,7 @@ function giveOverlayHTML(){
     <div class="detail-panel give-panel" role="dialog" aria-modal="true" aria-labelledby="giveTitle">
       <button class="detail-close" data-action="give-close">✕ ${t('back')}</button>
       <div class="give-summary">
-        ${givingPhotoHTML(mainPhoto(d), d, 'small')}
+        ${d.id === FREE_DOG ? `<div class="arch-photo small"><img src="${esc(FREE_PIC())}" alt="${esc(t('wl_free_alt'))}"></div>` : givingPhotoHTML(mainPhoto(d), d, 'small')}
         <div>
           <div class="give-eyebrow">${f.kind === 'sponsor' ? `${ic2.heart}<span>${t('give_sponsor_eyebrow')}</span>` : `<span>🎁</span><span>${t('give_wish_eyebrow')}</span>`}</div>
           <h2 id="giveTitle">${esc(item.emoji || '')} ${esc(giftLabel(item))}</h2>
@@ -11213,7 +11259,7 @@ function adminGivingTab(){
   const since = Date.now() - 30 * 864e5;
   const gifts30 = dons.filter(x => x.kind === 'gift' && ['paid','fallback'].includes(x.status) && new Date(x.paid_at).getTime() > since);
   const gifts30Sum = gifts30.reduce((s, x) => s + (Number(x.amount_cents) || 0), 0);
-  const wishLine = w => `${esc(typeOf(w.gift_key).emoji || '')} <b>${esc(giftLabel(typeOf(w.gift_key)))}</b> · ${dogName(w.dog_id)} · ${fmtEuro(w.amount_cents)}`;
+  const wishLine = w => `${esc(typeOf(w.gift_key).emoji || '')} <b>${esc(giftLabel(typeOf(w.gift_key)))}</b> · ${w.dog_id ? dogName(w.dog_id) : '🐾 ' + esc(w.for_text || t('wl_free_default'))} · ${fmtEuro(w.amount_cents)}`;
   const donorsLine = w => (w.donors || []).length ? `<div class="hint">${t('give_admin_donors')}: ${(w.donors || []).map(x => `${esc(x.name)}${x.status === 'fallback' ? ` (${t('give_admin_fallback')})` : ''}${x.message ? ` „${esc(x.message)}“` : ''}`).join(', ')}</div>` : '';
   const dogs = state.dogs.filter(d => d.status !== 'vermittelt').slice().sort((a, b) => a.name.localeCompare(b.name));
   const gifts = types.filter(x => x.kind === 'gift' && x.active);
@@ -11241,8 +11287,9 @@ function adminGivingTab(){
 
     <h3 class="my-h2">${t('give_admin_open_title')}</h3>
     <form id="wishOpenForm" class="give-open-form" novalidate>
-      <div class="field"><label>${t('give_admin_dog')}</label><select name="dog" required><option value=""></option><option value="__all">⭐ ${t('give_admin_all_dogs')}</option>${dogs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('give_admin_dog')}</label><select name="dog" required><option value=""></option><option value="__all">⭐ ${t('give_admin_all_dogs')}</option><option value="__free">🐾 ${t('give_admin_free')}</option>${dogs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
       <div class="field"><label>${t('give_admin_gift')}</label><select name="gift" required><option value=""></option>${gifts.map(x => `<option value="${esc(x.key)}" ${x.amount_cents == null ? 'disabled' : ''}>${esc(x.emoji || '')} ${esc(giftLabel(x))} · ${x.amount_cents == null ? '[' + t('give_admin_no_price') + ']' : fmtEuro(x.amount_cents)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('give_admin_for')}</label><input type="text" name="for_text" maxlength="60" placeholder="${esc(t('wl_free_default'))}"><p class="hint">${t('give_admin_for_hint')}</p></div>
       <button type="submit" class="btn-primary btn-small">${t('give_admin_open_btn')}</button>
     </form>
     <h4 class="give-h4">${t('give_admin_open_list')} (${open.length})</h4>
@@ -11519,7 +11566,7 @@ document.addEventListener('submit', async (e) => {
     if(receipt && (!first || !last)) return show(t('give_err_receipt'));
     const gf = giveForm, d = dogById(gf.dogId);
     const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.lastElementChild.textContent = t('give_redirecting');
-    const r = await apiPost('/api/pay?action=checkout', { kind: gf.kind, dog_id: gf.dogId, wish_id: gf.wishId || null, gift_key: gf.key || null,
+    const r = await apiPost('/api/pay?action=checkout', { kind: gf.kind, dog_id: gf.dogId === FREE_DOG ? '' : gf.dogId, wish_id: gf.wishId || null, gift_key: gf.key || null,
       name, email, lang, message: String(fd.get('message') || '').trim(), receipt, tax_first: first, tax_last: last, consent: true,
       website: fd.get('website') || '', slug: d ? dogSlug(d) : '', public_name: gf.kind === 'sponsor' && !!fd.get('public_name') });
     if(r.ok && r.data && r.data.url){
@@ -11540,6 +11587,13 @@ document.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(f), dog = fd.get('dog'), gift = fd.get('gift');
     if(!dog || !gift){ toast(t('give_admin_pick_both')); return; }
+    if(dog === '__free'){
+      const forText = String(fd.get('for_text') || '').trim() || t('wl_free_default');
+      const { error } = await sb.rpc('admin_open_wish_free', { p_password: adminPassword, p_gift_key: gift, p_for: forText });
+      if(error){ toast(error.message); return; }
+      delete giving.byDog[FREE_DOG]; wishlist.loaded = false; dropKeptForms.add('wishOpenForm');
+      await refreshAdminGiving(); render(); toast(t('give_admin_opened')); return;
+    }
     if(dog === '__all'){
       const { data, error } = await sb.rpc('admin_open_wish_all', { p_password: adminPassword, p_gift_key: gift });
       if(error){ toast(error.message); return; }
