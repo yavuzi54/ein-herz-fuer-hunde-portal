@@ -1600,7 +1600,7 @@
   .ca-cover-frame{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 30px 50px -34px rgba(0,0,0,.6);background:#F4F1EC;}
   .ca-cover-frame img,.ca-fit img{width:100%;height:100%;object-fit:cover;display:block;}
   .ca-fit{display:block;overflow:hidden;background:#F4F1EC;}
-  .ca-fit.whole{background:#FFFFFF;} .ca-fit.whole img{object-fit:contain;}
+  .ca-fit.whole{background:#FFFFFF;} .ca-fit.whole img{object-fit:contain;} .ca-fit.whole img[style*=scale]{object-fit:cover;}
   .ca-cover .wl-tag{left:18px;bottom:18px;}
   .ca-cover-ill{position:absolute;right:-26px;top:-46px;width:clamp(110px,13vw,150px);height:auto;mix-blend-mode:normal;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12));background:#fff;border-radius:50%;padding:6px;}
   .ca-info .page-title{margin:6px 0 4px;} .ca-info .ca-bar-wrap{margin:22px 0 18px;}
@@ -10235,7 +10235,7 @@ Object.assign(I18N.de, {
   ca_donors:'Wer schon mitgemacht hat', ca_anon:'Anonym', ca_no_donors:'Sei die erste Person, die spendet!', ca_share:'Aktion teilen', ca_copied:'Link kopiert', ca_not_found:'Diese Spendenaktion gibt es nicht (mehr).', ca_err_amount:'Bitte einen Betrag zwischen 5 € und 5.000 € wählen.', ca_err_campaign:'Diese Aktion nimmt gerade keine Spenden an.', ca_start_own:'Eigene Aktion starten', ca_back_all:'Alle Spendenaktionen',
   ca_occ_geburtstag:'Geburtstag', ca_occ_hochzeit:'Hochzeit', ca_occ_gedenken:'Im Gedenken', ca_occ_firma:'Firma', ca_occ_schule:'Schule', ca_occ_sport:'Sport', ca_occ_andere:'Einfach so',
   ca_form_title:'Deine Spendenaktion', ca_step1:'Deine Aktion', ca_step2:'Über dich', ca_f_story_ph:'Warum sammelst du? Zum Beispiel: Ich werde 30 und wünsche mir statt Geschenken, dass die Hunde in Bihać satt werden.',
-  ca_give_now:'Jetzt spenden', ca_why_title:'Dafür sammeln wir', ca_why_1:'Futter für die Hunde an der Mülldeponie von Bihać', ca_why_2:'Hütten, Decken und Wärme für den Winter', ca_why_3:'Tierarzt, Impfungen und Kastrationen', ca_f_dog:'Für einen bestimmten Hund? (freiwillig)', ca_f_dog_none:'Für alle Hunde', ca_f_dog_hint:'Dann zeigt deine Aktionsseite das Foto dieses Hundes.', ca_admin_photo:'Foto hochladen', ca_admin_photo_change:'Foto ändern', give_tier_pick:'Welche Patenschaft?', give_admin_all_dogs:'Alle Hunde (für jeden Hund öffnen)', give_admin_free:'Ohne Hund (eigener Text, z. B. Straßenhunde)', give_admin_for:'Für wen? (nur bei „Ohne Hund“)', give_admin_for_hint:'Steht so auf dem Wunschzettel, z. B. „Straßenhunde“ (wird zu „1 Tag Deponie-Fütterung für Straßenhunde“).', wl_free_default:'Straßenhunde', wl_free_alt:'Fütterung der Straßenhunde in Bihać', give_admin_pick_both:'Bitte Hund und Wunsch auswählen.', give_admin_opened_all:'Wunsch für {n} Hunde geöffnet.', ca_pics_btn:'Bilder', ca_pics_title:'Bilder der Aktion', ca_pics_hint:'Bis zu {n} Bilder. ★ = Titelbild oben auf der Seite und Bild in der E-Mail. Mit ← → änderst du die Reihenfolge.', ca_pics_add:'Bilder hinzufügen', ca_pics_max:'Maximal {n} Bilder pro Aktion.', ca_pics_none:'Noch keine Bilder. Ohne Bild zeigt die Seite ein Foto aus Bihać und die E-Mail unser Logo.', ca_pics_none_dog:'Noch keine eigenen Bilder. Die Aktion nutzt das Foto des Hundes.', ca_pic_cover:'Titelbild', ca_pic_make_cover:'Als Titelbild und E-Mail-Bild nehmen', ca_pic_cover_done:'Titelbild geändert. Die E-Mail nutzt jetzt dieses Bild.', ca_pic_del:'Bild entfernen', ca_pic_del_q:'Dieses Bild aus der Aktion entfernen?', ca_crop_title:'Bildausschnitt', ca_crop_hint:'Schieben, bis das Wichtige zu sehen ist.', ca_crop_page:'Aktionsseite', ca_crop_mail:'E-Mail', ca_crop_phone:'Handy-Karte', ca_fit_cover:'Ausschnitt', ca_fit_whole:'Ganzes Bild', ca_fit_whole_hint:'Das ganze Bild wird gezeigt, nichts wird abgeschnitten (gut für Logos und Plakate).', ca_zoom:'Zoom', ca_move_x:'Links / rechts', ca_drag_hint:'Tipp: Du kannst das Bild auch in der Vorschau mit Finger oder Maus verschieben.', ca_mail_preview:'E-Mail-Vorschau', ca_mail_to:'An:', ca_mail_subject:'Betreff:', ca_mail_note:'So sieht die Person die E-Mail „Deine Spendenaktion ist online“, wenn du die Aktion freigibst.', ca_edit:'Titel, Text, Ziel und Hund bearbeiten', ca_gallery_title:'Eindrücke', ca_gallery_open:'Bild groß ansehen',
+  ca_give_now:'Jetzt spenden', ca_why_title:'Dafür sammeln wir', ca_why_1:'Futter für die Hunde an der Mülldeponie von Bihać', ca_why_2:'Hütten, Decken und Wärme für den Winter', ca_why_3:'Tierarzt, Impfungen und Kastrationen', ca_f_dog:'Für einen bestimmten Hund? (freiwillig)', ca_f_dog_none:'Für alle Hunde', ca_f_dog_hint:'Dann zeigt deine Aktionsseite das Foto dieses Hundes.', ca_admin_photo:'Foto hochladen', ca_admin_photo_change:'Foto ändern', give_tier_pick:'Welche Patenschaft?', give_admin_all_dogs:'Alle Hunde (für jeden Hund öffnen)', give_admin_free:'Ohne Hund (eigener Text, z. B. Straßenhunde)', give_admin_for:'Für wen? (nur bei „Ohne Hund“)', give_admin_for_hint:'Steht so auf dem Wunschzettel, z. B. „Straßenhunde“ (wird zu „1 Tag Deponie-Fütterung für Straßenhunde“).', wl_free_default:'Straßenhunde', wl_free_alt:'Fütterung der Straßenhunde in Bihać', give_admin_pick_both:'Bitte Hund und Wunsch auswählen.', give_admin_opened_all:'Wunsch für {n} Hunde geöffnet.', ca_pics_btn:'Bilder', ca_pics_title:'Bilder der Aktion', ca_pics_hint:'Bis zu {n} Bilder. ★ = Titelbild oben auf der Seite und Bild in der E-Mail. Mit ← → änderst du die Reihenfolge.', ca_pics_add:'Bilder hinzufügen', ca_pics_max:'Maximal {n} Bilder pro Aktion.', ca_pics_none:'Noch keine Bilder. Ohne Bild zeigt die Seite ein Foto aus Bihać und die E-Mail unser Logo.', ca_pics_none_dog:'Noch keine eigenen Bilder. Die Aktion nutzt das Foto des Hundes.', ca_pic_cover:'Titelbild', ca_pic_make_cover:'Als Titelbild und E-Mail-Bild nehmen', ca_pic_cover_done:'Titelbild geändert. Die E-Mail nutzt jetzt dieses Bild.', ca_pic_del:'Bild entfernen', ca_pic_del_q:'Dieses Bild aus der Aktion entfernen?', ca_crop_title:'Bildausschnitt', ca_crop_hint:'Schieben, bis das Wichtige zu sehen ist.', ca_crop_page:'Aktionsseite', ca_crop_mail:'E-Mail', ca_crop_phone:'Handy-Karte', ca_fit_cover:'Ausschnitt', ca_fit_whole:'Ganzes Bild', ca_fit_whole_hint:'Das ganze Bild wird gezeigt, nichts wird abgeschnitten (gut für Logos und Plakate).', ca_zoom:'Zoom (kleiner / größer)', ca_move_x:'Links / rechts', ca_drag_hint:'Tipp: Du kannst das Bild auch in der Vorschau mit Finger oder Maus verschieben.', ca_mail_preview:'E-Mail-Vorschau', ca_mail_to:'An:', ca_mail_subject:'Betreff:', ca_mail_note:'So sieht die Person die E-Mail „Deine Spendenaktion ist online“, wenn du die Aktion freigibst.', ca_edit:'Titel, Text, Ziel und Hund bearbeiten', ca_gallery_title:'Eindrücke', ca_gallery_open:'Bild groß ansehen',
   ca_admin_new:'Eigene Spendenaktion anlegen', ca_admin_new_hint:'ist sofort online, Spenden-Nachrichten gehen an vermittlung@', ca_admin_new_ph:'z. B. Neues Dach für das Tierheim', ca_admin_new_btn:'Anlegen und online stellen', ca_admin_created:'Online! Der Link ist kopiert.',
   ca_admin_title:'Spendenaktionen', ca_admin_none:'Noch keine Spendenaktionen.', ca_admin_approve:'Freigeben', ca_admin_reject:'Ablehnen', ca_admin_end:'Beenden', ca_admin_extra:'Zusätzlich eingegangen (Überweisung, bar):', ca_admin_extra_save:'Balken aktualisieren', ca_admin_extra_hint:'Wird zum Spendenstand dazugezählt.', ca_admin_reopen:'Wieder öffnen', ca_admin_open:'Seite öffnen', ca_admin_approved:'Freigegeben, der Link ging per E-Mail raus.',
   ca_st_pending:'wartet auf Freigabe', ca_st_live:'läuft', ca_st_ended:'beendet', ca_st_rejected:'abgelehnt',
@@ -10633,11 +10633,11 @@ function viewCampaignStart(){
 // a real Bihać photo per occasion when the campaign has no photo and no dog (website gallery, not Supabase)
 const CA_PHOTO = { geburtstag:'b21', hochzeit:'b23', gedenken:'b25', firma:'b04', schule:'b14', sport:'b20', andere:'b24' };
 // cover look (SQL 33): whole picture or crop with position + zoom; same on page, card, admin previews
-function caLook(c, o){ o = o || {}; return { fit: o.fit || c.cover_fit || 'cover', pos: o.pos || c.cover_pos || '', zoom: Math.max(100, Math.min(300, Number(o.zoom || c.cover_zoom) || 100)) }; }
+function caLook(c, o){ o = o || {}; return { fit: o.fit || c.cover_fit || 'cover', pos: o.pos || c.cover_pos || '', zoom: Math.max(50, Math.min(300, Number(o.zoom || c.cover_zoom) || 100)) }; }
 function caFitHTML(c, src, o, alt, dog){
   const L = caLook(c, o), pos = L.pos || (dog ? focusPos(dog) : '50% 35%');
   const st = L.fit === 'contain' ? '' : `object-position:${pos};transform:scale(${L.zoom / 100});transform-origin:${pos};`;
-  return `<span class="ca-fit ${L.fit === 'contain' ? 'whole' : ''}"><img src="${esc(src)}" alt="${esc(alt || '')}" style="${esc(st)}" loading="lazy"></span>`;
+  return `<span class="ca-fit ${L.fit === 'contain' || L.zoom < 100 ? 'whole' : ''}"><img src="${esc(src)}" alt="${esc(alt || '')}" style="${esc(st)}" loading="lazy"></span>`;
 }
 function campaignPhoto(c){ return c.photo ? thumbUrl(c.photo) : `${FILM_BASE}/assets/g/${CA_PHOTO[c.occasion] || 'b24'}.webp`; }
 function campaignGiveHTML(c){
@@ -10809,7 +10809,7 @@ function caAdminPicsHTML(c){
         ${L.fit === 'cover' ? `<label>${t('ca_crop_hint')}<input type="range" min="0" max="100" step="5" value="${isNaN(y) ? 35 : y}" data-ca-crop="${esc(c.id)}" data-k="y" aria-label="${esc(t('ca_crop_title'))}"></label>
         <label>${t('ca_move_x')}<input type="range" min="0" max="100" step="5" value="${isNaN(x) ? 50 : x}" data-ca-crop="${esc(c.id)}" data-k="x" aria-label="${esc(t('ca_move_x'))}"></label>
         <p class="hint">${t('ca_drag_hint')}</p>
-        <label>${t('ca_zoom')}<input type="range" min="100" max="250" step="10" value="${L.zoom}" data-ca-crop="${esc(c.id)}" data-k="zoom" aria-label="${esc(t('ca_zoom'))}"></label>` : `<p class="hint">${t('ca_fit_whole_hint')}</p>`}
+        <label>${t('ca_zoom')}<input type="range" min="50" max="250" step="10" value="${L.zoom}" data-ca-crop="${esc(c.id)}" data-k="zoom" aria-label="${esc(t('ca_zoom'))}"></label>` : `<p class="hint">${t('ca_fit_whole_hint')}</p>`}
       </div>
       <div class="ca-crop-prev">
         <figure class="page">${prev()}<figcaption>${t('ca_crop_page')}</figcaption></figure>
@@ -10898,7 +10898,8 @@ document.addEventListener('change', async (e) => {
   const cropId = e.target.getAttribute && e.target.getAttribute('data-ca-crop');
   if(cropId && session.admin){
     const v = Math.round(Number(e.target.value) || 0), k = e.target.getAttribute('data-k');
-    const row = k === 'zoom' ? { cover_zoom: String(Math.max(100, Math.min(300, v))) } : { cover_pos: caCropPos(e.target.closest('.ca-crop')) };
+    const bx = e.target.closest('.ca-crop'), zEl = bx && bx.querySelector('[data-k=zoom]');
+    const row = k === 'zoom' ? { cover_zoom: String(Math.max(50, Math.min(300, v))) } : { cover_pos: caCropPos(bx), cover_zoom: String(Math.max(50, Math.min(300, Number(zEl && zEl.value) || 100))) };
     if(await caSavePics(cropId, row)){ delete campPics.pos[cropId]; toast(t('toast_saved')); }
     return;
   }
@@ -10917,6 +10918,12 @@ document.addEventListener('change', async (e) => {
   }catch(_){ toast(t('ca_err')); }
 });
 // live crop preview while dragging (saved on release via 'change')
+function caNoRoom(box, k){
+  const img = box.querySelector('.ca-crop-prev .page img'), fr = img && img.parentElement;
+  if(!img || !img.naturalWidth || !fr.clientWidth) return true;
+  const wide = img.naturalWidth / img.naturalHeight > fr.clientWidth / fr.clientHeight;
+  return k === 'x' ? !wide : wide;
+}
 function caCropPos(box){
   const n = (k, d) => { const el = box && box.querySelector(`[data-k=${k}]`); const v = el ? Number(el.value) : NaN; return Math.max(0, Math.min(100, Math.round(isNaN(v) ? d : v))); };
   return `${n('x', 50)}% ${n('y', 35)}%`;
@@ -10939,9 +10946,13 @@ document.addEventListener('input', (e) => {
   const id = e.target.getAttribute && e.target.getAttribute('data-ca-crop');
   if(!id) return;
   const box = e.target.closest('.ca-crop'); if(!box) return;
-  const pos = caCropPos(box), z = box.querySelector('[data-k=zoom]');
+  const z = box.querySelector('[data-k=zoom]');
+  // at 100 % the picture fills the frame on one side, so moving that way shows nothing: zoom in a little first
+  if(z && Number(z.value) === 100 && e.target !== z && caNoRoom(box, e.target.getAttribute('data-k'))) z.value = '130';
+  const pos = caCropPos(box);
   zoom = (Number(z && z.value) || 100) / 100;
   campPics.pos[id] = { pos, zoom: Math.round(zoom * 100) };
+  box.querySelectorAll('.ca-crop-prev .ca-fit').forEach(f => f.classList.toggle('whole', zoom < 1));
   box.querySelectorAll('.ca-crop-prev img').forEach(img => { img.style.objectPosition = pos; img.style.transformOrigin = pos; img.style.transform = `scale(${zoom})`; });
 });
 document.addEventListener('input', (e) => {
