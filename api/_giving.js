@@ -24,6 +24,10 @@ const L = (i, k, lang) => (lang === 'en' ? i[k + '_en'] : i[k + '_de']) || i[k +
 export const thanksLink = token => `${PORTAL_URL()}?view=danke&t=${encodeURIComponent(token)}`;
 export const manageLink = (origin, token) => `${origin}/api/pay?action=manage&t=${encodeURIComponent(token)}`;
 
+const WELPE = () => MAIL.logo().replace('logo-mail.png', 'spende-welpe.jpg');
+// Jerry's Rescue Center donations (SQL 38) get their own picture (puppy in the Verein shirt) and text
+const JERRY = () => MAIL.logo().replace('logo-mail.png', 'spende-jerry.jpg');
+export const JERRY_SLUG = 'jerrys-rescue-center';
 const btn = (href, text) => mailBtn(href, text);
 const ghost = (href, text) => mailLink(href, text);
 const archImg = (src, alt, w = 260) => src
@@ -36,7 +40,7 @@ const certCrop = v => {
 const hero = (src, title, who, focus) => { const c = certCrop(focus); return `<div style="text-align:center;margin:0 0 18px;">
   <div style="font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${esc(title)}</div>
   ${src ? `<div role="img" aria-label="${esc(who)}" style="width:100%;height:0;padding-top:48.8%;border-radius:22px;background-color:#EEE;background-image:url('${esc(src)}');background-size:${c.zoom > 1 ? `${Math.round(c.zoom * 100)}% auto` : 'cover'};background-position:${c.pos};background-repeat:no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.16);"></div>` : ''}
-  <div style="font-family:${MAIL.font};font-weight:700;font-size:22px;color:${MAIL.red};margin:12px 0 0;">${esc(who)}</div></div>`; };
+  ${who ? `<div style="font-family:${MAIL.font};font-weight:700;font-size:22px;color:${MAIL.red};margin:12px 0 0;">${esc(who)}</div>` : ''}</div>`; };
 const quote = (text, who) => `<p style="font-family:${MAIL.font};font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.3;color:${brand.ink};text-align:center;margin:0 0 6px;">„${esc(text)}“</p>
   <p style="text-align:center;color:${brand.clay};font-weight:bold;margin:0 0 20px;">${esc(who)}</p>`;
 
@@ -85,6 +89,10 @@ export const givingTemplates = {
     } else if (i.kind === 'sponsor') {
       text = en ? `<p style="text-align:center;">Dear ${esc(first)}, your sponsorship for ${esc(dog)} is active. Your certificate is ready!</p>`
         : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Patenschaft für ${esc(dog)} ist aktiv. Deine Urkunde ist fertig!</p>`;
+    } else if (i.kind === 'donation' && i.jerry) {
+      text = en
+        ? `<p style="text-align:center;">Dear ${esc(first)}, your donation of ${amount} for <b>Jerry's Rescue &amp; Rehab Center</b> has arrived.</p><p style="text-align:center;">With it you are helping to build our first own shelter near Bihać, a safe place for the dogs of the street.</p>`
+        : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Spende von ${amount} für <b>Jerry’s Rescue &amp; Rehab Center</b> ist angekommen.</p><p style="text-align:center;">Damit hilfst du, unser erstes eigenes Tierheim bei Bihać zu bauen, einen sicheren Ort für die Hunde von der Straße.</p>`;
     } else if (i.kind === 'donation') {
       text = en
         ? `<p style="text-align:center;">Dear ${esc(first)}, your ${i.recurring ? 'monthly ' : ''}donation of ${amount} (${esc(label)}) has arrived.</p><p style="text-align:center;">${STREET('en')}</p>`
@@ -107,7 +115,7 @@ export const givingTemplates = {
       + (i.kind === 'donation' && i.recurring ? ghost(manageLink(origin, i.token), en ? 'Manage monthly donation' : 'Monatliche Spende verwalten') : '');
     if (i.kind === 'donation') return {
       subject: en ? 'Thank you for your donation!' : 'Danke für deine Spende!',
-      html: wrap('', `<div style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${en ? 'Thank you!' : 'Danke!'}</div>${text}<p style="text-align:center;">${buttons}</p>${HOPE(i.lang)}
+      html: wrap('', `${hero(i.jerry ? JERRY() : WELPE(), en ? 'Thank you!' : 'Danke!', '', '50% 50%')}${text}<p style="text-align:center;">${buttons}</p>${HOPE(i.lang)}
         ${receiptBlock(i)}`, i.lang)
     };
     return {
@@ -157,9 +165,9 @@ export const givingTemplates = {
     const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
     return {
       subject: en ? `Your fundraiser "${c.title}" has arrived` : `Deine Spendenaktion „${c.title}“ ist angekommen`,
-      html: wrap(en ? 'Thank you for your fundraiser!' : 'Danke für deine Spendenaktion!', en
+      html: wrap(en ? 'Thank you for your fundraiser!' : 'Danke für deine Spendenaktion!', hero(WELPE(), '', '', '50% 50%') + (en
         ? `<p>Dear ${esc(first)},</p><p>thank you so much for starting <b>${esc(c.title)}</b> for our dogs in Bihać / Bosnia! We will have a short look and switch it on, usually within a day. Then you get your own link to share.</p>`
-        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank, dass du <b>${esc(c.title)}</b> für unsere Hunde in Bihać / Bosnien startest! Wir schauen kurz drüber und schalten die Aktion frei, meistens innerhalb eines Tages. Dann bekommst du deinen eigenen Link zum Teilen.</p>`, c.lang)
+        : `<p>Liebe:r ${esc(first)},</p><p>vielen Dank, dass du <b>${esc(c.title)}</b> für unsere Hunde in Bihać / Bosnien startest! Wir schauen kurz drüber und schalten die Aktion frei, meistens innerhalb eines Tages. Dann bekommst du deinen eigenen Link zum Teilen.</p>`), c.lang)
     };
   },
   campaignTeam(c) {
@@ -178,7 +186,7 @@ export const givingTemplates = {
     const cover = c.cover || c.photo;
     return {
       subject: en ? `Your fundraiser is live: ${c.title}` : `Deine Spendenaktion ist online: ${c.title}`,
-      html: wrap(en ? 'Your fundraiser is live! ❤️' : 'Deine Spendenaktion ist online! ❤️', `${cover ? `<div style="margin:0 0 18px;"><div role="img" aria-label="${esc(c.title)}" style="width:100%;height:0;padding-top:52%;border-radius:22px;background-color:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? '#FFF' : '#EEE'};background-image:url('${esc(cover)}');background-repeat:no-repeat;background-size:${c.cover_fit === 'contain' ? 'contain' : (Number(c.cover_zoom) > 0 && Number(c.cover_zoom) !== 100 ? `${Math.min(300, Number(c.cover_zoom))}% auto` : 'cover')};background-position:${c.cover_fit === 'contain' ? 'center' : (/^\d{1,3}% \d{1,3}%$/.test(c.cover_pos || '') ? c.cover_pos : '50% 35%')};"></div></div>` : `<div style="text-align:center;margin:0 0 18px;"><img src="${MAIL.logo()}" alt="Ein Herz für Hunde" width="180" style="width:180px;max-width:60%;height:auto;border:0;display:inline-block;"></div>`}${en
+      html: wrap(en ? 'Your fundraiser is live! ❤️' : 'Deine Spendenaktion ist online! ❤️', `${cover ? `<div style="margin:0 0 18px;"><div role="img" aria-label="${esc(c.title)}" style="width:100%;height:0;padding-top:52%;border-radius:22px;background-color:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? '#FFF' : '#EEE'};background-image:url('${esc(cover)}');background-repeat:no-repeat;background-size:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'contain' : (Number(c.cover_zoom) > 0 && Number(c.cover_zoom) !== 100 ? `${Math.min(300, Number(c.cover_zoom))}% auto` : 'cover')};background-position:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'center' : (/^\d{1,3}% \d{1,3}%$/.test(c.cover_pos || '') ? c.cover_pos : '50% 35%')};"></div></div>` : `<div style="text-align:center;margin:0 0 18px;"><img src="${MAIL.logo()}" alt="Ein Herz für Hunde" width="180" style="width:180px;max-width:60%;height:auto;border:0;display:inline-block;"></div>`}${en
         ? `<p>Hello ${esc(first)},</p><p>how wonderful that you decided to help our dogs with your own fundraiser <b>${esc(c.title)}</b>!</p>
            <p>From now on you can share your fundraiser with friends, family and colleagues and do something good together. Every donation brings you a bit closer to your goal. As soon as someone supports your fundraiser, we will let you know.</p>
            <p>Thank you for giving our dogs a piece of hope!</p>`
@@ -198,7 +206,7 @@ export const givingTemplates = {
     const pct = Math.round((Number(c.raised_cents) || 0) * 100 / Math.max(1, Number(c.goal_cents) || 1));
     return {
       subject: en ? `New donation for "${c.title}": ${eur(c.amount_cents, 'en')}` : `Neue Spende für „${c.title}“: ${eur(c.amount_cents, 'de')}`,
-      html: wrap(en ? 'A new donation!' : 'Eine neue Spende!', `${en
+      html: wrap(en ? 'A new donation!' : 'Eine neue Spende!', `${hero(WELPE(), '', '', '50% 50%')}${en
         ? `<p>Dear ${esc(first)},</p><p>${who} just gave <b>${eur(c.amount_cents, 'en')}</b> to <b>${esc(c.title)}</b>.</p>`
         : `<p>Liebe:r ${esc(first)},</p><p>${who} hat gerade <b>${eur(c.amount_cents, 'de')}</b> für <b>${esc(c.title)}</b> gespendet.</p>`}
         ${c.message ? quote(c.message, c.donor || '') : ''}
@@ -211,7 +219,7 @@ export const givingTemplates = {
   // Team wrote to a sponsor (SQL 25): the text + a button to answer on the thank-you page
   teamMessage(i, text) {
     const en = i.lang === 'en', first = String(i.donor_name || '').split(' ')[0], dog = i.dog_name || '';
-    const body = `<p>${en ? 'Dear' : 'Liebe:r'} ${esc(first)},</p>
+    const body = `${i.dog_photo ? hero(i.dog_photo, '', dog, i.cert_focus) : ''}<p>${en ? 'Dear' : 'Liebe:r'} ${esc(first)},</p>
       <div style="background:${MAIL.paper};border-radius:16px;padding:18px 20px;white-space:pre-line;margin:0 0 16px;">${esc(text)}</div>
       <p>${en ? 'Simply answer here or on your thank-you page:' : 'Antworte einfach hier oder auf deiner Dankeschön-Seite:'}</p>
       <p>${btn(thanksLink(i.token) + '#nachrichten', en ? 'Answer' : 'Antworten')}</p>`;
@@ -233,8 +241,8 @@ export const givingTemplates = {
     const who = `<p><b>${esc(i.donor_name)}</b> (${esc(i.email)})${i.message ? `<br>Nachricht: „${esc(i.message)}“` : ''}</p>`;
     const tax = i.receipt ? `<p>Wollte eine Bestätigung auf den Namen <b>${esc([i.tax_first, i.tax_last].filter(Boolean).join(' '))}</b>. Sie ging automatisch mit der Dankes-E-Mail mit.</p>` : '<p>Keine Bestätigung gewünscht.</p>';
     if (i.kind === 'donation') return {
-      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
-      html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : 'Neue Spende über die Website', `${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.event === 'cancelled' ? '' : tax}
+      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
+      html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : i.jerry ? 'Neue Spende für Jerry’s Rescue Center' : 'Neue Spende über die Website', `${i.jerry && i.event !== 'cancelled' ? hero(JERRY(), '', '', '50% 50%') : ''}${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.event === 'cancelled' ? '' : tax}
         <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
     };
     if (i.event === 'cancelled') return {

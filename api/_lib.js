@@ -207,7 +207,7 @@ function toText(html) {
     .trim();
 }
 
-export async function sendEmail(to, { subject, html, replyTo }) {
+export async function sendEmail(to, { subject, html, replyTo, from }) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -215,7 +215,7 @@ export async function sendEmail(to, { subject, html, replyTo }) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM || 'onboarding@resend.dev',
+      from: from || process.env.RESEND_FROM || 'onboarding@resend.dev',
       to,
       subject,
       html,

@@ -1,5 +1,7 @@
-import { rpc, sendEmail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
-import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink } from './_giving.js';
+import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
+import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG } from './_giving.js';
+// All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
+const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ein Herz für Hunde <spende@einherzfuerhunde.com>', ...m, replyTo: m.replyTo || TEAM_EMAIL() });
 
 // Patenschaft + gift wishes with Stripe (SQL 21). ONE function for everything, because the Vercel Hobby
 // plan allows 12 functions per deployment.
@@ -125,8 +127,10 @@ async function donate(req, res, b) {
   }
   const en = p.lang === 'en';
   const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}` : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
-  const back = camp ? `${PORTAL_URL()}?aktion=${encodeURIComponent(camp.slug)}`
-    : SITE_BACK.test(String(b.back || '')) ? String(b.back) : PORTAL_URL().replace(/\/vermittlung\/?$/, '/spenden/');
+  // a website page with its own campaign (Jerry's Rescue Center, SQL 38) sends the visitor back to that page
+  const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page) ? String(b.back)
+    : camp ? `${PORTAL_URL()}?aktion=${encodeURIComponent(camp.slug)}`
+    : PORTAL_URL().replace(/\/vermittlung\/?$/, '/spenden/');
   const params = {
     mode: p.recurring ? 'subscription' : 'payment',
     locale: en ? 'en' : 'de',
@@ -199,14 +203,19 @@ async function paid(s) {
     p_id: id, p_session: s.id, p_subscription: s.subscription ? String(s.subscription) : null,
     p_customer: s.customer ? String(s.customer) : null, p_amount: s.amount_total == null ? null : Number(s.amount_total) }));
   if (!i || !i.first_time) return;                    // Stripe sent the same event twice
+  let camp = null;                                      // part of a Spendenaktion?
+  if (i.kind === 'donation' && !i.recurring) {
+    try { camp = await rpc('server_campaign_for_donation', { p_id: i.id }); } catch (e) { console.error('campaign lookup', e.message); }
+  }
+  if (camp && camp.slug === JERRY_SLUG) i.jerry = true; // Jerry's page: own picture + text
   const results = await Promise.allSettled([
     sendEmail(i.email, givingTemplates.donorThanks(i, API_ORIGIN())),
     sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })
   ]);
   results.forEach(r => { if (r.status === 'rejected') console.error('pay email', r.reason && r.reason.message); });
-  if (i.kind === 'donation' && !i.recurring) {          // part of a Spendenaktion? tell the organizer
-    try { const c = await rpc('server_campaign_for_donation', { p_id: i.id }); if (c && isEmail(c.organizer_email)) await sendEmail(c.organizer_email, givingTemplates.campaignDonation(c)); }
-    catch (e) { console.error('campaign mail', e.message); }
+  // tell the organizer (not for Jerry: the organizer is the Verein itself, the team mail above already covers it)
+  if (camp && !i.jerry && isEmail(camp.organizer_email)) {
+    try { await sendEmail(camp.organizer_email, givingTemplates.campaignDonation(camp)); } catch (e) { console.error('campaign mail', e.message); }
   }
 }
 
@@ -249,7 +258,7 @@ async function teamMessage(req, res, b) {
   try { i = await rpc('admin_donation_message_add', { p_password: String(b.password || ''), p_id: b.donation_id, p_body: text }); }
   catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
   if (!isEmail(i.email)) return res.status(200).json({ ok: true, emailed: false });
-  try { await sendEmail(i.email, { ...givingTemplates.teamMessage(i, text), replyTo: TEAM_EMAIL() }); }
+  try { await sendEmail(i.email, { ...givingTemplates.teamMessage(await withCertPhoto(i), text), replyTo: TEAM_EMAIL() }); }
   catch (e) { console.error('message email', e.message); return res.status(200).json({ ok: true, emailed: false }); }
   return res.status(200).json({ ok: true, emailed: true });
 }
