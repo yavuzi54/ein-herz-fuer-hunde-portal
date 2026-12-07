@@ -40,7 +40,7 @@
     line-height:1.12;
   }
   a{color:inherit;}
-  button{font-family:inherit;cursor:pointer;}
+  button{font-family:inherit;cursor:pointer;color:inherit;}
   input,select,textarea{font-family:inherit;font-size:0.98rem;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
   @media (max-width:640px){.wrap{padding:0 18px;}}
@@ -168,6 +168,7 @@
   .release-count{font-size:0.78rem;color:var(--ink-soft);margin-left:auto;}
   .release-list{max-height:420px;overflow-y:auto;margin-top:6px;border-top:1px solid var(--line-soft);}
   label.release-row{cursor:pointer;}
+  .dog-pick{display:flex;align-items:center;gap:10px;} .dog-pick select{flex:1;min-width:0;} .dog-pick-pic{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--moss);}
   .rr-thumb{width:38px;height:38px;border-radius:7px;overflow:hidden;background:var(--moss);flex-shrink:0;}
   .rr-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
   .release-row .name small{display:block;font-weight:400;font-size:0.74rem;color:var(--ink-soft);}
@@ -378,7 +379,8 @@
   .chat-send-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;}
   .chat-send-row small{color:var(--ink-soft);font-size:0.75rem;}
   .chat-hint{background:#F1E0BE;border-radius:8px;padding:8px 12px;}
-  .team-name-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.8rem;color:var(--ink-soft);}
+  .staff-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;}.staff-row input{flex:1 1 150px;min-width:0;}.staff-row select{flex:0 0 auto;}
+.team-name-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.8rem;color:var(--ink-soft);}
   .team-name-row input{border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:0.85rem;width:150px;background:#fff;}
   .notes-list{margin-top:14px;}
   .note{background:#FFF9EC;border:1px solid #EADBB8;border-radius:8px;padding:9px 12px;margin-bottom:8px;}
@@ -1585,7 +1587,7 @@
   .ca-progress .btn-small{justify-self:start;}
   .ca-give{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);} .ca-main > *{min-width:0;} .ca-give .form-grid{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));} .ca-ended{text-align:center;}
   .ca-amts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px;}
-  .ca-amts button{flex:1 1 70px;padding:12px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer;}
+  .ca-amts button{color:#111;flex:1 1 70px;padding:12px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer;}
   .ca-amts button.on{border-color:#111;box-shadow:inset 0 0 0 1px #111;}
   .ca-own{flex:1 1 100%;display:flex;flex-direction:column;align-items:center;border:1.5px dashed var(--line);border-radius:12px;padding:6px 10px;}
   .ca-own.on{border-style:solid;border-color:#111;} .ca-own span{font-size:.78rem;color:var(--ink-soft);}
@@ -1932,6 +1934,17 @@ async function refreshDogs(){
   state.dogs = (data || []).map(rowToDog);
 }
 let adminPassword = null; // only held in memory while an admin session is active
+// SQL 36: who is logged in. role 'team' = no money, wishes or Jerry questions
+let adminMe = { role: 'admin', name: null, main: true };
+const isFullAdmin = () => adminMe.role === 'admin';
+const TEAM_HIDDEN_TABS = ['unterstuetzer', 'spenden', 'jerry'];
+async function loadAdminMe(){
+  try{ const { data, error } = await sb.rpc('admin_whoami', { p_password: adminPassword });
+    adminMe = !error && data ? data : { role: 'admin', name: null, main: true }; }
+  catch(_){ adminMe = { role: 'admin', name: null, main: true }; }
+  if(adminMe.name) setTeamName(adminMe.name);
+  if(!isFullAdmin() && TEAM_HIDDEN_TABS.includes(adminTab)) adminTab = 'interessenten';
+}
 async function refreshApplicantsAsAdmin(){
   if(!adminPassword) return { error: { message: 'Nicht angemeldet' } };
   const { data, error } = await sb.rpc('admin_list_applicants', { p_password: adminPassword });
@@ -2176,7 +2189,7 @@ Object.assign(I18N.de, {
   locked_desc:'Weitere Fotos, Angaben zu Kindern, Garten und Vorerfahrung sowie die ausführliche Beschreibung siehst du, sobald deine Selbstauskunft geprüft und freigegeben wurde.',
   datenschutz_title:'Datenschutzerklärung',
   datenschutz_body:'Diese Datenschutzerklärung informiert Sie über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten auf diesem Vermittlungsportal.\n\nVerantwortlicher\nEin Herz für Hunde\nMuttendorf 18d, 8143 Dobl-Zwaring\ninfo@einherzfuerhunde.com\n\nWelche Daten wir erheben\nIm Rahmen der Selbstauskunft erheben wir die von Ihnen angegebenen Daten: Name, E-Mail-Adresse, Telefonnummer, Wohnort, Angaben zu Ihrer Wohn- und Lebenssituation (z. B. Gartenzugang, Erfahrung mit Hunden, Haushaltsgröße) sowie Ihre Nachricht an uns. Nach Freigabe Ihrer Anfrage erhalten Sie zusätzlich Zugangsdaten (E-Mail-Adresse und ein Passwort) für den geschützten Bereich. Falls Sie einen Schutzvertrag ausfüllen, speichern wir zusätzlich Ihre digitale Unterschrift und das Einreichungsdatum.\n\nZweck der Verarbeitung\nIhre Daten werden ausschließlich zur Prüfung Ihrer Anfrage und zur Durchführung der Hundevermittlung verarbeitet.\n\nRechtsgrundlage\nDie Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie zur Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage hin (Art. 6 Abs. 1 lit. b DSGVO).\n\nWeitergabe an Dritte\nIhre Daten werden nicht verkauft oder zu Werbezwecken weitergegeben. Zum Betrieb dieses Portals setzen wir technische Dienstleister ein, die Daten ausschließlich in unserem Auftrag verarbeiten: einen Datenbank- und Hosting-Anbieter (Speicherung innerhalb der EU) sowie einen E-Mail-Versanddienst zum Versand von Zugangsdaten und Benachrichtigungen.\n\nSpeicherdauer\nIhre Daten werden gespeichert, solange dies für die Bearbeitung Ihrer Anfrage bzw. die Durchführung der Vermittlung erforderlich ist. Bei Ablehnung Ihrer Anfrage werden Ihre Daten nach einer angemessenen Frist gelöscht.\n\nIhre Rechte\nSie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten sowie das Recht, Ihre Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen. Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde zu.\n\nKontakt\nBei Fragen zum Datenschutz wenden Sie sich bitte an: vermittlung@einherzfuerhunde.com',
-  admin_login_title:'Interner Zugang', admin_login_lede:'Nur für Vereinsmitarbeitende.', admin_login_error:'Falsches Passwort.', admin_login_submit:'Anmelden', admin_login_note:'',
+  admin_tab_staff:'🔑 Zugänge', staff_logged_in_as:'Angemeldet als {name}', staff_hint:'Jede Person bekommt ihr eigenes Passwort. „Team“ sieht alles außer Spenden, Wünschen, Paten und Jerry-Fragen. „Admin“ sieht alles. Dein Hauptpasswort bleibt wie es ist.', staff_none:'Noch keine eigenen Zugänge.', staff_add:'Neuer Zugang', staff_add_btn:'Zugang anlegen', staff_name:'Name', staff_pw:'Passwort', staff_new_pw_ph:'Neues Passwort (leer = bleibt)', staff_role_team:'Team', staff_role_admin:'Admin (alles)', staff_pw_hint:'Das Passwort ist schon ausgefüllt. Nach dem Speichern kannst du es kopieren und der Person schicken. Mindestens 10 Zeichen.', staff_pw_copy:'Passwort für {name} (jetzt kopieren und weitergeben):', staff_delete:'Löschen', staff_delete_confirm:'Zugang von {name} löschen? Die Person kann sich dann nicht mehr anmelden.', staff_deleted:'Zugang gelöscht', staff_needs_sql:'Zugänge sind noch nicht eingerichtet (SQL 36 fehlt).', admin_login_title:'Interner Zugang', admin_login_lede:'Nur für Vereinsmitarbeitende.', admin_login_error:'Falsches Passwort.', admin_login_submit:'Anmelden', admin_login_note:'',
   admin_heading:'Admin-Bereich', admin_tab_applicants:'Interessenten', admin_tab_dogs:'Hunde', admin_tab_texts:'Texte', admin_logout:'Abmelden',
   admin_texts_title:'Website-Texte bearbeiten', admin_texts_hint:'Diese Texte erscheinen auf der Startseite und auf jedem Hundeprofil. Leer lassen, um den Standardtext zu verwenden.',
   field_de:'Deutsch', field_en:'Englisch',
@@ -2317,7 +2330,7 @@ Object.assign(I18N.en, {
   locked_desc:'You will see more photos, details on kids, garden and experience needed, plus the full description, once your application has been reviewed and approved.',
   datenschutz_title:'Privacy Policy',
   datenschutz_body:'This privacy policy explains the nature, scope, and purpose of processing personal data on this adoption portal.\n\nData Controller\nEin Herz für Hunde\nMuttendorf 18d, 8143 Dobl-Zwaring, Austria\ninfo@einherzfuerhunde.com\n\nWhat data we collect\nAs part of the self-disclosure form, we collect the information you provide: name, email address, phone number, location, details about your living situation (e.g. garden access, experience with dogs, household size), and your message to us. Once your application is approved, you also receive login details (email address and a password) for the protected area. If you fill out an adoption contract, we additionally store your digital signature and submission date.\n\nPurpose of processing\nYour data is processed solely to review your application and carry out the dog adoption process.\n\nLegal basis\nProcessing is based on your consent (GDPR Art. 6(1)(a)) and on taking pre-contractual steps at your request (GDPR Art. 6(1)(b)).\n\nSharing with third parties\nYour data is never sold or shared for advertising purposes. To operate this portal, we use technical service providers who process data solely on our behalf: a database/hosting provider (data stored within the EU) and an email delivery service used to send login details and notifications.\n\nRetention period\nYour data is stored for as long as needed to process your application or carry out the adoption. If your application is declined, your data is deleted after a reasonable period.\n\nYour rights\nYou have the right to access, correct, delete, and restrict the processing of your data, as well as the right to withdraw your consent at any time with effect for the future. You also have the right to lodge a complaint with the relevant data protection authority.\n\nContact\nFor privacy-related questions, please contact: vermittlung@einherzfuerhunde.com',
-  admin_login_title:'Staff access', admin_login_lede:'For shelter staff only.', admin_login_error:'Incorrect password.', admin_login_submit:'Log in', admin_login_note:'',
+  admin_tab_staff:'🔑 Logins', staff_logged_in_as:'Logged in as {name}', staff_hint:'Each person gets their own password. “Team” sees everything except donations, wishes, sponsors and Jerry questions. “Admin” sees everything. Your main password stays as it is.', staff_none:'No personal logins yet.', staff_add:'New login', staff_add_btn:'Create login', staff_name:'Name', staff_pw:'Password', staff_new_pw_ph:'New password (empty = keep)', staff_role_team:'Team', staff_role_admin:'Admin (everything)', staff_pw_hint:'The password is already filled in. After saving you can copy it and send it to the person. At least 10 characters.', staff_pw_copy:'Password for {name} (copy it now and pass it on):', staff_delete:'Delete', staff_delete_confirm:'Delete the login of {name}? They can no longer log in.', staff_deleted:'Login deleted', staff_needs_sql:'Logins are not set up yet (SQL 36 missing).', admin_login_title:'Staff access', admin_login_lede:'For shelter staff only.', admin_login_error:'Incorrect password.', admin_login_submit:'Log in', admin_login_note:'',
   admin_heading:'Admin area', admin_tab_applicants:'Applicants', admin_tab_dogs:'Dogs', admin_tab_texts:'Content', admin_logout:'Log out',
   admin_texts_title:'Edit website content', admin_texts_hint:'This text appears on the homepage and on every dog profile. Leave blank to use the built-in default text.',
   field_de:'German', field_en:'English',
@@ -2456,6 +2469,15 @@ async function uploadPhoto(bucket, file){
 }
 function isOptimized(u){ return /\/opt\/[^/?]+\.jpg$/.test(String(u||'')); }
 // Small version for cards/lists. Older, not yet optimized photos fall back to the original.
+// Dog photo next to every dog picker (Michael, 5 Dec 2026)
+function dogPickPics(root){
+  (root || document).querySelectorAll('select[data-dog-pick]').forEach(sel => {
+    const img = sel.parentElement.querySelector('.dog-pick-pic'); if(!img) return;
+    const d = dogById(sel.value), u = d && mainPhoto(d);
+    if(u){ img.src = thumbUrl(u); img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
+  });
+}
+document.addEventListener('change', e => { if(e.target.matches && e.target.matches('select[data-dog-pick]')) dogPickPics(e.target.parentElement.parentElement); });
 function thumbUrl(u){ return isOptimized(u) ? String(u).replace(/\.jpg$/, '-t.jpg') : u; }
 
 function mainPhoto(d){ return (Array.isArray(d.photos) && d.photos.find(Boolean)) || null; }
@@ -3667,7 +3689,7 @@ function copyText(text, msg){
 }
 async function shareDog(d){
   const url = dogShareUrl(d);
-  const data = { title: `${d.name} | Ein Herz für Hunde`, text: t('share_text', { name: d.name }), url };
+  const data = { title: `${d.name} | Ein Herz für Hunde`, url };
   if(navigator.share){
     try{ await navigator.share(data); return; }
     catch(err){ if(err && err.name === 'AbortError') return; }
@@ -6233,19 +6255,21 @@ function viewAdmin(){
       <button class="admin-tab ${adminTab==='news'?'active':''}" data-action="admin-tab" data-tab="news">
         <span>${t('admin_tab_feed')}</span>${Array.isArray(adminPosts) && adminPosts.some(p => !p.published_at) ? `<span class="count">${adminPosts.filter(p => !p.published_at).length}</span>` : ''}
       </button>
-      <button class="admin-tab ${adminTab==='unterstuetzer'?'active':''}" data-action="admin-tab" data-tab="unterstuetzer">
+      ${isFullAdmin() ? `      <button class="admin-tab ${adminTab==='unterstuetzer'?'active':''}" data-action="admin-tab" data-tab="unterstuetzer">
         <span>${t('admin_tab_supporters')}</span>${adminSupporters && (adminSupporters.requests || []).length ? `<span class="count">${adminSupporters.requests.length}</span>` : ''}
-      </button>
-      <button class="admin-tab ${adminTab==='spenden'?'active':''}" data-action="admin-tab" data-tab="spenden">
+      </button>` : ''}
+      ${isFullAdmin() ? `      <button class="admin-tab ${adminTab==='spenden'?'active':''}" data-action="admin-tab" data-tab="spenden">
         <span>${t('admin_tab_giving')}</span>${givingFundedCount() ? `<span class="count">${givingFundedCount()}</span>` : ''}
-      </button>
-      <button class="admin-tab ${adminTab==='jerry'?'active':''}" data-action="admin-tab" data-tab="jerry">
+      </button>` : ''}
+      ${isFullAdmin() ? `      <button class="admin-tab ${adminTab==='jerry'?'active':''}" data-action="admin-tab" data-tab="jerry">
         <span>${t('admin_tab_jerry')}</span>${Array.isArray(adminJerry) && jerryOpenCount() ? `<span class="count">${jerryOpenCount()}</span>` : ''}
-      </button>
+      </button>` : ''}
+      ${isFullAdmin() ? `<button class="admin-tab ${adminTab==='zugaenge'?'active':''}" data-action="admin-tab" data-tab="zugaenge"><span>${t('admin_tab_staff')}</span></button>` : ''}
+      ${adminMe.name ? `<p class="hint" style="margin:18px 0 0;">${t('staff_logged_in_as', { name: esc(adminMe.name) })}</p>` : ''}
       <button class="admin-tab" data-action="admin-logout" style="margin-top:24px;opacity:0.75;">${t('admin_logout')}</button>
     </div>
     <div class="admin-main">
-      ${adminTab==='interessenten' ? adminInteressentenTab() : adminTab==='hunde' ? adminHundeTab() : adminTab==='texte' ? adminTexteTab() : adminTab==='transporte' ? adminTransportsTab() : adminTab==='weihnachten' ? adminXmasTab() : adminTab==='social' ? adminSocialTab() : adminTab==='news' ? adminFeedTab() : adminTab==='unterstuetzer' ? adminSupportersTab() : adminTab==='jerry' ? adminJerryTab() : adminTab==='spenden' ? adminGivingTab() : adminHappyTailsTab()}
+      ${adminTab==='interessenten' ? adminInteressentenTab() : adminTab==='hunde' ? adminHundeTab() : adminTab==='texte' ? adminTexteTab() : adminTab==='transporte' ? adminTransportsTab() : adminTab==='weihnachten' ? adminXmasTab() : adminTab==='social' ? adminSocialTab() : adminTab==='news' ? adminFeedTab() : adminTab==='unterstuetzer' && isFullAdmin() ? adminSupportersTab() : adminTab==='jerry' && isFullAdmin() ? adminJerryTab() : adminTab==='spenden' && isFullAdmin() ? adminGivingTab() : adminTab==='zugaenge' && isFullAdmin() ? adminStaffTab() : adminHappyTailsTab()}
     </div>
   </div>
   ${adminDetailId ? adminDetailOverlay() : ''}
@@ -7319,7 +7343,7 @@ function adminDogFormOverlay(){
         <div class="field full"><label>${t('field_desc')}</label><textarea name="desc" style="min-height:160px;">${esc(d.desc)}</textarea></div>
         <div class="form-actions"><button type="submit" class="btn-primary">${editing?t('save'):t('create_dog')}</button></div>
       </form>
-      ${editing && !isPartnerMode() ? adminSponsorsHTML(d) : ''}
+      ${editing && !isPartnerMode() && isFullAdmin() ? adminSponsorsHTML(d) : ''}
     </div>
   </div>`;
 }
@@ -7331,7 +7355,7 @@ function render(){
   // keep the scroll position of inner scroll panels (social media preview) across re-renders
   const keepScroll = ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div'].map(q => [...document.querySelectorAll(q)].map(el => [el.scrollTop, el.scrollLeft]));
   renderInner();
-  illWake();
+  illWake(); dogPickPics();
   ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div'].forEach((q, k) => document.querySelectorAll(q).forEach((el, i) => { const v = keepScroll[k][i]; if(v){ el.scrollTop = v[0]; el.scrollLeft = v[1]; } }));
 }
 function renderInner(){
@@ -7618,6 +7642,14 @@ document.addEventListener('click', async (e) => {
     if(adminTab === 'unterstuetzer') refreshAdminSupporters().then(render);
     if(adminTab === 'jerry') refreshAdminJerry().then(render);
     if(adminTab === 'spenden') refreshAdminGiving().then(render);
+    if(adminTab === 'zugaenge') refreshAdminStaff().then(render);
+  }
+  if(action === 'staff-delete'){
+    const x = (adminStaff || []).find(y => y.id === actionEl.getAttribute('data-id')); if(!x) return;
+    if(!confirm(t('staff_delete_confirm', { name: x.name }))) return;
+    const { error } = await sb.rpc('admin_delete_staff', { p_password: adminPassword, p_id: x.id });
+    if(error){ toast(error.message); return; }
+    await refreshAdminStaff(); render(); toast(t('staff_deleted')); return;
   }
   if(action === 'edit-story'){
     const st = (state.happyTailsAdmin||[]).find(x => x.id === actionEl.getAttribute('data-id'));
@@ -7714,7 +7746,7 @@ document.addEventListener('click', async (e) => {
     applyConfirmDogId = null;
     render();
   }
-  if(action === 'admin-logout'){ appLogoutHook(); session.admin = false; adminPassword = null; state.applicants = []; state.supportersAdmin = []; adminPosts = null; adminSupporters = null; adminIg = null; postEdit = null; adminJerry = null; adminGiving = null; navigate('admin'); }
+  if(action === 'admin-logout'){ appLogoutHook(); session.admin = false; adminPassword = null; adminMe = { role: 'admin', name: null, main: true }; adminStaff = null; state.applicants = []; state.supportersAdmin = []; adminPosts = null; adminSupporters = null; adminIg = null; postEdit = null; adminJerry = null; adminGiving = null; navigate('admin'); }
   if(action === 'open-applicant'){ adminDetailId = actionEl.getAttribute('data-id'); adminDetailTab = 'overview'; adminChat = { applicantId:null, messages:null }; adminNotes = { applicantId:null, notes:null }; render(); }
   if(action === 'close-overlay-bg' && e.target !== actionEl){
     /* click happened inside the panel on an element with no data-action of its own - ignore, don't close */
@@ -8576,10 +8608,11 @@ document.addEventListener('submit', async (e) => {
     const pw = f.get('password');
     adminPassword = pw;
     const { error } = await refreshApplicantsAsAdmin();
-    if(!error){ session.admin = true; appLoginHook(); refreshCoopsAdmin(); navigate('admin'); }
+    if(!error){ await loadAdminMe(); session.admin = true; appLoginHook(); refreshCoopsAdmin(); navigate('admin'); }
     else { adminPassword = null; document.getElementById('adminLoginError').style.display='block'; }
   }
 
+  if(e.target.matches && e.target.matches('form[data-staff-form]') && session.admin){ e.preventDefault(); await saveStaffForm(e.target); return; }
   if(e.target.matches && e.target.matches('form[data-coop-form]') && session.admin){ e.preventDefault(); await saveCoopForm(e.target); return; }
 
   if(e.target.id === 'siteTextForm'){
@@ -8851,7 +8884,7 @@ Object.assign(I18N.de, {
   feed_admin_empty:'Noch keine Beiträge.', feed_src_team:'Team', feed_src_auto:'Automatisch', feed_src_instagram:'Instagram',
   ev_new_dog:'Neuer Hund', ev_reserved:'Reserviert', ev_adopted:'Vermittelt', ev_post:'Post', ev_reel:'Reel', ev_story:'Story',
   post_title:'Überschrift', post_body:'Text', post_photos:'Fotos (bis zu 8, direkt vom Handy)', post_dogs:'Welche Hunde sind zu sehen? (Follower und Paten bekommen eine Nachricht)',
-  post_audience:'Wer sieht den Beitrag?', aud_public:'Alle (auch Website)', aud_supporters:'Nur angemeldete Unterstützer:innen', aud_paten:'Nur Paten',
+  post_audience:'Wer sieht den Beitrag?', post_jerry:'🏡 Auch auf der Seite „Jerry’s Rescue Center“ zeigen (nur wenn „Alle“ sehen dürfen)', post_jerry_needs_sql:'Gespeichert. Für die Jerry-Seite fehlt noch SQL 37.', jerry_badge:'Jerry’s Center', aud_public:'Alle (auch Website)', aud_supporters:'Nur angemeldete Unterstützer:innen', aud_paten:'Nur Paten',
   post_save_draft:'Als Entwurf speichern', post_publish:'Veröffentlichen', post_unpublish:'Zurück zu Entwurf', post_delete:'Löschen', post_delete_confirm:'Diesen Beitrag wirklich löschen?',
   post_need_text:'Bitte eine Überschrift, einen Text oder ein Foto angeben.', post_published_toast:'Veröffentlicht.', post_optimizing:'Fotos werden verkleinert…',
   post_video:'Video', post_ig_link:'Original auf Instagram', post_dog_search:'Hund suchen…',
@@ -8917,7 +8950,7 @@ Object.assign(I18N.en, {
   feed_admin_empty:'No posts yet.', feed_src_team:'Team', feed_src_auto:'Automatic', feed_src_instagram:'Instagram',
   ev_new_dog:'New dog', ev_reserved:'Reserved', ev_adopted:'Adopted', ev_post:'Post', ev_reel:'Reel', ev_story:'Story',
   post_title:'Heading', post_body:'Text', post_photos:'Photos (up to 8, straight from the phone)', post_dogs:'Which dogs are in it? (followers and sponsors get a notification)',
-  post_audience:'Who sees the post?', aud_public:'Everyone (website too)', aud_supporters:'Logged-in supporters only', aud_paten:'Sponsors only',
+  post_audience:'Who sees the post?', post_jerry:'🏡 Also show on the “Jerry’s Rescue Center” page (only if everyone may see it)', post_jerry_needs_sql:'Saved. SQL 37 is still missing for the Jerry page.', jerry_badge:'Jerry’s Center', aud_public:'Everyone (website too)', aud_supporters:'Logged-in supporters only', aud_paten:'Sponsors only',
   post_save_draft:'Save as draft', post_publish:'Publish', post_unpublish:'Back to draft', post_delete:'Delete', post_delete_confirm:'Really delete this post?',
   post_need_text:'Please add a heading, a text or a photo.', post_published_toast:'Published.', post_optimizing:'Making photos smaller…',
   post_video:'Video', post_ig_link:'Original on Instagram', post_dog_search:'Search dog…',
@@ -9554,7 +9587,7 @@ function adminFeedTab(){
         <div class="who">${esc(p.title || String(p.body || '').slice(0, 70) || '…')}</div>
         <div class="meta">${postSourceLabel(p)} · ${fmtLongDate(p.published_at || p.created_at)}${(p.dog_ids || []).length ? ' · ' + (p.dog_ids || []).map(id => esc((dogById(id) || {}).name || '')).filter(Boolean).join(', ') : ''}</div>
       </div>
-      ${p.audience !== 'public' ? postAudienceTag(p) : ''}
+      ${p.topic === 'jerry' ? `<span class="badge">🏡 ${t('jerry_badge')}</span>` : ''}${p.audience !== 'public' ? postAudienceTag(p) : ''}
     </div>`;
   return `
   <div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('feed_admin_title')}</h1>
@@ -9616,7 +9649,7 @@ function openPostEditor(p){
   while(photos.length < 8) photos.push(null);
   const parts = splitPostBody(p ? p.body : '');
   postEdit = { id: p ? p.id : null, title: p ? p.title || '' : '', body: parts.news, igText: parts.ig, transcript: parts.tr, photos, loading: Array(8).fill(false),
-    dogIds: p ? (p.dog_ids || []).slice() : [], audience: p ? p.audience : 'public', video_url: p ? p.video_url : null, videos: p ? postVideos(p) : [], mergeIds: [],
+    dogIds: p ? (p.dog_ids || []).slice() : [], audience: p ? p.audience : 'public', jerry: !!(p && p.topic === 'jerry'), video_url: p ? p.video_url : null, videos: p ? postVideos(p) : [], mergeIds: [],
     permalink: p ? p.permalink : null, published: !!(p && p.published_at), source: p ? p.source : 'team', event: p ? p.event : null, dogQ: '' };
   render();
 }
@@ -9682,6 +9715,7 @@ function adminPostOverlay(){
         </div>
         <div class="field"><label>${t('post_audience')}</label>
           <select name="audience">${['public','supporters','paten'].map(a => `<option value="${a}" ${e.audience === a ? 'selected' : ''}>${t('aud_' + a)}</option>`).join('')}</select></div>
+        <div class="checkbox-row" style="margin:-4px 0 14px;"><input type="checkbox" name="jerry" id="postJerryChk" ${e.jerry ? 'checked' : ''}><label for="postJerryChk">${t('post_jerry')}</label></div>
         ${teamNameFieldHTML()}
         <div class="action-row">
           <button type="submit" class="btn-primary" data-publish="1">${t('post_publish')}</button>
@@ -9714,6 +9748,50 @@ async function refreshAdminSupporters(){
 function personById(id){ return state.applicants.find(a => a.id === id) || (state.supportersAdmin || []).find(a => a.id === id); }
 /* ---------- admin: "Jerry-Fragen" tab (SQL 20: questions from the website chatbot) ---------- */
 let adminJerry = null, jerryFilter = 'neu';
+// ---- Staff logins (SQL 36): only the main password / role admin sees this tab ----
+let adminStaff = null;
+async function refreshAdminStaff(){
+  if(!adminPassword) return;
+  const { data, error } = await sb.rpc('admin_list_staff', { p_password: adminPassword });
+  adminStaff = error ? { error: error.message } : (data || []);
+}
+function staffPassword(){
+  const a = 'abcdefghjkmnpqrstuvwxyz23456789', r = new Uint32Array(12); crypto.getRandomValues(r);
+  return Array.from(r, n => a[n % a.length]).join('').replace(/(.{4})(?!$)/g, '$1-');
+}
+function adminStaffTab(){
+  if(adminStaff === null){ refreshAdminStaff().then(render); return `<p class="hint">${t('working')}</p>`; }
+  if(adminStaff.error) return `<p class="error-text">${/admin_list_staff|function/.test(adminStaff.error) ? t('staff_needs_sql') : esc(adminStaff.error)}</p>`;
+  const roleSel = (v) => `<select name="role"><option value="team" ${v === 'team' ? 'selected' : ''}>${t('staff_role_team')}</option><option value="admin" ${v === 'admin' ? 'selected' : ''}>${t('staff_role_admin')}</option></select>`;
+  const rows = adminStaff.map(x => `<form class="staff-row" data-staff-form data-id="${x.id}">
+      <input name="name" value="${esc(x.name)}" maxlength="40" required aria-label="${t('staff_name')}">
+      ${roleSel(x.role)}
+      <input name="pw" type="text" autocomplete="off" placeholder="${t('staff_new_pw_ph')}" aria-label="${t('staff_new_pw_ph')}">
+      <button type="submit" class="btn-secondary btn-small">${t('save')}</button>
+      <button type="button" class="btn-ghost btn-small" data-action="staff-delete" data-id="${x.id}">${t('staff_delete')}</button>
+    </form>`).join('');
+  return `<div class="admin-panel">
+    <h2>${t('admin_tab_staff')}</h2>
+    <p class="hint">${t('staff_hint')}</p>
+    ${rows || `<p class="hint">${t('staff_none')}</p>`}
+    <div class="form-section-label" style="margin-top:22px;">${t('staff_add')}</div>
+    <form class="staff-row" data-staff-form id="staffNewForm">
+      <input name="name" maxlength="40" required placeholder="${t('staff_name')}" aria-label="${t('staff_name')}">
+      ${roleSel('team')}
+      <input name="pw" type="text" autocomplete="off" value="${staffPassword()}" aria-label="${t('staff_pw')}">
+      <button type="submit" class="btn-primary btn-small">${t('staff_add_btn')}</button>
+    </form>
+    <p class="hint" style="margin-top:10px;">${t('staff_pw_hint')}</p>
+  </div>`;
+}
+async function saveStaffForm(f){
+  const fd = new FormData(f), id = f.getAttribute('data-id') || null, pw = String(fd.get('pw') || '').trim();
+  const { error } = await sb.rpc('admin_save_staff', { p_password: adminPassword, p_id: id, p_name: String(fd.get('name') || ''), p_role: String(fd.get('role') || 'team'), p_new_password: pw });
+  if(error){ toast(error.message); return; }
+  if(pw) prompt(t('staff_pw_copy', { name: String(fd.get('name') || '') }), pw);
+  dropKeptForms.add(f.id || ''); await refreshAdminStaff(); render(); toast(t('toast_saved'));
+}
+
 async function refreshAdminJerry(){
   if(!adminPassword) return;
   const { data, error } = await sb.rpc('admin_list_jerry_questions', { p_password: adminPassword });
@@ -9789,7 +9867,7 @@ function adminSupportersTab(){
   <h3 class="admin-sub">${t('sup_add')}</h3>
   <form id="sponsorAddForm" class="card sponsor-add" novalidate>
     <div class="field"><label>${t('sup_add_person')}</label><select name="applicant" required><option value="">${t('sup_choose')}</option>${people.map(a => `<option value="${a.id}" ${sponsorPick && sponsorPick.applicant_id === a.id ? 'selected' : ''}>${esc(a.name)} (${esc(a.email)})</option>`).join('')}</select></div>
-    <div class="field"><label>${t('sup_add_dog')}</label><select name="dog" required><option value="">${t('sup_choose')}</option>${state.dogs.filter(d => d.status !== 'vermittelt').map(d => `<option value="${d.id}" ${sponsorPick && sponsorPick.dog_id === d.id ? 'selected' : ''}>${esc(d.name)}${d.seeksSponsor ? ' ♥' : ''}</option>`).join('')}</select></div>
+    <div class="field"><label>${t('sup_add_dog')}</label><span class="dog-pick"><img class="dog-pick-pic" alt="" hidden><select data-dog-pick name="dog" required><option value="">${t('sup_choose')}</option>${state.dogs.filter(d => d.status !== 'vermittelt').map(d => `<option value="${d.id}" ${sponsorPick && sponsorPick.dog_id === d.id ? 'selected' : ''}>${esc(d.name)}${d.seeksSponsor ? ' ♥' : ''}</option>`).join('')}</select></span></div>
     <div class="field"><label>${t('sup_add_tier')}</label><select name="tier" required><option value="">${t('sup_choose')}</option><option value="klein" ${sponsorPick && sponsorPick.tier === 'klein' ? 'selected' : ''}>${t('sponsor_tier_klein')}</option><option value="gross" ${sponsorPick && sponsorPick.tier === 'gross' ? 'selected' : ''}>${t('sponsor_tier_gross')}</option></select></div>
     <div class="field"><label>${t('sup_add_since')}</label><input type="date" name="since" value="${new Date().toISOString().slice(0, 10)}"></div>
     <p class="hint" style="grid-column:1/-1;">${t('sup_add_hint')}</p>
@@ -10084,7 +10162,7 @@ document.addEventListener('click', async (e) => {
 function postEditSync(){
   const f = document.getElementById('postForm'); if(!f || !postEdit) return;
   const fd = new FormData(f);
-  postEdit.title = String(fd.get('title') || ''); postEdit.body = String(fd.get('body') || ''); postEdit.audience = String(fd.get('audience') || 'public');
+  postEdit.title = String(fd.get('title') || ''); postEdit.body = String(fd.get('body') || ''); postEdit.audience = String(fd.get('audience') || 'public'); postEdit.jerry = !!fd.get('jerry');
 }
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target && e.target.name === 'revise' && e.target.closest && e.target.closest('#postForm')){
@@ -10194,8 +10272,12 @@ document.addEventListener('submit', async (e) => {
       video_url: postEdit.videos[0] || postEdit.video_url || '', author: teamName || '' };
     const hadMany = (adminPosts || []).some(p => p.id === postEdit.id && (p.videos || []).length > 1);
     if(postEdit.videos.length > 1 || postEdit.mergeIds.length || hadMany) row.videos = postEdit.videos;
-    const { error } = await sb.rpc('admin_save_post', { p_password: adminPassword, p_id: postEdit.id, p_publish: publish, p_row: row });
+    const { data: savedId, error } = await sb.rpc('admin_save_post', { p_password: adminPassword, p_id: postEdit.id, p_publish: publish, p_row: row });
     if(error){ btns.forEach(b => b.disabled = false); toast('Fehler: ' + error.message); return; }
+    // SQL 37: also on the Jerry's Rescue Center page
+    const wasJerry = (adminPosts || []).some(p => p.id === postEdit.id && p.topic === 'jerry');
+    if(postEdit.jerry || wasJerry){ const r = await sb.rpc('admin_set_post_topic', { p_password: adminPassword, p_id: postEdit.id || savedId, p_topic: postEdit.jerry ? 'jerry' : '' });
+      if(r.error) toast(/function|schema cache/i.test(r.error.message) ? t('post_jerry_needs_sql') : 'Fehler: ' + r.error.message); }
     postEdit = null; feed.loaded = false;
     await refreshAdminPosts(); render(); toast(publish ? t('post_published_toast') : t('toast_saved'));
     return;
@@ -10613,7 +10695,7 @@ function viewCampaignStart(){
           <div class="ca-goal"><input id="caGoal" class="ca-big" name="goal" type="number" min="20" max="100000" step="10" inputmode="numeric" value="500"><span>€</span></div>
           <div class="ca-goal-chips">${[250, 500, 1000, 2500].map(v => `<button type="button" data-action="ca-goal" data-v="${v}">${fmtEuro(v * 100)}</button>`).join('')}</div></div>
         <div class="form-grid">
-          <div class="field"><label for="caDog">${t('ca_f_dog')}</label><select id="caDog" name="dog_id"><option value="">${t('ca_f_dog_none')}</option>${state.dogs.filter(d => d.status !== 'vermittelt').slice().sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select><p class="hint">${t('ca_f_dog_hint')}</p></div>
+          <div class="field"><label for="caDog">${t('ca_f_dog')}</label><span class="dog-pick"><img class="dog-pick-pic" alt="" hidden><select data-dog-pick id="caDog" name="dog_id"><option value="">${t('ca_f_dog_none')}</option>${state.dogs.filter(d => d.status !== 'vermittelt').slice().sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></span><p class="hint">${t('ca_f_dog_hint')}</p></div>
           <div class="field"><label for="caEnd">${t('ca_f_end')}</label><input id="caEnd" name="ends_on" type="date"></div>
         </div>
         <div class="field"><label for="caStory">${t('ca_f_story')}</label><textarea id="caStory" name="story" rows="4" maxlength="1500" placeholder="${esc(t('ca_f_story_ph'))}"></textarea></div>
@@ -10750,7 +10832,7 @@ function adminCampaignsHTML(){
         <div class="field"><label>${t('ca_f_story')}</label><textarea name="story" rows="3" maxlength="1500"></textarea></div>
         <div class="form-grid">
           <div class="field"><label>${t('ca_admin_photo')}</label><input type="file" name="photo" accept="image/*"></div>
-          <div class="field"><label>${t('ca_f_dog')}</label><select name="dog_id"><option value="">${t('ca_f_dog_none')}</option>${state.dogs.filter(d => d.status !== 'vermittelt').slice().sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+          <div class="field"><label>${t('ca_f_dog')}</label><span class="dog-pick"><img class="dog-pick-pic" alt="" hidden><select data-dog-pick name="dog_id"><option value="">${t('ca_f_dog_none')}</option>${state.dogs.filter(d => d.status !== 'vermittelt').slice().sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></span></div>
         </div>
         <button type="submit" class="btn-primary btn-small">${t('ca_admin_new_btn')}</button>
       </form>
@@ -10766,7 +10848,7 @@ function adminCampaignsHTML(){
           <div class="form-grid">
             <div class="field"><label>${t('ca_f_goal')}</label><input name="goal" type="number" min="20" max="100000" inputmode="numeric" value="${Math.round((c.goal_cents || 0) / 100)}"></div>
             <div class="field"><label>${t('ca_f_end')}</label><input name="ends_on" type="date" value="${esc(c.ends_on || '')}"></div>
-            <div class="field"><label>${t('ca_f_dog')}</label><select name="dog_id"><option value="">${t('ca_f_dog_none')}</option>${state.dogs.filter(d => d.status !== 'vermittelt' || d.id === c.dog_id).slice().sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}" ${d.id === c.dog_id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></div>
+            <div class="field"><label>${t('ca_f_dog')}</label><span class="dog-pick"><img class="dog-pick-pic" alt="" hidden><select data-dog-pick name="dog_id"><option value="">${t('ca_f_dog_none')}</option>${state.dogs.filter(d => d.status !== 'vermittelt' || d.id === c.dog_id).slice().sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}" ${d.id === c.dog_id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></span></div>
           </div>
           <div class="field"><label>${t('ca_f_story')}</label><textarea name="story" rows="4" maxlength="1500">${esc(c.story || '')}</textarea></div>
           <button type="submit" class="btn-primary btn-small">${t('ca_admin_extra_save')}</button>
@@ -11329,7 +11411,7 @@ function adminGivingTab(){
 
     <h3 class="my-h2">${t('give_admin_open_title')}</h3>
     <form id="wishOpenForm" class="give-open-form" novalidate>
-      <div class="field"><label>${t('give_admin_dog')}</label><select name="dog" required><option value=""></option><option value="__all">⭐ ${t('give_admin_all_dogs')}</option><option value="__free">🐾 ${t('give_admin_free')}</option>${dogs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('give_admin_dog')}</label><span class="dog-pick"><img class="dog-pick-pic" alt="" hidden><select data-dog-pick name="dog" required><option value=""></option><option value="__all">⭐ ${t('give_admin_all_dogs')}</option><option value="__free">🐾 ${t('give_admin_free')}</option>${dogs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></span></div>
       <div class="field"><label>${t('give_admin_gift')}</label><select name="gift" required><option value=""></option>${gifts.map(x => `<option value="${esc(x.key)}" ${x.amount_cents == null ? 'disabled' : ''}>${esc(x.emoji || '')} ${esc(giftLabel(x))} · ${x.amount_cents == null ? '[' + t('give_admin_no_price') + ']' : fmtEuro(x.amount_cents)}</option>`).join('')}</select></div>
       <div class="field"><label>${t('give_admin_for')}</label><input type="text" name="for_text" maxlength="60" placeholder="${esc(t('wl_free_default'))}"><p class="hint">${t('give_admin_for_hint')}</p></div>
       <button type="submit" class="btn-primary btn-small">${t('give_admin_open_btn')}</button>
@@ -11438,6 +11520,7 @@ async function shareSponsorship(d){
 
 let sponsorUnread;   // [{donation_id, dog_id, ...}] from admin_unread_sponsor_messages
 function sponsorUnreadFor(dogId){
+  if(!isFullAdmin()) return 0;
   if(sponsorUnread === undefined){ sponsorUnread = null; sb.rpc('admin_unread_sponsor_messages', { p_password: adminPassword }).then(r => { sponsorUnread = r.error ? [] : (r.data || []); if((sponsorUnread || []).length) render(); }, () => { sponsorUnread = []; }); }
   return (sponsorUnread || []).filter(x => x.dog_id === dogId).reduce((n, x) => n + (Number(x.unread) || 1), 0);
 }
