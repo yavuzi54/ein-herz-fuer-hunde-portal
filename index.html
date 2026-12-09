@@ -2482,20 +2482,9 @@ document.addEventListener('change', e => { if(e.target.matches && e.target.match
 function thumbUrl(u){ return isOptimized(u) ? String(u).replace(/\.jpg$/, '-t.jpg') : u; }
 
 function mainPhoto(d){ return (Array.isArray(d.photos) && d.photos.find(Boolean)) || null; }
+// no photo of the dog yet -> the real puppy picture (9 Dec 2026, Patlican), never the drawn dog
 function dogAvatarSVG(coat){
-  const p = COAT_PALETTE[coat] || COAT_PALETTE.tan;
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="58" cy="72" rx="24" ry="36" fill="${p.ear}" transform="rotate(-20 58 72)"/>
-    <ellipse cx="142" cy="72" rx="24" ry="36" fill="${p.ear}" transform="rotate(20 142 72)"/>
-    <circle cx="100" cy="112" r="56" fill="${p.fur}"/>
-    <ellipse cx="100" cy="150" rx="30" ry="20" fill="${p.spot}" opacity="0.4"/>
-    <circle cx="80" cy="102" r="7.5" fill="#2B2724"/>
-    <circle cx="120" cy="102" r="7.5" fill="#2B2724"/>
-    <circle cx="82.8" cy="99" r="2.2" fill="#fff"/>
-    <circle cx="122.8" cy="99" r="2.2" fill="#fff"/>
-    <ellipse cx="100" cy="124" rx="9" ry="6.5" fill="#2B2724"/>
-    <path d="M100 130 q0 9 -11 13 M100 130 q0 9 11 13" stroke="#2B2724" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </svg>`;
+  return `<img class="dog-placeholder" src="brand/welpe-platzhalter.jpg" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;">`;
 }
 // Where the photo is anchored when it has to be cropped ("x% y%"). Default: a bit above the middle, where heads usually are.
 function focusPos(d){
