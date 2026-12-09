@@ -1,6 +1,16 @@
 import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
 import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG } from './_giving.js';
 // All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
+// Voluntary "I cover the fees" (Michael, 6 Dec 2026): Stripe EEA card price 1,5 % + 0,25 €, rounded up so the Verein keeps the full donation.
+// Charged as an extra line item; webhook subtracts it again (metadata fee_cents) so the donation row keeps its own amount.
+export const feeFor = cents => Math.max(0, Math.ceil((cents + 25) / (1 - 0.015)) - cents);
+function feeItem(b, p, en) {
+  if (!b.cover_fee || !(p.amount_cents > 0)) return null;
+  const fee = feeFor(p.amount_cents);
+  return { fee, item: { quantity: 1, price_data: { currency: 'eur', unit_amount: fee,
+    product_data: { name: en ? 'Payment fees (covered voluntarily)' : 'Zahlungsgebühren (freiwillig übernommen)' },
+    recurring: p.recurring ? { interval: 'month' } : undefined } } };
+}
 const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ein Herz für Hunde <spende@einherzfuerhunde.com>', ...m, replyTo: m.replyTo || TEAM_EMAIL() });
 
 // Patenschaft + gift wishes with Stripe (SQL 21). ONE function for everything, because the Vercel Hobby
@@ -91,7 +101,9 @@ async function checkout(req, res, b) {
     success_url: thanksLink(p.token),
     cancel_url: PORTAL_URL() + (slug ? `?hundeprofil=${slug}` : '?view=hunde')
   };
-  if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id }, description: product.name };
+  const fi = feeItem(b, p, en);
+  if (fi) { params.line_items[1] = fi.item; params.metadata.fee_cents = String(fi.fee); }
+  if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id, ...(fi ? { fee_cents: String(fi.fee) } : {}) }, description: product.name };
   else { params.submit_type = 'donate'; params.payment_intent_data = { metadata: { donation_id: p.id }, description: product.name }; }
   const s = await stripe('checkout/sessions', params, 'ehfh-' + p.id);
   await rpc('server_giving_set_session', { p_id: p.id, p_session: s.id });
@@ -136,13 +148,15 @@ async function donate(req, res, b) {
     locale: en ? 'en' : 'de',
     customer_email: p.email,
     client_reference_id: p.id,
-    metadata: { donation_id: p.id },
+    metadata: camp && b.public_name ? { donation_id: p.id, wall: '1' } : { donation_id: p.id },
     line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: p.amount_cents, product_data: product,
       recurring: p.recurring ? { interval: 'month' } : undefined } } },
     success_url: thanksLink(p.token),
     cancel_url: back
   };
-  if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id }, description: product.name };
+  const fi = feeItem(b, p, en);
+  if (fi) { params.line_items[1] = fi.item; params.metadata.fee_cents = String(fi.fee); }
+  if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id, ...(fi ? { fee_cents: String(fi.fee) } : {}) }, description: product.name };
   else { params.submit_type = 'donate'; params.payment_intent_data = { metadata: { donation_id: p.id }, description: product.name }; }
   const s = await stripe('checkout/sessions', params, 'ehfh-' + p.id);
   await rpc('server_giving_set_session', { p_id: p.id, p_session: s.id });
@@ -199,15 +213,18 @@ async function webhook(req, res) {
 async function paid(s) {
   const id = (s.metadata && s.metadata.donation_id) || s.client_reference_id;
   if (!id) return;
+  const fee = Math.max(0, Math.round(Number(s.metadata && s.metadata.fee_cents) || 0));   // voluntary fee line item, not part of the donation
   const i = await withCertPhoto(await rpc('server_giving_paid', {
     p_id: id, p_session: s.id, p_subscription: s.subscription ? String(s.subscription) : null,
-    p_customer: s.customer ? String(s.customer) : null, p_amount: s.amount_total == null ? null : Number(s.amount_total) }));
+    p_customer: s.customer ? String(s.customer) : null, p_amount: s.amount_total == null ? null : Number(s.amount_total) - fee }));
   if (!i || !i.first_time) return;                    // Stripe sent the same event twice
+  if (fee) i.fee_cents = fee;
   let camp = null;                                      // part of a Spendenaktion?
   if (i.kind === 'donation' && !i.recurring) {
     try { camp = await rpc('server_campaign_for_donation', { p_id: i.id }); } catch (e) { console.error('campaign lookup', e.message); }
   }
   if (camp && camp.slug === JERRY_SLUG) i.jerry = true; // Jerry's page: own picture + text
+  if (i.jerry) i.on_wall = !!(s.metadata && s.metadata.wall === '1'); // ticked the Wall of Hearts heart
   const results = await Promise.allSettled([
     sendEmail(i.email, givingTemplates.donorThanks(i, API_ORIGIN())),
     sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })

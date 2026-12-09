@@ -37,7 +37,8 @@ const certCrop = v => {
   const m = /^(\d{1,3}% \d{1,3}%)(?: ([1-3](?:\.\d{1,2})?))?$/.exec(String(v || ''));
   return { pos: m ? m[1] : '50% 33%', zoom: Math.min(3, Math.max(1, m && m[2] ? parseFloat(m[2]) : 1)) };
 };
-const hero = (src, title, who, focus) => { const c = certCrop(focus); return `<div style="text-align:center;margin:0 0 18px;">
+// no photo -> the puppy picture
+const hero = (src, title, who, focus) => { if (!src) { src = WELPE(); focus = '50% 50%'; } const c = certCrop(focus); return `<div style="text-align:center;margin:0 0 18px;">
   <div style="font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${esc(title)}</div>
   ${src ? `<div role="img" aria-label="${esc(who)}" style="width:100%;height:0;padding-top:48.8%;border-radius:22px;background-color:#EEE;background-image:url('${esc(src)}');background-size:${c.zoom > 1 ? `${Math.round(c.zoom * 100)}% auto` : 'cover'};background-position:${c.pos};background-repeat:no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.16);"></div>` : ''}
   ${who ? `<div style="font-family:${MAIL.font};font-weight:700;font-size:22px;color:${MAIL.red};margin:12px 0 0;">${esc(who)}</div>` : ''}</div>`; };
@@ -93,6 +94,12 @@ export const givingTemplates = {
       text = en
         ? `<p style="text-align:center;">Dear ${esc(first)}, your donation of ${amount} for <b>Jerry's Rescue &amp; Rehab Center</b> has arrived.</p><p style="text-align:center;">With it you are helping to build our first own shelter near Bihać, a safe place for the dogs of the street.</p>`
         : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Spende von ${amount} für <b>Jerry’s Rescue &amp; Rehab Center</b> ist angekommen.</p><p style="text-align:center;">Damit hilfst du, unser erstes eigenes Tierheim bei Bihać zu bauen, einen sicheren Ort für die Hunde von der Straße.</p>`;
+      const wall = (process.env.SITE_URL || 'https://website-yavuz16.vercel.app') + '/jerrys-rescue-center/#herzen';
+      text += i.on_wall
+        ? (en ? `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;background:#D2223E;color:#fff;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 12px;font-size:17px;"><b>Your heart is now on our Wall of Hearts!</b></p><a href="${wall}" style="display:inline-block;background:#fff;color:#D2223E;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:bold;">See your heart</a></div>`
+              : `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;background:#D2223E;color:#fff;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 12px;font-size:17px;"><b>Dein Herz hängt jetzt an unserer Wall of Hearts!</b></p><a href="${wall}" style="display:inline-block;background:#fff;color:#D2223E;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:bold;">Dein Herz ansehen</a></div>`)
+        : (en ? `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;border:2px dashed #D2223E;background:#FFF4F5;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 0;font-size:16px;"><b>Would you like your own heart on our <a href="${wall}" style="color:#D2223E;">Wall of Hearts</a>?</b><br>Just reply "Yes" to this email and we'll put your name up.</p></div>`
+              : `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;border:2px dashed #D2223E;background:#FFF4F5;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 0;font-size:16px;"><b>Möchtest du dein eigenes Herz auf unserer <a href="${wall}" style="color:#D2223E;">Wall of Hearts</a>?</b><br>Antworte einfach mit „Ja“ auf diese Mail und wir hängen deinen Namen auf.</p></div>`);
     } else if (i.kind === 'donation') {
       text = en
         ? `<p style="text-align:center;">Dear ${esc(first)}, your ${i.recurring ? 'monthly ' : ''}donation of ${amount} (${esc(label)}) has arrived.</p><p style="text-align:center;">${STREET('en')}</p>`
@@ -122,7 +129,7 @@ export const givingTemplates = {
       subject: i.kind === 'sponsor'
         ? (en ? `${dog} says thank you for your sponsorship!` : `${dog} sagt Danke für deine Patenschaft!`)
         : (en ? `${dog} says thank you!` : `${dog} sagt Danke!`),
-      html: wrap('', `${i.status === 'fallback' ? photo : hero(i.dog_photo, i.kind === 'sponsor' ? (en ? 'Thank you!' : 'Danke!') : L(i, 'thanks', i.lang), dog, i.cert_focus)}${text}<p style="text-align:center;">${buttons}</p>${HOPE(i.lang)}
+      html: wrap('', `${i.status === 'fallback' && photo ? photo : hero(i.dog_photo, i.kind === 'sponsor' ? (en ? 'Thank you!' : 'Danke!') : L(i, 'thanks', i.lang), dog, i.cert_focus)}${text}<p style="text-align:center;">${buttons}</p>${HOPE(i.lang)}
         ${receiptBlock(i)}`, i.lang)
     };
   },
@@ -138,7 +145,7 @@ export const givingTemplates = {
       const text = en
         ? `<p style="text-align:center;">Dear ${esc(first)}, your sponsorship for ${esc(dog)} has now ended.${months} Thank you from the bottom of our hearts for every month you stood by ${esc(dog)}'s side.</p>
            <p style="text-align:center;">If this was a mistake, or you would like to come back one day, you are always welcome. And if you want to tell us something, simply reply to this email.</p>`
-        : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Patenschaft für ${esc(dog)} ist jetzt beendet.${months} Von Herzen danke für jeden Monat, in dem du an ${esc(dog)}s Seite waren.</p>
+        : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Patenschaft für ${esc(dog)} ist jetzt beendet.${months} Von Herzen danke für jeden Monat, in dem du an ${esc(dog)}s Seite warst.</p>
            <p style="text-align:center;">Falls das ein Versehen war oder du irgendwann wiederkommen möchtest: Du bist jederzeit willkommen. Und wenn du uns etwas sagen möchtest, antworte einfach auf diese E-Mail.</p>`;
       return {
         subject: en ? `${dog} says thank you for your time as a sponsor` : `${dog} sagt Danke für deine Zeit als Pate`,
@@ -154,7 +161,7 @@ export const givingTemplates = {
          <p style="text-align:center;">Du bist jederzeit wieder willkommen. Und wenn du uns etwas sagen möchtest, antworte einfach auf diese E-Mail.</p>`;
     return {
       subject: en ? 'Thank you for your monthly donation' : 'Danke für deine monatliche Spende',
-      html: wrap('', `<div style="text-align:center;font-family:${MAIL.font};font-weight:700;font-size:30px;letter-spacing:-.02em;color:${MAIL.ink};margin:0 0 16px;">${en ? 'Thank you for everything!' : 'Danke für alles!'}</div>${text}
+      html: wrap('', `${hero(WELPE(), en ? 'Thank you for everything!' : 'Danke für alles!', '', '50% 50%')}${text}
         <p style="text-align:center;">${btn(site + '/spenden/#formular', en ? 'Donate again' : 'Wieder spenden')}</p>`, i.lang)
     };
   },
@@ -173,7 +180,7 @@ export const givingTemplates = {
   campaignTeam(c) {
     return {
       subject: `Neue Spendenaktion zum Freigeben: ${c.title}`,
-      html: wrap('Neue Spendenaktion', `<p><b>${esc(c.organizer_name)}</b> (${esc(c.organizer_email)}) möchte eine Spendenaktion starten:</p>
+      html: wrap('Neue Spendenaktion', `${hero(c.cover || c.photo, '', '', '50% 35%')}<p><b>${esc(c.organizer_name)}</b> (${esc(c.organizer_email)}) möchte eine Spendenaktion starten:</p>
         <p><b>${esc(c.title)}</b><br>Ziel: ${eur(c.goal_cents, 'de')}${c.ends_on ? `<br>Bis: ${fmtDay(c.ends_on, 'de')}` : ''}</p>
         ${c.story ? `<p style="white-space:pre-line;">${esc(c.story)}</p>` : ''}
         <p>Freigeben oder ablehnen: Interner Zugang → Spenden &amp; Wünsche → Spendenaktionen.</p>`, 'de')
@@ -186,7 +193,7 @@ export const givingTemplates = {
     const cover = c.cover || c.photo;
     return {
       subject: en ? `Your fundraiser is live: ${c.title}` : `Deine Spendenaktion ist online: ${c.title}`,
-      html: wrap(en ? 'Your fundraiser is live! ❤️' : 'Deine Spendenaktion ist online! ❤️', `${cover ? `<div style="margin:0 0 18px;"><div role="img" aria-label="${esc(c.title)}" style="width:100%;height:0;padding-top:52%;border-radius:22px;background-color:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? '#FFF' : '#EEE'};background-image:url('${esc(cover)}');background-repeat:no-repeat;background-size:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'contain' : (Number(c.cover_zoom) > 0 && Number(c.cover_zoom) !== 100 ? `${Math.min(300, Number(c.cover_zoom))}% auto` : 'cover')};background-position:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'center' : (/^\d{1,3}% \d{1,3}%$/.test(c.cover_pos || '') ? c.cover_pos : '50% 35%')};"></div></div>` : `<div style="text-align:center;margin:0 0 18px;"><img src="${MAIL.logo()}" alt="Ein Herz für Hunde" width="180" style="width:180px;max-width:60%;height:auto;border:0;display:inline-block;"></div>`}${en
+      html: wrap(en ? 'Your fundraiser is live! ❤️' : 'Deine Spendenaktion ist online! ❤️', `${cover ? `<div style="margin:0 0 18px;"><div role="img" aria-label="${esc(c.title)}" style="width:100%;height:0;padding-top:52%;border-radius:22px;background-color:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? '#FFF' : '#EEE'};background-image:url('${esc(cover)}');background-repeat:no-repeat;background-size:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'contain' : (Number(c.cover_zoom) > 0 && Number(c.cover_zoom) !== 100 ? `${Math.min(300, Number(c.cover_zoom))}% auto` : 'cover')};background-position:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'center' : (/^\d{1,3}% \d{1,3}%$/.test(c.cover_pos || '') ? c.cover_pos : '50% 35%')};"></div></div>` : hero(WELPE(), '', '', '50% 50%')}${en
         ? `<p>Hello ${esc(first)},</p><p>how wonderful that you decided to help our dogs with your own fundraiser <b>${esc(c.title)}</b>!</p>
            <p>From now on you can share your fundraiser with friends, family and colleagues and do something good together. Every donation brings you a bit closer to your goal. As soon as someone supports your fundraiser, we will let you know.</p>
            <p>Thank you for giving our dogs a piece of hope!</p>`
@@ -219,7 +226,7 @@ export const givingTemplates = {
   // Team wrote to a sponsor (SQL 25): the text + a button to answer on the thank-you page
   teamMessage(i, text) {
     const en = i.lang === 'en', first = String(i.donor_name || '').split(' ')[0], dog = i.dog_name || '';
-    const body = `${i.dog_photo ? hero(i.dog_photo, '', dog, i.cert_focus) : ''}<p>${en ? 'Dear' : 'Liebe:r'} ${esc(first)},</p>
+    const body = `${hero(i.dog_photo, '', dog, i.cert_focus)}<p>${en ? 'Dear' : 'Liebe:r'} ${esc(first)},</p>
       <div style="background:${MAIL.paper};border-radius:16px;padding:18px 20px;white-space:pre-line;margin:0 0 16px;">${esc(text)}</div>
       <p>${en ? 'Simply answer here or on your thank-you page:' : 'Antworte einfach hier oder auf deiner Dankeschön-Seite:'}</p>
       <p>${btn(thanksLink(i.token) + '#nachrichten', en ? 'Answer' : 'Antworten')}</p>`;
@@ -230,7 +237,7 @@ export const givingTemplates = {
   // Sponsor answered on the thank-you page (to the team, German)
   sponsorReply(i, text) {
     return { subject: `Antwort von ${i.donor_name}: ${i.dog_name || ''}`,
-      html: wrap(`${esc(i.donor_name)} hat geantwortet`, `<p>Zu <b>${esc(i.dog_name || '')}</b> (${i.kind === 'sponsor' ? 'Patenschaft' : 'Herzenswunsch'}):</p>
+      html: wrap(`${esc(i.donor_name)} hat geantwortet`, `${hero(i.dog_photo, '', i.dog_name || '', i.cert_focus)}<p>Zu <b>${esc(i.dog_name || '')}</b> (${i.kind === 'sponsor' ? 'Patenschaft' : 'Herzenswunsch'}):</p>
         <div style="background:${MAIL.paper};border-radius:16px;padding:18px 20px;white-space:pre-line;margin:0 0 16px;">${esc(text)}</div>
         <p>Alle Nachrichten: Interner Zugang → Hunde → ${esc(i.dog_name || '')} bearbeiten → Paten.</p>`, 'de') };
   },
@@ -239,28 +246,29 @@ export const givingTemplates = {
   team(i) {
     const dog = i.dog_name || '?', label = i.label_de || i.gift_key, amount = eur(i.amount_cents, 'de');
     const who = `<p><b>${esc(i.donor_name)}</b> (${esc(i.email)})${i.message ? `<br>Nachricht: „${esc(i.message)}“` : ''}</p>`;
-    const tax = i.receipt ? `<p>Wollte eine Bestätigung auf den Namen <b>${esc([i.tax_first, i.tax_last].filter(Boolean).join(' '))}</b>. Sie ging automatisch mit der Dankes-E-Mail mit.</p>` : '<p>Keine Bestätigung gewünscht.</p>';
+    const feeNote0 = i.fee_cents ? `<p>Hat zusätzlich <b>${eur(i.fee_cents, 'de')}</b> Zahlungsgebühren übernommen.</p>` : '';
+    const tax = feeNote0 + (i.receipt ? `<p>Wollte eine Bestätigung auf den Namen <b>${esc([i.tax_first, i.tax_last].filter(Boolean).join(' '))}</b>. Sie ging automatisch mit der Dankes-E-Mail mit.</p>` : '<p>Keine Bestätigung gewünscht.</p>');
     if (i.kind === 'donation') return {
       subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
-      html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : i.jerry ? 'Neue Spende für Jerry’s Rescue Center' : 'Neue Spende über die Website', `${i.jerry && i.event !== 'cancelled' ? hero(JERRY(), '', '', '50% 50%') : ''}${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.event === 'cancelled' ? '' : tax}
+      html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : i.jerry ? 'Neue Spende für Jerry’s Rescue Center' : 'Neue Spende über die Website', `${hero(i.jerry ? JERRY() : WELPE(), '', '', '50% 50%')}${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.event === 'cancelled' ? '' : tax}
         <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
     };
     if (i.event === 'cancelled') return {
       subject: `Patenschaft beendet: ${dog} / ${i.donor_name}`,
-      html: wrap('Eine Patenschaft wurde beendet', `${who}<p>${esc(label)} für <b>${esc(dog)}</b> (${amount} im Monat) wurde in Stripe beendet, nach ${Number(i.months_paid) || 0} bezahlten Monat(en).</p>`, 'de')
+      html: wrap('Eine Patenschaft wurde beendet', `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${esc(label)} für <b>${esc(dog)}</b> (${amount} im Monat) wurde in Stripe beendet, nach ${Number(i.months_paid) || 0} bezahlten Monat(en).</p>`, 'de')
     };
     if (i.kind === 'sponsor') return {
       subject: `Neue Patenschaft: ${dog} (${label}, ${amount} im Monat)`,
-      html: wrap(`Tolle Nachricht! ${esc(dog)} hat eine neue Patenschaft!`, `${who}<p>${esc(label)}: <b>${amount} im Monat</b> per Stripe.${i.linked_account ? ' Die Person hat ein Konto, der Hund steht jetzt unter „Mein Patenhund“.' : ''}</p>${tax}
+      html: wrap(`Tolle Nachricht! ${esc(dog)} hat eine neue Patenschaft!`, `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${esc(label)}: <b>${amount} im Monat</b> per Stripe.${i.linked_account ? ' Die Person hat ein Konto, der Hund steht jetzt unter „Mein Patenhund“.' : ''}</p>${tax}
         <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
     };
     if (i.status === 'fallback') return {
       subject: `Spende für ${dog}: Wunsch war schon erfüllt (${amount})`,
-      html: wrap('Spende für einen schon erfüllten Wunsch', `${who}<p>${amount} für „${esc(label)}“ (${esc(dog)}). Der Wunsch war kurz vorher schon bezahlt. Die Person hat erfahren, dass das Geld in die Futterkasse geht, und kann eine Erstattung verlangen (Stripe → Zahlung → Erstatten).</p>${tax}`, 'de')
+      html: wrap('Spende für einen schon erfüllten Wunsch', `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${amount} für „${esc(label)}“ (${esc(dog)}). Der Wunsch war kurz vorher schon bezahlt. Die Person hat erfahren, dass das Geld in die Futterkasse geht, und kann eine Erstattung verlangen (Stripe → Zahlung → Erstatten).</p>${tax}`, 'de')
     };
     return {
       subject: `Tolle Nachricht! ${dog} hat eine Spende für „${label}“ bekommen!`,
-      html: wrap(`${esc(i.emoji || '')} ${esc(dog)} bekommt „${esc(label)}“!`, `${who}<p>Betrag: <b>${amount}</b> per Stripe.</p>${tax}
+      html: wrap(`${esc(i.emoji || '')} ${esc(dog)} bekommt „${esc(label)}“!`, `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>Betrag: <b>${amount}</b> per Stripe.</p>${tax}
         <p><b>Nächster Schritt:</b> Bitte für ${esc(dog)} besorgen und ein Foto machen. Dann im Portal: Interner Zugang → Spenden &amp; Wünsche → „Foto hochladen“.</p>`, 'de')
     };
   },
