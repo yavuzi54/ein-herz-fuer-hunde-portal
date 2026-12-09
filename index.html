@@ -1757,7 +1757,8 @@
   }
 </style>
 <script>/* Deep link (e.g. ?view=hunde from the website menu): hide the built-in start page until the right page is drawn, so the start page never flashes first. */
-if(/[?&](view=(?!start(&|$))|hundeprofil=|hund=|kooperation=|aktion=)/.test(location.search))document.documentElement.classList.add('deeplink-wait');</script>
+/* 9 Dec 2026: hide on EVERY load (also the start page), the built-in HTML has drawn placeholder dogs that flashed before the real ones. Safety: show after 6 s anyway. */
+document.documentElement.classList.add('deeplink-wait');setTimeout(function(){document.documentElement.classList.remove('deeplink-wait');},6000);</script>
 <style>.deeplink-wait #app{visibility:hidden}</style>
 </head>
 <body>
@@ -10330,6 +10331,7 @@ Object.assign(I18N.de, {
   give_name:'Dein Name', give_email:'Deine E-Mail-Adresse *', give_message:'Ein paar Worte an {name} (freiwillig)',
   give_receipt:'Ich möchte eine Bestätigung über meine Spende per E-Mail.', give_first:'Vorname', give_last:'Nachname',
   give_receipt_hint:'Die Bestätigung enthält Namen, Betrag, Datum und Zweck.',
+  give_fee:'Ich übernehme die Zahlungsgebühren von {fee}, damit meine Spende vollständig beim Verein ankommt (freiwillig).', give_fee_monthly:'Ich übernehme die Zahlungsgebühren von {fee} im Monat, damit meine Spende vollständig beim Verein ankommt (freiwillig).',
   give_consent:'Ich habe die Datenschutzerklärung gelesen. Name und E-Mail werden nur für diese Spende, die Dankes-E-Mail und, bei Patenschaften, deren Verwaltung verwendet.',
   give_pay_btn:'Weiter zur sicheren Zahlung', give_redirecting:'Einen Moment …',
   give_secure:'Du zahlst sicher über Stripe (Karte, PayPal, SEPA-Lastschrift, Apple Pay oder Google Pay, je nachdem, was angeboten wird).',
@@ -10411,6 +10413,7 @@ Object.assign(I18N.en, {
   give_name:'Your name', give_email:'Your email *', give_message:'A few words to {name} (optional)',
   give_receipt:'I would like a confirmation of my donation by email.', give_first:'First name', give_last:'Last name',
   give_receipt_hint:'The confirmation shows name, amount, date and purpose.',
+  give_fee:'I cover the payment fees of {fee} so my full donation reaches the Verein (optional).', give_fee_monthly:'I cover the payment fees of {fee} a month so my full donation reaches the Verein (optional).',
   give_consent:'I have read the privacy policy. Name and email are only used for this donation, the thank-you email and, for sponsorships, managing them.',
   give_pay_btn:'Continue to secure payment', give_redirecting:'One moment …',
   give_secure:'You pay securely via Stripe (card, PayPal, SEPA direct debit, Apple Pay or Google Pay, depending on what is offered).',
@@ -10742,6 +10745,7 @@ function campaignGiveHTML(c){
         </div>
         <div class="field"><label for="caGMsg">${t('ca_message')}</label><textarea id="caGMsg" name="message" rows="2" maxlength="300"></textarea></div>
         <label class="check-row"><input type="checkbox" name="public_name" checked> <span>${t('ca_public')}</span></label>
+        ${feeRowHTML(a, false)}
         <label class="check-row"><input type="checkbox" name="consent"> <span>${t('give_consent')} <a href="#" data-action="give-privacy">${t('footer_privacy')}</a></span></label>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
         <div id="caGiveError" class="error-text" style="display:none;"></div>
@@ -11045,6 +11049,7 @@ document.addEventListener('input', (e) => {
     const f = e.target.closest('form'); f.querySelectorAll('.ca-amts button').forEach(b => b.classList.toggle('on', !camp.own && Number(b.getAttribute('data-v')) === camp.amount));
     f.querySelector('.ca-own').classList.toggle('on', camp.own);
     f.querySelector('.give-submit span').textContent = t('ca_give_btn', { a: fmtEuro(camp.amount) });
+    const fa = f.querySelector('.fee-amt'); if(fa) fa.textContent = fmtEuro(feeFor(camp.amount));
   }
 });
 document.addEventListener('submit', async (e) => {
@@ -11104,11 +11109,14 @@ document.addEventListener('submit', async (e) => {
   }
   if(camp.amount < 500 || camp.amount > 500000) return show(t('ca_err_amount'));
   const r = await apiPost('/api/pay?action=donate', { gift_key: 'spende', amount_cents: camp.amount, recurring: false, campaign: f.getAttribute('data-slug'),
-    public_name: f.elements.public_name.checked, name: v('name'), email: v('email'), message: v('message'), consent: true, lang, website: v('website') });
+    public_name: f.elements.public_name.checked, cover_fee: !!(f.elements.cover_fee && f.elements.cover_fee.checked), name: v('name'), email: v('email'), message: v('message'), consent: true, lang, website: v('website') });
   if(!r.ok || !r.data || !r.data.url){ const c = r.data && r.data.code; return show(t(c === 'amount' ? 'ca_err_amount' : c === 'campaign' ? 'ca_err_campaign' : c === 'busy' ? 'ca_err_busy' : 'ca_err')); }
   if(!goToCheckout(r.data.url)) show(t('ca_err'));
 });
 
+// "I cover the payment fees" (Michael, 6 Dec 2026): same formula as api/pay.js feeFor (Stripe 1,5 % + 0,25 €)
+const feeFor = c => Math.max(0, Math.ceil((c + 25) / (1 - 0.015)) - c);
+const feeRowHTML = (c, monthly) => `<label class="check-row give-fee"><input type="checkbox" name="cover_fee"> <span>${t(monthly ? 'give_fee_monthly' : 'give_fee', { fee: `<b class="fee-amt">${fmtEuro(feeFor(c))}</b>` })}</span></label>`;
 function giveItem(){
   if(!giveForm) return null;
   const g = giving.byDog[giveForm.dogId] || {};
@@ -11152,6 +11160,7 @@ function giveOverlayHTML(){
           <p class="hint">${t('give_receipt_hint')}</p>
         </div>` : ''}
         ${f.kind === 'sponsor' ? `<label class="check-row"><input type="checkbox" name="public_name" checked> <span>${t('give_public_name', { name })}</span></label>` : ''}
+        ${feeRowHTML(item.amount_cents, f.kind === 'sponsor')}
         <label class="check-row"><input type="checkbox" name="consent"> <span>${t('give_consent')} <a href="#" data-action="give-privacy">${t('footer_privacy')}</a></span></label>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
         <div id="giveError" class="error-text" style="display:none;"></div>
@@ -11693,7 +11702,7 @@ document.addEventListener('submit', async (e) => {
     const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.lastElementChild.textContent = t('give_redirecting');
     const r = await apiPost('/api/pay?action=checkout', { kind: gf.kind, dog_id: gf.dogId === FREE_DOG ? '' : gf.dogId, wish_id: gf.wishId || null, gift_key: gf.key || null,
       name, email, lang, message: String(fd.get('message') || '').trim(), receipt, tax_first: first, tax_last: last, consent: true,
-      website: fd.get('website') || '', slug: d ? dogSlug(d) : '', public_name: gf.kind === 'sponsor' && !!fd.get('public_name') });
+      website: fd.get('website') || '', slug: d ? dogSlug(d) : '', public_name: gf.kind === 'sponsor' && !!fd.get('public_name'), cover_fee: !!fd.get('cover_fee') });
     if(r.ok && r.data && r.data.url){
       if(!goToCheckout(r.data.url)){
         btn.disabled = false; btn.lastElementChild.textContent = t('give_pay_btn');
