@@ -9,7 +9,12 @@ function storagePhoto(u) {
   return u && base.startsWith('https://') && String(u).startsWith(base + '/storage/') ? thumbOf(u) : null;
 }
 
+import { pushHandler } from './_push.js';
+export const config = { maxDuration: 60 };   // for action=push
+
 export default async function handler(req, res) {
+  // push sending lives here because the Vercel Hobby plan allows only 12 functions (see _push.js)
+  if ((req.query || {}).action === 'push' && req.method === 'POST') return pushHandler(req, res);
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Methods', 'GET'); return res.status(204).end(); }
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });

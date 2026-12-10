@@ -26,7 +26,8 @@ const safeName = n => String(n || 'datei')
 
 export default async function handler(req, res) {
   if (!onlyPost(req, res)) return;
-  const { adminPassword, action, fileName, size, id } = req.body || {};
+  const { adminPassword, staffToken, action, fileName, size, id } = req.body || {};
+  if (staffToken && action) return staffDocs(req, res);
   if (!adminPassword || !action) return res.status(400).json({ error: 'Missing fields' });
   try {
     const ok = await rpc('check_admin', { p_password: adminPassword });
@@ -60,5 +61,48 @@ export default async function handler(req, res) {
   } catch (e) {
     const wrongPw = /Falsches Passwort/.test(e.message);
     return res.status(wrongPw ? 401 : 500).json({ error: wrongPw ? 'Falsches Passwort' : e.message });
+  }
+}
+
+// Team in Bosnia (SQL 42, native app): own session token instead of the admin password. They only reach documents of
+// their own dogs that are shared with them (staff_visible), can add new ones, never delete.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export async function staffDocs(req, res) {
+  const { staffToken, action, fileName, size, id, dogId, path, docType } = req.body || {};
+  const tok = String(staffToken || '');
+  try {
+    if (action === 'upload-url') {
+      if (!UUID.test(String(dogId || ''))) return res.status(400).json({ error: 'Hund fehlt' });
+      if (size && Number(size) > MAX_BYTES) return res.status(400).json({ error: 'Datei zu groß (max. 25 MB)' });
+      await rpc('server_field_doc_access', { p_token: tok, p_dog: dogId });
+      const p = `docs/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName(fileName)}`;
+      const r = await storage(`/object/upload/sign/${BUCKET}/${p}`, 'POST', {});
+      const token = new URLSearchParams(String(r.url || '').split('?')[1] || '').get('token');
+      if (!token) throw new Error('Kein Upload-Token');
+      return res.status(200).json({ path: p, token });
+    }
+    if (action === 'add') {
+      if (!UUID.test(String(dogId || ''))) return res.status(400).json({ error: 'Hund fehlt' });
+      const p = String(path || '');
+      try {
+        const newId = await rpc('server_field_add_document', { p_token: tok, p_dog: dogId, p_path: p, p_name: String(fileName || 'Datei'),
+          p_type: String(docType || 'health'), p_size: Number(size) || null });
+        return res.status(200).json({ id: newId });
+      } catch (e) {
+        if (/^docs\/[A-Za-z0-9._-]+$/.test(p)) { try { await storage(`/object/${BUCKET}`, 'DELETE', { prefixes: [p] }); } catch (_) {} }
+        throw e;
+      }
+    }
+    if (action === 'download-url') {
+      if (!UUID.test(String(id || ''))) return res.status(400).json({ error: 'Dokument fehlt' });
+      const p = await rpc('server_field_document_path', { p_token: tok, p_id: id });
+      if (!p) return res.status(404).json({ error: 'Dokument nicht gefunden' });
+      const r = await storage(`/object/sign/${BUCKET}/${p}`, 'POST', { expiresIn: 300 });
+      return res.status(200).json({ url: `${URL_}/storage/v1${r.signedURL}` });
+    }
+    return res.status(400).json({ error: 'Unknown action' });
+  } catch (e) {
+    const denied = /Sitzung|Kein Zugriff/.test(e.message);
+    return res.status(denied ? 401 : 500).json({ error: denied ? e.message : 'Fehler beim Dokument' });
   }
 }
