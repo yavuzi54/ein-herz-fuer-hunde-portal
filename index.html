@@ -1756,6 +1756,49 @@
     .coop-hero .coop-logo{width:92px;right:-6px;}
   }
 .jerry-all{border:1px solid var(--line,#e5e0d8);border-radius:12px;max-height:520px;overflow:auto;background:#fff}.jerry-all-row{display:flex;gap:12px;align-items:center;padding:8px 12px;border-top:1px solid var(--line,#eee)}.jerry-all-row:first-child{border-top:0}.jerry-all-d{flex:none;font-size:.8rem;opacity:.65;min-width:92px}.jerry-all-q{flex:1;min-width:0;overflow-wrap:anywhere}
+
+  /* ---------- HAPPY ENDS: clickable cards + story view (11 Dec 2026) ---------- */
+  .he-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:22px;margin-top:8px;}
+  .he-card{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px -18px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;outline:none;text-align:left;}
+  .he-card:hover,.he-card:focus-visible{transform:translateY(-5px);box-shadow:0 1px 0 rgba(0,0,0,.06),0 22px 40px -20px rgba(0,0,0,.45);}
+  .he-card:focus-visible{box-shadow:0 0 0 3px #D2223E;}
+  .he-cover{position:relative;aspect-ratio:4/3;background:#EDEAE4;overflow:hidden;}
+  .he-cover img,.he-cover video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none;}
+  .he-card:hover .he-cover img,.he-card:hover .he-cover video{transform:scale(1.04);}
+  .he-cover .he-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9C3B8;}
+  .he-cover .he-fallback svg{width:54px;height:54px;}
+  .he-badges{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;}
+  .he-badge{background:rgba(17,17,17,.72);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:5px;}
+  .he-badge.vid{background:#D2223E;}
+  .he-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;}
+  .he-names{font-size:1.08rem;font-weight:800;line-height:1.25;margin:0;color:#111;letter-spacing:-.01em;}
+  .he-text{margin:10px 0 14px;color:#4A4A4A;font-size:.92rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  .he-more{margin-top:auto;font-weight:700;font-size:.88rem;color:#D2223E;display:inline-flex;align-items:center;gap:6px;}
+  .he-more::after{content:'→';transition:transform .3s;}
+  .he-card:hover .he-more::after{transform:translateX(4px);}
+  .he-preview{max-width:300px;pointer-events:none;}
+  .he-preview .he-card{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 10px 30px -18px rgba(0,0,0,.35);}
+  .he-framebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;}
+  .he-ov{position:fixed;inset:0;z-index:9000;background:rgba(10,10,10,.72);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 14px;animation:heFade .25s ease;}
+  @keyframes heFade{from{opacity:0}to{opacity:1}}
+  .he-panel{background:#fff;border-radius:24px;width:min(860px,100%);overflow:hidden;position:relative;animation:heUp .35s cubic-bezier(.2,.7,.2,1);}
+  @keyframes heUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+  .he-x{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:22px;line-height:40px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+  .he-stage{position:relative;background:#111;aspect-ratio:4/3;max-height:70vh;width:100%;}
+  .he-stage img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;}
+  .he-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:26px;line-height:44px;cursor:pointer;color:#111;}
+  .he-nav.p{left:12px}.he-nav.n{right:12px}
+  .he-cnt{position:absolute;right:14px;bottom:12px;background:rgba(17,17,17,.7);color:#fff;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;}
+  .he-strip{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:thin;}
+  .he-strip button{flex:0 0 auto;width:64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#EEE;}
+  .he-strip button.on{border-color:#D2223E;}
+  .he-strip img{width:100%;height:100%;object-fit:cover;display:block;}
+  .he-content{padding:22px 26px 28px;}
+  .he-content h2{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.02em;}
+  .he-content .he-date{color:#777;font-size:.85rem;margin-bottom:16px;}
+  .he-content .he-full{white-space:pre-line;line-height:1.7;color:#2A2A2A;font-size:1rem;}
+  .he-content video{width:100%;max-height:70vh;border-radius:16px;background:#000;margin:0 0 18px;display:block;}
+  @media (max-width:600px){.he-ov{padding:0}.he-panel{border-radius:0;min-height:100%}.he-content{padding:18px 18px 28px}.he-content h2{font-size:1.35rem}}
 </style>
 <script>/* Deep link (e.g. ?view=hunde from the website menu): hide the built-in start page until the right page is drawn, so the start page never flashes first. */
 /* 9 Dec 2026: hide on EVERY load (also the start page), the built-in HTML has drawn placeholder dogs that flashed before the real ones. Safety: show after 6 s anyway. */
@@ -2240,7 +2283,7 @@ Object.assign(I18N.de, {
   happytails_empty:'Noch keine Geschichten veröffentlicht. Schau bald wieder vorbei.', happytails_reviews_title:'Was andere über uns sagen', fb_follow_desc:'Echte Bewertungen und Erfahrungen unserer Community, direkt auf Facebook.', fb_follow_btn:'Zur Facebook-Seite',
   nav_submit_happytail:'Geschichte einreichen', submit_happytail_title:'Deine Happy-Ends-Geschichte', submit_happytail_intro:'Erzähl uns, wie es deinem Hund bei dir ergeht. Nach Prüfung durch unser Team wird deine Geschichte hier veröffentlicht.',
   field_author_name:'Dein Name (öffentlich sichtbar)', field_story_dog:'Über welchen Hund?', field_story_text:'Deine Geschichte', ph_story_text:'',
-  field_story_photos:'Fotos', field_story_video:'Video (optional)', upload_video:'🎥 Video hochladen', allowed_video_types:'Erlaubt: MP4, MOV oder WebM, max. 20 MB.',
+  field_story_photos:'Fotos', he_read:'Geschichte lesen', he_preview:'So sieht die Karte aus', he_preview_hint:'Das erste Foto ist das Titelbild der Karte. Gibt es nur ein Video: Video an die schönste Stelle spulen, anhalten und auf „Als Titelbild“ tippen.', he_frame:'📸 Dieses Videobild als Titelbild', he_frame_play:'Bitte das Video kurz abspielen und an der gewünschten Stelle anhalten.', he_frame_err:'Das Bild konnte nicht aus dem Video genommen werden.', he_frame_ok:'Titelbild aus dem Video gesetzt.', he_photos:'Fotos', field_story_video:'Video (optional)', upload_video:'🎥 Video hochladen', allowed_video_types:'Erlaubt: MP4, MOV oder WebM, max. 20 MB.',
   drag_to_reorder:'Zum Sortieren ziehen und ablegen', video_uploading:'Video wird hochgeladen … bitte warten', photo_uploading:'Foto wird hochgeladen …',
   submit_story_btn:'Geschichte einreichen', story_confirm_title:'Vielen Dank!', story_confirm_text:'Deine Geschichte wurde eingereicht und wird nach Prüfung durch unser Team veröffentlicht.',
   admin_tab_happytails:'Happy Ends', admin_happytails_title:'Happy Ends', admin_happytails_empty:'Noch keine Geschichten eingereicht.',
@@ -2381,7 +2424,7 @@ Object.assign(I18N.en, {
   happytails_empty:'No stories published yet. Check back soon.', happytails_reviews_title:'What others say about us', fb_follow_desc:'Real reviews and stories from our community, straight from Facebook.', fb_follow_btn:'Visit our Facebook page',
   nav_submit_happytail:'Submit a story', submit_happytail_title:'Your Happy Ends story', submit_happytail_intro:'Tell us how life with your dog is going. Once reviewed by our team, your story will be published here.',
   field_author_name:'Your name (shown publicly)', field_story_dog:'Which dog is this about?', field_story_text:'Your story', ph_story_text:'',
-  field_story_photos:'Photos', field_story_video:'Video (optional)', upload_video:'🎥 Upload video', allowed_video_types:'Allowed: MP4, MOV or WebM, max 20 MB.',
+  field_story_photos:'Photos', he_read:'Read the story', he_preview:'How the card looks', he_preview_hint:'The first photo is the card picture. If there is only a video: scrub to the nicest moment, pause and tap “Use as card picture”.', he_frame:'📸 Use this video frame as card picture', he_frame_play:'Please play the video briefly and pause at the moment you want.', he_frame_err:'Could not take a picture from the video.', he_frame_ok:'Card picture taken from the video.', he_photos:'photos', field_story_video:'Video (optional)', upload_video:'🎥 Upload video', allowed_video_types:'Allowed: MP4, MOV or WebM, max 20 MB.',
   drag_to_reorder:'Drag and drop to reorder', video_uploading:'Uploading video … please wait', photo_uploading:'Uploading photo …',
   submit_story_btn:'Submit story', story_confirm_title:'Thank you!', story_confirm_text:'Your story has been submitted and will be published once reviewed by our team.',
   admin_tab_happytails:'Happy Ends', admin_happytails_title:'Happy Ends', admin_happytails_empty:'No stories submitted yet.',
@@ -3823,28 +3866,82 @@ function viewDatenschutz(){
   </section>`;
 }
 
-function happyTailCardHTML(story){
+function storyExcerpt(text, max){
+  const x = String(text || '').replace(/\s+/g, ' ').trim();
+  return x.length <= max ? x : x.slice(0, max).replace(/\s+\S*$/, '') + ' …';
+}
+// Happy End card: the whole card opens the story (preview = admin form, not clickable)
+function happyTailCardHTML(story, preview){
   const photos = (story.photos||[]).filter(Boolean);
   const photo = photos[0];
-  const many = photos.length > 1;
+  const cover = photo
+    ? `<img src="${esc(thumbUrl(photo))}" alt="${esc(story.dogName || '')}" loading="lazy" onerror="this.style.display='none'">`
+    : story.videoUrl ? `<video muted playsinline preload="metadata" src="${esc(story.videoUrl)}#t=1"></video>`
+    : `<div class="he-fallback">${ic.paw}</div>`;
+  const names = `${esc(story.authorName || '-')}${story.dogName ? ` &amp; ${esc(story.dogName)}` : ''}`;
   return `
-  <div class="dog-card story-card" data-story="${story.id}" data-idx="0">
-    <div class="dog-photo story-photo">
-      ${photo
-        ? `<img class="story-main" src="${esc(thumbUrl(photo))}" alt="" loading="lazy" data-action="story-zoom" data-id="${story.id}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="dog-photo-fallback">${ic.paw}</div>`
-        : ic.paw}
-      ${many ? `<button type="button" class="story-nav story-prev" data-action="story-step" data-id="${story.id}" data-dir="-1" aria-label="zurück">&#8249;</button>
-      <button type="button" class="story-nav story-next" data-action="story-step" data-id="${story.id}" data-dir="1" aria-label="weiter">&#8250;</button>
-      <span class="story-count">1 / ${photos.length}</span>` : ''}
+  <article class="he-card" ${preview ? '' : `data-action="story-open" data-id="${story.id}" role="button" tabindex="0" aria-label="${names}"`}>
+    <div class="he-cover">${cover}
+      <div class="he-badges">${story.videoUrl ? `<span class="he-badge vid">▶ Video</span>` : ''}${photos.length > 1 ? `<span class="he-badge">${photos.length} ${t('he_photos')}</span>` : ''}</div>
     </div>
-    <div class="dog-body">
-      <div class="dog-name">${esc(story.authorName || '-')}${story.dogName ? ` &amp; ${esc(story.dogName)}` : ''}</div>
-      ${storyTextHTML(story)}
-      ${story.videoUrl ? storyVideoHTML(story.videoUrl) : ''}
-      ${many ? `<div class="story-thumbs">${photos.map((p, i) => `<button type="button" class="story-thumb ${i===0?'on':''}" data-action="story-photo" data-id="${story.id}" data-i="${i}"><img src="${esc(thumbUrl(p))}" loading="lazy" alt=""></button>`).join('')}</div>` : ''}
+    <div class="he-body">
+      <h3 class="he-names">${names}</h3>
+      <p class="he-text">${esc(storyExcerpt(story.storyText, 260))}</p>
+      <span class="he-more">${t('he_read')}</span>
     </div>
-  </div>`;
+  </article>`;
 }
+// Full story in a big window: photo gallery, video, whole text
+let pendingStoryOpen = null;
+function openStory(id){
+  const st = (state.happyTails||[]).concat(state.happyTailsAdmin||[]).find(x => x.id === id);
+  if(!st) return;
+  document.querySelectorAll('.he-ov').forEach(x => x.remove());
+  const all = (st.photos||[]).filter(Boolean);
+  const photos = st.videoUrl && all.length <= 1 ? [] : all;   // one photo next to a video = its cover: show only the video
+  let i = 0;
+  const names = `${esc(st.authorName || '-')}${st.dogName ? ` &amp; ${esc(st.dogName)}` : ''}`;
+  const el = document.createElement('div');
+  el.className = 'he-ov';
+  el.innerHTML = `<div class="he-panel" role="dialog" aria-modal="true" aria-label="${names}">
+    <button type="button" class="he-x" aria-label="${t('close')}">&times;</button>
+    ${photos.length ? `<div class="he-stage"><img alt="${esc(st.dogName || '')}">
+      ${photos.length > 1 ? `<button type="button" class="he-nav p" aria-label="zurück">&#8249;</button><button type="button" class="he-nav n" aria-label="weiter">&#8250;</button><span class="he-cnt"></span>` : ''}</div>
+      ${photos.length > 1 ? `<div class="he-strip">${photos.map((p, k) => `<button type="button" data-k="${k}"><img src="${esc(thumbUrl(p))}" loading="lazy" alt=""></button>`).join('')}</div>` : ''}` : ''}
+    <div class="he-content">
+      <h2>${names}</h2>
+      <div class="he-date">${new Date(st.createdAt).toLocaleDateString(lang==='de'?'de-DE':'en-GB', { month:'long', year:'numeric' })}</div>
+      ${st.videoUrl ? `<video controls playsinline preload="metadata" ${all[0] ? `poster="${esc(all[0])}"` : ''} src="${esc(st.videoUrl)}"></video>` : ''}
+      <div class="he-full">${esc(st.storyText || '')}</div>
+    </div></div>`;
+  const show = k => {
+    if(!photos.length) return;
+    i = (k + photos.length) % photos.length;
+    el.querySelector('.he-stage img').src = photos[i];
+    const c = el.querySelector('.he-cnt'); if(c) c.textContent = (i + 1) + ' / ' + photos.length;
+    el.querySelectorAll('.he-strip button').forEach((b, k2) => b.classList.toggle('on', k2 === i));
+    const on = el.querySelector('.he-strip button.on'); if(on && on.scrollIntoView) on.scrollIntoView({ block:'nearest', inline:'center' });
+  };
+  const close = () => { el.remove(); document.removeEventListener('keydown', key); document.documentElement.style.overflow = ''; };
+  const key = e => { if(e.key === 'Escape') close(); else if(e.key === 'ArrowRight') show(i + 1); else if(e.key === 'ArrowLeft') show(i - 1); };
+  el.addEventListener('click', e => {
+    if(e.target === el || e.target.closest('.he-x')) return close();
+    if(e.target.closest('.he-nav')) return show(i + (e.target.closest('.he-nav').classList.contains('n') ? 1 : -1));
+    const th = e.target.closest('.he-strip button'); if(th) return show(Number(th.getAttribute('data-k')));
+    if(e.target.closest('.he-stage img')) openLightbox(photos, i, st.dogName || st.authorName || '');
+  });
+  let x0 = null;
+  el.addEventListener('touchstart', e => { if(e.target.closest('.he-stage')) x0 = e.touches[0].clientX; }, { passive:true });
+  el.addEventListener('touchend', e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); });
+  document.addEventListener('keydown', key);
+  document.documentElement.style.overflow = 'hidden';
+  document.body.appendChild(el);
+  show(0);
+  el.querySelector('.he-x').focus({ preventScroll:true });
+}
+document.addEventListener('keydown', e => {
+  if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.he-card[data-action="story-open"]')){ e.preventDefault(); openStory(e.target.getAttribute('data-id')); }
+});
 
 function viewHappyTails(){
   const stories = state.happyTails || [];
@@ -3854,7 +3951,8 @@ function viewHappyTails(){
       ${ill('sofa','ill-head')}<h1 class="page-title">${accentLast(t('happytails_title'))}</h1>
       <p class="page-lede">${t('happytails_intro')}</p>
       <div class="story-cta"><div><b>${t('story_cta_title')}</b><br><span>${t('story_cta_text')}</span></div><button class="btn-primary" data-action="open-story-form">${t('story_cta_btn')}</button></div>
-      ${stories.length ? `<div class="dog-grid">${stories.map(happyTailCardHTML).join('')}</div>` : emptyBlock(t('happytails_empty'))}
+      ${stories.length ? `<div class="he-grid">${stories.map(x => happyTailCardHTML(x)).join('')}</div>` : emptyBlock(t('happytails_empty'))}
+      ${pendingStoryOpen && stories.some(x => x.id === pendingStoryOpen) ? (setTimeout((id => () => openStory(id))(pendingStoryOpen), 60), pendingStoryOpen = null, '') : ''}
     </div>
   </section>`;
 }
@@ -6874,6 +6972,43 @@ function contractDogOptionsHTML(a){
   return `<optgroup label="${t('contract_dogs_first')}">${first.map(opt).join('')}</optgroup>${rest.length ? `<optgroup label="${t('contract_dogs_other')}">${rest.map(opt).join('')}</optgroup>` : ''}`;
 }
 
+let adminStoryFrameBusy = false;
+// what the card will look like, from the form as it is right now
+function storyPreviewData(){
+  const fm = document.getElementById('adminStoryForm');
+  const ed = adminEditingStoryId ? (state.happyTailsAdmin||[]).find(x => x.id === adminEditingStoryId) : null;
+  const val = n => fm && fm.elements[n] ? String(fm.elements[n].value || '') : null;
+  let dogName = val('dogName');
+  if(dogName === null){ const id = val('dogId'); const d = id ? dogById(id) : (!ed && state.dogs[0]); dogName = d ? d.name : (ed ? ed.dogName : ''); }
+  return { id: 'preview', authorName: val('authorName') ?? (ed ? ed.authorName : ''), dogName: dogName || '',
+    storyText: val('storyText') ?? (ed ? ed.storyText : ''), photos: (adminStoryFormPhotos||[]).filter(Boolean), videoUrl: adminStoryFormVideo || null };
+}
+function refreshStoryPreview(){ const box = document.getElementById('hePreview'); if(box) box.innerHTML = happyTailCardHTML(storyPreviewData(), true); }
+document.addEventListener('input', e => { if(e.target.closest && e.target.closest('#adminStoryForm')) refreshStoryPreview(); });
+document.addEventListener('change', e => { if(e.target.closest && e.target.closest('#adminStoryForm')) refreshStoryPreview(); });
+// "Dieses Videobild als Titelbild": the paused video frame becomes photo 1
+async function grabStoryFrame(){
+  const v = document.getElementById('heFrameVid');
+  if(!v || v.readyState < 2 || !v.videoWidth){ toast(t('he_frame_play')); return; }
+  let file;
+  try{
+    const c = document.createElement('canvas');
+    const k = Math.min(1, 1600 / Math.max(v.videoWidth, v.videoHeight));
+    c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', 0.9));
+    file = new File([blob], 'videobild.jpg', { type: 'image/jpeg' });
+  }catch(err){ console.warn('frame', err); toast(t('he_frame_err')); return; }
+  adminStoryFrameBusy = true; render();
+  try{
+    const url = await uploadPhoto('happy-tails-media', file);
+    const rest = (adminStoryFormPhotos||[]).filter(Boolean);
+    adminStoryFormPhotos = [url, ...rest].slice(0, 8);
+    while(adminStoryFormPhotos.length < 8) adminStoryFormPhotos.push(null);
+    toast(t('he_frame_ok'));
+  }catch(err){ toast(photoUploadMessage(err)); }
+  adminStoryFrameBusy = false; render();
+}
 function adminStoryFormOverlay(){
   if(!adminStoryFormPhotos) adminStoryFormPhotos = [null,null,null,null,null,null,null,null];
   const editStory = adminEditingStoryId ? (state.happyTailsAdmin||[]).find(x => x.id === adminEditingStoryId) : null;
@@ -6927,13 +7062,20 @@ function adminStoryFormOverlay(){
             </div>
           ` : ''}
           <div style="display:flex;align-items:center;gap:12px;">
-            ${(!adminStoryFormVideoLoading && adminStoryFormVideo) ? `<video src="${esc(adminStoryFormVideo)}" style="width:160px;border-radius:8px;" controls preload="none"></video><button type="button" class="btn-ghost btn-small" data-action="remove-adminstory-video">${t('remove_video')}</button>` : ''}
+            ${(!adminStoryFormVideoLoading && adminStoryFormVideo) ? `<video id="heFrameVid" crossorigin="anonymous" src="${esc(adminStoryFormVideo)}" style="width:220px;border-radius:8px;" controls playsinline preload="metadata"></video><button type="button" class="btn-ghost btn-small" data-action="remove-adminstory-video">${t('remove_video')}</button>` : ''}
             <label class="btn-secondary btn-small" style="cursor:pointer;${adminStoryFormVideoLoading?'opacity:0.5;pointer-events:none;':''}">
               ${t('upload_video')}
               <input type="file" accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm" data-action="upload-adminstory-video" style="display:none;" ${adminStoryFormVideoLoading?'disabled':''}>
             </label>
           </div>
+          ${(!adminStoryFormVideoLoading && adminStoryFormVideo) ? `<div class="he-framebar"><button type="button" class="btn-secondary btn-small" data-action="story-frame" ${adminStoryFrameBusy ? 'disabled' : ''}>${adminStoryFrameBusy ? '…' : t('he_frame')}</button></div>` : ''}
           <p class="hint" style="margin:8px 0 0;">${t('allowed_video_types')}</p>
+        </div>
+
+        <div class="field">
+          <label>${t('he_preview')}</label>
+          <p class="hint" style="margin:-4px 0 10px;">${t('he_preview_hint')}</p>
+          <div class="he-preview" id="hePreview">${happyTailCardHTML(storyPreviewData(), true)}</div>
         </div>
 
         <div class="form-actions"><button type="submit" class="btn-primary">${editStory ? t('save') : t('create_story_btn')}</button></div>
@@ -7487,6 +7629,8 @@ document.addEventListener('click', async (e) => {
     navigate('bewerbung', { dogId: actionEl.getAttribute('data-id') });
     return;
   }
+  if(action === 'story-open'){ openStory(actionEl.getAttribute('data-id')); return; }
+  if(action === 'story-frame'){ grabStoryFrame(); return; }
   if(action === 'story-photo' || action === 'story-step' || action === 'story-zoom'){
     const st = (state.happyTails||[]).concat(state.happyTailsAdmin||[]).find(x => x.id === actionEl.getAttribute('data-id'));
     const card = actionEl.closest('.story-card');
@@ -11782,6 +11926,8 @@ function routeFromQuery(search){
   let r = null;
   const viewParam = qs.get('view');
   if(viewParam && DEEP_LINK_VIEWS[viewParam]) r = { view: DEEP_LINK_VIEWS[viewParam] };
+  const storyParam = qs.get('geschichte');
+  if(r && r.view === 'happy-tails' && /^[0-9a-f-]{36}$/i.test(storyParam || '')) pendingStoryOpen = storyParam;
   const statusParam = qs.get('status');
   if(r && r.view === 'alle-hunde') publicDogStatus = ['verfuegbar','reserviert'].includes(statusParam) ? statusParam : 'all';
   if(r && r.view === 'nachrichten') r = { view: 'login', after: 'nachrichten' };
