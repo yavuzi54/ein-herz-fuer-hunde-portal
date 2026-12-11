@@ -75,6 +75,31 @@ const STREET = lang => lang === 'en'
   : 'Wir haben uns unser Leben auf der Straße nicht ausgesucht. Umso schöner ist es, dass du dich heute entschieden hast, uns zu helfen.';
 
 export const givingTemplates = {
+  // SEPA Lastschrift (Michael, 11 Dec 2026): 'pending' right after checkout, 'failed' if the bank refuses. No thanks/certificate before the money is really there.
+  sepaDonor(i) {
+    const en = i.lang === 'en', first = esc(String(i.name || '').split(' ')[0]), what = esc(i.what);
+    const sum = i.amount ? eur(i.amount, i.lang) : '';
+    if (i.state === 'failed') {
+      const site = process.env.SITE_URL || 'https://website-yavuz16.vercel.app';
+      return { subject: en ? 'Your direct debit did not go through' : 'Deine Lastschrift hat leider nicht geklappt',
+        html: wrap('', `${hero(WELPE(), en ? 'Unfortunately it did not work' : 'Das hat leider nicht geklappt', '', '50% 50%')}
+          <p style="text-align:center;">${first ? (en ? `Dear ${first}, ` : `Liebe:r ${first}, `) : ''}${en ? `your bank did not accept the direct debit${sum ? ` of ${sum}` : ''}${what ? ` (${what})` : ''}. Nothing was charged, and ${i.recurring ? 'the sponsorship was not started' : 'the donation was not booked'}.` : `deine Bank hat die Lastschrift${sum ? ` über ${sum}` : ''}${what ? ` (${what})` : ''} nicht angenommen. Es wurde nichts abgebucht und ${i.recurring ? 'die Patenschaft wurde nicht gestartet' : 'die Spende wurde nicht verbucht'}.`}</p>
+          <p style="text-align:center;">${en ? 'Common reasons: a typo in the IBAN or not enough funds on the account. If you would like to try again, you can do it here, for example with card or PayPal:' : 'Häufige Gründe: ein Tippfehler in der IBAN oder zu wenig Deckung am Konto. Wenn du es noch einmal versuchen möchtest, geht das hier, zum Beispiel mit Karte oder PayPal:'}</p>
+          <p style="text-align:center;">${btn(i.recurring ? PORTAL_URL() + '?view=hunde' : site + '/spenden/#formular', en ? 'Try again' : 'Noch einmal versuchen')}</p>`, i.lang) };
+    }
+    return { subject: en ? (i.recurring ? 'Your sponsorship is set up' : 'Your donation is on its way') : (i.recurring ? 'Deine Patenschaft ist eingerichtet' : 'Deine Spende ist unterwegs'),
+      html: wrap('', `${hero(WELPE(), en ? 'Everything is set up!' : 'Alles ist eingerichtet!', '', '50% 50%')}
+        <p style="text-align:center;">${first ? (en ? `Dear ${first}, ` : `Liebe:r ${first}, `) : ''}${en ? `thank you! ${what ? `<b>${what}</b>` : 'Your payment'}${sum ? ` (${sum})` : ''} is set up. Because you chose direct debit, the ${i.recurring ? 'first ' : ''}payment will be collected from your bank account within the next few business days.` : `danke! ${what ? `<b>${what}</b>` : 'Deine Zahlung'}${sum ? ` (${sum})` : ''} ist eingerichtet. Weil du per Lastschrift zahlst, wird die ${i.recurring ? 'erste ' : ''}Zahlung in den nächsten Werktagen von deinem Konto abgebucht.`}</p>
+        <p style="text-align:center;">${en ? 'As soon as your bank confirms it, you will get another email from us.' : 'Sobald deine Bank sie bestätigt, bekommst du noch eine E-Mail von uns.'}</p>`, i.lang) };
+  },
+  sepaTeam(i) {
+    if (i.kind === 'dispute') return { subject: `⚠️ Lastschrift zurückgebucht (${eur(i.amount, 'de')})`,
+      html: wrap('', `<p>Eine Zahlung wurde von der Bank zurückgeholt (Rückbuchung / Dispute).</p><p>Betrag: <b>${eur(i.amount, 'de')}</b><br>Grund: ${esc(i.reason || '?')}<br>Stripe Zahlung: ${esc(i.id || '')}</p><p>Bitte im Stripe Dashboard unter Zahlungen → Disputes ansehen.</p>`, 'de') };
+    const failed = i.state === 'failed';
+    return { subject: failed ? `❌ Lastschrift fehlgeschlagen: ${i.what || ''}` : `⏳ Lastschrift unterwegs: ${i.what || ''}`,
+      html: wrap('', `<p>${failed ? 'Die Bank hat die Lastschrift abgelehnt. Nichts verbucht, Spender:in hat eine E-Mail bekommen.' : 'Neue Zahlung per SEPA Lastschrift. Sie zählt erst, wenn die Bank bestätigt (dann kommt die normale Spenden E-Mail).'}</p>
+        <p>${esc(i.name)} (${esc(i.email)})<br>${esc(i.what)}${i.amount ? ' · ' + eur(i.amount, 'de') : ''}</p>`, 'de') };
+  },
   // To the donor right after the payment
   donorThanks(i, origin) {
     const en = i.lang === 'en', dog = i.dog_name || '', label = L(i, 'label', i.lang), amount = eur(i.amount_cents, i.lang);
@@ -298,12 +323,12 @@ function formEncode(obj, prefix, out = []) {
   }
   return out.join('&');
 }
-export async function stripe(path, params, idempotencyKey) {
+export async function stripe(path, params, idempotencyKey, method = 'POST') {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) { const e = new Error('STRIPE_SECRET_KEY missing'); e.status = 503; throw e; }
   const headers = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/x-www-form-urlencoded' };
   if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
-  const r = await fetch('https://api.stripe.com/v1/' + path, { method: 'POST', headers, body: formEncode(params || {}) });
+  const r = await fetch('https://api.stripe.com/v1/' + path, { method, headers, body: method === 'DELETE' ? undefined : formEncode(params || {}) });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error('Stripe: ' + ((data.error && data.error.message) || r.status)); e.status = 502; throw e; }
   return data;

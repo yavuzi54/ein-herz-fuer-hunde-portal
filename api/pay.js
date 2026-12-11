@@ -105,6 +105,7 @@ async function checkout(req, res, b) {
   if (fi) { params.line_items[1] = fi.item; params.metadata.fee_cents = String(fi.fee); }
   if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id, ...(fi ? { fee_cents: String(fi.fee) } : {}) }, description: product.name };
   else { params.submit_type = 'donate'; params.payment_intent_data = { metadata: { donation_id: p.id }, description: product.name }; }
+  params.metadata.what = product.name.slice(0, 200); params.metadata.recurring = p.recurring ? '1' : '0';   // for the SEPA 'on its way' / 'failed' emails
   const s = await stripe('checkout/sessions', params, 'ehfh-' + p.id);
   await rpc('server_giving_set_session', { p_id: p.id, p_session: s.id });
   return res.status(200).json({ ok: true, url: s.url });
@@ -158,6 +159,7 @@ async function donate(req, res, b) {
   if (fi) { params.line_items[1] = fi.item; params.metadata.fee_cents = String(fi.fee); }
   if (p.recurring) params.subscription_data = { metadata: { donation_id: p.id, ...(fi ? { fee_cents: String(fi.fee) } : {}) }, description: product.name };
   else { params.submit_type = 'donate'; params.payment_intent_data = { metadata: { donation_id: p.id }, description: product.name }; }
+  params.metadata.what = product.name.slice(0, 200); params.metadata.recurring = p.recurring ? '1' : '0';   // for the SEPA 'on its way' / 'failed' emails
   const s = await stripe('checkout/sessions', params, 'ehfh-' + p.id);
   await rpc('server_giving_set_session', { p_id: p.id, p_session: s.id });
   return res.status(200).json({ ok: true, url: s.url });
@@ -176,14 +178,23 @@ async function webhook(req, res) {
     switch (ev.type) {
       case 'checkout.session.completed':
         if (o.payment_status === 'paid' || o.payment_status === 'no_payment_required') await paid(o);
-        break;                                          // SEPA etc.: wait for async_payment_succeeded
+        else if (o.payment_status === 'unpaid') await sepaMail(o, 'pending');   // SEPA: NOT counted as paid, only "on its way"
+        break;                                          // the money counts only on async_payment_succeeded
       case 'checkout.session.async_payment_succeeded': await paid(o); break;
       case 'checkout.session.async_payment_failed':
       case 'checkout.session.expired': {
         const id = (o.metadata && o.metadata.donation_id) || o.client_reference_id;
         if (id) await rpc('server_giving_failed', { p_id: id });
+        if (ev.type === 'checkout.session.async_payment_failed') {
+          await sepaMail(o, 'failed');
+          // the subscription of a failed first SEPA debit must not try again on its own next month
+          if (o.subscription) { try { await stripe('subscriptions/' + o.subscription, null, null, 'DELETE'); } catch (e) { console.error('cancel failed sub', e.message); } }
+        }
         break;
       }
+      case 'charge.dispute.created':                     // SEPA chargeback (bank returned the money): tell the team
+        try { await sendEmail(TEAM_EMAIL(), givingTemplates.sepaTeam({ kind: 'dispute', amount: o.amount, reason: o.reason, id: o.charge })); } catch (e) { console.error('dispute mail', e.message); }
+        break;
       case 'invoice.paid': {
         const sub = o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription);
         if (sub && o.billing_reason === 'subscription_cycle') await rpc('server_giving_subscription', { p_subscription: String(sub), p_event: 'renewed', p_invoice: o.id ? String(o.id) : null });
@@ -208,6 +219,16 @@ async function webhook(req, res) {
     return res.status(500).json({ error: 'retry' });
   }
   return res.status(200).json({ received: true });
+}
+
+// SEPA: donor gets "set up, debit on its way" (never a thank-you/certificate) and later "did not work" if the bank refuses.
+async function sepaMail(s, state) {
+  const m = s.metadata || {}, c = s.customer_details || {};
+  const email = c.email || s.customer_email;
+  if (!isEmail(email)) return;
+  const i = { state, email, name: c.name || '', lang: s.locale === 'en' ? 'en' : 'de', what: m.what || '', recurring: m.recurring === '1' || s.mode === 'subscription', amount: s.amount_total };
+  const r = await Promise.allSettled([sendEmail(email, givingTemplates.sepaDonor(i)), sendEmail(TEAM_EMAIL(), { ...givingTemplates.sepaTeam(i), replyTo: email })]);
+  r.forEach(x => { if (x.status === 'rejected') console.error('sepa mail', x.reason && x.reason.message); });
 }
 
 async function paid(s) {
