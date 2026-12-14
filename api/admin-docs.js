@@ -1,4 +1,5 @@
-import { rpc, onlyPost } from './_lib.js';
+import { rpc, onlyPost, sendBatch, lang2 } from './_lib.js';
+import { givingTemplates, GIVING_FROM, TEAM_EMAIL } from './_giving.js';
 
 // Private documents (TRACES, Verträge …) in the private "admin-docs" bucket.
 // The browser never gets the secret key: it asks this function for short-lived links.
@@ -68,6 +69,28 @@ export default async function handler(req, res) {
       const m = String(u || '').match(new RegExp(`/object/public/${KAST_BUCKET}/(r/[A-Za-z0-9._-]+)$`));
       if (m) { try { await storage(`/object/${KAST_BUCKET}`, 'DELETE', { prefixes: [m[1]] }); } catch (_) {} }
       return res.status(200).json({ ok: true });
+    }
+    // Jerry hilft! round mail (SQL 53): Michael's "Schau, was wir gemeinsam geschafft haben!" to everyone whose online donation went
+    // into this round. The database checks the round (completed, invoice online, animals in the gallery) and marks it before
+    // anything goes out, so it is sent only once; if not a single mail went out, the mark is taken off again so the team can retry.
+    if (action === 'kast-round-mail') {
+      if (!UUID.test(String(id || ''))) return res.status(400).json({ error: 'Versprechen fehlt' });
+      const m = await rpc('server_kast_round_mail', { p_round: id });
+      const people = Array.isArray(m && m.recipients) ? m.recipients : [];
+      let sent = 0;
+      try {
+        for (let k = 0; k < people.length; k += 100) {   // Resend: at most 100 per batch
+          const part = people.slice(k, k + 100);
+          await sendBatch(part.map(p => ({ to: p.email, from: GIVING_FROM(), replyTo: TEAM_EMAIL(), ...givingTemplates.kastRoundDone({ ...m, lang: lang2(p.lang) }) })));
+          sent += part.length;
+          if (k + 100 < people.length) await new Promise(r => setTimeout(r, 600));
+        }
+      } catch (e) {
+        console.error('kast-round-mail', e.message);
+        if (!sent) { try { await rpc('server_kast_round_mail_reset', { p_round: id }); } catch (_) {} }
+        return res.status(502).json({ error: (sent ? `Nur ${sent} von ${people.length} Mails verschickt: ` : 'Mail ging nicht raus: ') + e.message, sent });
+      }
+      return res.status(200).json({ ok: true, sent });
     }
     if (action === 'discard') { // upload finished but saving the entry failed: remove the file again
       const p = String(req.body.path || '');

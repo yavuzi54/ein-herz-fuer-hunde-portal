@@ -28,8 +28,9 @@ const WELPE = () => MAIL.logo().replace('logo-mail.png', 'spende-welpe.jpg');
 // Jerry's Rescue Center donations (SQL 38) get their own picture (puppy in the Verein shirt) and text
 const JERRY = () => MAIL.logo().replace('logo-mail.png', 'spende-jerry.jpg');
 export const JERRY_SLUG = 'jerrys-rescue-center';
-export const KAST_FUND = 'kastration';     // "Jerry hilft!" Kastrationsfonds (SQL 44)
-const KAST_PAGE = () => (process.env.SITE_URL || 'https://website-yavuz16.vercel.app') + '/jerry-hilft/';
+export const GIVING_FROM = () => process.env.GIVING_FROM || 'Ein Herz für Hunde <spende@einherzfuerhunde.com>';
+export const KAST_FUND = 'kastration';     // "Jerry’s Promise" (was "Jerry hilft!") Kastrationsfonds (SQL 44)
+const KAST_PAGE = () => (process.env.SITE_URL || 'https://website-yavuz16.vercel.app') + '/jerrys-promise/';
 const btn = (href, text) => mailBtn(href, text);
 const ghost = (href, text) => mailLink(href, text);
 const archImg = (src, alt, w = 260) => src
@@ -48,9 +49,9 @@ const quote = (text, who) => `<p style="font-family:${MAIL.font};font-weight:700
   <p style="text-align:center;color:${brand.clay};font-weight:bold;margin:0 0 20px;">${esc(who)}</p>`;
 
 // Same frame as every email (_mail.js); the footer talks about donations
-const wrap = (title, body, lang) => mailShell({ title, body, note: lang === 'en'
+const wrap = (title, body, lang, note) => mailShell({ title, body, note: note || (lang === 'en'
   ? 'Questions? Simply reply to this email.'
-  : 'Fragen? Einfach auf diese E-Mail antworten.' });
+  : 'Fragen? Einfach auf diese E-Mail antworten.') });
 
 // Confirmation of receipt (only if the donor asked). No tax note here: the Verein handles that itself (Patlican, 4 Dec 2026).
 function receiptBlock(i) {
@@ -107,6 +108,38 @@ export const givingTemplates = {
     const en = i.lang === 'en', dog = i.dog_name || '', label = L(i, 'label', i.lang), amount = eur(i.amount_cents, i.lang);
     const first = String(i.donor_name || '').split(' ')[0];
     const photo = archImg(thumbOf(i.dog_photo), dog);
+    // Jerry’s Promise (SQL 44): Michael's own text (14 Dec 2026, via Yavuz) as a letter; the page is the main button. EN = translation.
+    if (i.kind === 'donation' && i.kast) {
+      const n = (Number(i.amount_cents) || 0) / 100, two = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+      const sum = en ? '€' + n.toLocaleString('en-GB', two) : n.toLocaleString('de-DE', two) + ' €'; // Michael writes "80,00 €"
+      const para = t => `<p style="text-align:left;margin:0 0 14px;">${t}</p>`;
+      const letter = (en ? [
+        `Hello ${esc(first)},`,
+        `your ${i.recurring ? 'monthly ' : ''}donation of ${sum} for <b>Jerry’s Promise</b> has arrived. Thank you with all our hearts!`,
+        'With your gift you help us prevent animal suffering before it even begins.',
+        'Your donation goes straight into our shared neutering fund. Every time we reach 800 euros together, we give ten dogs and cats in Bihać a free neutering.',
+        'The best part? You can follow what we achieve together at any time. We document the neuterings and publish the vet invoices and proofs of payment that go with them.',
+        'And after every promise kept, we carry on. Because our help has no final fundraising goal.'
+      ] : [
+        `Hallo ${esc(first)},`,
+        `deine ${i.recurring ? 'monatliche ' : ''}Spende von ${sum} für <b>Jerry’s Promise</b> ist angekommen. Von Herzen DANKE dafür!`,
+        'Mit deinem Beitrag hilfst du uns, Tierleid zu verhindern, noch bevor es überhaupt entsteht.',
+        'Deine Spende fließt direkt in unseren gemeinsamen Kastrationsfonds. Immer wenn wir gemeinsam 800 Euro erreichen, ermöglichen wir zehn Hunden und Katzen in Bihać eine kostenlose Kastration.',
+        'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren die durchgeführten Kastrationen und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
+        'Und nach jedem eingelösten Versprechen geht es weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
+      ]).map(para).join('');
+      const links = btn(KAST_PAGE(), en ? 'Follow what we achieve together' : 'Gemeinsam verfolgen, was wir bewirken')
+        + '<br>' + ghost(thanksLink(i.token), en ? 'See your personal thank-you' : 'Dein persönliches Dankeschön ansehen')
+        + (i.recurring ? '<br>' + ghost(manageLink(origin, i.token), en ? 'Manage monthly donation' : 'Monatliche Spende verwalten') : '');
+      return {
+        subject: en ? 'Thank you for your donation!' : 'Danke für deine Spende!',
+        html: wrap('', `${hero(WELPE(), en ? 'Together we prevent animal suffering. ❤️' : 'Gemeinsam verhindern wir Tierleid. ❤️', '', '50% 50%')}${letter}
+        <p style="text-align:center;margin:20px 0 0;">${links}</p>${HOPE(i.lang)}
+        <p style="text-align:center;margin:10px 0 0;">${en ? 'Thank you for being one of them. ❤️' : 'Danke, dass du einer dieser Menschen bist. ❤️'}</p>
+        <p style="text-align:center;margin:18px 0 0;">${en ? 'Your team at Ein Herz für Hunde' : 'Dein Team von Ein Herz für Hunde'}</p>
+        ${receiptBlock(i)}`, i.lang)
+      };
+    }
     let text;
     if (i.kind === 'sponsor' && i.manual) {
       text = en
@@ -127,10 +160,6 @@ export const givingTemplates = {
               : `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;background:#D2223E;color:#fff;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 12px;font-size:17px;"><b>Dein Herz hängt jetzt an unserer Wall of Hearts!</b></p><a href="${wall}" style="display:inline-block;background:#fff;color:#D2223E;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:bold;">Dein Herz ansehen</a></div>`)
         : (en ? `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;border:2px dashed #D2223E;background:#FFF4F5;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 0;font-size:16px;"><b>Would you like your own heart on our <a href="${wall}" style="color:#D2223E;">Wall of Hearts</a>?</b><br>Just reply "Yes" to this email and we'll put your name up.</p></div>`
               : `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;border:2px dashed #D2223E;background:#FFF4F5;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 0;font-size:16px;"><b>Möchtest du dein eigenes Herz auf unserer <a href="${wall}" style="color:#D2223E;">Wall of Hearts</a>?</b><br>Antworte einfach mit „Ja“ auf diese Mail und wir hängen deinen Namen auf.</p></div>`);
-    } else if (i.kind === 'donation' && i.kast) {
-      text = en
-        ? `<p style="text-align:center;">Dear ${esc(first)}, your ${i.recurring ? 'monthly ' : ''}donation of ${amount} for <b>Jerry helps!</b> has arrived.</p><p style="text-align:center;">It goes into our shared neutering fund. Every 800 € pay for the next 10 neuterings of dogs and cats in Bihać, and we pay the vet directly. On the page you can follow the pool, every round and the invoices.</p><p style="text-align:center;">${ghost(KAST_PAGE(), 'See the pool')}</p>`
-        : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine ${i.recurring ? 'monatliche ' : ''}Spende von ${amount} für <b>Jerry hilft!</b> ist angekommen.</p><p style="text-align:center;">Sie fließt in unseren gemeinsamen Kastrationstopf. Alle 800 € bezahlen die nächsten 10 Kastrationen von Hunden und Katzen in Bihać, und wir bezahlen direkt beim Tierarzt. Auf der Seite siehst du den Topf, jede Runde und die Rechnungen.</p><p style="text-align:center;">${ghost(KAST_PAGE(), 'Zum Topf')}</p>`;
     } else if (i.kind === 'donation') {
       text = en
         ? `<p style="text-align:center;">Dear ${esc(first)}, your ${i.recurring ? 'monthly ' : ''}donation of ${amount} (${esc(label)}) has arrived.</p><p style="text-align:center;">${STREET('en')}</p>`
@@ -273,14 +302,55 @@ export const givingTemplates = {
         <p>Alle Nachrichten: Interner Zugang → Hunde → ${esc(i.dog_name || '')} bearbeiten → Paten.</p>`, 'de') };
   },
 
+  // Jerry’s Promise round mail (SQL 53). Michael's text (14 Dec 2026, CLIENT WORDING, EN = translation). Sent once per round by the
+  // team ("Mail jetzt senden" in the portal) when the vet is done and photos + invoice are online, to everyone whose money went
+  // into this round (first come, first counted). m = server_kast_round_mail() + the person's lang.
+  kastRoundDone(m) {
+    const en = m.lang === 'en';
+    const no = '#' + String(Number(m.no) || 0).padStart(3, '0');
+    const n = (Number(m.dogs) || 0) + (Number(m.cats) || 0) || Number(m.slots) || 10;   // with the vet's free one: 11
+    const W = en ? ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+      : ['', 'einem', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
+    const many = en ? `${W[n] || n} ${n === 1 ? 'animal' : 'animals'}` : `${W[n] || n} ${n === 1 ? 'Tier' : 'Tieren'}`;
+    const para = t => `<p style="text-align:left;margin:0 0 14px;">${t}</p>`;
+    const photos = (Array.isArray(m.photos) ? m.photos : []).filter(p => p && /^https:\/\//.test(String(p.photo || ''))).slice(0, 6);
+    const cols = photos.length <= 2 ? photos.length : photos.length === 4 ? 2 : 3;
+    const cell = p => `<td width="${Math.floor(100 / cols)}%" style="padding:5px;vertical-align:top;text-align:center;">
+      <div role="img" aria-label="${esc(p.name || (p.species === 'cat' ? (en ? 'Cat' : 'Katze') : (en ? 'Dog' : 'Hund')))}" style="width:100%;height:0;padding-top:100%;border-radius:16px;background-color:#EEEEEE;background-image:url('${esc(thumbOf(p.photo))}');background-size:cover;background-position:50% 50%;"></div>
+      <div style="font-family:${MAIL.font};font-size:13px;line-height:1.3;font-weight:700;color:${MAIL.ink};margin:6px 0 0;">${esc(p.name || (p.species === 'cat' ? (en ? 'Cat' : 'Katze') : (en ? 'Dog' : 'Hund')))}</div></td>`;
+    const rows = [];
+    for (let k = 0; k < photos.length; k += cols) rows.push(`<tr>${photos.slice(k, k + cols).map(cell).join('')}${'<td></td>'.repeat(cols - photos.slice(k, k + cols).length)}</tr>`);
+    const grid = photos.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 16px;">${rows.join('')}</table>` : '';
+    const top = en ? [
+      `You were part of Promise ${no}.`,
+      `Together we made a free neutering possible for ${many}.`,
+      'Today we would like to show you the animals you helped with your support.'
+    ] : [
+      `Du warst Teil von Versprechen ${no}.`,
+      `Gemeinsam haben wir ${many} eine kostenlose Kastration ermöglicht.`,
+      'Heute möchten wir dir die Tiere zeigen, denen du mit deiner Unterstützung geholfen hast.'
+    ];
+    const page = KAST_PAGE() + '#versprechen-' + (Number(m.no) || 0);
+    return {
+      subject: en ? 'Look what we achieved together! ❤️' : 'Schau, was wir gemeinsam geschafft haben! ❤️',
+      html: wrap('', `${hero(WELPE(), en ? 'Look what we achieved together! ❤️' : 'Schau, was wir gemeinsam geschafft haben! ❤️', '', '50% 50%')}${top.map(para).join('')}${grid}
+        ${para(en ? 'On our website you will find their photos, the vet invoices and the complete documentation.' : 'Auf unserer Website findest du ihre Fotos, die Tierarztrechnungen und die vollständige Dokumentation.')}
+        <p style="text-align:center;margin:6px 0 20px;">${btn(page, en ? 'Follow what we achieve together' : 'Gemeinsam verfolgen, was wir bewirken')}</p>
+        ${para(en ? 'Thank you for not waiting to help until animals are already suffering.' : 'Danke, dass du nicht erst dann hilfst, wenn Tiere bereits leiden.')}
+        ${para(en ? 'Your team at Jerry’s Promise ❤️' : 'Dein Team von Jerry’s Promise ❤️')}`, m.lang,
+        en ? 'Questions? Simply reply to this email. No more emails about Jerry’s Promise? A short reply is enough.'
+          : 'Fragen? Einfach auf diese E-Mail antworten. Du möchtest keine Mails mehr zu Jerry’s Promise? Eine kurze Antwort genügt.')
+    };
+  },
+
   // Kastrationsfonds: a round of 800 € is complete (SQL 44). r = kast_sync() result with the money after the round.
   kastFunded(round, r) {
     const pool = eur(Number(r && r.pool_cents) || 0, 'de');
-    return { subject: `🎉 Jerry hilft!: Runde ${round.no} ist voll finanziert (${eur(round.goal_cents, 'de')})`,
-      html: wrap(`Runde ${round.no} ist voll finanziert!`, `${hero(WELPE(), '', '', '50% 50%')}
+    return { subject: `🎉 Jerry’s Promise: Versprechen ${round.no} ist voll finanziert (${eur(round.goal_cents, 'de')})`,
+      html: wrap(`Versprechen ${round.no} ist voll finanziert!`, `${hero(WELPE(), '', '', '50% 50%')}
         <p>Im Kastrationstopf sind jetzt <b>${eur(round.goal_cents, 'de')}</b> für die nächsten <b>${Number(round.slots) || 10} Kastrationen</b> zusammen.</p>
-        <p><b>Nächste Schritte:</b><br>1. Runde ${round.no} beim Tierarzt beauftragen und in der Bihać Facebook Gruppe ankündigen.<br>2. Im Portal: Interner Zugang → Jerry hilft! → Runde ${round.no} auf „Läuft“ stellen.<br>3. Rechnung und Zahlungsbeleg hochladen (Namen der Besitzer:innen schwärzen), Tiere mit Foto und Chipnummer eintragen.</p>
-        <p>Schon für die nächste Runde im Topf: <b>${pool}</b>.</p>
+        <p><b>Nächste Schritte:</b><br>1. Versprechen ${round.no} beim Tierarzt beauftragen und in der Bihać Facebook Gruppe ankündigen.<br>2. Im Portal: Interner Zugang → Jerry’s Promise → Versprechen ${round.no} auf „Läuft“ stellen.<br>3. Rechnung und Zahlungsbeleg hochladen (Namen der Besitzer:innen schwärzen), Tiere mit Foto und Chipnummer eintragen.<br>4. Wenn alles drin ist: Runde ${round.no} auf „Abgeschlossen“ stellen und „Mail jetzt senden“ drücken. Dann bekommen alle, die zu dieser Runde beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.</p>
+        <p>Schon für das nächste Versprechen im Topf: <b>${pool}</b>.</p>
         <p>${btn(KAST_PAGE(), 'Seite ansehen')}</p>`, 'de') };
   },
 
@@ -291,7 +361,7 @@ export const givingTemplates = {
     const feeNote0 = i.fee_cents ? `<p>Hat zusätzlich <b>${eur(i.fee_cents, 'de')}</b> Zahlungsgebühren übernommen.</p>` : '';
     const tax = feeNote0 + (i.receipt ? `<p>Wollte eine Bestätigung auf den Namen <b>${esc([i.tax_first, i.tax_last].filter(Boolean).join(' '))}</b>. Sie ging automatisch mit der Dankes-E-Mail mit.</p>` : '<p>Keine Bestätigung gewünscht.</p>');
     if (i.kind === 'donation') return {
-      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : i.kast ? `Neue Spende für Jerry hilft! (Kastrationen): ${amount}${i.recurring ? ' im Monat' : ''}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
+      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : i.kast ? `Neue Spende für Jerry’s Promise (Kastrationen): ${amount}${i.recurring ? ' im Monat' : ''}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
       html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : i.jerry ? 'Neue Spende für Jerry’s Rescue Center' : 'Neue Spende über die Website', `${hero(i.jerry ? JERRY() : WELPE(), '', '', '50% 50%')}${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.event === 'cancelled' ? '' : tax}
         <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
     };

@@ -147,7 +147,7 @@ async function donate(req, res, b) {
   }
   const en = p.lang === 'en';
   const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}`
-    : fund ? (en ? 'Donation: Jerry helps! Neutering fund' : 'Spende: Jerry hilft! Kastrationsfonds')
+    : fund ? (en ? 'Donation: Jerry’s Promise neutering fund' : 'Spende: Jerry’s Promise Kastrationsfonds')
     : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
   // a website page with its own campaign (Jerry's Rescue Center, SQL 38) sends the visitor back to that page
   const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page || fund) ? String(b.back)

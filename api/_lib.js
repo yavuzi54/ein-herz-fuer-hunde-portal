@@ -354,9 +354,9 @@ export async function sendBatch(items) {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(items.map(it => ({
-      from: process.env.RESEND_NEWSLETTER_FROM || process.env.RESEND_FROM || 'onboarding@resend.dev',
+      from: it.from || process.env.RESEND_NEWSLETTER_FROM || process.env.RESEND_FROM || 'onboarding@resend.dev',   // it.from / it.replyTo: Jerry hilft! round mail (spende@)
       to: it.to, subject: it.subject, html: it.html, text: toText(it.html),
-      reply_to: process.env.RESEND_REPLY_TO || 'info@einherzfuerhunde.com',
+      reply_to: it.replyTo || process.env.RESEND_REPLY_TO || 'info@einherzfuerhunde.com',
       headers: it.headers
     })))
   });
