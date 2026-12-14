@@ -1,5 +1,5 @@
 import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
-import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG } from './_giving.js';
+import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND } from './_giving.js';
 // All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
 // Voluntary "I cover the fees" (Michael, 6 Dec 2026): Stripe EEA card price 1,5 % + 0,25 €, rounded up so the Verein keeps the full donation.
 // Charged as an extra line item; webhook subtracts it again (metadata fee_cents) so the donation row keeps its own amount.
@@ -26,6 +26,8 @@ const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ei
 //   POST ?action=campaign   someone starts a Spendenaktion (SQL 29) -> stored as pending, emails organizer + team
 //   POST ?action=campaign-preview  admin sees the "is online" email as the organizer will get it (SQL 31)
 //   POST ?action=campaign-save  admin approves/ends/edits a Spendenaktion -> on approval the organizer gets the link
+//   "Jerry hilft!" (SQL 44): ?action=donate with fund 'kastration' -> one-off or monthly into the shared Kastrationsfonds;
+//   the webhook moves full 800 € rounds on (kast_sync) and emails the team for every round that is fully funded.
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
 // Optional: GIVING_TEAM_EMAIL (default spende@einherzfuerhunde.com), PORTAL_PAGE_URL.
 
@@ -131,17 +133,24 @@ async function donate(req, res, b) {
     return res.status(code === 'busy' ? 429 : 400).json({ error: code, code });
   }
   // a donation for a Spendenaktion (SQL 29): one-off only, linked before Stripe so the bar counts it once paid
-  let camp = null;
+  let camp = null, fund = null;
   const campSlug = slugOk(b.campaign);
+  if (b.fund === KAST_FUND && !campSlug) {             // Jerry hilft! Kastrationsfonds (SQL 44): one-off or monthly
+    try { fund = await rpc('server_donation_set_fund', { p_id: p.id, p_fund: KAST_FUND }); }
+    catch (e) { await rpc('server_giving_failed', { p_id: p.id }).catch(() => {}); return res.status(400).json({ error: 'fund', code: 'fund' }); }
+    if (b.public_name) { try { await rpc('server_giving_set_public', { p_id: p.id, p_public: true }); } catch (e) { console.error('set_public', e.message); } }
+  }
   if (campSlug) {
     try { camp = await rpc('server_donation_set_campaign', { p_id: p.id, p_slug: campSlug }); }
     catch (e) { await rpc('server_giving_failed', { p_id: p.id }).catch(() => {}); return res.status(400).json({ error: 'campaign', code: 'campaign' }); }
     if (b.public_name) { try { await rpc('server_giving_set_public', { p_id: p.id, p_public: true }); } catch (e) { console.error('set_public', e.message); } }
   }
   const en = p.lang === 'en';
-  const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}` : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
+  const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}`
+    : fund ? (en ? 'Donation: Jerry helps! Neutering fund' : 'Spende: Jerry hilft! Kastrationsfonds')
+    : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
   // a website page with its own campaign (Jerry's Rescue Center, SQL 38) sends the visitor back to that page
-  const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page) ? String(b.back)
+  const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page || fund) ? String(b.back)
     : camp ? `${PORTAL_URL()}?aktion=${encodeURIComponent(camp.slug)}`
     : PORTAL_URL().replace(/\/vermittlung\/?$/, '/spenden/');
   const params = {
@@ -197,7 +206,10 @@ async function webhook(req, res) {
         break;
       case 'invoice.paid': {
         const sub = o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription);
-        if (sub && o.billing_reason === 'subscription_cycle') await rpc('server_giving_subscription', { p_subscription: String(sub), p_event: 'renewed', p_invoice: o.id ? String(o.id) : null });
+        if (sub && o.billing_reason === 'subscription_cycle') {
+          const r = await rpc('server_giving_subscription', { p_subscription: String(sub), p_event: 'renewed', p_invoice: o.id ? String(o.id) : null });
+          if (r) { try { if (await rpc('server_fund_for_subscription', { p_subscription: String(sub) }) === KAST_FUND) await kastSync(); } catch (e) { console.error('kast renew', e.message); } }
+        }
         break;
       }
       case 'customer.subscription.deleted': {
@@ -245,15 +257,28 @@ async function paid(s) {
     try { camp = await rpc('server_campaign_for_donation', { p_id: i.id }); } catch (e) { console.error('campaign lookup', e.message); }
   }
   if (camp && camp.slug === JERRY_SLUG) i.jerry = true; // Jerry's page: own picture + text
+  if (!camp && i.kind === 'donation') {                  // Jerry hilft! Kastrationsfonds (SQL 44)
+    try { i.kast = await rpc('server_fund_for_donation', { p_id: i.id }) === KAST_FUND; } catch (e) { console.error('fund lookup', e.message); }
+  }
   if (i.jerry) i.on_wall = !!(s.metadata && s.metadata.wall === '1'); // ticked the Wall of Hearts heart
   const results = await Promise.allSettled([
     sendEmail(i.email, givingTemplates.donorThanks(i, API_ORIGIN())),
     sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })
   ]);
   results.forEach(r => { if (r.status === 'rejected') console.error('pay email', r.reason && r.reason.message); });
+  if (i.kast) await kastSync();
   // tell the organizer (not for Jerry: the organizer is the Verein itself, the team mail above already covers it)
   if (camp && !i.jerry && isEmail(camp.organizer_email)) {
     try { await sendEmail(camp.organizer_email, givingTemplates.campaignDonation(camp)); } catch (e) { console.error('campaign mail', e.message); }
+  }
+}
+
+// Kastrationsfonds: full 800 € rounds move on by themselves; the team gets one email per round that is now paid for.
+async function kastSync() {
+  let r;
+  try { r = await rpc('kast_sync', {}); } catch (e) { console.error('kast_sync', e.message); return; }
+  for (const round of (r && r.funded) || []) {
+    try { await sendEmail(TEAM_EMAIL(), givingTemplates.kastFunded(round, r)); } catch (e) { console.error('kast funded mail', e.message); }
   }
 }
 

@@ -6,6 +6,7 @@ const URL_ = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_SECRET_KEY;
 const BUCKET = 'admin-docs';
 const MAX_BYTES = 25 * 1024 * 1024;
+const KAST_BUCKET = 'kastration-belege';
 
 async function storage(path, method, body) {
   const r = await fetch(`${URL_}/storage/v1${path}`, {
@@ -50,6 +51,22 @@ export default async function handler(req, res) {
     if (action === 'delete') {
       const path = await rpc('admin_delete_document', { p_password: adminPassword, p_id: id });
       if (path) { try { await storage(`/object/${BUCKET}`, 'DELETE', { prefixes: [path] }); } catch (_) {} }
+      return res.status(200).json({ ok: true });
+    }
+    // Jerry hilft! (SQL 44): vet invoices + payment proofs go into the PUBLIC bucket "kastration-belege" (max 10 MB, PDF/JPG/PNG)
+    if (action === 'kast-upload-url') {
+      if (size && Number(size) > 10 * 1024 * 1024) return res.status(400).json({ error: 'Datei zu groß (max. 10 MB)' });
+      if (!/\.(pdf|jpe?g|png)$/i.test(String(fileName || ''))) return res.status(400).json({ error: 'Nur PDF, JPG oder PNG' });
+      const path = `r/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName(fileName)}`;
+      const r = await storage(`/object/upload/sign/${KAST_BUCKET}/${path}`, 'POST', {});
+      const token = new URLSearchParams(String(r.url || '').split('?')[1] || '').get('token');
+      if (!token) throw new Error('Kein Upload-Token');
+      return res.status(200).json({ bucket: KAST_BUCKET, path, token, url: `${URL_}/storage/v1/object/public/${KAST_BUCKET}/${path}` });
+    }
+    if (action === 'kast-delete') {
+      const u = await rpc('admin_kast_delete_doc', { p_password: adminPassword, p_id: id });
+      const m = String(u || '').match(new RegExp(`/object/public/${KAST_BUCKET}/(r/[A-Za-z0-9._-]+)$`));
+      if (m) { try { await storage(`/object/${KAST_BUCKET}`, 'DELETE', { prefixes: [m[1]] }); } catch (_) {} }
       return res.status(200).json({ ok: true });
     }
     if (action === 'discard') { // upload finished but saving the entry failed: remove the file again
