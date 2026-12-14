@@ -4,8 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ein Herz für Hunde: Vermittlungsportal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;600;700&family=Familjen+Grotesk:wght@400..700&family=Public+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* Schriften liegen im Portal selbst (fonts/): keine Anfrage an Google oder andere Dritte (DSGVO). SIL Open Font License. */
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Familjen Grotesk';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/familjen-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Familjen Grotesk';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/familjen-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/publicsans-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/publicsans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Pacifico';font-style:normal;font-weight:400;font-display:block;src:url(fonts/pacifico-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Pacifico';font-style:normal;font-weight:400;font-display:block;src:url(fonts/pacifico.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/fraunces-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/fraunces-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/fraunces-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/fraunces-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Karla';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/karla-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Karla';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/karla-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <style>
   :root{
     --paper:#EFE7D8;
@@ -778,6 +793,20 @@
   .my-card h3 svg{width:18px;height:18px;color:var(--clay);}
   .ext-link{color:var(--clay);font-weight:700;font-size:0.88rem;}
   .admin-sub{font-size:1.1rem;margin:26px 0 10px;display:flex;align-items:center;gap:8px;}
+  /* Jerry’s Promise Kastrationen (was Jerry hilft!, SQL 44) */
+  .kast-sum{display:grid;gap:14px;padding:18px 20px;margin-bottom:6px;}
+  .kast-pool span{font-size:.85rem;color:var(--soft,#666);} .kast-pool b{font-size:1.6rem;margin:0 4px;}
+  .kast-bar{height:10px;border-radius:99px;background:rgba(210,35,63,.12);overflow:hidden;margin-top:8px;} .kast-bar i{display:block;height:100%;background:#D2233F;border-radius:99px;}
+  .kast-nums{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.82rem;color:var(--soft,#666);} .kast-nums b{display:block;font-size:1.05rem;color:var(--ink,#111);}
+  .kast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 14px;}
+  .kast-form{padding:16px 18px;margin-bottom:12px;} .kast-round{padding:16px 18px;margin-bottom:14px;} .kast-round .kast-form{padding:0;box-shadow:none;border:0;background:none;}
+  .kast-rh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px;} .kast-rh b{font-size:1.1rem;}
+  .kast-badge{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#eee;} .kast-badge.funded{background:#D2233F;color:#fff;} .kast-badge.in_progress{background:#FFF1DB;color:#9a5a00;} .kast-badge.completed{background:#e3f3e6;color:#1d6b35;}
+  .kast-st{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;} .kast-st .chip.on{background:var(--ink,#111);color:#fff;}
+  .kast-h4{font-size:.95rem;margin:16px 0 8px;} .kast-mail-done{margin:0;padding:10px 14px;border-radius:12px;background:#EEF6EF;color:#1E5A34;font-weight:600;} .kast-docs{list-style:none;padding:0;margin:0 0 10px;} .kast-docs li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line,#ddd);}
+  .kast-up{display:flex;flex-wrap:wrap;gap:8px;align-items:center;} .kast-up input[type=text]{flex:1;min-width:160px;} .kast-file{cursor:pointer;} .kast-up .check-row{font-size:.82rem;display:flex;gap:6px;align-items:center;}
+  .kast-animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px;} .kast-animals figure{margin:0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ddd);}
+  .kast-animals img,.kast-nopic{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:2.4rem;background:#f4f1ee;} .kast-animals figcaption{padding:8px 10px;font-size:.8rem;line-height:1.4;}
   .admin-sub svg{width:18px;height:18px;}
   .post-row{display:flex;align-items:center;gap:12px;}
   .post-pick{display:flex;align-items:center;padding:6px;margin:-6px 0 -6px -6px;}
@@ -2211,7 +2240,7 @@ Object.assign(I18N.de, {
   label_kids_chk:'Kinder leben im Haushalt', label_garden_chk:'Ein sicher eingezäunter Garten ist vorhanden',
   sec_experience:'Erfahrung', label_experience:'Erfahrung mit Hunden', opt_exp_none:'Keine Vorerfahrung', opt_exp_some:'Etwas Erfahrung', opt_exp_lots:'Viel Erfahrung',
   sec_motivation:'Deine Motivation', label_motivation:'Warum möchtest du bei uns einen Hund adoptieren?', ph_motivation:'Erzähl uns kurz von dir und deinen Vorstellungen …',
-  consent_pre:'Ich bin damit einverstanden, dass meine Angaben zur Prüfung meiner Anfrage gespeichert und verarbeitet werden. Weitere Informationen in der ', consent_link:'Datenschutzerklärung', consent_post:'. *',
+  consent_pre:'Ich bin damit einverstanden, dass meine Angaben (auch freiwillige Angaben zu Allergien im Haushalt) zur Prüfung meiner Anfrage und für die Vermittlung gespeichert und verarbeitet werden. Weitere Informationen in der ', consent_link:'Datenschutzerklärung', consent_post:'. *',
   form_error:'Bitte fülle alle Pflichtfelder aus und bestätige die Einwilligung.', submit_bewerbung:'Selbstauskunft absenden',
   confirm_title:'Vielen Dank für deine Anfrage', confirm_text:'Wir prüfen deine Angaben in der Regel innerhalb weniger Tage. Sobald deine Selbstauskunft freigegeben wurde, senden wir dir deine Zugangsdaten per E-Mail zu.', confirm_back:'Zurück zur Startseite',
   login_title:'Zugang zum Portal', login_lede:'Melde dich mit den Zugangsdaten an, die du nach Freigabe deiner Selbstauskunft per E-Mail erhalten hast.',
@@ -2234,7 +2263,8 @@ Object.assign(I18N.de, {
   about_prefix:'Über ', locked_title:'Vollständiges Profil nach Freigabe',
   locked_desc:'Weitere Fotos, Angaben zu Kindern, Garten und Vorerfahrung sowie die ausführliche Beschreibung siehst du, sobald deine Selbstauskunft geprüft und freigegeben wurde.',
   datenschutz_title:'Datenschutzerklärung',
-  datenschutz_body:'Diese Datenschutzerklärung informiert Sie über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten auf diesem Vermittlungsportal.\n\nVerantwortlicher\nEin Herz für Hunde\nMuttendorf 18d, 8143 Dobl-Zwaring\ninfo@einherzfuerhunde.com\n\nWelche Daten wir erheben\nIm Rahmen der Selbstauskunft erheben wir die von Ihnen angegebenen Daten: Name, E-Mail-Adresse, Telefonnummer, Wohnort, Angaben zu Ihrer Wohn- und Lebenssituation (z. B. Gartenzugang, Erfahrung mit Hunden, Haushaltsgröße) sowie Ihre Nachricht an uns. Nach Freigabe Ihrer Anfrage erhalten Sie zusätzlich Zugangsdaten (E-Mail-Adresse und ein Passwort) für den geschützten Bereich. Falls Sie einen Schutzvertrag ausfüllen, speichern wir zusätzlich Ihre digitale Unterschrift und das Einreichungsdatum.\n\nZweck der Verarbeitung\nIhre Daten werden ausschließlich zur Prüfung Ihrer Anfrage und zur Durchführung der Hundevermittlung verarbeitet.\n\nRechtsgrundlage\nDie Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie zur Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage hin (Art. 6 Abs. 1 lit. b DSGVO).\n\nWeitergabe an Dritte\nIhre Daten werden nicht verkauft oder zu Werbezwecken weitergegeben. Zum Betrieb dieses Portals setzen wir technische Dienstleister ein, die Daten ausschließlich in unserem Auftrag verarbeiten: einen Datenbank- und Hosting-Anbieter (Speicherung innerhalb der EU) sowie einen E-Mail-Versanddienst zum Versand von Zugangsdaten und Benachrichtigungen.\n\nSpeicherdauer\nIhre Daten werden gespeichert, solange dies für die Bearbeitung Ihrer Anfrage bzw. die Durchführung der Vermittlung erforderlich ist. Bei Ablehnung Ihrer Anfrage werden Ihre Daten nach einer angemessenen Frist gelöscht.\n\nIhre Rechte\nSie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten sowie das Recht, Ihre Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen. Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde zu.\n\nKontakt\nBei Fragen zum Datenschutz wenden Sie sich bitte an: vermittlung@einherzfuerhunde.com',
+  datenschutz_body:'Das Wichtigste in Kürze. Die vollständige Datenschutzerklärung für Website, Vermittlungsportal und App finden Sie auf unserer Website (Link unten).\n\nVerantwortlich\nEin Herz für Hunde (Verein, ZVR 1111221788), Muttendorf 18d, 8143 Dobl-Zwaring, Österreich, info@einherzfuerhunde.com\n\nWofür wir Ihre Daten verwenden\nIhre Selbstauskunft, Ihr Konto, Ihre Nachrichten an unser Team und Ihren Schutzvertrag verwenden wir nur für die Vermittlung unserer Hunde (Art. 6 Abs. 1 lit. a und b DSGVO). Freiwillige Angaben zu Allergien im Haushalt sind Gesundheitsdaten; wir verarbeiten sie nur mit Ihrer ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Spenden, Patenschaften und Wünsche wickeln wir über Stripe ab; Ihre Zahlungsdaten sehen wir nicht. Ihr Name wird nur öffentlich gezeigt, wenn Sie das selbst ankreuzen.\n\nWer Ihre Daten bekommt\nNur unser Team und Dienstleister, die in unserem Auftrag arbeiten: Supabase (Datenbank, Server in der EU), Vercel (Hosting), Resend (E-Mail-Versand), Stripe (Zahlungen) und jsDelivr (Programmbibliotheken). Wir setzen keine Cookies, kein Tracking und keine Werbung ein und verkaufen keine Daten.\n\nWie lange\nSo lange, wie es für die Vermittlung oder Ihre Spende nötig ist oder das Gesetz es verlangt (Buchungsdaten in der Regel sieben Jahre). Ihr Konto können Sie unter Mein Bereich selbst löschen.\n\nIhre Rechte\nAuskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Widerruf Ihrer Einwilligung: Schreiben Sie an info@einherzfuerhunde.com oder vermittlung@einherzfuerhunde.com. Beschwerden können Sie bei der Datenschutzbehörde einreichen (www.dsb.gv.at).',
+  privacy_full_link:'Vollständige Datenschutzerklärung lesen',
   admin_tab_staff:'🔑 Zugänge', staff_logged_in_as:'Angemeldet als {name}', staff_hint:'Jede Person bekommt ihr eigenes Passwort. „Team“ sieht alles außer Spenden, Wünschen, Paten und Jerry-Fragen. „Admin“ sieht alles. Dein Hauptpasswort bleibt wie es ist.', staff_none:'Noch keine eigenen Zugänge.', staff_add:'Neuer Zugang', staff_add_btn:'Zugang anlegen', staff_name:'Name', staff_pw:'Passwort', staff_new_pw_ph:'Neues Passwort (leer = bleibt)', staff_role_team:'Team', staff_role_admin:'Admin (alles)', staff_pw_hint:'Das Passwort ist schon ausgefüllt. Nach dem Speichern kannst du es kopieren und der Person schicken. Mindestens 10 Zeichen.', staff_pw_copy:'Passwort für {name} (jetzt kopieren und weitergeben):', staff_delete:'Löschen', staff_delete_confirm:'Zugang von {name} löschen? Die Person kann sich dann nicht mehr anmelden.', staff_deleted:'Zugang gelöscht', staff_needs_sql:'Zugänge sind noch nicht eingerichtet (SQL 36 fehlt).', admin_login_title:'Interner Zugang', admin_login_lede:'Nur für Vereinsmitarbeitende.', admin_login_error:'Falsches Passwort.', admin_login_submit:'Anmelden', admin_login_note:'',
   admin_heading:'Admin-Bereich', admin_tab_applicants:'Interessenten', admin_tab_dogs:'Hunde', admin_tab_texts:'Texte', admin_logout:'Abmelden',
   admin_texts_title:'Website-Texte bearbeiten', admin_texts_hint:'Diese Texte erscheinen auf der Startseite und auf jedem Hundeprofil. Leer lassen, um den Standardtext zu verwenden.',
@@ -2352,7 +2382,7 @@ Object.assign(I18N.en, {
   label_kids_chk:'Children live in the household', label_garden_chk:'A securely fenced garden is available',
   sec_experience:'Experience', label_experience:'Experience with dogs', opt_exp_none:'No experience', opt_exp_some:'Some experience', opt_exp_lots:'Lots of experience',
   sec_motivation:'Your motivation', label_motivation:'Why would you like to adopt a dog from us?', ph_motivation:'Tell us a little about yourself and what you are looking for …',
-  consent_pre:'I agree that my information will be stored and processed to review my request. More information in the ', consent_link:'privacy policy', consent_post:'. *',
+  consent_pre:'I agree that my information (including any voluntary details about allergies in my household) will be stored and processed to review my request and for the adoption. More information in the ', consent_link:'privacy policy', consent_post:'. *',
   form_error:'Please fill in all required fields and confirm your consent.', submit_bewerbung:'Submit application',
   confirm_title:'Thank you for your request', confirm_text:'We usually review submissions within a few days. Once your application is approved, we will email you your login details.', confirm_back:'Back to homepage',
   login_title:'Portal access', login_lede:'Log in with the details you received by email after your application was approved.',
@@ -2375,7 +2405,8 @@ Object.assign(I18N.en, {
   about_prefix:'About ', locked_title:'Full profile after approval',
   locked_desc:'You will see more photos, details on kids, garden and experience needed, plus the full description, once your application has been reviewed and approved.',
   datenschutz_title:'Privacy Policy',
-  datenschutz_body:'This privacy policy explains the nature, scope, and purpose of processing personal data on this adoption portal.\n\nData Controller\nEin Herz für Hunde\nMuttendorf 18d, 8143 Dobl-Zwaring, Austria\ninfo@einherzfuerhunde.com\n\nWhat data we collect\nAs part of the self-disclosure form, we collect the information you provide: name, email address, phone number, location, details about your living situation (e.g. garden access, experience with dogs, household size), and your message to us. Once your application is approved, you also receive login details (email address and a password) for the protected area. If you fill out an adoption contract, we additionally store your digital signature and submission date.\n\nPurpose of processing\nYour data is processed solely to review your application and carry out the dog adoption process.\n\nLegal basis\nProcessing is based on your consent (GDPR Art. 6(1)(a)) and on taking pre-contractual steps at your request (GDPR Art. 6(1)(b)).\n\nSharing with third parties\nYour data is never sold or shared for advertising purposes. To operate this portal, we use technical service providers who process data solely on our behalf: a database/hosting provider (data stored within the EU) and an email delivery service used to send login details and notifications.\n\nRetention period\nYour data is stored for as long as needed to process your application or carry out the adoption. If your application is declined, your data is deleted after a reasonable period.\n\nYour rights\nYou have the right to access, correct, delete, and restrict the processing of your data, as well as the right to withdraw your consent at any time with effect for the future. You also have the right to lodge a complaint with the relevant data protection authority.\n\nContact\nFor privacy-related questions, please contact: vermittlung@einherzfuerhunde.com',
+  datenschutz_body:'The essentials in short. The full privacy policy for the website, the adoption portal and the app is on our website (link below; the German version applies).\n\nData controller\nEin Herz für Hunde (association, ZVR 1111221788), Muttendorf 18d, 8143 Dobl-Zwaring, Austria, info@einherzfuerhunde.com\n\nWhat we use your data for\nWe use your application, your account, your messages to our team and your adoption contract only to place our dogs (Art. 6 (1) a and b GDPR). Voluntary details about allergies in your household are health data; we only process them with your explicit consent (Art. 9 (2) a GDPR). Donations, sponsorships and wishes are processed by Stripe; we never see your payment details. Your name is only shown publicly if you tick that box yourself.\n\nWho receives your data\nOnly our team and service providers working on our behalf: Supabase (database, servers in the EU), Vercel (hosting), Resend (email delivery), Stripe (payments) and jsDelivr (code libraries). We use no cookies, no tracking and no advertising, and we never sell data.\n\nHow long\nAs long as needed for the adoption or your donation, or as long as the law requires (accounting records usually seven years). You can delete your account yourself under My area.\n\nYour rights\nAccess, correction, deletion, restriction, data portability, objection and withdrawal of consent: write to info@einherzfuerhunde.com or vermittlung@einherzfuerhunde.com. You can complain to the Austrian Data Protection Authority (www.dsb.gv.at).',
+  privacy_full_link:'Read the full privacy policy',
   admin_tab_staff:'🔑 Logins', staff_logged_in_as:'Logged in as {name}', staff_hint:'Each person gets their own password. “Team” sees everything except donations, wishes, sponsors and Jerry questions. “Admin” sees everything. Your main password stays as it is.', staff_none:'No personal logins yet.', staff_add:'New login', staff_add_btn:'Create login', staff_name:'Name', staff_pw:'Password', staff_new_pw_ph:'New password (empty = keep)', staff_role_team:'Team', staff_role_admin:'Admin (everything)', staff_pw_hint:'The password is already filled in. After saving you can copy it and send it to the person. At least 10 characters.', staff_pw_copy:'Password for {name} (copy it now and pass it on):', staff_delete:'Delete', staff_delete_confirm:'Delete the login of {name}? They can no longer log in.', staff_deleted:'Login deleted', staff_needs_sql:'Logins are not set up yet (SQL 36 missing).', admin_login_title:'Staff access', admin_login_lede:'For shelter staff only.', admin_login_error:'Incorrect password.', admin_login_submit:'Log in', admin_login_note:'',
   admin_heading:'Admin area', admin_tab_applicants:'Applicants', admin_tab_dogs:'Dogs', admin_tab_texts:'Content', admin_logout:'Log out',
   admin_texts_title:'Edit website content', admin_texts_hint:'This text appears on the homepage and on every dog profile. Leave blank to use the built-in default text.',
@@ -3672,6 +3703,7 @@ function teaserText(desc){
    SHARE LINKS: einherzfuerhunde.com/vermittlung/?hundeprofil=lulu
 --------------------------------------------------------- */
 const PUBLIC_PORTAL_URL = 'https://einherzfuerhunde.com/vermittlung/';
+const PRIVACY_URL = 'https://www.einherzfuerhunde.com/datenschutzerklaerung/#portal';   // full privacy policy (website, portal, app)
 function slugify(name){
   return String(name||'').toLowerCase()
     .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
@@ -3862,6 +3894,7 @@ function viewDatenschutz(){
       <h1 class="page-title">${t('datenschutz_title')}</h1>
       <div class="card">
         <p style="color:var(--ink-soft);font-size:0.92rem;white-space:pre-line;line-height:1.65;">${esc(siteText('datenschutz_body'))}</p>
+        <p style="margin-top:18px;"><a class="btn-primary" id="privacyFullLink" href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('privacy_full_link')}</a></p>
       </div>
     </div>
   </section>`;
@@ -6392,6 +6425,9 @@ function viewAdmin(){
       <button class="admin-tab ${adminTab==='news'?'active':''}" data-action="admin-tab" data-tab="news">
         <span>${t('admin_tab_feed')}</span>${Array.isArray(adminPosts) && adminPosts.some(p => !p.published_at) ? `<span class="count">${adminPosts.filter(p => !p.published_at).length}</span>` : ''}
       </button>
+      <button class="admin-tab ${adminTab==='kastration'?'active':''}" data-action="admin-tab" data-tab="kastration">
+        <span>${t('admin_tab_kast')}</span>${adminKast && Array.isArray(adminKast.rounds) && adminKast.rounds.some(r => r.status === 'funded') ? `<span class="count">${adminKast.rounds.filter(r => r.status === 'funded').length}</span>` : ''}
+      </button>
       ${isFullAdmin() ? `      <button class="admin-tab ${adminTab==='unterstuetzer'?'active':''}" data-action="admin-tab" data-tab="unterstuetzer">
         <span>${t('admin_tab_supporters')}</span>${adminSupporters && (adminSupporters.requests || []).length ? `<span class="count">${adminSupporters.requests.length}</span>` : ''}
       </button>` : ''}
@@ -6406,7 +6442,7 @@ function viewAdmin(){
       <button class="admin-tab" data-action="admin-logout" style="margin-top:24px;opacity:0.75;">${t('admin_logout')}</button>
     </div>
     <div class="admin-main">
-      ${adminTab==='interessenten' ? adminInteressentenTab() : adminTab==='hunde' ? adminHundeTab() : adminTab==='texte' ? adminTexteTab() : adminTab==='transporte' ? adminTransportsTab() : adminTab==='weihnachten' ? adminXmasTab() : adminTab==='social' ? adminSocialTab() : adminTab==='news' ? adminFeedTab() : adminTab==='unterstuetzer' && isFullAdmin() ? adminSupportersTab() : adminTab==='jerry' && isFullAdmin() ? adminJerryTab() : adminTab==='spenden' && isFullAdmin() ? adminGivingTab() : adminTab==='zugaenge' && isFullAdmin() ? adminStaffTab() : adminHappyTailsTab()}
+      ${adminTab==='interessenten' ? adminInteressentenTab() : adminTab==='hunde' ? adminHundeTab() : adminTab==='texte' ? adminTexteTab() : adminTab==='transporte' ? adminTransportsTab() : adminTab==='weihnachten' ? adminXmasTab() : adminTab==='social' ? adminSocialTab() : adminTab==='news' ? adminFeedTab() : adminTab==='kastration' ? adminKastTab() : adminTab==='unterstuetzer' && isFullAdmin() ? adminSupportersTab() : adminTab==='jerry' && isFullAdmin() ? adminJerryTab() : adminTab==='spenden' && isFullAdmin() ? adminGivingTab() : adminTab==='zugaenge' && isFullAdmin() ? adminStaffTab() : adminHappyTailsTab()}
     </div>
   </div>
   ${adminDetailId ? adminDetailOverlay() : ''}
@@ -7824,6 +7860,7 @@ document.addEventListener('click', async (e) => {
     if(adminTab === 'news') refreshAdminPosts().then(render);
     if(adminTab === 'unterstuetzer') refreshAdminSupporters().then(render);
     if(adminTab === 'jerry') refreshAdminJerry().then(render);
+    if(adminTab === 'kastration') refreshAdminKast().then(render);
     if(adminTab === 'spenden') refreshAdminGiving().then(render);
     if(adminTab === 'zugaenge') refreshAdminStaff().then(render);
   }
@@ -9636,7 +9673,7 @@ function viewSignup(){
         <div class="field"><label>${t('signup_pw')}</label><input type="password" name="password" autocomplete="new-password" minlength="10" required></div>
         <div class="field"><label>${t('signup_pw2')}</label><input type="password" name="password2" autocomplete="new-password" minlength="10" required></div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
-        <label class="check-row"><input type="checkbox" name="newsletter" checked> <span>${t('signup_newsletter')}</span></label>
+        <label class="check-row"><input type="checkbox" name="newsletter"> <span>${t('signup_newsletter')}</span></label>
         <label class="check-row"><input type="checkbox" name="consent" required> <span>${t('signup_consent')} <a href="#" data-nav="datenschutz">${t('footer_privacy')}</a></span></label>
         <div id="signupError" class="error-text" style="display:none;"></div>
         <div class="form-actions" style="justify-content:stretch;"><button type="submit" class="btn-primary" style="width:100%;">${t('signup_submit')}</button></div>
@@ -10947,7 +10984,7 @@ function campaignGiveHTML(c){
           <div class="field"><label for="caGEmail">${t('give_email')}</label><input id="caGEmail" name="email" type="email" maxlength="200" autocomplete="email" required aria-required="true"></div>
         </div>
         <div class="field"><label for="caGMsg">${t('ca_message')}</label><textarea id="caGMsg" name="message" rows="2" maxlength="300"></textarea></div>
-        <label class="check-row"><input type="checkbox" name="public_name" checked> <span>${t('ca_public')}</span></label>
+        <label class="check-row"><input type="checkbox" name="public_name"> <span>${t('ca_public')}</span></label>
         ${feeRowHTML(a, false)}
         <label class="check-row"><input type="checkbox" name="consent"> <span>${t('give_consent')} <a href="#" data-action="give-privacy">${t('footer_privacy')}</a></span></label>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
@@ -11362,7 +11399,7 @@ function giveOverlayHTML(){
           </div>
           <p class="hint">${t('give_receipt_hint')}</p>
         </div>` : ''}
-        ${f.kind === 'sponsor' ? `<label class="check-row"><input type="checkbox" name="public_name" checked> <span>${t('give_public_name', { name })}</span></label>` : ''}
+        ${f.kind === 'sponsor' ? `<label class="check-row"><input type="checkbox" name="public_name"> <span>${t('give_public_name', { name })}</span></label>` : ''}
         ${feeRowHTML(item.amount_cents, f.kind === 'sponsor')}
         <label class="check-row"><input type="checkbox" name="consent"> <span>${t('give_consent')} <a href="#" data-action="give-privacy">${t('footer_privacy')}</a></span></label>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
@@ -12193,6 +12230,289 @@ function openLightbox(list, startIdx, altText){
 
   show(idx);
 }
+
+/* ================= Jerry’s Promise (was Jerry hilft!) Kastrationsfonds (SQL 44, 11 Dec 2026) =================
+   One pool, every 800 € = next 10 neuterings. Rounds fund themselves (kast_sync in the database).
+   Team: set a funded round to "läuft" / "abgeschlossen", vet, numbers, invoice + payment proof (public, owner names blacked out),
+   neutered animals with photo + chip. Main admin only: money added by hand, donor list. */
+let adminKast = null;
+const KAST_ST = ['funded', 'in_progress', 'completed'];
+Object.assign(I18N.de, {
+  admin_tab_kast:'✂️ Jerry’s Promise', kast_title:'Jerry’s Promise: Kastrationen', kast_needs_sql:'Für diesen Bereich fehlt noch das Datenbank-Update (SQL 44). Bitte zuerst in Supabase ausführen.',
+  kast_lede:'Ein gemeinsamer Topf: alle {goal} sind die nächsten {slots} Kastrationen bezahlt. Finanzierte Versprechen gehen von selbst weiter, das Team bekommt eine E-Mail. Alles hier ist sofort auf der Website zu sehen (außer Spender:innen und Einnahmen).',
+  kast_pool:'Im Topf für Versprechen {no}', kast_of:'von {goal}', kast_total:'Gesamt gesammelt', kast_spent:'Ausgegeben', kast_avail:'Verfügbar', kast_dogs:'Hunde', kast_cats:'Katzen',
+  kast_open_round:'Offenes Versprechen {no}', kast_goal:'Ziel (€)', kast_slots:'Kastrationen', kast_note:'Text auf der Website (öffentlich)', kast_note_ph:'z. B. Termine ab 15. Jänner, bitte direkt beim Tierarzt anrufen',
+  kast_rounds:'Versprechen', kast_round:'Versprechen {no}', kast_st_collecting:'Sammelt', kast_st_funded:'Finanziert', kast_st_in_progress:'Läuft', kast_st_completed:'Abgeschlossen',
+  kast_funded_on:'finanziert am {d}', kast_vet:'Tierarzt / Klinik', kast_start:'Beginn', kast_end:'Ende', kast_spent_round:'Rechnungsbetrag (€)', kast_n_hint:'Leer lassen = Zahl aus der Galerie.',
+  kast_save:'Speichern', kast_no_rounds:'Noch kein Versprechen finanziert. Sobald 800 € im Topf sind, erscheint Versprechen 1 hier.',
+  kast_docs:'Rechnung und Zahlungsbeleg', kast_doc_invoice:'Tierarzt-Rechnung', kast_doc_payment:'Zahlungsbeleg', kast_doc_other:'Sonstiges', kast_doc_label:'Beschreibung (freiwillig)',
+  kast_doc_blacked:'Namen und Adressen der Besitzer:innen sind geschwärzt', kast_doc_need_black:'Bitte zuerst bestätigen, dass Namen und Adressen geschwärzt sind.', kast_doc_upload:'Datei hochladen (PDF, JPG, PNG)', kast_doc_del:'Datei wirklich löschen? Sie verschwindet auch von der Website.',
+  kast_animals:'Kastrierte Tiere (Galerie)', kast_animal_add:'Tier eintragen', kast_species:'Tierart', kast_dog:'Hund', kast_cat:'Katze', kast_sex:'Geschlecht', kast_f:'weiblich', kast_m:'männlich', kast_unknown:'–',
+  kast_name:'Name des Tieres (freiwillig)', kast_origin:'Herkunft', kast_home:'hat eine Familie', kast_street:'Straßentier', kast_chip:'Chipnummer (wenn vorhanden)', kast_date:'Datum', kast_photo:'Foto',
+  kast_round_pick:'Versprechen', kast_no_round:'ohne Versprechen', kast_animal_del:'Dieses Tier aus der Galerie löschen?', kast_privacy:'Nur das Tier zeigen, keine Gesichter, keine Namen oder Adressen der Familien. Bei Tieren mit Familie: Foto und Chipnummer nur, wenn die Familie zugestimmt hat.',
+  kast_income:'Einnahmen ohne Stripe (nur Hauptzugang)', kast_income_hint:'Überweisungen oder Bargeld für den Topf. Minus = Korrektur.', kast_amount:'Betrag (€)', kast_label:'Wofür / woher', kast_income_add:'Hinzufügen', kast_income_del:'Diesen Eintrag löschen?',
+  kast_donors:'Spender:innen (nur Hauptzugang)', kast_monthly:'monatlich, {n} Monat(e)', kast_none:'Noch keine.', kast_funded_toast:'🎉 Versprechen {no} ist voll finanziert!', kast_err_amount:'Bitte einen Betrag eingeben.',
+  kast_open_page:'Seite ansehen',
+  kast_mail:'Mail an die Spender:innen dieses Versprechens', kast_mail_btn:'Mail jetzt senden',
+  kast_mail_later:'Wenn das Versprechen abgeschlossen ist und Tiere, Rechnung und Zahlungsbeleg drin sind, schickst du hier allen, die zu diesem Versprechen beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.',
+  kast_mail_hint:'Geht einmal an alle, deren Online-Spende in Versprechen {no} geflossen ist, mit bis zu 6 Tierfotos aus der Galerie und dem Link zur Seite. Vorher Tiere, Rechnung und Zahlungsbeleg eintragen.',
+  kast_mail_confirm:'Die Mail „Schau, was wir gemeinsam geschafft haben!“ geht jetzt an {n} Menschen, die zu Versprechen {no} beigetragen haben. Das geht nur einmal. Jetzt senden?',
+  kast_mail_nobody:'Zu diesem Versprechen gibt es keine Online-Spenden mit E-Mail-Adresse.', kast_mail_sent:'Mail verschickt am {d} an {n} Menschen.', kast_mail_ok:'✉️ Mail an {n} Menschen verschickt.',
+  kast_mail_next:'Versprechen abgeschlossen. Sobald Tiere, Rechnung und Zahlungsbeleg drin sind, unten „Mail jetzt senden“ drücken.',
+  kast_off:'Keine Versprechen-Mails an (nur Hauptzugang)', kast_off_hint:'Wer auf die Mail antwortet oder an spende@ schreibt, dass er oder sie diese Mails nicht mehr möchte: Adresse hier eintragen. Sie bekommt dann keine Versprechen-Mail mehr. Das Dankeschön direkt nach einer Spende kommt weiterhin.',
+  kast_off_email:'E-Mail-Adresse', kast_off_add:'Eintragen', kast_off_del:'Entfernen'
+});
+Object.assign(I18N.en, {
+  admin_tab_kast:'✂️ Jerry’s Promise', kast_title:'Jerry’s Promise: Neutering', kast_needs_sql:'This area needs the database update (SQL 44) first. Please run it in Supabase.',
+  kast_lede:'One shared pool: every {goal} pays for the next {slots} neuterings. Funded promises move on by themselves and the team gets an email. Everything here shows on the website right away (except donors and income).',
+  kast_pool:'In the pool for promise {no}', kast_of:'of {goal}', kast_total:'Raised in total', kast_spent:'Spent', kast_avail:'Available', kast_dogs:'Dogs', kast_cats:'Cats',
+  kast_open_round:'Open promise {no}', kast_goal:'Goal (€)', kast_slots:'Neuterings', kast_note:'Text on the website (public)', kast_note_ph:'e.g. appointments from 15 January, please call the vet directly',
+  kast_rounds:'Promises', kast_round:'Promise {no}', kast_st_collecting:'Collecting', kast_st_funded:'Funded', kast_st_in_progress:'In progress', kast_st_completed:'Completed',
+  kast_funded_on:'funded on {d}', kast_vet:'Vet / clinic', kast_start:'Start', kast_end:'End', kast_spent_round:'Invoice amount (€)', kast_n_hint:'Empty = number from the gallery.',
+  kast_save:'Save', kast_no_rounds:'No promise funded yet. As soon as 800 € are in the pool, promise 1 appears here.',
+  kast_docs:'Invoice and proof of payment', kast_doc_invoice:'Vet invoice', kast_doc_payment:'Proof of payment', kast_doc_other:'Other', kast_doc_label:'Description (optional)',
+  kast_doc_blacked:'Names and addresses of the owners are blacked out', kast_doc_need_black:'Please confirm first that names and addresses are blacked out.', kast_doc_upload:'Upload file (PDF, JPG, PNG)', kast_doc_del:'Really delete this file? It also disappears from the website.',
+  kast_animals:'Neutered animals (gallery)', kast_animal_add:'Add animal', kast_species:'Species', kast_dog:'Dog', kast_cat:'Cat', kast_sex:'Sex', kast_f:'female', kast_m:'male', kast_unknown:'–',
+  kast_name:'Animal’s name (optional)', kast_origin:'Origin', kast_home:'has a family', kast_street:'street animal', kast_chip:'Chip number (if any)', kast_date:'Date', kast_photo:'Photo',
+  kast_round_pick:'Promise', kast_no_round:'no promise', kast_animal_del:'Delete this animal from the gallery?', kast_privacy:'Show only the animal: no faces, no names or addresses of the families. Animals with a family: photo and chip number only if the family agreed.',
+  kast_income:'Income without Stripe (main login only)', kast_income_hint:'Bank transfers or cash for the pool. Minus = correction.', kast_amount:'Amount (€)', kast_label:'What for / from where', kast_income_add:'Add',
+  kast_income_del:'Delete this entry?', kast_donors:'Donors (main login only)', kast_monthly:'monthly, {n} month(s)', kast_none:'None yet.', kast_funded_toast:'🎉 Promise {no} is fully funded!', kast_err_amount:'Please enter an amount.',
+  kast_open_page:'Open page',
+  kast_mail:'Email to this promise’s donors', kast_mail_btn:'Send email now',
+  kast_mail_later:'Once the promise is completed and the animals, invoice and proof of payment are in, you send everyone who gave to this promise the email “Look what we achieved together!” from here.',
+  kast_mail_hint:'Goes once to everyone whose online donation went into promise {no}, with up to 6 animal photos from the gallery and the link to the page. Add the animals, invoice and proof of payment first.',
+  kast_mail_confirm:'The email “Look what we achieved together!” now goes to {n} donor(s) who gave to promise {no}. This only works once. Send now?',
+  kast_mail_nobody:'This promise has no online donations with an email address.', kast_mail_sent:'Email sent on {d} to {n} donor(s).', kast_mail_ok:'✉️ Email sent to {n} donor(s).',
+  kast_mail_next:'Promise completed. Once the animals, invoice and proof of payment are in, press “Send email now” below.',
+  kast_off:'No promise emails to (main login only)', kast_off_hint:'If someone replies to the email or writes to spende@ that they no longer want these emails, enter the address here. It then gets no more promise emails. The thank-you right after a donation still arrives.',
+  kast_off_email:'Email address', kast_off_add:'Add', kast_off_del:'Remove'
+});
+const KAST_SITE = 'https://einherzfuerhunde.com/jerrys-promise/';
+async function refreshAdminKast(){
+  if(!adminPassword) return;
+  const { data, error } = await sb.rpc('admin_kast_get', { p_password: adminPassword });
+  adminKast = error ? { error: error.message } : data;
+  if(adminKast && adminKast.full){   // SQL 53: addresses that get no round mail (missing before the update: the part stays hidden)
+    const off = await sb.rpc('admin_kast_mail_off', { p_password: adminPassword });
+    if(!off.error && Array.isArray(off.data)) adminKast.mail_off = off.data;
+  }
+}
+function kastDay(v){ return v ? new Date(v).toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-AT', { day:'2-digit', month:'2-digit', year:'numeric' }) : ''; }
+function kastRoundHTML(r){
+  const docs = r.docs || [];
+  return `
+  <div class="card kast-round st-${esc(r.status)}" id="kast-r-${r.no}">
+    <div class="kast-rh"><b>${t('kast_round', { no: r.no })}</b><span class="kast-badge ${esc(r.status)}">${t('kast_st_' + r.status)}</span>
+      <span class="hint" style="margin:0;">${fmtEuro(r.goal_cents)} · ${r.slots} ${t('kast_slots')}${r.funded_at ? ' · ' + t('kast_funded_on', { d: kastDay(r.funded_at) }) : ''}</span></div>
+    <div class="kast-st">${KAST_ST.map(s => `<button type="button" class="chip ${r.status === s ? 'on' : ''}" data-action="kast-status" data-id="${r.id}" data-status="${s}">${t('kast_st_' + s)}</button>`).join('')}</div>
+    <form class="kast-form" data-kast-round="${r.id}" id="kastRound-${r.id}" novalidate>
+      <div class="kast-grid">
+        <div class="field"><label>${t('kast_vet')}</label><input name="vet" maxlength="160" value="${esc(r.vet || '')}"></div>
+        <div class="field"><label>${t('kast_start')}</label><input type="date" name="started_on" value="${esc(r.started_on || '')}"></div>
+        <div class="field"><label>${t('kast_end')}</label><input type="date" name="completed_on" value="${esc(r.completed_on || '')}"></div>
+        <div class="field"><label>${t('kast_dogs')}</label><input type="number" min="0" max="500" name="dogs" value="${r.dogs || ''}" placeholder="${r.animal_dogs || 0}"></div>
+        <div class="field"><label>${t('kast_cats')}</label><input type="number" min="0" max="500" name="cats" value="${r.cats || ''}" placeholder="${r.animal_cats || 0}"></div>
+        <div class="field"><label>${t('kast_spent_round')}</label><input type="number" min="0" step="0.01" name="spent" value="${r.spent_cents ? r.spent_cents / 100 : ''}"></div>
+      </div>
+      <p class="hint" style="margin:-4px 0 8px;">${t('kast_n_hint')}</p>
+      <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(r.note || '')}</textarea></div>
+      <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button>
+    </form>
+    <h4 class="kast-h4">${t('kast_docs')}</h4>
+    ${docs.length ? `<ul class="kast-docs">${docs.map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${/\.pdf$/i.test(d.url) ? '📄' : '🖼️'} ${t('kast_doc_' + d.kind)}${d.label ? ': ' + esc(d.label) : ''}</a><button type="button" class="btn-ghost btn-small" data-action="kast-doc-del" data-id="${d.id}">${t('jerry_delete')}</button></li>`).join('')}</ul>` : ''}
+    <div class="kast-up">
+      <select data-kast-doc-kind="${r.id}" aria-label="${t('kast_docs')}"><option value="invoice">${t('kast_doc_invoice')}</option><option value="payment">${t('kast_doc_payment')}</option><option value="other">${t('kast_doc_other')}</option></select>
+      <input type="text" maxlength="120" data-kast-doc-label="${r.id}" placeholder="${t('kast_doc_label')}" aria-label="${t('kast_doc_label')}">
+      <label class="check-row"><input type="checkbox" data-kast-doc-black="${r.id}"> ${t('kast_doc_blacked')}</label>
+      <label class="btn-secondary btn-small kast-file">${t('kast_doc_upload')}<input type="file" accept="application/pdf,image/jpeg,image/png" data-kast-doc-file="${r.id}" hidden></label>
+    </div>
+    <h4 class="kast-h4">${t('kast_mail')}</h4>
+    ${r.mail_sent_at ? `<p class="kast-mail-done">✉️ ${t('kast_mail_sent', { d: kastDay(r.mail_sent_at), n: r.mail_count || 0 })}</p>`
+      : r.status === 'completed' ? `<p class="hint">${t('kast_mail_hint', { no: r.no })}</p><button type="button" class="btn-primary btn-small" data-action="kast-mail" data-id="${r.id}" data-no="${r.no}">${t('kast_mail_btn')}</button>`
+      : `<p class="hint">${t('kast_mail_later')}</p>`}
+  </div>`;
+}
+// Jerry’s Promise round mail (SQL 53): asks how many people get it, confirms, the server sends it once (api/admin-docs kast-round-mail)
+async function kastSendMail(id, no, btn){
+  const { data: n, error } = await sb.rpc('admin_kast_round_people', { p_password: adminPassword, p_round: id });
+  if(error){ toast('Fehler: ' + error.message); return; }
+  if(!n){ toast(t('kast_mail_nobody')); return; }
+  if(!confirm(t('kast_mail_confirm', { n, no }))) return;
+  if(btn) btn.disabled = true;
+  const r = await apiPost('/api/admin-docs', { adminPassword, action: 'kast-round-mail', id });
+  if(btn) btn.disabled = false;
+  await refreshAdminKast(); render();
+  if(!r.ok){ toast('Fehler: ' + ((r.data && r.data.error) || r.status)); return; }
+  toast(t('kast_mail_ok', { n: r.data.sent }));
+}
+function adminKastTab(){
+  const head = `<div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('kast_title')}</h1><a class="btn-ghost btn-small" href="${KAST_SITE}" target="_blank" rel="noopener">${t('kast_open_page')}</a></div>`;
+  if(adminKast === null){ refreshAdminKast().then(render); return head + `<p class="hint">${t('working')}</p>`; }
+  if(adminKast.error) return head + `<p class="error-text" style="display:block;">${/function|schema cache|kast_/i.test(adminKast.error) ? t('kast_needs_sql') : esc(adminKast.error)}</p>`;
+  const K = adminKast, rounds = K.rounds || [], open = rounds.find(r => r.status === 'collecting'), done = rounds.filter(r => r.status !== 'collecting');
+  const dogs = done.reduce((s, r) => s + Math.max(r.dogs || 0, r.animal_dogs || 0), 0), cats = done.reduce((s, r) => s + Math.max(r.cats || 0, r.animal_cats || 0), 0);
+  const pool = Math.min(Number(K.pool_cents) || 0, open ? open.goal_cents : 0), pct = open ? Math.round(pool / open.goal_cents * 100) : 0;
+  const animals = K.animals || [];
+  return head + `
+  <p class="hint">${t('kast_lede', { goal: fmtEuro(open ? open.goal_cents : 80000), slots: open ? open.slots : 10 })}</p>
+  ${open ? `<div class="card kast-sum">
+    <div class="kast-pool"><span>${t('kast_pool', { no: open.no })}</span><b>${fmtEuro(pool)}</b> <span>${t('kast_of', { goal: fmtEuro(open.goal_cents) })}</span>
+      <div class="kast-bar"><i style="width:${pct}%"></i></div></div>
+    <div class="kast-nums"><span>${t('kast_total')}<b>${fmtEuro(K.total_cents)}</b></span><span>${t('kast_spent')}<b>${fmtEuro(K.spent_cents)}</b></span><span>${t('kast_avail')}<b>${fmtEuro(K.available_cents)}</b></span><span>${t('kast_dogs')}<b>${dogs}</b></span><span>${t('kast_cats')}<b>${cats}</b></span></div>
+  </div>
+  <h3 class="admin-sub">${t('kast_open_round', { no: open.no })}</h3>
+  <form class="card kast-form" data-kast-round="${open.id}" data-open="1" id="kastOpen" novalidate>
+    <div class="kast-grid">
+      ${isFullAdmin() ? `<div class="field"><label>${t('kast_goal')}</label><input type="number" min="100" max="10000" name="goal" value="${open.goal_cents / 100}"></div>
+      <div class="field"><label>${t('kast_slots')}</label><input type="number" min="1" max="100" name="slots" value="${open.slots}"></div>` : ''}
+      <div class="field"><label>${t('kast_vet')}</label><input name="vet" maxlength="160" value="${esc(open.vet || '')}"></div>
+    </div>
+    <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(open.note || '')}</textarea></div>
+    <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button>
+  </form>` : ''}
+  <h3 class="admin-sub">${t('kast_rounds')} <span class="chip-n">${done.length}</span></h3>
+  ${done.length ? done.map(kastRoundHTML).join('') : `<p class="hint">${t('kast_no_rounds')}</p>`}
+
+  <h3 class="admin-sub">${t('kast_animals')} <span class="chip-n">${animals.length}</span></h3>
+  <p class="hint">${t('kast_privacy')}</p>
+  <form class="card kast-form" id="kastAnimalForm" novalidate>
+    <div class="kast-grid">
+      <div class="field"><label>${t('kast_species')}</label><select name="species" required><option value="dog">${t('kast_dog')}</option><option value="cat">${t('kast_cat')}</option></select></div>
+      <div class="field"><label>${t('kast_sex')}</label><select name="sex"><option value="">${t('kast_unknown')}</option><option value="f">${t('kast_f')}</option><option value="m">${t('kast_m')}</option></select></div>
+      <div class="field"><label>${t('kast_origin')}</label><select name="origin"><option value="">${t('kast_unknown')}</option><option value="home">${t('kast_home')}</option><option value="street">${t('kast_street')}</option></select></div>
+      <div class="field"><label>${t('kast_name')}</label><input name="name" maxlength="60"></div>
+      <div class="field"><label>${t('kast_chip')}</label><input name="chip" maxlength="40" inputmode="numeric"></div>
+      <div class="field"><label>${t('kast_date')}</label><input type="date" name="done_on" value="${new Date().toISOString().slice(0, 10)}"></div>
+      <div class="field"><label>${t('kast_round_pick')}</label><select name="round_id"><option value="">${t('kast_no_round')}</option>${done.map(r => `<option value="${r.id}" ${r.status === 'in_progress' ? 'selected' : ''}>${t('kast_round', { no: r.no })}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('kast_photo')}</label><input type="file" name="photo" accept="image/*"></div>
+    </div>
+    <button class="btn-primary btn-small" type="submit">${t('kast_animal_add')}</button>
+  </form>
+  ${animals.length ? `<div class="kast-animals">${animals.map(a => `<figure>${a.photo ? `<img src="${esc(thumbUrl(a.photo))}" alt="" loading="lazy">` : `<div class="kast-nopic">${a.species === 'cat' ? '🐱' : '🐶'}</div>`}
+    <figcaption><b>${esc(a.name || (a.species === 'cat' ? t('kast_cat') : t('kast_dog')))}</b>${a.round ? ` · ${t('kast_round', { no: a.round })}` : ''}<br>${a.chip ? `Chip ${esc(a.chip)}<br>` : ''}${kastDay(a.done_on)}
+    <button type="button" class="btn-ghost btn-small" data-action="kast-animal-del" data-id="${a.id}">${t('jerry_delete')}</button></figcaption></figure>`).join('')}</div>` : ''}
+
+  ${isFullAdmin() && Array.isArray(K.income) ? `<h3 class="admin-sub">${t('kast_income')}</h3>
+  <p class="hint">${t('kast_income_hint')}</p>
+  <form class="card kast-form" id="kastIncomeForm" novalidate><div class="kast-grid">
+    <div class="field"><label>${t('kast_amount')}</label><input type="number" step="0.01" name="amount" required></div>
+    <div class="field"><label>${t('kast_label')}</label><input name="label" maxlength="160" required></div>
+    <div class="field"><label>${t('kast_date')}</label><input type="date" name="received_on" value="${new Date().toISOString().slice(0, 10)}"></div>
+  </div><button class="btn-primary btn-small" type="submit">${t('kast_income_add')}</button></form>
+  ${K.income.length ? K.income.map(i => `<div class="list-row" style="cursor:default;"><div style="flex:1;"><b>${fmtEuro(i.amount_cents)}</b> · ${esc(i.label)}<div class="meta">${kastDay(i.received_on)}</div></div><button type="button" class="btn-ghost btn-small" data-action="kast-income-del" data-id="${i.id}">${t('jerry_delete')}</button></div>`).join('') : ''}` : ''}
+  ${isFullAdmin() && Array.isArray(K.donors) ? `<h3 class="admin-sub">${t('kast_donors')} <span class="chip-n">${K.donors.length}</span></h3>
+  ${K.donors.length ? K.donors.map(d => `<div class="list-row" style="cursor:default;"><div style="flex:1;"><div class="who">${esc(d.donor_name)}${d.public_name ? ' ❤️' : ''}</div><div class="meta">${esc(d.donor_email)} · ${fmtEuro(d.amount_cents)}${d.recurring ? ' · ' + t('kast_monthly', { n: d.months_paid || 1 }) : ''} · ${kastDay(d.paid_at)}${d.status === 'cancelled' ? ' · ' + t('kast_st_completed') : ''}</div>${d.message ? `<div class="detail-message" style="margin:6px 0 0;">${esc(d.message)}</div>` : ''}</div></div>`).join('') : `<p class="hint">${t('kast_none')}</p>`}` : ''}
+  ${isFullAdmin() && Array.isArray(K.mail_off) ? `<h3 class="admin-sub">${t('kast_off')} <span class="chip-n">${K.mail_off.length}</span></h3>
+  <p class="hint">${t('kast_off_hint')}</p>
+  <form class="card kast-form" id="kastOffForm" novalidate><div class="kast-grid">
+    <div class="field"><label>${t('kast_off_email')}</label><input type="email" name="email" maxlength="200" autocomplete="off" required></div>
+  </div><button class="btn-primary btn-small" type="submit">${t('kast_off_add')}</button></form>
+  ${K.mail_off.map(m => `<div class="list-row" style="cursor:default;"><div style="flex:1;">${esc(m)}</div><button type="button" class="btn-ghost btn-small" data-action="kast-off-del" data-email="${esc(m)}">${t('kast_off_del')}</button></div>`).join('')}` : ''}`;
+}
+function kastFundedToast(r){ ((r && r.funded) || []).forEach(x => toast(t('kast_funded_toast', { no: x.no }))); }
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest && e.target.closest('[data-action^="kast-"]');
+  if(!el || !session.admin) return;
+  const a = el.getAttribute('data-action'), id = el.getAttribute('data-id');
+  if(a === 'kast-status'){
+    const st = el.getAttribute('data-status');
+    const { error } = await sb.rpc('admin_kast_save_round', { p_password: adminPassword, p_id: id, p_row: { status: st } });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    await refreshAdminKast(); render(); toast(t('toast_saved'));
+    const rd = st === 'completed' && adminKast && (adminKast.rounds || []).find(x => x.id === id);
+    if(rd && !rd.mail_sent_at){
+      const ready = (rd.docs || []).some(d => d.kind === 'invoice' || d.kind === 'payment') && (Number(rd.animal_dogs) || 0) + (Number(rd.animal_cats) || 0) > 0;
+      if(ready) await kastSendMail(id, rd.no, null); else toast(t('kast_mail_next'));
+    }
+    return;
+  }
+  if(a === 'kast-mail'){ await kastSendMail(id, el.getAttribute('data-no'), el); return; }
+  if(a === 'kast-doc-del'){
+    if(!confirm(t('kast_doc_del'))) return;
+    const r = await apiPost('/api/admin-docs', { adminPassword, action: 'kast-delete', id });
+    if(!r.ok){ toast('Fehler: ' + ((r.data && r.data.error) || r.status)); return; }
+    await refreshAdminKast(); render(); toast(t('toast_saved')); return;
+  }
+  if(a === 'kast-animal-del'){
+    if(!confirm(t('kast_animal_del'))) return;
+    const { error } = await sb.rpc('admin_kast_delete_animal', { p_password: adminPassword, p_id: id });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    await refreshAdminKast(); render(); return;
+  }
+  if(a === 'kast-off-del'){
+    const { data, error } = await sb.rpc('admin_kast_mail_off', { p_password: adminPassword, p_email: el.getAttribute('data-email'), p_off: false });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    if(adminKast) adminKast.mail_off = data; render(); toast(t('toast_saved')); return;
+  }
+  if(a === 'kast-income-del'){
+    if(!confirm(t('kast_income_del'))) return;
+    const { error } = await sb.rpc('admin_kast_delete_income', { p_password: adminPassword, p_id: id });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    await refreshAdminKast(); render(); return;
+  }
+});
+// invoice / payment proof: signed upload into the public bucket "kastration-belege", then the entry
+document.addEventListener('change', async (e) => {
+  const rid = e.target.getAttribute && e.target.getAttribute('data-kast-doc-file');
+  if(!rid || !session.admin || !e.target.files.length) return;
+  const file = e.target.files[0]; e.target.value = '';
+  const black = document.querySelector(`[data-kast-doc-black="${rid}"]`);
+  if(!black || !black.checked){ toast(t('kast_doc_need_black')); return; }
+  const kind = (document.querySelector(`[data-kast-doc-kind="${rid}"]`) || {}).value || 'invoice';
+  const label = ((document.querySelector(`[data-kast-doc-label="${rid}"]`) || {}).value || '').trim();
+  toast(t('working'));
+  const r = await apiPost('/api/admin-docs', { adminPassword, action: 'kast-upload-url', fileName: file.name, size: file.size });
+  if(!r.ok || !r.data || !r.data.token){ toast('Fehler: ' + ((r.data && r.data.error) || r.status)); return; }
+  const up = await sb.storage.from(r.data.bucket).uploadToSignedUrl(r.data.path, r.data.token, file, { contentType: file.type || 'application/octet-stream', cacheControl: IMG_CACHE });
+  if(up.error){ toast('Fehler: ' + up.error.message); return; }
+  const { error } = await sb.rpc('admin_kast_add_doc', { p_password: adminPassword, p_round: rid, p_kind: kind, p_label: label, p_url: r.data.url });
+  if(error){ toast('Fehler: ' + error.message); return; }
+  await refreshAdminKast(); render(); toast(t('toast_saved'));
+});
+document.addEventListener('submit', async (e) => {
+  const f = e.target;
+  if(!f.matches || !session.admin) return;
+  if(f.matches('form[data-kast-round]')){
+    e.preventDefault();
+    const v = n => f.elements[n] ? f.elements[n].value.trim() : undefined, row = {};
+    ['vet', 'note', 'started_on', 'completed_on', 'dogs', 'cats'].forEach(n => { if(v(n) !== undefined) row[n] = v(n); });
+    if(v('spent') !== undefined) row.spent_cents = v('spent') === '' ? '' : String(Math.round(Number(v('spent').replace(',', '.')) * 100));
+    if(v('goal') !== undefined) row.goal_cents = String(Math.round(Number(v('goal')) * 100));
+    if(v('slots') !== undefined) row.slots = v('slots');
+    const { data, error } = await sb.rpc('admin_kast_save_round', { p_password: adminPassword, p_id: f.getAttribute('data-kast-round'), p_row: row });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    dropKeptForms.add(f.id); await refreshAdminKast(); render(); toast(t('toast_saved')); kastFundedToast(data); return;
+  }
+  if(f.id === 'kastAnimalForm'){
+    e.preventDefault();
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    try{
+      const file = f.elements.photo.files[0];
+      let photo = '';
+      if(file){ toast(t('working')); photo = await uploadPhoto('dog-photos', file); }
+      const row = { species: f.elements.species.value, sex: f.elements.sex.value, origin: f.elements.origin.value, name: f.elements.name.value, chip: f.elements.chip.value,
+        done_on: f.elements.done_on.value, round_id: f.elements.round_id.value, photo };
+      const { error } = await sb.rpc('admin_kast_save_animal', { p_password: adminPassword, p_id: null, p_row: row });
+      if(error) throw error;
+      dropKeptForms.add('kastAnimalForm'); await refreshAdminKast(); render(); toast(t('toast_saved'));
+    }catch(err){ toast('Fehler: ' + (err.message || err)); btn.disabled = false; }
+    return;
+  }
+  if(f.id === 'kastOffForm'){
+    e.preventDefault();
+    const { data, error } = await sb.rpc('admin_kast_mail_off', { p_password: adminPassword, p_email: f.elements.email.value.trim(), p_off: true });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    dropKeptForms.add('kastOffForm'); if(adminKast) adminKast.mail_off = data; render(); toast(t('toast_saved')); return;
+  }
+  if(f.id === 'kastIncomeForm'){
+    e.preventDefault();
+    const c = Math.round(Number(String(f.elements.amount.value).replace(',', '.')) * 100);
+    if(!c) return toast(t('kast_err_amount'));
+    const { data, error } = await sb.rpc('admin_kast_save_income', { p_password: adminPassword, p_row: { amount_cents: c, label: f.elements.label.value.trim(), received_on: f.elements.received_on.value } });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    dropKeptForms.add('kastIncomeForm'); await refreshAdminKast(); render(); toast(t('toast_saved')); kastFundedToast(data); return;
+  }
+});
 </script>
 </body>
 </html>
