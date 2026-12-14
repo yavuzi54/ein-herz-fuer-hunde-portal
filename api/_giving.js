@@ -30,7 +30,7 @@ const JERRY = () => MAIL.logo().replace('logo-mail.png', 'spende-jerry.jpg');
 export const JERRY_SLUG = 'jerrys-rescue-center';
 export const GIVING_FROM = () => process.env.GIVING_FROM || 'Ein Herz für Hunde <spende@einherzfuerhunde.com>';
 export const KAST_FUND = 'kastration';     // "Jerry’s Promise" (was "Jerry hilft!") Kastrationsfonds (SQL 44)
-const KAST_PAGE = () => (process.env.SITE_URL || 'https://website-yavuz16.vercel.app') + '/jerrys-promise/';
+const KAST_PAGE = () => (process.env.SITE_URL || 'https://www.einherzfuerhunde.com') + '/jerrys-promise/';
 const btn = (href, text) => mailBtn(href, text);
 const ghost = (href, text) => mailLink(href, text);
 const archImg = (src, alt, w = 260) => src
@@ -83,7 +83,7 @@ export const givingTemplates = {
     const en = i.lang === 'en', first = esc(String(i.name || '').split(' ')[0]), what = esc(i.what);
     const sum = i.amount ? eur(i.amount, i.lang) : '';
     if (i.state === 'failed') {
-      const site = process.env.SITE_URL || 'https://website-yavuz16.vercel.app';
+      const site = process.env.SITE_URL || 'https://www.einherzfuerhunde.com';
       return { subject: en ? 'Your direct debit did not go through' : 'Deine Lastschrift hat leider nicht geklappt',
         html: wrap('', `${hero(WELPE(), en ? 'Unfortunately it did not work' : 'Das hat leider nicht geklappt', '', '50% 50%')}
           <p style="text-align:center;">${first ? (en ? `Dear ${first}, ` : `Liebe:r ${first}, `) : ''}${en ? `your bank did not accept the direct debit${sum ? ` of ${sum}` : ''}${what ? ` (${what})` : ''}. Nothing was charged, and ${i.recurring ? 'the sponsorship was not started' : 'the donation was not booked'}.` : `deine Bank hat die Lastschrift${sum ? ` über ${sum}` : ''}${what ? ` (${what})` : ''} nicht angenommen. Es wurde nichts abgebucht und ${i.recurring ? 'die Patenschaft wurde nicht gestartet' : 'die Spende wurde nicht verbucht'}.`}</p>
@@ -154,7 +154,7 @@ export const givingTemplates = {
       text = en
         ? `<p style="text-align:center;">Dear ${esc(first)}, your donation of ${amount} for <b>Jerry's Rescue &amp; Rehab Center</b> has arrived.</p><p style="text-align:center;">With it you are helping to build our first own shelter near Bihać, a safe place for the dogs of the street.</p>`
         : `<p style="text-align:center;">Liebe:r ${esc(first)}, deine Spende von ${amount} für <b>Jerry’s Rescue &amp; Rehab Center</b> ist angekommen.</p><p style="text-align:center;">Damit hilfst du, unser erstes eigenes Tierheim bei Bihać zu bauen, einen sicheren Ort für die Hunde von der Straße.</p>`;
-      const wall = (process.env.SITE_URL || 'https://website-yavuz16.vercel.app') + '/jerrys-rescue-center/#herzen';
+      const wall = (process.env.SITE_URL || 'https://www.einherzfuerhunde.com') + '/jerrys-rescue-center/#herzen';
       text += i.on_wall
         ? (en ? `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;background:#D2223E;color:#fff;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 12px;font-size:17px;"><b>Your heart is now on our Wall of Hearts!</b></p><a href="${wall}" style="display:inline-block;background:#fff;color:#D2223E;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:bold;">See your heart</a></div>`
               : `<div style="margin:22px auto;max-width:440px;padding:18px;border-radius:14px;background:#D2223E;color:#fff;text-align:center;"><div style="font-size:34px;line-height:1;">❤️</div><p style="margin:8px 0 12px;font-size:17px;"><b>Dein Herz hängt jetzt an unserer Wall of Hearts!</b></p><a href="${wall}" style="display:inline-block;background:#fff;color:#D2223E;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:bold;">Dein Herz ansehen</a></div>`)
@@ -213,7 +213,7 @@ export const givingTemplates = {
           <p style="text-align:center;">${btn(again, en ? `Sponsor ${dog} again` : `Wieder Pate von ${dog} werden`)}${ghost(thanksLink(i.token), en ? 'Your thank-you page' : 'Deine Dankeschön-Seite')}</p>`, i.lang)
       };
     }
-    const site = process.env.SITE_URL || 'https://website-yavuz16.vercel.app';
+    const site = process.env.SITE_URL || 'https://www.einherzfuerhunde.com';
     const text = en
       ? `<p style="text-align:center;">Dear ${esc(first)}, your monthly donation has now ended.${n > 1 ? ` For ${n} months you helped our dogs in Bihać / Bosnia.` : ''} Thank you so much for that!</p>
          <p style="text-align:center;">You are always welcome back. And if you want to tell us something, simply reply to this email.</p>`
