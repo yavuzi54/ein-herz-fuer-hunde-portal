@@ -10575,6 +10575,8 @@ Object.assign(I18N.de, {
   cert_title_gift:'Dankeschön-Urkunde', cert_gift_line1:'Mit dem Geschenk „{gift}“ hat', cert_gift_line2:'am {date} eine Freude gemacht:', cert_gift_thanks:'Von Herzen danke, sagen {name} und das ganze Team.',
   cert_tier_futter:'Futterpatenschaft',
   cert_title_a:'Paten', cert_title_b:'urkunde', cert_gift_title_a:'Danke', cert_wish_title:'Persönliche Dankesurkunde', cert_wish_sub:'Für einen erfüllten Wunsch und ein Stück geschenktes Glück.', cert_open_link:'Urkunde öffnet sich nicht? Hier tippen', cert_gift_title_b:'schön', cert_kicker:'Mit großer Freude bestätigen wir, dass',
+  cert_kast_sub:'Jerry’s Promise · Kostenlose Kastrationen in Bihać', cert_kast_since:'am {date} mit einer Spende geholfen hat,', cert_kast_big:'Tierleid zu verhindern.', cert_kast_took:'Wir helfen, bevor Leid entsteht.', cert_kast_box:'Spende', cert_kast_box_m:'Monatliche Spende',
+  cert_kast_thanks:'Mit deiner Spende ermöglichst du kostenlose Kastrationen für Hunde und Katzen in Bihać.',
   cert_since:'seit dem {date} eine Patenschaft für', cert_took:'übernommen hat.', cert_box_sponsor:'Patenschaft', cert_box_futter:'Futterpatenschaft', cert_per_month:'{amount} pro Monat',
   thanks_bubble_donation:'Danke, dass du ein Herz für uns hast! 🐾', thanks_title_donation:'Von Herzen danke, {name}! ❤️',
   thanks_text_donation2:'Dank Menschen wie dir können wir jeden Tag für Hunde da sein, die sonst niemanden haben. Du hilfst uns dabei, ihnen Schutz, Fürsorge und die Chance auf ein besseres Leben zu schenken.',
@@ -10658,6 +10660,8 @@ Object.assign(I18N.en, {
   cert_title_gift:'Certificate of thanks', cert_gift_line1:'With the gift "{gift}"', cert_gift_line2:'made this dog happy on {date}:', cert_gift_thanks:'Thank you from the bottom of our hearts, say {name} and the whole team.',
   cert_tier_futter:'food sponsorship',
   cert_title_a:'Sponsor', cert_title_b:'ship', cert_gift_title_a:'Thank', cert_wish_title:'Personal certificate of thanks', cert_wish_sub:'For a wish come true and a little gift of happiness.', cert_open_link:'Certificate not opening? Tap here', cert_gift_title_b:'you', cert_kicker:'We are delighted to confirm that',
+  cert_kast_sub:'Jerry’s Promise · Free neutering in Bihać', cert_kast_since:'on {date} helped with a donation', cert_kast_big:'to prevent animal suffering.', cert_kast_took:'We help before suffering begins.', cert_kast_box:'Donation', cert_kast_box_m:'Monthly donation',
+  cert_kast_thanks:'Your donation makes free neutering possible for dogs and cats in Bihać.',
   cert_since:'has been a sponsor since {date} for', cert_took:'Thank you!', cert_box_sponsor:'Sponsorship', cert_box_futter:'Food sponsorship', cert_per_month:'{amount} per month',
   thanks_bubble_donation:'Thank you for having a heart for us! 🐾', thanks_title_donation:'Thank you from the heart, {name}! ❤️',
   thanks_text_donation2:'Thanks to people like you, we can be there every day for dogs who would otherwise have no one. You help us give them protection, care and the chance of a better life.',
@@ -11460,6 +11464,7 @@ function viewThanks(){
   const anim = fallback ? 'heart' : (x.anim || 'heart');
   const photo = x.dog_photo || (d && mainPhoto(d));
   const donation = x.kind === 'donation';   // general website donation (SQL 28): no dog, no certificate
+  const kast = donation && x.fund === 'kastration';   // Jerry's Promise (SQL 54 adds fund): certificate yes (Michael, 14 Dec 2026)
   const text = fallback ? t('thanks_text_fallback', { gift, dog }) : donation ? t(x.recurring ? 'thanks_text_donation_monthly' : 'thanks_text_donation', { gift, amount: fmtEuro(x.amount_cents) }) : t(x.kind === 'sponsor' ? 'thanks_text_sponsor' : 'thanks_text_gift', { gift, dog });
   return box(`
     <div class="thanks-stage anim-${esc(anim)}" aria-hidden="true">
@@ -11474,7 +11479,7 @@ function viewThanks(){
     <p class="thanks-hope">${t('hope_line')}</p>
     ${x.status === 'pending' ? `<p class="hint">${t('thanks_pending_late')}</p>` : `<p class="hint">${t(donation ? 'thanks_mail_hint_donation' : 'thanks_mail_hint')}</p>`}
     <div class="hero-actions thanks-actions">
-      ${!fallback && !donation && x.status !== 'pending' ? `<button class="btn-primary" data-action="thanks-cert">${ic.download} ${t('thanks_cert')}</button>` : ''}
+      ${!fallback && (!donation || kast) && x.status !== 'pending' ? `<button class="btn-primary" data-action="thanks-cert">${ic.download} ${t('thanks_cert')}</button>` : ''}
       ${x.manageable ? `<a class="btn-secondary" href="${API_BASE || PORTAL_API_ORIGIN}/api/pay?action=manage&t=${encodeURIComponent(thanksPage.token)}&lang=${lang}" target="_top" rel="noopener">${t(donation ? 'thanks_manage_donation' : 'thanks_manage')}</a>` : ''}
       ${d && d.status !== 'vermittelt' ? `<button class="btn-secondary" data-action="open-profile" data-id="${d.id}">${t('thanks_to_dog', { dog })}</button>` : ''}
       ${d && d.status !== 'vermittelt' && x.kind === 'sponsor' && !fallback ? `<button class="btn-secondary" data-action="thanks-share" data-id="${d.id}">${ic.share} ${t('thanks_share')}</button>` : ''}
@@ -11581,7 +11586,7 @@ async function certificatePdf(o, btn){
     page.drawImage(jpg, { x: 0, y: 0, width: W, height: H });
     const bytes = await doc.save();
     const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    const a = document.createElement('a'); a.href = url; a.download = pdfFileName(o.fileBase, o.dogName, Date.now());
+    const a = document.createElement('a'); a.href = url; a.download = o.fileName || pdfFileName(o.fileBase, o.dogName, Date.now());
     if(o.win && !o.win.closed){ try{ o.win.location.href = url; }catch(_){ o.win = null; } }
     if(!o.win || o.win.closed){ document.body.appendChild(a); a.click(); a.remove(); }
     // a link stays on the page in case the browser blocked both
@@ -11602,6 +11607,12 @@ function thanksCertificate(btn){
   let win = null; if(pdfNeedsWindow()){ try{ win = window.open('', '_blank'); if(win) win.document.write('<p style="font:16px sans-serif;padding:24px">' + t('working') + '</p>'); }catch(_){ win = null; } }
   const d = x.dog_id ? dogById(x.dog_id) : null, dogName = x.dog_name || (d && d.name) || '';
   const { photo, focus } = d ? certPhotoFor(d, x.dog_photo) : { photo: x.dog_photo, focus: '' }, date = fmtLongDate(x.paid_at || x.created_at);
+  if(x.fund === 'kastration'){
+    return certificatePdf({ titleA: t('cert_wish_title'), titleB: '', subtitle: t('cert_kast_sub'), kicker: t('cert_kicker'), board: t('cert_board'), win,
+      photo: 'brand/urkunde-jerrys-promise.jpg', focus: '', dogName: t('cert_kast_big'), person: x.donor_name, line2: t('cert_kast_since', { date }), line3: t('cert_kast_took'),
+      boxTitle: t(x.recurring ? 'cert_kast_box_m' : 'cert_kast_box'), boxAmount: x.amount_cents ? (x.recurring ? t('cert_per_month', { amount: fmtEuro(x.amount_cents) }) : fmtEuro(x.amount_cents)) : '',
+      thanks: t('cert_kast_thanks'), hope: t('hope_line'), fileName: pdfFileName(lang === 'de' ? 'Urkunde' : 'Certificate', 'Jerrys Promise', x.paid_at || Date.now()) }, btn);
+  }
   if(x.kind === 'sponsor'){
     return certificatePdf(certSponsorData({ win, photo, focus, dogName, person: x.donor_name, line2: t('cert_since', { date }),
       boxTitle: x.tier ? t('cert_box_sponsor') : t('cert_box_futter'), boxAmount: x.amount_cents ? t('cert_per_month', { amount: fmtEuro(x.amount_cents) }) : '' }), btn);
