@@ -1,5 +1,5 @@
 import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
-import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND } from './_giving.js';
+import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND, KAST_FUNDS } from './_giving.js';
 // All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
 // Voluntary "I cover the fees" (Michael, 6 Dec 2026): Stripe EEA card price 1,5 % + 0,25 €, rounded up so the Verein keeps the full donation.
 // Charged as an extra line item; webhook subtracts it again (metadata fee_cents) so the donation row keeps its own amount.
@@ -27,6 +27,7 @@ const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ei
 //   POST ?action=campaign-preview  admin sees the "is online" email as the organizer will get it (SQL 31)
 //   POST ?action=campaign-save  admin approves/ends/edits a Spendenaktion -> on approval the organizer gets the link
 //   "Jerry hilft!" (SQL 44): ?action=donate with fund 'kastration' -> one-off or monthly into the shared Kastrationsfonds;
+//   since SQL 55 also fund 'chip' (Chip, Impfung & Registrierung) or 'einfangen' (Einfangen mit Sedierung): own money, no rounds;
 //   the webhook moves full 800 € rounds on (kast_sync) and emails the team for every round that is fully funded.
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
 // Optional: GIVING_TEAM_EMAIL (default spende@einherzfuerhunde.com), PORTAL_PAGE_URL.
@@ -135,8 +136,8 @@ async function donate(req, res, b) {
   // a donation for a Spendenaktion (SQL 29): one-off only, linked before Stripe so the bar counts it once paid
   let camp = null, fund = null;
   const campSlug = slugOk(b.campaign);
-  if (b.fund === KAST_FUND && !campSlug) {             // Jerry hilft! Kastrationsfonds (SQL 44): one-off or monthly
-    try { fund = await rpc('server_donation_set_fund', { p_id: p.id, p_fund: KAST_FUND }); }
+  if (KAST_FUNDS.includes(b.fund) && !campSlug) {      // Jerry's Promise (SQL 44, 55): neutering, chip or catching fund; one-off or monthly
+    try { fund = await rpc('server_donation_set_fund', { p_id: p.id, p_fund: b.fund }); }
     catch (e) { await rpc('server_giving_failed', { p_id: p.id }).catch(() => {}); return res.status(400).json({ error: 'fund', code: 'fund' }); }
     if (b.public_name) { try { await rpc('server_giving_set_public', { p_id: p.id, p_public: true }); } catch (e) { console.error('set_public', e.message); } }
   }
@@ -147,7 +148,8 @@ async function donate(req, res, b) {
   }
   const en = p.lang === 'en';
   const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}`
-    : fund ? (en ? 'Donation: Jerry’s Promise neutering fund' : 'Spende: Jerry’s Promise Kastrationsfonds')
+    : fund ? (en ? `Donation: Jerry’s Promise ${{ chip: 'chip, vaccination & registration', einfangen: 'catching street dogs' }[fund.fund] || 'neutering'} fund`
+      : `Spende: Jerry’s Promise ${{ chip: 'Fonds Chip, Impfung & Registrierung', einfangen: 'Fonds Einfangen mit Sedierung' }[fund.fund] || 'Kastrationsfonds'}`)
     : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
   // a website page with its own campaign (Jerry's Rescue Center, SQL 38) sends the visitor back to that page
   const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page || fund) ? String(b.back)
@@ -258,7 +260,7 @@ async function paid(s) {
   }
   if (camp && camp.slug === JERRY_SLUG) i.jerry = true; // Jerry's page: own picture + text
   if (!camp && i.kind === 'donation') {                  // Jerry hilft! Kastrationsfonds (SQL 44)
-    try { i.kast = await rpc('server_fund_for_donation', { p_id: i.id }) === KAST_FUND; } catch (e) { console.error('fund lookup', e.message); }
+    try { const f = await rpc('server_fund_for_donation', { p_id: i.id }); if (KAST_FUNDS.includes(f)) { i.kast = true; i.fund = f; } } catch (e) { console.error('fund lookup', e.message); }
   }
   if (i.jerry) i.on_wall = !!(s.metadata && s.metadata.wall === '1'); // ticked the Wall of Hearts heart
   const results = await Promise.allSettled([
@@ -266,7 +268,7 @@ async function paid(s) {
     sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })
   ]);
   results.forEach(r => { if (r.status === 'rejected') console.error('pay email', r.reason && r.reason.message); });
-  if (i.kast) await kastSync();
+  if (i.fund === KAST_FUND) await kastSync();          // only neutering money fills the Versprechen
   // tell the organizer (not for Jerry: the organizer is the Verein itself, the team mail above already covers it)
   if (camp && !i.jerry && isEmail(camp.organizer_email)) {
     try { await sendEmail(camp.organizer_email, givingTemplates.campaignDonation(camp)); } catch (e) { console.error('campaign mail', e.message); }

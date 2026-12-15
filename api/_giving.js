@@ -30,6 +30,7 @@ const JERRY = () => MAIL.logo().replace('logo-mail.png', 'spende-jerry.jpg');
 export const JERRY_SLUG = 'jerrys-rescue-center';
 export const GIVING_FROM = () => process.env.GIVING_FROM || 'Ein Herz für Hunde <spende@einherzfuerhunde.com>';
 export const KAST_FUND = 'kastration';     // "Jerry’s Promise" (was "Jerry hilft!") Kastrationsfonds (SQL 44)
+export const KAST_FUNDS = [KAST_FUND, 'chip', 'einfangen'];   // + Chip, Tollwut-Impfung & Registrierung 30 € / Einfangen mit Sedierung 40 € (SQL 55)
 const KAST_PAGE = () => (process.env.SITE_URL || 'https://www.einherzfuerhunde.com') + '/jerrys-promise/';
 const btn = (href, text) => mailBtn(href, text);
 const ghost = (href, text) => mailLink(href, text);
@@ -110,6 +111,24 @@ export const givingTemplates = {
     const photo = archImg(thumbOf(i.dog_photo), dog);
     // Jerry’s Promise (SQL 44): Michael's own text (14 Dec 2026, via Yavuz) as a letter; the page is the main button. EN = translation.
     if (i.kind === 'donation' && i.kast) {
+      // chip / einfangen (SQL 55): the same letter, only the fund sentences differ (MY wording, not Michael's: flagged to Yavuz 15 Dec 2026)
+      const fx = i.fund === 'chip' ? (en ? [
+        'Your donation goes straight into our fund for chip, vaccination and registration. With every 30 euros, a dog or cat in Bihać gets a microchip, a rabies vaccination and is registered.',
+        'The best part? You can follow what we achieve together at any time. We document every animal and publish the vet invoices and proofs of payment that go with them.',
+        'And we carry on. Because our help has no final fundraising goal.'
+      ] : [
+        'Deine Spende fließt direkt in unseren Fonds für Chip, Impfung und Registrierung. Mit jeweils 30 Euro bekommt ein Hund oder eine Katze in Bihać einen Chip, eine Tollwut-Impfung und wird registriert.',
+        'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren jedes Tier und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
+        'Und es geht weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
+      ]) : i.fund === 'einfangen' ? (en ? [
+        'Your donation goes straight into our fund for catching street dogs. With every 40 euros, we can safely catch a shy street dog in Bihać with sedation, so that it can be neutered and cared for.',
+        'The best part? You can follow what we achieve together at any time. We document every animal and publish the vet invoices and proofs of payment that go with them.',
+        'And we carry on. Because our help has no final fundraising goal.'
+      ] : [
+        'Deine Spende fließt direkt in unseren Fonds für das Einfangen von Straßenhunden. Mit jeweils 40 Euro können wir einen scheuen Straßenhund in Bihać mit Sedierung sicher einfangen, damit er kastriert und versorgt werden kann.',
+        'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren jedes Tier und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
+        'Und es geht weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
+      ]) : null;
       const n = (Number(i.amount_cents) || 0) / 100, two = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
       const sum = en ? '€' + n.toLocaleString('en-GB', two) : n.toLocaleString('de-DE', two) + ' €'; // Michael writes "80,00 €"
       const para = t => `<p style="text-align:left;margin:0 0 14px;">${t}</p>`;
@@ -127,7 +146,7 @@ export const givingTemplates = {
         'Deine Spende fließt direkt in unseren gemeinsamen Kastrationsfonds. Immer wenn wir gemeinsam 800 Euro erreichen, ermöglichen wir zehn Hunden und Katzen in Bihać eine kostenlose Kastration.',
         'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren die durchgeführten Kastrationen und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
         'Und nach jedem eingelösten Versprechen geht es weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
-      ]).map(para).join('');
+      ]).map((p, k) => fx && k >= 3 ? fx[k - 3] : p).map(para).join('');
       const links = btn(KAST_PAGE(), en ? 'Follow what we achieve together' : 'Gemeinsam verfolgen, was wir bewirken')
         + '<br>' + ghost(thanksLink(i.token), en ? 'See your personal thank-you' : 'Dein persönliches Dankeschön ansehen')
         + (i.recurring ? '<br>' + ghost(manageLink(origin, i.token), en ? 'Manage monthly donation' : 'Monatliche Spende verwalten') : '');
@@ -361,7 +380,7 @@ export const givingTemplates = {
     const feeNote0 = i.fee_cents ? `<p>Hat zusätzlich <b>${eur(i.fee_cents, 'de')}</b> Zahlungsgebühren übernommen.</p>` : '';
     const tax = feeNote0 + (i.receipt ? `<p>Wollte eine Bestätigung auf den Namen <b>${esc([i.tax_first, i.tax_last].filter(Boolean).join(' '))}</b>. Sie ging automatisch mit der Dankes-E-Mail mit.</p>` : '<p>Keine Bestätigung gewünscht.</p>');
     if (i.kind === 'donation') return {
-      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : i.kast ? `Neue Spende für Jerry’s Promise (Kastrationen): ${amount}${i.recurring ? ' im Monat' : ''}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
+      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : i.kast ? `Neue Spende für Jerry’s Promise (${{ chip: 'Chip, Impfung & Registrierung', einfangen: 'Einfangen' }[i.fund] || 'Kastrationen'}): ${amount}${i.recurring ? ' im Monat' : ''}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
       html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : i.jerry ? 'Neue Spende für Jerry’s Rescue Center' : 'Neue Spende über die Website', `${hero(i.jerry ? JERRY() : WELPE(), '', '', '50% 50%')}${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.event === 'cancelled' ? '' : tax}
         <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
     };
