@@ -812,6 +812,8 @@
   .kast-split{margin:4px 0 0;font-size:.85rem;} .kast-split.off{color:#B3261E;font-weight:600;} .kast-split.ok{color:#1d6b35;}
   .kast-got{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 12px;} .kast-got label{display:flex;gap:6px;align-items:center;font-size:.9rem;}
   .kast-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;} .kast-tags i{font-style:normal;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:99px;background:#f1ede8;} .kast-ftag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#FFF1DB;color:#9a5a00;margin-left:6px;}
+  .give-filter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;} .give-filter button{border:1px solid var(--line,#ddd);background:#fff;color:inherit;border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;} .give-filter button.on{background:var(--ink,#24322B);color:#fff;border-color:transparent;} .give-filter small{opacity:.7;margin-left:5px;}
+  .give-sum{font-size:.85rem;margin:0 0 8px;color:var(--muted,#666);} .give-tx{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;word-break:break-all;color:inherit;} .give-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;}
   .kast-animals img,.kast-nopic{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:2.4rem;background:#f4f1ee;} .kast-animals figcaption{padding:8px 10px;font-size:.8rem;line-height:1.4;}
   .admin-sub svg{width:18px;height:18px;}
   .post-row{display:flex;align-items:center;gap:12px;}
@@ -10583,7 +10585,8 @@ Object.assign(I18N.de, {
   cert_title_a:'Paten', cert_title_b:'urkunde', cert_gift_title_a:'Danke', cert_wish_title:'Persönliche Dankesurkunde', cert_wish_sub:'Für einen erfüllten Wunsch und ein Stück geschenktes Glück.', cert_open_link:'Urkunde öffnet sich nicht? Hier tippen', cert_gift_title_b:'schön', cert_kicker:'Mit großer Freude bestätigen wir, dass',
   cert_kast_sub:'Jerry’s Promise · Kostenlose Kastrationen in Bihać', cert_kast_since:'am {date} mit einer Spende geholfen hat,', cert_kast_big:'Tierleid zu verhindern.', cert_kast_took:'Wir helfen, bevor Leid entsteht.', cert_kast_box:'Spende', cert_kast_box_m:'Monatliche Spende',
   cert_kast_thanks:'Mit deiner Spende ermöglichst du kostenlose Kastrationen für Hunde und Katzen in Bihać.',
-  cert_chip_sub:'Jerry’s Promise · Chip, Impfung & Registrierung in Bihać', cert_chip_thanks:'Mit deiner Spende bekommen Hunde und Katzen in Bihać einen Chip, eine Tollwut-Impfung und werden registriert.',
+  cert_chip_sub:'Jerry’s Promise · Chip, Impfung & Registrierung in Bihać', cert_chip_thanks:'Mit deiner Spende bekommen Hunde und Katzen in Bihać einen Chip, einen Heimtierausweis, eine Tollwut-Impfung und werden offiziell registriert.',
+  cert_komplett_sub:'Jerry’s Promise · Das ganze Versprechen für Straßenhunde in Bihać', cert_komplett_thanks:'Mit deiner Spende wird ein Straßenhund in Bihać sicher eingefangen, kastriert, gechippt, gegen Tollwut geimpft und offiziell registriert.',
   cert_einfangen_sub:'Jerry’s Promise · Einfangen von Straßenhunden in Bihać', cert_einfangen_thanks:'Mit deiner Spende können wir Straßenhunde in Bihać sicher einfangen, damit sie kastriert und versorgt werden.',
   cert_since:'seit dem {date} eine Patenschaft für', cert_took:'übernommen hat.', cert_box_sponsor:'Patenschaft', cert_box_futter:'Futterpatenschaft', cert_per_month:'{amount} pro Monat',
   thanks_bubble_donation:'Danke, dass du ein Herz für uns hast! 🐾', thanks_title_donation:'Von Herzen danke, {name}! ❤️',
@@ -10604,7 +10607,10 @@ Object.assign(I18N.de, {
   give_admin_no_price:'Preis fehlt', give_admin_opened:'Wunsch ist jetzt auf dem Profil sichtbar.',
   give_admin_open_list:'Offene Wünsche', give_admin_done_list:'Erledigt (mit Foto)', give_admin_cancel:'Zurücknehmen', give_admin_cancel_confirm:'Diesen Wunsch zurücknehmen? Er verschwindet vom Profil.',
   give_admin_none:'Keine.', give_admin_donors:'Von', give_admin_fallback:'ging in die Futterkasse',
-  give_admin_donations:'Alle Spenden', give_admin_csv:'Als CSV (Excel) herunterladen', give_admin_no_donations:'Noch keine Spenden über Stripe.',
+  give_admin_donations:'Alle Spenden', give_admin_csv:'Als CSV herunterladen', give_admin_xlsx:'Excel-Datei herunterladen (alle Spenden)', give_admin_col_tx:'Transaktion',
+  give_f_all:'Alle', give_f_jp:'Jerry’s Promise (alle Fonds)', give_f_sponsor:'Patenschaften', give_f_gift:'Wunschzettel', give_f_campaign:'Spendenaktionen', give_f_general:'Allgemeine Spenden',
+  give_admin_fsum:'{n} Spenden · {sum} bezahlt', give_admin_split:'Aufgeteilt: {k} Kastration · {c} Chip, Impfung & Registrierung · {e} Einfangen',
+  give_admin_manual:'von Hand eingetragen', give_admin_stripe:'In Stripe suchen', give_admin_xlsx_none:'Keine Spenden zum Herunterladen.', give_admin_no_donations:'Noch keine Spenden über Stripe.',
   give_admin_col_date:'Datum', give_admin_col_donor:'Spender:in', give_admin_col_what:'Wofür', give_admin_col_amount:'Betrag', give_admin_col_status:'Status',
   give_status_paid:'bezahlt', give_status_fallback:'Futterkasse', give_status_cancelled:'beendet', give_status_failed:'nicht bezahlt', give_status_pending:'offen',
   give_admin_months:'{n} Monat(e)', give_admin_receipt:'Bestätigung',
@@ -10670,7 +10676,8 @@ Object.assign(I18N.en, {
   cert_title_a:'Sponsor', cert_title_b:'ship', cert_gift_title_a:'Thank', cert_wish_title:'Personal certificate of thanks', cert_wish_sub:'For a wish come true and a little gift of happiness.', cert_open_link:'Certificate not opening? Tap here', cert_gift_title_b:'you', cert_kicker:'We are delighted to confirm that',
   cert_kast_sub:'Jerry’s Promise · Free neutering in Bihać', cert_kast_since:'on {date} helped with a donation', cert_kast_big:'to prevent animal suffering.', cert_kast_took:'We help before suffering begins.', cert_kast_box:'Donation', cert_kast_box_m:'Monthly donation',
   cert_kast_thanks:'Your donation makes free neutering possible for dogs and cats in Bihać.',
-  cert_chip_sub:'Jerry’s Promise · Chip, vaccination & registration in Bihać', cert_chip_thanks:'Thanks to your donation, dogs and cats in Bihać get a microchip, a rabies vaccination and are registered.',
+  cert_chip_sub:'Jerry’s Promise · Chip, vaccination & registration in Bihać', cert_chip_thanks:'Thanks to your donation, dogs and cats in Bihać get a microchip, a pet passport, a rabies vaccination and are officially registered.',
+  cert_komplett_sub:'Jerry’s Promise · The whole promise for street dogs in Bihać', cert_komplett_thanks:'Thanks to your donation, a street dog in Bihać is safely caught, neutered, microchipped, vaccinated against rabies and officially registered.',
   cert_einfangen_sub:'Jerry’s Promise · Catching street dogs in Bihać', cert_einfangen_thanks:'Thanks to your donation, we can safely catch street dogs in Bihać so they can be neutered and cared for.',
   cert_since:'has been a sponsor since {date} for', cert_took:'Thank you!', cert_box_sponsor:'Sponsorship', cert_box_futter:'Food sponsorship', cert_per_month:'{amount} per month',
   thanks_bubble_donation:'Thank you for having a heart for us! 🐾', thanks_title_donation:'Thank you from the heart, {name}! ❤️',
@@ -10691,7 +10698,10 @@ Object.assign(I18N.en, {
   give_admin_no_price:'no price', give_admin_opened:'The wish is now visible on the profile.',
   give_admin_open_list:'Open wishes', give_admin_done_list:'Done (with photo)', give_admin_cancel:'Withdraw', give_admin_cancel_confirm:'Withdraw this wish? It disappears from the profile.',
   give_admin_none:'None.', give_admin_donors:'From', give_admin_fallback:'went to the food fund',
-  give_admin_donations:'All donations', give_admin_csv:'Download as CSV (Excel)', give_admin_no_donations:'No Stripe donations yet.',
+  give_admin_donations:'All donations', give_admin_csv:'Download as CSV', give_admin_xlsx:'Download Excel file (all donations)', give_admin_col_tx:'Transaction',
+  give_f_all:'All', give_f_jp:'Jerry’s Promise (all funds)', give_f_sponsor:'Sponsorships', give_f_gift:'Wish lists', give_f_campaign:'Campaigns', give_f_general:'General donations',
+  give_admin_fsum:'{n} donations · {sum} paid', give_admin_split:'Split: {k} neutering · {c} chip, vaccination & registration · {e} catching',
+  give_admin_manual:'entered by hand', give_admin_stripe:'Search in Stripe', give_admin_xlsx_none:'No donations to download.', give_admin_no_donations:'No Stripe donations yet.',
   give_admin_col_date:'Date', give_admin_col_donor:'Donor', give_admin_col_what:'For', give_admin_col_amount:'Amount', give_admin_col_status:'Status',
   give_status_paid:'paid', give_status_fallback:'food fund', give_status_cancelled:'ended', give_status_failed:'not paid', give_status_pending:'open',
   give_admin_months:'{n} month(s)', give_admin_receipt:'Confirmation',
@@ -11474,7 +11484,7 @@ function viewThanks(){
   const anim = fallback ? 'heart' : (x.anim || 'heart');
   const photo = x.dog_photo || (d && mainPhoto(d));
   const donation = x.kind === 'donation';   // general website donation (SQL 28): no dog, no certificate
-  const kast = donation && ['kastration', 'chip', 'einfangen'].includes(x.fund);   // Jerry's Promise (SQL 54 adds fund, SQL 55 chip + einfangen): certificate yes (Michael, 14 Dec 2026)
+  const kast = donation && ['kastration', 'chip', 'einfangen', 'komplett'].includes(x.fund);   // Jerry's Promise (SQL 54 adds fund, SQL 55 chip + einfangen): certificate yes (Michael, 14 Dec 2026)
   const text = fallback ? t('thanks_text_fallback', { gift, dog }) : donation ? t(x.recurring ? 'thanks_text_donation_monthly' : 'thanks_text_donation', { gift, amount: fmtEuro(x.amount_cents) }) : t(x.kind === 'sponsor' ? 'thanks_text_sponsor' : 'thanks_text_gift', { gift, dog });
   return box(`
     <div class="thanks-stage anim-${esc(anim)}" aria-hidden="true">
@@ -11617,7 +11627,7 @@ function thanksCertificate(btn){
   let win = null; if(pdfNeedsWindow()){ try{ win = window.open('', '_blank'); if(win) win.document.write('<p style="font:16px sans-serif;padding:24px">' + t('working') + '</p>'); }catch(_){ win = null; } }
   const d = x.dog_id ? dogById(x.dog_id) : null, dogName = x.dog_name || (d && d.name) || '';
   const { photo, focus } = d ? certPhotoFor(d, x.dog_photo) : { photo: x.dog_photo, focus: '' }, date = fmtLongDate(x.paid_at || x.created_at);
-  if(['kastration', 'chip', 'einfangen'].includes(x.fund)){
+  if(['kastration', 'chip', 'einfangen', 'komplett'].includes(x.fund)){
     const fk = x.fund === 'kastration' ? 'kast' : x.fund;
     return certificatePdf({ titleA: t('cert_wish_title'), titleB: '', subtitle: t('cert_' + fk + '_sub'), kicker: t('cert_kicker'), board: t('cert_board'), win,
       photo: 'brand/urkunde-jerrys-promise.jpg', focus: '', dogName: t('cert_kast_big'), person: x.donor_name, line2: t('cert_kast_since', { date }), line3: t('cert_kast_took'),
@@ -11693,15 +11703,17 @@ function adminGivingTab(){
     ${done.length ? `<h4 class="give-h4">${t('give_admin_done_list')} (${done.length})</h4><ul class="give-list">${done.map(w => `<li>${w.done_photo ? `<img src="${esc(thumbUrl(w.done_photo))}" alt="" loading="lazy">` : ''}<span>${wishLine(w)}${donorsLine(w)}</span></li>`).join('')}</ul>` : ''}
 
     <h3 class="my-h2">${t('give_admin_donations')} (${dons.filter(x => x.status !== 'pending').length})</h3>
-    ${dons.length ? `<p><button class="btn-secondary btn-small" data-action="give-csv">${ic.download} ${t('give_admin_csv')}</button></p>
+    ${dons.length ? `<div class="give-actions"><button class="btn-primary btn-small" data-action="give-xlsx">${ic.download} ${t('give_admin_xlsx')}</button><button class="btn-secondary btn-small" data-action="give-csv">${ic.download} ${t('give_admin_csv')}</button></div>
+    ${giveFilterHTML(dons)}
     <div class="give-table-wrap"><table class="give-table">
-      <thead><tr><th>${t('give_admin_col_date')}</th><th>${t('give_admin_col_donor')}</th><th>${t('give_admin_col_what')}</th><th>${t('give_admin_col_amount')}</th><th>${t('give_admin_col_status')}</th></tr></thead>
-      <tbody>${dons.map(x => `<tr>
+      <thead><tr><th>${t('give_admin_col_date')}</th><th>${t('give_admin_col_donor')}</th><th>${t('give_admin_col_what')}</th><th>${t('give_admin_col_amount')}</th><th>${t('give_admin_col_status')}</th><th>${t('give_admin_col_tx')}</th></tr></thead>
+      <tbody>${giveShown(dons).map(x => `<tr>
         <td>${esc(fmtLongDate(x.paid_at || x.created_at))}</td>
         <td>${esc(x.donor_name)}<div class="hint">${esc(x.donor_email)}${x.receipt ? ` · ${t('give_admin_receipt')}: ${esc([x.tax_first, x.tax_last].filter(Boolean).join(' '))}` : ''}</div>${x.message ? `<div class="hint">„${esc(x.message)}“</div>` : ''}</td>
-        <td>${esc(typeOf(x.gift_key).emoji || '')} ${esc(giftLabel(typeOf(x.gift_key)))}<div class="hint">${dogName(x.dog_id, x.dog_name)}</div></td>
-        <td>${fmtEuro(x.amount_cents)}${x.recurring ? `<div class="hint">${t('give_admin_monthly')} · ${t('give_admin_months', { n: x.months_paid || 0 })}</div>` : ''}</td>
-        <td><span class="give-status st-${esc(x.status)}">${t('give_status_' + x.status)}</span></td></tr>`).join('')}</tbody>
+        <td>${giveWhatHTML(x, typeOf, dogName)}</td>
+        <td>${fmtEuro(x.amount_cents)}<div class="hint">${x.recurring ? `${t('give_admin_monthly')} · ${t('give_admin_months', { n: x.months_paid || 0 })}` : t('give_admin_once')}</div></td>
+        <td><span class="give-status st-${esc(x.status)}">${t('give_status_' + x.status)}</span></td>
+        <td>${giveTxHTML(x)}</td></tr>`).join('')}</tbody>
     </table></div>` : `<p class="hint">${t('give_admin_no_donations')}</p>`}
 
     <h3 class="my-h2">${t('give_admin_prices')}</h3>
@@ -11732,6 +11744,113 @@ function adminGivingTab(){
       <button type="submit" class="btn-secondary btn-small">${t('give_admin_save')}</button>
     </form>
   </div>`;
+}
+/* ---------- donation list (SQL 56): which donation went where, Stripe ids, Excel download ---------- */
+let giveFilter = 'all';
+const GIVE_CATS = ['jp', 'kastration', 'chip', 'einfangen', 'komplett', 'sponsor', 'gift', 'campaign', 'general'];
+const KAST_ALL = ['kastration', 'chip', 'einfangen', 'komplett'];
+function giveCat(x){ return KAST_ALL.includes(x.fund) ? x.fund : x.campaign ? 'campaign' : x.kind === 'sponsor' ? 'sponsor' : x.kind === 'gift' ? 'gift' : 'general'; }
+function giveIn(x, f){ return f === 'all' || (f === 'jp' ? KAST_ALL.includes(x.fund) : giveCat(x) === f); }
+function givePaidCents(x){ return ['paid', 'fallback', 'cancelled'].includes(x.status) && x.paid_at ? (Number(x.amount_cents) || 0) * Math.max(Number(x.months_paid) || 0, 1) : 0; }
+// the parts of a 'komplett' amount, exactly as SQL 56 kast_share() and api/_giving.js kastShares() split it
+function giveShares(cents){ const c = Math.round(Number(cents) || 0), k = Math.round(c * 80 / 150), ch = Math.round(c * 30 / 150); return { kastration: k, chip: ch, einfangen: c - k - ch }; }
+function giveShown(dons){ return dons.filter(x => giveIn(x, giveFilter)); }
+function giveFilterHTML(dons){
+  const real = dons.filter(x => x.status !== 'pending');
+  const cats = ['all'].concat(GIVE_CATS.filter(c => real.some(x => giveIn(x, c))));
+  if(!cats.includes(giveFilter)) giveFilter = 'all';
+  const name = c => c === 'all' ? t('give_f_all') : KAST_ALL.includes(c) ? t('kast_fund_' + c) : t('give_f_' + c);
+  const shown = real.filter(x => giveIn(x, giveFilter)), sum = shown.reduce((s, x) => s + givePaidCents(x), 0);
+  return `<div class="give-filter" role="group">${cats.map(c => `<button type="button" class="${c === giveFilter ? 'on' : ''}" data-action="give-filter" data-id="${c}" aria-pressed="${c === giveFilter}">${esc(name(c))}<small>${real.filter(x => giveIn(x, c)).length}</small></button>`).join('')}</div>
+    <p class="give-sum" data-give-sum>${t('give_admin_fsum', { n: shown.length, sum: fmtEuro(sum) })}</p>`;
+}
+function giveWhatHTML(x, typeOf, dogName){
+  if(KAST_ALL.includes(x.fund)){
+    const sp = x.fund === 'komplett' ? giveShares(x.amount_cents) : null;
+    return `<b>Jerry’s Promise</b><span class="kast-ftag">${esc(t('kast_fund_' + x.fund))}</span>${sp ? `<div class="hint">${t('give_admin_split', { k: fmtEuro(sp.kastration), c: fmtEuro(sp.chip), e: fmtEuro(sp.einfangen) })}</div>` : ''}`;
+  }
+  return `${esc(typeOf(x.gift_key).emoji || '')} ${esc(giftLabel(typeOf(x.gift_key)))}<div class="hint">${x.campaign ? esc(x.campaign) : dogName(x.dog_id, x.dog_name)}</div>`;
+}
+function giveStripeUrl(id){ return 'https://dashboard.stripe.com/' + (/_test_/.test(id) ? 'test/' : '') + 'search?query=' + encodeURIComponent(id); }
+function giveTxHTML(x){
+  const ids = [x.stripe_session, x.stripe_subscription].filter(Boolean);
+  if(!ids.length) return x.source && x.source !== 'stripe' ? `<span class="hint">${t('give_admin_manual')}</span>` : '';
+  return ids.map(i => `<a class="give-tx" href="${esc(giveStripeUrl(i))}" target="_blank" rel="noopener" title="${esc(t('give_admin_stripe'))}">${esc(i)}</a>`).join('');
+}
+// a real .xlsx (Office Open XML in a zip without compression), no library needed
+function xlsxCrc(u8){ let c, crc = -1; for(let i = 0; i < u8.length; i++){ c = (crc ^ u8[i]) & 255; for(let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; crc = (crc >>> 8) ^ c; } return (crc ^ -1) >>> 0; }
+function xlsxZip(files){
+  const enc = new TextEncoder(), parts = [], dir = []; let off = 0;
+  const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  for(const f of files){
+    const name = enc.encode(f.name), data = enc.encode(f.data), crc = xlsxCrc(data);
+    const head = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+    parts.push(new Uint8Array(head), name, data);
+    dir.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), name);
+    off += head.length + name.length + data.length;
+  }
+  const dirLen = dir.reduce((s, p) => s + p.length, 0);
+  return new Blob(parts.concat(dir, [new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(dirLen), u32(off), u16(0)))]),
+    { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xlsxSheet(rows, widths, filter){
+  const x = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const col = i => { let s = ''; i++; while(i){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - 1 - m) / 26; } return s; };
+  const body = rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => { const ref = col(ci) + (ri + 1), st = ri === 0 ? ' s="1"' : '';
+    if(v === null || v === undefined || v === '') return '';
+    if(typeof v === 'number') return `<c r="${ref}"${ri === 0 ? st : ' s="2"'}><v>${v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${x(v)}</t></is></c>`; }).join('')}</row>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${body}</sheetData>${filter && rows.length > 1 ? `<autoFilter ref="A1:${col(rows[0].length - 1)}${rows.length}"/>` : ''}</worksheet>`;
+}
+function xlsxBook(sheets){
+  const ns = 'http://schemas.openxmlformats.org/', x = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return xlsxZip([
+    { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${ns}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${ns}officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets>${sheets[0].filter && sheets[0].rows.length > 1 ? `<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${x(sheets[0].name)}'!$A$1:$${String.fromCharCode(64 + Math.min(sheets[0].rows[0].length, 26))}$${sheets[0].rows.length}</definedName></definedNames>` : ''}</workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${ns}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${ns}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${ns}spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` }
+  ].concat(sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: xlsxSheet(s.rows, s.widths, s.filter) }))));
+}
+function giveXlsxData(rows){
+  const eurN = c => Math.round(Number(c) || 0) / 100;
+  const when = v => { if(!v) return ''; const d = new Date(v); return isNaN(d) ? '' : d.toLocaleString('de-AT', { timeZone: 'Europe/Vienna', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+  const catName = x => { const c = giveCat(x); return KAST_ALL.includes(c) ? 'Jerry’s Promise' : { sponsor: 'Patenschaft', gift: 'Wunschzettel', campaign: 'Spendenaktion', general: 'Allgemeine Spende' }[c]; };
+  const fundName = f => ({ kastration: 'Kastration', chip: 'Chip, Impfung & Registrierung', einfangen: 'Einfangen mit Sedierung', komplett: 'Das ganze Versprechen' })[f] || '';
+  const status = s => ({ paid: 'bezahlt', fallback: 'bezahlt (anders verwendet)', cancelled: 'beendet', failed: 'fehlgeschlagen', refunded: 'erstattet' })[s] || s || '';
+  const head = ['Zahlungsdatum', 'Erstellt', 'Name', 'E-Mail', 'Bereich', 'Fonds', 'Wofür', 'Hund', 'Spendenaktion', 'Betrag (€)', 'Einmalig / monatlich', 'Monate bezahlt',
+    'Bezahlt gesamt (€)', 'davon Kastration (€)', 'davon Chip, Impfung & Registrierung (€)', 'davon Einfangen (€)', 'Status', 'Beendet am', 'Stripe Checkout-ID', 'Stripe Abo-ID',
+    'Quelle', 'Spendenbestätigung', 'Vorname (Bestätigung)', 'Nachname (Bestätigung)', 'Name öffentlich', 'Nachricht'];
+  const sums = {};
+  const body = rows.map(x => {
+    const paid = givePaidCents(x), sp = x.fund === 'komplett' ? giveShares(paid) : KAST_ALL.includes(x.fund) ? { kastration: 0, chip: 0, einfangen: 0, [x.fund]: paid } : null;
+    const key = KAST_ALL.includes(x.fund) ? 'Jerry’s Promise · ' + fundName(x.fund) : catName(x);
+    const s = sums[key] = sums[key] || { n: 0, paid: 0, monthly: 0, k: 0, c: 0, e: 0 };
+    s.n++; s.paid += paid; if(x.recurring && x.status === 'paid') s.monthly++; if(sp){ s.k += sp.kastration; s.c += sp.chip; s.e += sp.einfangen; }
+    return [when(x.paid_at), when(x.created_at), x.donor_name || '', x.donor_email || '', catName(x), fundName(x.fund), x.gift_label || x.gift_key || '', x.dog_name || '', x.campaign || '',
+      eurN(x.amount_cents), x.recurring ? 'monatlich' : 'einmalig', x.recurring ? Number(x.months_paid) || 0 : '', eurN(paid),
+      sp ? eurN(sp.kastration) : '', sp ? eurN(sp.chip) : '', sp ? eurN(sp.einfangen) : '', status(x.status), when(x.cancelled_at), x.stripe_session || '', x.stripe_subscription || '',
+      x.source === 'stripe' || !x.source ? 'Stripe' : 'von Hand', x.receipt ? 'ja' : 'nein', x.tax_first || '', x.tax_last || '', x.public_name ? 'ja' : 'nein', x.message || ''];
+  });
+  const order = Object.keys(sums).sort((a, b) => (b.startsWith('Jerry') - a.startsWith('Jerry')) || a.localeCompare(b));
+  const tot = order.reduce((t, k) => ({ n: t.n + sums[k].n, paid: t.paid + sums[k].paid, monthly: t.monthly + sums[k].monthly, k: t.k + sums[k].k, c: t.c + sums[k].c, e: t.e + sums[k].e }), { n: 0, paid: 0, monthly: 0, k: 0, c: 0, e: 0 });
+  const sumRows = [['Bereich', 'Spenden', 'davon monatlich aktiv', 'Bezahlt gesamt (€)', 'davon Kastration (€)', 'davon Chip, Impfung & Registrierung (€)', 'davon Einfangen (€)']]
+    .concat(order.map(k => [k, sums[k].n, sums[k].monthly, eurN(sums[k].paid), k.startsWith('Jerry') ? eurN(sums[k].k) : '', k.startsWith('Jerry') ? eurN(sums[k].c) : '', k.startsWith('Jerry') ? eurN(sums[k].e) : '']),
+      [['Gesamt', tot.n, tot.monthly, eurN(tot.paid), eurN(tot.k), eurN(tot.c), eurN(tot.e)], [], ['Stand: ' + when(new Date().toISOString()) + '. Nur Online- und eingetragene Spenden aus dem Portal; Geld, das im Jerry’s-Promise-Tab von Hand eingetragen wurde, steht dort.']]);
+  return [{ name: 'Spenden', rows: [head].concat(body), widths: [17, 17, 22, 28, 18, 26, 22, 14, 20, 11, 13, 9, 13, 13, 16, 13, 14, 17, 30, 24, 10, 10, 14, 14, 10, 40], filter: true },
+    { name: 'Summen', rows: sumRows, widths: [44, 10, 12, 16, 16, 20, 16] }];
+}
+async function givingXlsx(btn){
+  if(btn) btn.disabled = true;
+  try{
+    const { data, error } = await sb.rpc('admin_giving_export', { p_password: adminPassword });
+    let rows = data;
+    if(error){ if(!/function|schema cache|does not exist/i.test(error.message || '')){ toast(error.message); return; } rows = (adminGiving && adminGiving.donations || []).filter(x => x.status !== 'pending'); }
+    if(!rows || !rows.length){ toast(t('give_admin_xlsx_none')); return; }
+    const blob = xlsxBook(giveXlsxData(rows)), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'spenden-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }finally{ if(btn) btn.disabled = false; }
 }
 function givingCsv(){
   const rows = (adminGiving && adminGiving.donations || []).filter(x => x.status !== 'pending');
@@ -11945,6 +12064,8 @@ document.addEventListener('click', async (e) => {
   if(a === 'thanks-cert'){ thanksCertificate(el); return; }
   if(!session.admin) return;
   if(a === 'give-csv'){ givingCsv(); return; }
+  if(a === 'give-xlsx'){ givingXlsx(el); return; }
+  if(a === 'give-filter'){ giveFilter = id || 'all'; render(); return; }
   if(a === 'give-cancel-wish'){
     if(!confirm(t('give_admin_cancel_confirm'))) return;
     const { error } = await sb.rpc('admin_cancel_wish', { p_password: adminPassword, p_id: id });
@@ -12291,7 +12412,8 @@ Object.assign(I18N.de, {
   kast_split_ok:'passt zur Rechnung ✓', kast_split_off:'Die Posten ergeben {sum}, die Rechnung sagt {inv}. Bitte prüfen.', kast_invoice_block:'Nicht gespeichert: Die Posten ergeben {sum}, die Rechnung sagt {inv}.',
   kast_costs:'Chip und Einfangen ohne Versprechen', kast_costs_hint:'Rechnungen von Pet Vet nur für Chip, Impfung & Registrierung oder nur fürs Einfangen. Rechnung und Zahlungsbeleg direkt beim Posten hochladen.',
   kast_got:'Was hat das Tier bekommen?', kast_got_neutered:'kastriert', kast_got_chipped:'gechippt, geimpft & registriert', kast_got_caught:'eingefangen (nur Hunde)',
-  kast_got_none:'Bitte ankreuzen, was das Tier bekommen hat.', kast_got_cat:'Einfangen gibt es nur für Hunde.', kast_income_fund:'Topf'
+  kast_got_none:'Bitte ankreuzen, was das Tier bekommen hat.', kast_got_cat:'Einfangen gibt es nur für Hunde.', kast_income_fund:'Topf',
+  kast_fund_komplett:'Das ganze Versprechen', kast_komplett_line:'eingegangen, aufgeteilt 80 : 30 : 40 auf die drei Töpfe · {n} ganze Versprechen'
 });
 Object.assign(I18N.en, {
   admin_tab_kast:'✂️ Jerry’s Promise', kast_title:'Jerry’s Promise: Neutering', kast_needs_sql:'This area needs the database update (SQL 44) first. Please run it in Supabase.',
@@ -12325,7 +12447,8 @@ Object.assign(I18N.en, {
   kast_split_ok:'matches the invoice ✓', kast_split_off:'The lines add up to {sum}, the invoice says {inv}. Please check.', kast_invoice_block:'Not saved: the lines add up to {sum}, the invoice says {inv}.',
   kast_costs:'Chip and catching without a promise', kast_costs_hint:'Pet Vet invoices only for chip, vaccination & registration or only for catching. Upload the invoice and proof of payment right with the line.',
   kast_got:'What did the animal get?', kast_got_neutered:'neutered', kast_got_chipped:'chipped, vaccinated & registered', kast_got_caught:'caught (dogs only)',
-  kast_got_none:'Please tick what the animal got.', kast_got_cat:'Catching is for dogs only.', kast_income_fund:'Pool'
+  kast_got_none:'Please tick what the animal got.', kast_got_cat:'Catching is for dogs only.', kast_income_fund:'Pool',
+  kast_fund_komplett:'The whole promise', kast_komplett_line:'in, split 80 : 30 : 40 over the three pools · {n} whole promises'
 });
 const KAST_SITE = 'https://einherzfuerhunde.com/jerrys-promise/';
 async function refreshAdminKast(){
@@ -12436,7 +12559,7 @@ function adminKastTab(){
     <div class="kast-pool"><span>${t('kast_pool', { no: open.no })}</span><b>${fmtEuro(pool)}</b> <span>${t('kast_of', { goal: fmtEuro(open.goal_cents) })}</span>
       <div class="kast-bar"><i style="width:${pct}%"></i></div></div>
     <div class="kast-nums"><span>${t('kast_total')}<b>${fmtEuro(K.total_cents)}</b></span><span>${t('kast_spent')}<b>${fmtEuro(K.spent_cents)}</b></span><span>${t('kast_avail')}<b>${fmtEuro(K.available_cents)}</b></span><span>${t('kast_dogs')}<b>${dogs}</b></span><span>${t('kast_cats')}<b>${cats}</b></span></div>
-    ${K.funds ? `<div class="kast-funds"><span><small>${t('kast_funds_lead')}</small></span>${KAST_FX.map(f => { const x = K.funds[f] || {}; return `<span data-kast-fund="${f}">${t('kast_fund_' + f)}<b>${fmtEuro(x.available_cents || 0)}</b><small>${t('kast_fund_line', { in: fmtEuro(x.raised_cents || 0), out: fmtEuro(x.spent_cents || 0), n: Math.max(0, Math.floor((x.available_cents || 0) / (x.price_cents || 1))) })}</small></span>`; }).join('')}</div>` : ''}
+    ${K.funds ? `<div class="kast-funds"><span><small>${t('kast_funds_lead')}</small></span>${KAST_FX.map(f => { const x = K.funds[f] || {}; return `<span data-kast-fund="${f}">${t('kast_fund_' + f)}<b>${fmtEuro(x.available_cents || 0)}</b><small>${t('kast_fund_line', { in: fmtEuro(x.raised_cents || 0), out: fmtEuro(x.spent_cents || 0), n: Math.max(0, Math.floor((x.available_cents || 0) / (x.price_cents || 1))) })}</small></span>`; }).join('')}${K.funds.komplett ? `<span data-kast-fund="komplett">${t('kast_fund_komplett')}<b>${fmtEuro(K.funds.komplett.raised_cents || 0)}</b><small>${t('kast_komplett_line', { n: K.funds.komplett.promises || 0 })}</small></span>` : ''}</div>` : ''}
   </div>
   <h3 class="admin-sub">${t('kast_open_round', { no: open.no })}</h3>
   <form class="card kast-form" data-kast-round="${open.id}" data-open="1" id="kastOpen" novalidate>
@@ -12488,7 +12611,7 @@ function adminKastTab(){
     <div class="field"><label>${t('kast_amount')}</label><input type="number" step="0.01" name="amount" required></div>
     <div class="field"><label>${t('kast_label')}</label><input name="label" maxlength="160" required></div>
     <div class="field"><label>${t('kast_date')}</label><input type="date" name="received_on" value="${new Date().toISOString().slice(0, 10)}"></div>
-    ${K.funds ? `<div class="field"><label>${t('kast_income_fund')}</label><select name="fund">${['kastration'].concat(KAST_FX).map(f => `<option value="${f}">${t('kast_fund_' + f)}</option>`).join('')}</select></div>` : ''}
+    ${K.funds ? `<div class="field"><label>${t('kast_income_fund')}</label><select name="fund">${['kastration'].concat(KAST_FX, K.funds.komplett ? ['komplett'] : []).map(f => `<option value="${f}">${t('kast_fund_' + f)}</option>`).join('')}</select></div>` : ''}
   </div><button class="btn-primary btn-small" type="submit">${t('kast_income_add')}</button></form>
   ${K.income.length ? K.income.map(i => `<div class="list-row" style="cursor:default;"><div style="flex:1;"><b>${fmtEuro(i.amount_cents)}</b> · ${esc(i.label)}${i.fund && i.fund !== 'kastration' ? `<span class="kast-ftag">${t('kast_fund_' + i.fund)}</span>` : ''}<div class="meta">${kastDay(i.received_on)}</div></div><button type="button" class="btn-ghost btn-small" data-action="kast-income-del" data-id="${i.id}">${t('jerry_delete')}</button></div>`).join('') : ''}` : ''}
   ${isFullAdmin() && Array.isArray(K.donors) ? `<h3 class="admin-sub">${t('kast_donors')} <span class="chip-n">${K.donors.length}</span></h3>
