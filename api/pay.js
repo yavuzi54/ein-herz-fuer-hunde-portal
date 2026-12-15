@@ -1,5 +1,5 @@
 import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
-import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND, KAST_FUNDS } from './_giving.js';
+import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND, KAST_FUNDS, KAST_POOL_FUNDS } from './_giving.js';
 // All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
 // Voluntary "I cover the fees" (Michael, 6 Dec 2026): Stripe EEA card price 1,5 % + 0,25 €, rounded up so the Verein keeps the full donation.
 // Charged as an extra line item; webhook subtracts it again (metadata fee_cents) so the donation row keeps its own amount.
@@ -27,6 +27,7 @@ const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ei
 //   POST ?action=campaign-preview  admin sees the "is online" email as the organizer will get it (SQL 31)
 //   POST ?action=campaign-save  admin approves/ends/edits a Spendenaktion -> on approval the organizer gets the link
 //   "Jerry hilft!" (SQL 44): ?action=donate with fund 'kastration' -> one-off or monthly into the shared Kastrationsfonds;
+//   since SQL 56 also 'komplett' (Das ganze Versprechen, 150 €, split 80 : 30 : 40 in the database);
 //   since SQL 55 also fund 'chip' (Chip, Impfung & Registrierung) or 'einfangen' (Einfangen mit Sedierung): own money, no rounds;
 //   the webhook moves full 800 € rounds on (kast_sync) and emails the team for every round that is fully funded.
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
@@ -148,8 +149,8 @@ async function donate(req, res, b) {
   }
   const en = p.lang === 'en';
   const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}`
-    : fund ? (en ? `Donation: Jerry’s Promise ${{ chip: 'chip, vaccination & registration', einfangen: 'catching street dogs' }[fund.fund] || 'neutering'} fund`
-      : `Spende: Jerry’s Promise ${{ chip: 'Fonds Chip, Impfung & Registrierung', einfangen: 'Fonds Einfangen mit Sedierung' }[fund.fund] || 'Kastrationsfonds'}`)
+    : fund ? (en ? `Donation: Jerry’s Promise ${{ chip: 'chip, vaccination & registration fund', einfangen: 'catching street dogs fund', komplett: 'whole promise (catching, neutering, chip)' }[fund.fund] || 'neutering fund'}`
+      : `Spende: Jerry’s Promise ${{ chip: 'Fonds Chip, Impfung & Registrierung', einfangen: 'Fonds Einfangen mit Sedierung', komplett: 'Das ganze Versprechen (Einfangen, Kastration, Chip)' }[fund.fund] || 'Kastrationsfonds'}`)
     : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
   // a website page with its own campaign (Jerry's Rescue Center, SQL 38) sends the visitor back to that page
   const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page || fund) ? String(b.back)
@@ -210,7 +211,7 @@ async function webhook(req, res) {
         const sub = o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription);
         if (sub && o.billing_reason === 'subscription_cycle') {
           const r = await rpc('server_giving_subscription', { p_subscription: String(sub), p_event: 'renewed', p_invoice: o.id ? String(o.id) : null });
-          if (r) { try { if (await rpc('server_fund_for_subscription', { p_subscription: String(sub) }) === KAST_FUND) await kastSync(); } catch (e) { console.error('kast renew', e.message); } }
+          if (r) { try { if (KAST_POOL_FUNDS.includes(await rpc('server_fund_for_subscription', { p_subscription: String(sub) }))) await kastSync(); } catch (e) { console.error('kast renew', e.message); } }
         }
         break;
       }
@@ -268,7 +269,7 @@ async function paid(s) {
     sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })
   ]);
   results.forEach(r => { if (r.status === 'rejected') console.error('pay email', r.reason && r.reason.message); });
-  if (i.fund === KAST_FUND) await kastSync();          // only neutering money fills the Versprechen
+  if (KAST_POOL_FUNDS.includes(i.fund)) await kastSync();          // only neutering money (and its part of 'komplett') fills the Versprechen
   // tell the organizer (not for Jerry: the organizer is the Verein itself, the team mail above already covers it)
   if (camp && !i.jerry && isEmail(camp.organizer_email)) {
     try { await sendEmail(camp.organizer_email, givingTemplates.campaignDonation(camp)); } catch (e) { console.error('campaign mail', e.message); }
