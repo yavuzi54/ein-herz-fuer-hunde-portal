@@ -10594,7 +10594,7 @@ Object.assign(I18N.de, {
   cert_kast_sub:'Jerry’s Promise · Kostenlose Kastrationen in Bihać', cert_kast_since:'am {date} mit einer Spende geholfen hat,', cert_kast_big:'Tierleid zu verhindern.', cert_kast_took:'Wir helfen, bevor Leid entsteht.', cert_kast_box:'Spende', cert_kast_box_m:'Monatliche Spende',
   cert_kast_thanks:'Mit deiner Spende ermöglichst du kostenlose Kastrationen für Hunde und Katzen in Bihać.',
   cert_chip_sub:'Jerry’s Promise · Chip, Impfung & Registrierung in Bihać', cert_chip_thanks:'Mit deiner Spende bekommen Hunde und Katzen in Bihać einen Chip, einen Heimtierausweis, eine Tollwut-Impfung und werden offiziell registriert.',
-  cert_komplett_sub:'Jerry’s Promise · Das ganze Versprechen für Straßenhunde in Bihać', cert_komplett_thanks:'Mit deiner Spende wird ein Straßenhund in Bihać sicher eingefangen, kastriert, gechippt, gegen Tollwut geimpft und offiziell registriert.',
+  cert_komplett_sub:'Jerry’s Promise · Das ganze Promise für Straßenhunde in Bihać', cert_komplett_thanks:'Mit deiner Spende wird ein Straßenhund in Bihać sicher eingefangen, kastriert, gechippt, gegen Tollwut geimpft und offiziell registriert.',
   cert_einfangen_sub:'Jerry’s Promise · Einfangen von Straßenhunden in Bihać', cert_einfangen_thanks:'Mit deiner Spende können wir Straßenhunde in Bihać sicher einfangen, damit sie kastriert und versorgt werden.',
   cert_since:'seit dem {date} eine Patenschaft für', cert_took:'übernommen hat.', cert_box_sponsor:'Patenschaft', cert_box_futter:'Futterpatenschaft', cert_per_month:'{amount} pro Monat',
   thanks_bubble_donation:'Danke, dass du ein Herz für uns hast! 🐾', thanks_title_donation:'Von Herzen danke, {name}! ❤️',
@@ -11824,7 +11824,7 @@ function giveXlsxData(rows){
   const eurN = c => Math.round(Number(c) || 0) / 100;
   const when = v => { if(!v) return ''; const d = new Date(v); return isNaN(d) ? '' : d.toLocaleString('de-AT', { timeZone: 'Europe/Vienna', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
   const catName = x => { const c = giveCat(x); return KAST_ALL.includes(c) ? 'Jerry’s Promise' : { sponsor: 'Patenschaft', gift: 'Wunschzettel', campaign: 'Spendenaktion', general: 'Allgemeine Spende' }[c]; };
-  const fundName = f => ({ kastration: 'Kastration', chip: 'Chip, Impfung & Registrierung', einfangen: 'Einfangen mit Sedierung', komplett: 'Das ganze Versprechen' })[f] || '';
+  const fundName = f => ({ kastration: 'Kastration', chip: 'Chip, Impfung & Registrierung', einfangen: 'Einfangen mit Sedierung', komplett: 'Das ganze Promise' })[f] || '';
   const status = s => ({ paid: 'bezahlt', fallback: 'bezahlt (anders verwendet)', cancelled: 'beendet', failed: 'fehlgeschlagen', refunded: 'erstattet' })[s] || s || '';
   const head = ['Zahlungsdatum', 'Erstellt', 'Name', 'E-Mail', 'Bereich', 'Fonds', 'Wofür', 'Hund', 'Spendenaktion', 'Betrag (€)', 'Einmalig / monatlich', 'Monate bezahlt',
     'Bezahlt gesamt (€)', 'davon Kastration (€)', 'davon Chip, Impfung & Registrierung (€)', 'davon Einfangen (€)', 'Status', 'Beendet am', 'Stripe Checkout-ID', 'Stripe Abo-ID',
@@ -12435,27 +12435,27 @@ let adminKast = null;
 const KAST_ST = ['funded', 'in_progress', 'completed'];
 Object.assign(I18N.de, {
   admin_tab_kast:'✂️ Jerry’s Promise', kast_title:'Jerry’s Promise: Kastrationen', kast_needs_sql:'Für diesen Bereich fehlt noch das Datenbank-Update (SQL 44). Bitte zuerst in Supabase ausführen.',
-  kast_lede:'Ein gemeinsamer Topf: alle {goal} sind die nächsten {slots} Kastrationen bezahlt. Finanzierte Versprechen gehen von selbst weiter, das Team bekommt eine E-Mail. Alles hier ist sofort auf der Website zu sehen (außer Spender:innen und Einnahmen).',
-  kast_pool:'Im Topf für Versprechen {no}', kast_of:'von {goal}', kast_total:'Gesamt gesammelt', kast_spent:'Ausgegeben', kast_avail:'Verfügbar', kast_dogs:'Hunde', kast_cats:'Katzen',
-  kast_open_round:'Offenes Versprechen {no}', kast_goal:'Ziel (€)', kast_slots:'Kastrationen', kast_note:'Text auf der Website (öffentlich)', kast_note_ph:'z. B. Termine ab 15. Jänner, bitte direkt beim Tierarzt anrufen',
-  kast_rounds:'Versprechen', kast_round:'Versprechen {no}', kast_st_collecting:'Sammelt', kast_st_funded:'Finanziert', kast_st_in_progress:'Läuft', kast_st_completed:'Abgeschlossen',
+  kast_lede:'Ein gemeinsamer Topf: alle {goal} sind die nächsten {slots} Kastrationen bezahlt. Finanzierte Promises gehen von selbst weiter, das Team bekommt eine E-Mail. Alles hier ist sofort auf der Website zu sehen (außer Spender:innen und Einnahmen).',
+  kast_pool:'Im Topf für Promise {no}', kast_of:'von {goal}', kast_total:'Gesamt gesammelt', kast_spent:'Ausgegeben', kast_avail:'Verfügbar', kast_dogs:'Hunde', kast_cats:'Katzen',
+  kast_open_round:'Offenes Promise {no}', kast_goal:'Ziel (€)', kast_slots:'Kastrationen', kast_note:'Text auf der Website (öffentlich)', kast_note_ph:'z. B. Termine ab 15. Jänner, bitte direkt beim Tierarzt anrufen',
+  kast_rounds:'Promises', kast_round:'Promise {no}', kast_st_collecting:'Sammelt', kast_st_funded:'Finanziert', kast_st_in_progress:'Läuft', kast_st_completed:'Abgeschlossen',
   kast_funded_on:'finanziert am {d}', kast_vet:'Tierarzt / Klinik', kast_start:'Beginn', kast_end:'Ende', kast_spent_round:'Davon Kastrationen (€)', kast_n_hint:'Leer lassen = Zahl aus der Galerie.',
-  kast_save:'Speichern', kast_no_rounds:'Noch kein Versprechen finanziert. Sobald 800 € im Topf sind, erscheint Versprechen 1 hier.',
+  kast_save:'Speichern', kast_no_rounds:'Noch kein Promise finanziert. Sobald 800 € im Topf sind, erscheint Promise 1 hier.',
   kast_docs:'Rechnung und Zahlungsbeleg', kast_doc_invoice:'Tierarzt-Rechnung', kast_doc_payment:'Zahlungsbeleg', kast_doc_other:'Sonstiges', kast_doc_label:'Beschreibung (freiwillig)',
   kast_doc_blacked:'Namen und Adressen der Besitzer:innen sind geschwärzt', kast_doc_need_black:'Bitte zuerst bestätigen, dass Namen und Adressen geschwärzt sind.', kast_doc_upload:'Datei hochladen (PDF, JPG, PNG)', kast_doc_del:'Datei wirklich löschen? Sie verschwindet auch von der Website.',
   kast_animals:'Tiere (Galerie)', kast_animal_add:'Tier eintragen', kast_species:'Tierart', kast_dog:'Hund', kast_cat:'Katze', kast_sex:'Geschlecht', kast_f:'weiblich', kast_m:'männlich', kast_unknown:'–',
   kast_name:'Name des Tieres (freiwillig)', kast_origin:'Herkunft', kast_home:'hat eine Familie', kast_street:'Straßentier', kast_chip:'Chipnummer (wenn vorhanden)', kast_date:'Datum', kast_photo:'Foto',
-  kast_round_pick:'Versprechen', kast_no_round:'ohne Versprechen', kast_animal_del:'Dieses Tier aus der Galerie löschen?', kast_privacy:'Nur das Tier zeigen, keine Gesichter, keine Namen oder Adressen der Familien. Bei Tieren mit Familie: Foto und Chipnummer nur, wenn die Familie zugestimmt hat.',
+  kast_round_pick:'Promise', kast_no_round:'ohne Promise', kast_animal_del:'Dieses Tier aus der Galerie löschen?', kast_privacy:'Nur das Tier zeigen, keine Gesichter, keine Namen oder Adressen der Familien. Bei Tieren mit Familie: Foto und Chipnummer nur, wenn die Familie zugestimmt hat.',
   kast_income:'Einnahmen ohne Stripe (nur Hauptzugang)', kast_income_hint:'Überweisungen oder Bargeld für den Topf. Minus = Korrektur.', kast_amount:'Betrag (€)', kast_label:'Wofür / woher', kast_income_add:'Hinzufügen', kast_income_del:'Diesen Eintrag löschen?',
-  kast_donors:'Spender:innen (nur Hauptzugang)', kast_monthly:'monatlich, {n} Monat(e)', kast_none:'Noch keine.', kast_funded_toast:'🎉 Versprechen {no} ist voll finanziert!', kast_err_amount:'Bitte einen Betrag eingeben.',
+  kast_donors:'Spender:innen (nur Hauptzugang)', kast_monthly:'monatlich, {n} Monat(e)', kast_none:'Noch keine.', kast_funded_toast:'🎉 Promise {no} ist voll finanziert!', kast_err_amount:'Bitte einen Betrag eingeben.',
   kast_open_page:'Seite ansehen',
-  kast_mail:'Mail an die Spender:innen dieses Versprechens', kast_mail_btn:'Mail jetzt senden',
-  kast_mail_later:'Wenn das Versprechen abgeschlossen ist und Tiere, Rechnung und Zahlungsbeleg drin sind, schickst du hier allen, die zu diesem Versprechen beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.',
-  kast_mail_hint:'Geht einmal an alle, deren Online-Spende in Versprechen {no} geflossen ist, mit bis zu 6 Tierfotos aus der Galerie und dem Link zur Seite. Vorher Tiere, Rechnung und Zahlungsbeleg eintragen.',
-  kast_mail_confirm:'Die Mail „Schau, was wir gemeinsam geschafft haben!“ geht jetzt an {n} Menschen, die zu Versprechen {no} beigetragen haben. Das geht nur einmal. Jetzt senden?',
-  kast_mail_nobody:'Zu diesem Versprechen gibt es keine Online-Spenden mit E-Mail-Adresse.', kast_mail_sent:'Mail verschickt am {d} an {n} Menschen.', kast_mail_ok:'✉️ Mail an {n} Menschen verschickt.',
-  kast_mail_next:'Versprechen abgeschlossen. Sobald Tiere, Rechnung und Zahlungsbeleg drin sind, unten „Mail jetzt senden“ drücken.',
-  kast_off:'Keine Versprechen-Mails an (nur Hauptzugang)', kast_off_hint:'Wer auf die Mail antwortet oder an spende@ schreibt, dass er oder sie diese Mails nicht mehr möchte: Adresse hier eintragen. Sie bekommt dann keine Versprechen-Mail mehr. Das Dankeschön direkt nach einer Spende kommt weiterhin.',
+  kast_mail:'Mail an die Spender:innen dieses Promise', kast_mail_btn:'Mail jetzt senden',
+  kast_mail_later:'Wenn das Promise abgeschlossen ist und Tiere, Rechnung und Zahlungsbeleg drin sind, schickst du hier allen, die zu diesem Promise beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.',
+  kast_mail_hint:'Geht einmal an alle, deren Online-Spende in Promise {no} geflossen ist, mit bis zu 6 Tierfotos aus der Galerie und dem Link zur Seite. Vorher Tiere, Rechnung und Zahlungsbeleg eintragen.',
+  kast_mail_confirm:'Die Mail „Schau, was wir gemeinsam geschafft haben!“ geht jetzt an {n} Menschen, die zu Promise {no} beigetragen haben. Das geht nur einmal. Jetzt senden?',
+  kast_mail_nobody:'Zu diesem Promise gibt es keine Online-Spenden mit E-Mail-Adresse.', kast_mail_sent:'Mail verschickt am {d} an {n} Menschen.', kast_mail_ok:'✉️ Mail an {n} Menschen verschickt.',
+  kast_mail_next:'Promise abgeschlossen. Sobald Tiere, Rechnung und Zahlungsbeleg drin sind, unten „Mail jetzt senden“ drücken.',
+  kast_off:'Keine Promise-Mails an (nur Hauptzugang)', kast_off_hint:'Wer auf die Mail antwortet oder an spende@ schreibt, dass er oder sie diese Mails nicht mehr möchte: Adresse hier eintragen. Sie bekommt dann keine Promise-Mail mehr. Das Dankeschön direkt nach einer Spende kommt weiterhin.',
   kast_off_email:'E-Mail-Adresse', kast_off_add:'Eintragen', kast_off_del:'Entfernen',
   kast_fund_kastration:'Kastration', kast_fund_chip:'Chip, Impfung & Registrierung', kast_fund_einfangen:'Einfangen mit Sedierung',
   kast_funds_lead:'Eigene Töpfe (nur bei Pet Vet):', kast_fund_line:'{in} eingegangen · {out} bezahlt · reicht noch für {n}',
@@ -12463,10 +12463,10 @@ Object.assign(I18N.de, {
   kast_extras_hint:'Hat Pet Vet auf derselben Rechnung auch Chip, Impfung & Registrierung oder Einfangen abgerechnet? Hier eintragen. Jeder Posten wird aus seinem eigenen Topf bezahlt, nie aus dem Kastrationstopf.',
   kast_cost_animals:'Tiere', kast_cost_animal1:'Tier', kast_cost_add:'Posten eintragen', kast_cost_del:'Diesen Posten löschen? Das Geld geht zurück in seinen Topf, Belege dazu verschwinden von der Website.',
   kast_split_ok:'passt zur Rechnung ✓', kast_split_off:'Die Posten ergeben {sum}, die Rechnung sagt {inv}. Bitte prüfen.', kast_invoice_block:'Nicht gespeichert: Die Posten ergeben {sum}, die Rechnung sagt {inv}.',
-  kast_costs:'Chip und Einfangen ohne Versprechen', kast_costs_hint:'Rechnungen von Pet Vet nur für Chip, Impfung & Registrierung oder nur fürs Einfangen. Rechnung und Zahlungsbeleg direkt beim Posten hochladen.',
+  kast_costs:'Chip und Einfangen ohne Promise', kast_costs_hint:'Rechnungen von Pet Vet nur für Chip, Impfung & Registrierung oder nur fürs Einfangen. Rechnung und Zahlungsbeleg direkt beim Posten hochladen.',
   kast_got:'Was hat das Tier bekommen?', kast_got_neutered:'kastriert', kast_got_chipped:'gechippt, geimpft & registriert', kast_got_caught:'eingefangen (nur Hunde)',
   kast_got_none:'Bitte ankreuzen, was das Tier bekommen hat.', kast_got_cat:'Einfangen gibt es nur für Hunde.', kast_income_fund:'Topf',
-  kast_fund_komplett:'Das ganze Versprechen', kast_komplett_line:'eingegangen, aufgeteilt 80 : 30 : 40 auf die drei Töpfe · {n} ganze Versprechen'
+  kast_fund_komplett:'Das ganze Promise', kast_komplett_line:'eingegangen, aufgeteilt 80 : 30 : 40 auf die drei Töpfe · {n} ganze Promise'
 });
 Object.assign(I18N.en, {
   admin_tab_kast:'✂️ Jerry’s Promise', kast_title:'Jerry’s Promise: Neutering', kast_needs_sql:'This area needs the database update (SQL 44) first. Please run it in Supabase.',
