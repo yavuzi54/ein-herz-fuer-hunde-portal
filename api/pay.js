@@ -26,6 +26,8 @@ const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ei
 //   POST ?action=campaign   someone starts a Spendenaktion (SQL 29) -> stored as pending, emails organizer + team
 //   POST ?action=campaign-preview  admin sees the "is online" email as the organizer will get it (SQL 31)
 //   POST ?action=campaign-save  admin approves/ends/edits a Spendenaktion -> on approval the organizer gets the link
+//   POST ?action=move-sponsor   admin moves a running Patenschaft to another dog (SQL 61) -> Stripe subscription renamed
+//   POST ?action=end-sponsor    admin ends a real online Patenschaft (SQL 61) -> subscription cancelled in Stripe, goodbye mail
 //   "Jerry hilft!" (SQL 44): ?action=donate with fund 'kastration' -> one-off or monthly into the shared Kastrationsfonds;
 //   since SQL 56 also 'komplett' (Das ganze Versprechen, 150 €, split 80 : 30 : 40 in the database);
 //   since SQL 55 also fund 'chip' (Chip, Impfung & Registrierung) or 'einfangen' (Einfangen mit Sedierung): own money, no rounds;
@@ -63,6 +65,8 @@ export default async function handler(req, res) {
     if (action === 'campaign') return await campaignNew(req, res, body);
     if (action === 'campaign-save') return await campaignSave(req, res, body);
     if (action === 'campaign-preview') return await campaignPreview(req, res, body);
+    if (action === 'move-sponsor') return await moveSponsor(req, res, body);
+    if (action === 'end-sponsor') return await endSponsor(req, res, body);
     return res.status(404).json({ error: 'unknown action' });
   } catch (e) {
     console.error('pay', action, e.message);
@@ -350,6 +354,48 @@ async function manualWelcome(req, res, b) {
   } catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
   if (!i || !isEmail(i.email)) return res.status(400).json({ error: 'no email' });
   await sendEmail(i.email, givingTemplates.donorThanks({ ...i, manual: true, receipt: false }, API_ORIGIN()));
+  return res.status(200).json({ ok: true });
+}
+
+// ---------- 5b. Paten list: move to another dog / end a real online Patenschaft (SQL 61) ----------
+const adminErr = (res, e) => res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message });
+async function moveSponsor(req, res, b) {
+  let m;
+  try { m = await rpc('admin_move_sponsor', { p_password: String(b.password || ''), p_id: b.donation_id, p_dog: b.dog_id }); }
+  catch (e) { return adminErr(res, e); }
+  // same subscription, new dog: rename it in Stripe so the next receipt names the new dog (never fails the move)
+  let renamed = false;
+  if (m && m.subscription && process.env.STRIPE_SECRET_KEY) {
+    const label = (m.lang === 'en' ? m.label_en : m.label_de) || m.label_de || 'Patenschaft';
+    const name = `${label}: ${m.dog_name}`;
+    try {
+      const sub = await stripe('subscriptions/' + m.subscription, { description: name, metadata: { dog_id: m.dog_id } });
+      const item = sub && sub.items && sub.items.data && sub.items.data[0];          // line 0 = the Patenschaft (line 1 = covered fees)
+      const product = item && item.price && item.price.product;
+      if (typeof product === 'string') await stripe('products/' + product, { name });
+      renamed = true;
+    } catch (e) { console.error('move-sponsor stripe', e.message); }
+  }
+  return res.status(200).json({ ok: true, renamed, dog_name: m && m.dog_name });
+}
+
+async function endSponsor(req, res, b) {
+  let sub;
+  try { sub = await rpc('admin_sponsor_subscription', { p_password: String(b.password || ''), p_id: b.donation_id }); }
+  catch (e) { return adminErr(res, e); }
+  if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'STRIPE_SECRET_KEY fehlt' });
+  try { await stripe('subscriptions/' + sub, null, null, 'DELETE'); }
+  catch (e) {
+    // already cancelled in Stripe (or gone): end it here anyway; anything else: nothing changed, the person keeps paying
+    if (!/No such subscription|canceled|cancelled/i.test(e.message)) return res.status(502).json({ error: e.message });
+  }
+  // same as the webhook "customer.subscription.deleted"; the webhook that follows finds it ended and sends nothing twice
+  const i = await rpc('server_giving_subscription', { p_subscription: String(sub), p_event: 'cancelled' });
+  if (i) {
+    const mails = [sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })];
+    if (i.email && i.recurring && !i.manual) mails.push(withCertPhoto(i).then(x => sendEmail(i.email, givingTemplates.donorGoodbye(x))));
+    (await Promise.allSettled(mails)).forEach(r => { if (r.status === 'rejected') console.error('end-sponsor mail', r.reason && r.reason.message); });
+  }
   return res.status(200).json({ ok: true });
 }
 
