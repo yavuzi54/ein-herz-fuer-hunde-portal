@@ -29,7 +29,7 @@ const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ei
 //   POST ?action=move-sponsor   admin moves a running Patenschaft to another dog (SQL 61) -> Stripe subscription renamed
 //   POST ?action=end-sponsor    admin ends a real online Patenschaft (SQL 61) -> subscription cancelled in Stripe, goodbye mail
 //   "Jerry hilft!" (SQL 44): ?action=donate with fund 'kastration' -> one-off or monthly into the shared Kastrationsfonds;
-//   since SQL 56 also 'komplett' (Das ganze Versprechen, 150 €, split 80 : 30 : 40 in the database);
+//   since SQL 56 also 'komplett' (Das ganze Promise, 150 €, split 80 : 30 : 40 in the database);
 //   since SQL 55 also fund 'chip' (Chip, Impfung & Registrierung) or 'einfangen' (Einfangen mit Sedierung): own money, no rounds;
 //   the webhook moves full 800 € rounds on (kast_sync) and emails the team for every round that is fully funded.
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
@@ -154,7 +154,7 @@ async function donate(req, res, b) {
   const en = p.lang === 'en';
   const product = { name: camp ? `${en ? 'Donation' : 'Spende'}: ${camp.title}`
     : fund ? (en ? `Donation: Jerry’s Promise ${{ chip: 'chip, vaccination & registration fund', einfangen: 'catching street dogs fund', komplett: 'whole promise (catching, neutering, chip)' }[fund.fund] || 'neutering fund'}`
-      : `Spende: Jerry’s Promise ${{ chip: 'Fonds Chip, Impfung & Registrierung', einfangen: 'Fonds Einfangen mit Sedierung', komplett: 'Das ganze Versprechen (Einfangen, Kastration, Chip)' }[fund.fund] || 'Kastrationsfonds'}`)
+      : `Spende: Jerry’s Promise ${{ chip: 'Fonds Chip, Impfung & Registrierung', einfangen: 'Fonds Einfangen mit Sedierung', komplett: 'Das ganze Promise (Einfangen, Kastration, Chip)' }[fund.fund] || 'Kastrationsfonds'}`)
     : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
   // a website page with its own campaign (Jerry's Rescue Center, SQL 38) sends the visitor back to that page
   const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page || fund) ? String(b.back)
@@ -273,7 +273,7 @@ async function paid(s) {
     sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email })
   ]);
   results.forEach(r => { if (r.status === 'rejected') console.error('pay email', r.reason && r.reason.message); });
-  if (KAST_POOL_FUNDS.includes(i.fund)) await kastSync();          // only neutering money (and its part of 'komplett') fills the Versprechen
+  if (KAST_POOL_FUNDS.includes(i.fund)) await kastSync();          // only neutering money (and its part of 'komplett') fills the Promise
   // tell the organizer (not for Jerry: the organizer is the Verein itself, the team mail above already covers it)
   if (camp && !i.jerry && isEmail(camp.organizer_email)) {
     try { await sendEmail(camp.organizer_email, givingTemplates.campaignDonation(camp)); } catch (e) { console.error('campaign mail', e.message); }

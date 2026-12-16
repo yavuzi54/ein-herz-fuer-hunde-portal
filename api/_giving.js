@@ -31,14 +31,14 @@ export const JERRY_SLUG = 'jerrys-rescue-center';
 export const GIVING_FROM = () => process.env.GIVING_FROM || 'Ein Herz für Hunde <spende@einherzfuerhunde.com>';
 export const KAST_FUND = 'kastration';     // "Jerry’s Promise" (was "Jerry hilft!") Kastrationsfonds (SQL 44)
 export const KAST_FUNDS = [KAST_FUND, 'chip', 'einfangen', 'komplett'];   // + Chip, Heimtierausweis, Tollwut-Impfung & Registrierung 30 € / Einfangen mit Sedierung 40 € (SQL 55)
-// / Das ganze Versprechen 150 € (SQL 56: split 80 : 30 : 40 over the three funds)
+// / Das ganze Promise 150 € (SQL 56: split 80 : 30 : 40 over the three funds)
 // the parts of a 'komplett' amount, exactly as SQL 56 kast_share() splits it (80 : 30 : 40, rest to Einfangen)
 export function kastShares(cents) {
   const c = Math.round(Number(cents) || 0), k = Math.round(c * 80 / 150), ch = Math.round(c * 30 / 150);
   return { kastration: k, chip: ch, einfangen: c - k - ch };
 }
 const kastSplit = c => { const s = kastShares(c); return `${eur(s.kastration, 'de')} Kastration · ${eur(s.chip, 'de')} Chip, Impfung & Registrierung · ${eur(s.einfangen, 'de')} Einfangen`; };
-export const KAST_POOL_FUNDS = [KAST_FUND, 'komplett'];   // these fill the Versprechen (rounds of 800 €)
+export const KAST_POOL_FUNDS = [KAST_FUND, 'komplett'];   // these fill the Promise (rounds of 800 €)
 const KAST_PAGE = () => (process.env.SITE_URL || 'https://www.einherzfuerhunde.com') + '/jerrys-promise/';
 const btn = (href, text) => mailBtn(href, text);
 const ghost = (href, text) => mailLink(href, text);
@@ -141,7 +141,7 @@ export const givingTemplates = {
         'The best part? You can follow what we achieve together at any time. We document every animal and publish the vet invoices and proofs of payment that go with them.',
         'And we carry on. Because our help has no final fundraising goal.'
       ] : [
-        'Deine Spende ist unser ganzes Versprechen für einen Straßenhund in Bihać: sicheres Einfangen mit Sedierung, Kastration, Chip, Heimtierausweis, Tollwut-Impfung und offizielle Registrierung. Wir teilen sie auf unsere drei Fonds auf: von je 150 Euro gehen 80 Euro in die Kastration, 30 Euro in Chip, Impfung und Registrierung und 40 Euro in das Einfangen.',
+        'Deine Spende ist unser ganzes Promise für einen Straßenhund in Bihać: sicheres Einfangen mit Sedierung, Kastration, Chip, Heimtierausweis, Tollwut-Impfung und offizielle Registrierung. Wir teilen sie auf unsere drei Fonds auf: von je 150 Euro gehen 80 Euro in die Kastration, 30 Euro in Chip, Impfung und Registrierung und 40 Euro in das Einfangen.',
         'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren jedes Tier und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
         'Und es geht weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
       ]) : null;
@@ -161,7 +161,7 @@ export const givingTemplates = {
         'Mit deinem Beitrag hilfst du uns, Tierleid zu verhindern, noch bevor es überhaupt entsteht.',
         'Deine Spende fließt direkt in unseren gemeinsamen Kastrationsfonds. Immer wenn wir gemeinsam 800 Euro erreichen, ermöglichen wir zehn Hunden und Katzen in Bihać eine kostenlose Kastration.',
         'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren die durchgeführten Kastrationen und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
-        'Und nach jedem eingelösten Versprechen geht es weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
+        'Und nach jedem eingelösten Promise geht es weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
       ]).map((p, k) => fx && k >= 3 ? fx[k - 3] : p).map(para).join('');
       const links = btn(KAST_PAGE(), en ? 'Follow what we achieve together' : 'Gemeinsam verfolgen, was wir bewirken')
         + '<br>' + ghost(thanksLink(i.token), en ? 'See your personal thank-you' : 'Dein persönliches Dankeschön ansehen')
@@ -361,7 +361,7 @@ export const givingTemplates = {
       `Together we made a free neutering possible for ${many}.`,
       'Today we would like to show you the animals you helped with your support.'
     ] : [
-      `Du warst Teil von Versprechen ${no}.`,
+      `Du warst Teil von Promise ${no}.`,
       `Gemeinsam haben wir ${many} eine kostenlose Kastration ermöglicht.`,
       'Heute möchten wir dir die Tiere zeigen, denen du mit deiner Unterstützung geholfen hast.'
     ];
@@ -381,11 +381,11 @@ export const givingTemplates = {
   // Kastrationsfonds: a round of 800 € is complete (SQL 44). r = kast_sync() result with the money after the round.
   kastFunded(round, r) {
     const pool = eur(Number(r && r.pool_cents) || 0, 'de');
-    return { subject: `🎉 Jerry’s Promise: Versprechen ${round.no} ist voll finanziert (${eur(round.goal_cents, 'de')})`,
-      html: wrap(`Versprechen ${round.no} ist voll finanziert!`, `${hero(WELPE(), '', '', '50% 50%')}
+    return { subject: `🎉 Jerry’s Promise: Promise ${round.no} ist voll finanziert (${eur(round.goal_cents, 'de')})`,
+      html: wrap(`Promise ${round.no} ist voll finanziert!`, `${hero(WELPE(), '', '', '50% 50%')}
         <p>Im Kastrationstopf sind jetzt <b>${eur(round.goal_cents, 'de')}</b> für die nächsten <b>${Number(round.slots) || 10} Kastrationen</b> zusammen.</p>
-        <p><b>Nächste Schritte:</b><br>1. Versprechen ${round.no} beim Tierarzt beauftragen und in der Bihać Facebook Gruppe ankündigen.<br>2. Im Portal: Interner Zugang → Jerry’s Promise → Versprechen ${round.no} auf „Läuft“ stellen.<br>3. Rechnung und Zahlungsbeleg hochladen (Namen der Besitzer:innen schwärzen), Tiere mit Foto und Chipnummer eintragen.<br>4. Wenn alles drin ist: Runde ${round.no} auf „Abgeschlossen“ stellen und „Mail jetzt senden“ drücken. Dann bekommen alle, die zu dieser Runde beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.</p>
-        <p>Schon für das nächste Versprechen im Topf: <b>${pool}</b>.</p>
+        <p><b>Nächste Schritte:</b><br>1. Promise ${round.no} beim Tierarzt beauftragen und in der Bihać Facebook Gruppe ankündigen.<br>2. Im Portal: Interner Zugang → Jerry’s Promise → Promise ${round.no} auf „Läuft“ stellen.<br>3. Rechnung und Zahlungsbeleg hochladen (Namen der Besitzer:innen schwärzen), Tiere mit Foto und Chipnummer eintragen.<br>4. Wenn alles drin ist: Runde ${round.no} auf „Abgeschlossen“ stellen und „Mail jetzt senden“ drücken. Dann bekommen alle, die zu dieser Runde beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.</p>
+        <p>Schon für das nächste Promise im Topf: <b>${pool}</b>.</p>
         <p>${btn(KAST_PAGE(), 'Seite ansehen')}</p>`, 'de') };
   },
 
@@ -396,7 +396,7 @@ export const givingTemplates = {
     const feeNote0 = i.fee_cents ? `<p>Hat zusätzlich <b>${eur(i.fee_cents, 'de')}</b> Zahlungsgebühren übernommen.</p>` : '';
     const tax = feeNote0 + (i.receipt ? `<p>Wollte eine Bestätigung auf den Namen <b>${esc([i.tax_first, i.tax_last].filter(Boolean).join(' '))}</b>. Sie ging automatisch mit der Dankes-E-Mail mit.</p>` : '<p>Keine Bestätigung gewünscht.</p>');
     if (i.kind === 'donation') return {
-      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : i.kast ? `Neue Spende für Jerry’s Promise (${{ chip: 'Chip, Impfung & Registrierung', einfangen: 'Einfangen', komplett: 'Das ganze Versprechen' }[i.fund] || 'Kastrationen'}): ${amount}${i.recurring ? ' im Monat' : ''}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
+      subject: i.event === 'cancelled' ? `Monatliche Spende beendet: ${i.donor_name}` : i.jerry ? `Neue Spende für Jerry’s Rescue Center: ${amount}` : i.kast ? `Neue Spende für Jerry’s Promise (${{ chip: 'Chip, Impfung & Registrierung', einfangen: 'Einfangen', komplett: 'Das ganze Promise' }[i.fund] || 'Kastrationen'}): ${amount}${i.recurring ? ' im Monat' : ''}` : `Neue Spende über die Website: ${amount}${i.recurring ? ' im Monat' : ''} (${label})`,
       html: wrap(i.event === 'cancelled' ? 'Eine monatliche Spende wurde beendet' : i.jerry ? 'Neue Spende für Jerry’s Rescue Center' : 'Neue Spende über die Website', `${hero(i.jerry ? JERRY() : WELPE(), '', '', '50% 50%')}${who}<p>${esc(label)}: <b>${amount}${i.recurring ? ' im Monat' : ''}</b> per Stripe${i.event === 'cancelled' ? `, beendet nach ${Number(i.months_paid) || 0} bezahlten Monat(en)` : ''}.</p>${i.kast && i.fund === 'komplett' && i.event !== 'cancelled' ? `<p>Aufgeteilt: <b>${kastSplit(i.amount_cents)}</b>${i.recurring ? ' (jeden Monat)' : ''}.</p>` : ''}${i.event === 'cancelled' ? '' : tax}
         <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
     };

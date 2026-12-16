@@ -74,7 +74,7 @@ export default async function handler(req, res) {
     // into this round. The database checks the round (completed, invoice online, animals in the gallery) and marks it before
     // anything goes out, so it is sent only once; if not a single mail went out, the mark is taken off again so the team can retry.
     if (action === 'kast-round-mail') {
-      if (!UUID.test(String(id || ''))) return res.status(400).json({ error: 'Versprechen fehlt' });
+      if (!UUID.test(String(id || ''))) return res.status(400).json({ error: 'Promise fehlt' });
       const m = await rpc('server_kast_round_mail', { p_round: id });
       const people = Array.isArray(m && m.recipients) ? m.recipients : [];
       let sent = 0;
