@@ -814,7 +814,7 @@
   .kast-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;} .kast-tags i{font-style:normal;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:99px;background:#f1ede8;} .kast-ftag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#FFF1DB;color:#9a5a00;margin-left:6px;}
   .give-filter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;} .give-filter button{border:1px solid var(--line,#ddd);background:#fff;color:inherit;border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;} .give-filter button.on{background:var(--ink,#24322B);color:#fff;border-color:transparent;} .give-filter small{opacity:.7;margin-left:5px;}
   .give-sum{font-size:.85rem;margin:0 0 8px;color:var(--muted,#666);} .give-tx{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;word-break:break-all;color:inherit;} .give-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;}
-  .kast-animals img,.kast-nopic{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:2.4rem;background:#f4f1ee;} .kast-animals figcaption{padding:8px 10px;font-size:.8rem;line-height:1.4;}
+  .kast-animals img,.kast-nopic{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:2.4rem;background:#f4f1ee;} .kast-thumb{overflow:hidden;line-height:0;} .kast-crop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin:12px 0 4px;padding:14px;border:1px dashed var(--line,#ccc);border-radius:12px;background:#faf8f5;} .kast-crop figure{margin:0;text-align:center;font-size:.78rem;color:#666;} .kast-tile{width:180px;height:180px;overflow:hidden;border-radius:16px;background:#f4f1ee;cursor:grab;touch-action:none;margin-bottom:6px;} .kast-tile:active{cursor:grabbing;} .kast-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;} .kast-crop label{display:block;margin:6px 0 10px;font-size:.85rem;} .kast-crop input[type=range]{width:100%;max-width:280px;display:block;} .kast-crop-btns{display:flex;gap:8px;flex-wrap:wrap;} .kast-crop .hint{margin:4px 0 6px;} @media (max-width:560px){ .kast-crop{grid-template-columns:1fr;justify-items:center;text-align:center;} .kast-crop input[type=range]{margin:0 auto;} .kast-crop-btns{justify-content:center;} } .kast-animals figcaption{padding:8px 10px;font-size:.8rem;line-height:1.4;}
   .admin-sub svg{width:18px;height:18px;}
   .post-row{display:flex;align-items:center;gap:12px;}
   .post-pick{display:flex;align-items:center;padding:6px;margin:-6px 0 -6px -6px;}
@@ -12445,6 +12445,7 @@ Object.assign(I18N.de, {
   kast_doc_blacked:'Namen und Adressen der Besitzer:innen sind geschwärzt', kast_doc_need_black:'Bitte zuerst bestätigen, dass Namen und Adressen geschwärzt sind.', kast_doc_upload:'Datei hochladen (PDF, JPG, PNG)', kast_doc_del:'Datei wirklich löschen? Sie verschwindet auch von der Website.',
   kast_animals:'Tiere (Galerie)', kast_animal_add:'Tier eintragen', kast_species:'Tierart', kast_dog:'Hund', kast_cat:'Katze', kast_sex:'Geschlecht', kast_f:'weiblich', kast_m:'männlich', kast_unknown:'–',
   kast_name:'Name des Tieres (freiwillig)', kast_origin:'Herkunft', kast_home:'hat eine Familie', kast_street:'Straßentier', kast_chip:'Chipnummer (wenn vorhanden)', kast_date:'Datum', kast_photo:'Foto',
+  kast_crop_pv:'So erscheint es im Karussell', kast_crop_hint:'Mit Finger oder Maus verschieben, bis das Tier gut zu sehen ist. Tippt jemand auf der Website auf das Foto, sieht er das ganze Bild.', kast_crop_btn:'Ausschnitt', kast_crop_save:'Ausschnitt speichern', kast_crop_cancel:'Abbrechen',
   kast_round_pick:'Promise', kast_no_round:'ohne Promise', kast_animal_del:'Dieses Tier aus der Galerie löschen?', kast_privacy:'Nur das Tier zeigen, keine Gesichter, keine Namen oder Adressen der Familien. Bei Tieren mit Familie: Foto und Chipnummer nur, wenn die Familie zugestimmt hat.',
   kast_income:'Einnahmen ohne Stripe (nur Hauptzugang)', kast_income_hint:'Überweisungen oder Bargeld für den Topf. Minus = Korrektur.', kast_amount:'Betrag (€)', kast_label:'Wofür / woher', kast_income_add:'Hinzufügen', kast_income_del:'Diesen Eintrag löschen?',
   kast_donors:'Spender:innen (nur Hauptzugang)', kast_monthly:'monatlich, {n} Monat(e)', kast_none:'Noch keine.', kast_funded_toast:'🎉 Promise {no} ist voll finanziert!', kast_err_amount:'Bitte einen Betrag eingeben.',
@@ -12480,6 +12481,7 @@ Object.assign(I18N.en, {
   kast_doc_blacked:'Names and addresses of the owners are blacked out', kast_doc_need_black:'Please confirm first that names and addresses are blacked out.', kast_doc_upload:'Upload file (PDF, JPG, PNG)', kast_doc_del:'Really delete this file? It also disappears from the website.',
   kast_animals:'Neutered animals (gallery)', kast_animal_add:'Add animal', kast_species:'Species', kast_dog:'Dog', kast_cat:'Cat', kast_sex:'Sex', kast_f:'female', kast_m:'male', kast_unknown:'–',
   kast_name:'Animal’s name (optional)', kast_origin:'Origin', kast_home:'has a family', kast_street:'street animal', kast_chip:'Chip number (if any)', kast_date:'Date', kast_photo:'Photo',
+  kast_crop_pv:'This is how it looks in the carousel', kast_crop_hint:'Drag with your finger or mouse until the animal shows well. When someone taps the photo on the website, they see the whole picture.', kast_crop_btn:'Crop', kast_crop_save:'Save crop', kast_crop_cancel:'Cancel',
   kast_round_pick:'Promise', kast_no_round:'no promise', kast_animal_del:'Delete this animal from the gallery?', kast_privacy:'Show only the animal: no faces, no names or addresses of the families. Animals with a family: photo and chip number only if the family agreed.',
   kast_income:'Income without Stripe (main login only)', kast_income_hint:'Bank transfers or cash for the pool. Minus = correction.', kast_amount:'Amount (€)', kast_label:'What for / from where', kast_income_add:'Add',
   kast_income_del:'Delete this entry?', kast_donors:'Donors (main login only)', kast_monthly:'monthly, {n} month(s)', kast_none:'None yet.', kast_funded_toast:'🎉 Promise {no} is fully funded!', kast_err_amount:'Please enter an amount.',
@@ -12647,16 +12649,18 @@ function adminKastTab(){
       <div class="field"><label>${t('kast_round_pick')}</label><select name="round_id"><option value="">${t('kast_no_round')}</option>${done.map(r => `<option value="${r.id}" ${r.status === 'in_progress' ? 'selected' : ''}>${t('kast_round', { no: r.no })}</option>`).join('')}</select></div>
       <div class="field"><label>${t('kast_photo')}</label><input type="file" name="photo" accept="image/*"></div>
     </div>
+    <div id="kastCropNew"></div>
     ${K.funds ? `<div class="field" style="margin:0;"><label>${t('kast_got')}</label><div class="kast-got">
       <label><input type="checkbox" name="neutered" checked> ${t('kast_got_neutered')}</label>
       <label><input type="checkbox" name="chipped"> ${t('kast_got_chipped')}</label>
       <label><input type="checkbox" name="caught"> ${t('kast_got_caught')}</label></div></div>` : ''}
     <button class="btn-primary btn-small" type="submit">${t('kast_animal_add')}</button>
   </form>
-  ${animals.length ? `<div class="kast-animals">${animals.map(a => `<figure>${a.photo ? `<img src="${esc(thumbUrl(a.photo))}" alt="" loading="lazy">` : `<div class="kast-nopic">${a.species === 'cat' ? '🐱' : '🐶'}</div>`}
+  ${(() => { const ca = kastCropOpen && animals.find(x => x.id === kastCropOpen && x.photo); return ca ? kastCropHTML(ca.id, thumbUrl(ca.photo), ca.photo_focus || '') : ''; })()}
+  ${animals.length ? `<div class="kast-animals">${animals.map(a => `<figure>${a.photo ? `<div class="kast-thumb"><img src="${esc(thumbUrl(a.photo))}" alt="" loading="lazy" style="${kastImgStyle(a.photo_focus)}"></div>` : `<div class="kast-nopic">${a.species === 'cat' ? '🐱' : '🐶'}</div>`}
     <figcaption><b>${esc(a.name || (a.species === 'cat' ? t('kast_cat') : t('kast_dog')))}</b>${a.round ? ` · ${t('kast_round', { no: a.round })}` : ''}
     ${'neutered' in a ? `<span class="kast-tags">${a.neutered ? `<i>${t('kast_got_neutered')}</i>` : ''}${a.chipped ? `<i>${t('kast_fund_chip')}</i>` : ''}${a.caught ? `<i>${t('kast_got_caught').replace(/ \(.*\)$/, '')}</i>` : ''}</span>` : '<br>'}${a.chip ? `Chip ${esc(a.chip)}<br>` : ''}${kastDay(a.done_on)}
-    <button type="button" class="btn-ghost btn-small" data-action="kast-animal-del" data-id="${a.id}">${t('jerry_delete')}</button></figcaption></figure>`).join('')}</div>` : ''}
+    ${a.photo && 'photo_focus' in a ? `<button type="button" class="btn-ghost btn-small" data-action="kast-crop-open" data-id="${a.id}">${t('kast_crop_btn')}</button>` : ''}<button type="button" class="btn-ghost btn-small" data-action="kast-animal-del" data-id="${a.id}">${t('jerry_delete')}</button></figcaption></figure>`).join('')}</div>` : ''}
 
   ${isFullAdmin() && Array.isArray(K.income) ? `<h3 class="admin-sub">${t('kast_income')}</h3>
   <p class="hint">${t('kast_income_hint')}</p>
@@ -12676,6 +12680,63 @@ function adminKastTab(){
   </div><button class="btn-primary btn-small" type="submit">${t('kast_off_add')}</button></form>
   ${K.mail_off.map(m => `<div class="list-row" style="cursor:default;"><div style="flex:1;">${esc(m)}</div><button type="button" class="btn-ghost btn-small" data-action="kast-off-del" data-email="${esc(m)}">${t('kast_off_del')}</button></div>`).join('')}` : ''}`;
 }
+// SQL 62: crop of a gallery photo = "x% y%" or "x% y% zoom" (zoom 1-3), empty = centre; the website carousel uses the same rule
+let kastCropOpen = null; const kastCropVals = {};
+function kastPos(v){ const m = /^(\d{1,3})% (\d{1,3})%/.exec(String(v || '')); return m ? [Math.min(100, +m[1]), Math.min(100, +m[2])] : [50, 50]; }
+function kastFocusVal(x, y, z){
+  x = Math.round(Math.min(100, Math.max(0, x))); y = Math.round(Math.min(100, Math.max(0, y))); z = Math.round(Math.min(3, Math.max(1, z)) * 10) / 10;
+  return (x === 50 && y === 50 && z === 1) ? '' : `${x}% ${y}%` + (z > 1 ? ` ${z}` : '');
+}
+function kastImgStyle(v){ const [x, y] = kastPos(v), z = certZoom(v); return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;transform:scale(${z});`; }
+function kastCropHTML(key, src, val){
+  kastCropVals[key] = val || '';
+  const saved = key !== 'new';
+  return `<div class="kast-crop" data-kast-crop="${esc(key)}">
+    <figure><div class="kast-tile" data-kast-drag="${esc(key)}"><img src="${esc(src)}" alt="" draggable="false" style="${kastImgStyle(val)}"></div><figcaption>${t('kast_crop_pv')}</figcaption></figure>
+    <div><b>${t('ca_crop_title')}</b><p class="hint">${t('kast_crop_hint')}</p>
+      <label>${t('ca_zoom')}<input type="range" min="100" max="300" step="10" value="${Math.round(certZoom(val) * 100)}" data-kast-zoom="${esc(key)}" aria-label="${esc(t('ca_zoom'))}"></label>
+      ${saved ? '' : `<input type="hidden" name="photo_focus" value="${esc(val || '')}">`}
+      <div class="kast-crop-btns"><button type="button" class="btn-ghost btn-small" data-action="kast-crop-reset" data-key="${esc(key)}">${t('focus_reset')}</button>
+      ${saved ? `<button type="button" class="btn-primary btn-small" data-action="kast-crop-save" data-id="${esc(key)}">${t('kast_crop_save')}</button><button type="button" class="btn-ghost btn-small" data-action="kast-crop-close">${t('kast_crop_cancel')}</button>` : ''}</div>
+    </div></div>`;
+}
+// moves the crop without re-rendering (typed values and the chosen file stay)
+function applyKastCrop(key, val){
+  kastCropVals[key] = val;
+  const box = document.querySelector(`[data-kast-crop="${CSS.escape(key)}"]`); if(!box) return;
+  box.querySelector('.kast-tile img').setAttribute('style', kastImgStyle(val));
+  const h = box.querySelector('input[name="photo_focus"]'); if(h) h.value = val;
+  const z = box.querySelector('[data-kast-zoom]'); if(z) z.value = Math.round(certZoom(val) * 100);
+}
+let kastDrag = null;
+document.addEventListener('pointerdown', (e) => {
+  const tile = e.target.closest && e.target.closest('[data-kast-drag]'); if(!tile) return;
+  const key = tile.getAttribute('data-kast-drag'), [x, y] = kastPos(kastCropVals[key]);
+  kastDrag = { key, x, y, z: certZoom(kastCropVals[key]), sx: e.clientX, sy: e.clientY, w: tile.clientWidth || 180, h: tile.clientHeight || 180 };
+  try{ tile.setPointerCapture(e.pointerId); }catch(_){}
+  e.preventDefault();
+});
+document.addEventListener('pointermove', (e) => {
+  if(!kastDrag) return;
+  const d = kastDrag, k = 100 / d.z;   // dragging the picture right shows more of its left side
+  applyKastCrop(d.key, kastFocusVal(d.x - (e.clientX - d.sx) / d.w * k, d.y - (e.clientY - d.sy) / d.h * k, d.z));
+});
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { kastDrag = null; }));
+document.addEventListener('input', (e) => {
+  const r = e.target.closest && e.target.closest('[data-kast-zoom]'); if(!r) return;
+  const key = r.getAttribute('data-kast-zoom'), [x, y] = kastPos(kastCropVals[key]);
+  applyKastCrop(key, kastFocusVal(x, y, Number(r.value) / 100));
+});
+// a photo picked in the add form: show the carousel tile right away
+document.addEventListener('change', (e) => {
+  const inp = e.target; if(!inp || inp.name !== 'photo' || !inp.closest || !inp.closest('#kastAnimalForm')) return;
+  const box = document.getElementById('kastCropNew'); if(!box) return;
+  const file = inp.files && inp.files[0];
+  if(box.dataset.url){ URL.revokeObjectURL(box.dataset.url); delete box.dataset.url; }
+  if(!file){ box.innerHTML = ''; return; }
+  const url = URL.createObjectURL(file); box.dataset.url = url;
+  box.innerHTML = kastCropHTML('new', url, '');
+});
 function kastFundedToast(r){ ((r && r.funded) || []).forEach(x => toast(t('kast_funded_toast', { no: x.no }))); }
 document.addEventListener('click', async (e) => {
   const el = e.target.closest && e.target.closest('[data-action^="kast-"]');
@@ -12694,6 +12755,15 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if(a === 'kast-mail'){ await kastSendMail(id, el.getAttribute('data-no'), el); return; }
+  if(a === 'kast-crop-open'){ kastCropOpen = id; render(); const b = document.querySelector(`[data-kast-crop="${CSS.escape(id)}"]`); if(b) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  if(a === 'kast-crop-close'){ kastCropOpen = null; render(); return; }
+  if(a === 'kast-crop-reset'){ applyKastCrop(el.getAttribute('data-key'), ''); return; }
+  if(a === 'kast-crop-save'){
+    el.disabled = true;
+    const { error } = await sb.rpc('admin_kast_animal_focus', { p_password: adminPassword, p_id: id, p_focus: kastCropVals[id] || '' });
+    if(error){ toast('Fehler: ' + error.message); el.disabled = false; return; }
+    kastCropOpen = null; await refreshAdminKast(); render(); toast(t('toast_saved')); return;
+  }
   if(a === 'kast-doc-del'){
     if(!confirm(t('kast_doc_del'))) return;
     const r = await apiPost('/api/admin-docs', { adminPassword, action: 'kast-delete', id });
@@ -12788,9 +12858,11 @@ document.addEventListener('submit', async (e) => {
       if(file){ toast(t('working')); photo = await uploadPhoto('dog-photos', file); }
       const row = { species: f.elements.species.value, sex: f.elements.sex.value, origin: f.elements.origin.value, name: f.elements.name.value, chip: f.elements.chip.value,
         done_on: f.elements.done_on.value, round_id: f.elements.round_id.value, photo };
+      if(photo && f.elements.photo_focus && f.elements.photo_focus.value) row.photo_focus = f.elements.photo_focus.value;
       if(f.elements.neutered){ row.neutered = f.elements.neutered.checked; row.chipped = f.elements.chipped.checked; row.caught = f.elements.caught.checked; }
       const { error } = await sb.rpc('admin_kast_save_animal', { p_password: adminPassword, p_id: null, p_row: row });
       if(error) throw error;
+      const cb = document.getElementById('kastCropNew'); if(cb && cb.dataset.url) URL.revokeObjectURL(cb.dataset.url);
       dropKeptForms.add('kastAnimalForm'); await refreshAdminKast(); render(); toast(t('toast_saved'));
     }catch(err){ toast('Fehler: ' + (err.message || err)); btn.disabled = false; }
     return;
