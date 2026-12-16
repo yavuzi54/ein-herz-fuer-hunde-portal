@@ -21,7 +21,7 @@ export const TEXTS = {
     stage_contract: ['Dein Schutzvertrag ist bereit', 'Du kannst ihn jetzt in der App ansehen und unterschreiben.'],
     stage_completed: ['Willkommen in der Familie', 'Die Vermittlung ist abgeschlossen. Danke!'],
     transport: d => [`${d} ist unterwegs zu dir`, `Heute ist Transporttag. ${d} ist auf dem Weg.`],
-    news: (title) => ['Neues aus Bihać', title || 'Es gibt Neuigkeiten.'],
+    news: (title) => ['Neues aus Bosnien', title || 'Es gibt Neuigkeiten.'],
     task: d => ['Neue Aufgabe', d ? `Es gibt eine neue Aufgabe für ${d}.` : 'Es gibt eine neue Aufgabe für dich.'],
     approval: d => ['Bitte prüfen', d ? `Fotos für ${d} warten auf deine Freigabe.` : 'Eine erledigte Aufgabe wartet auf deine Freigabe.'],
     team_chat: ['Team-Chat', 'Neue Nachricht im Team-Chat.'],
@@ -51,7 +51,7 @@ export const TEXTS = {
     stage_contract: ['Your adoption contract is ready', 'You can now view and sign it in the app.'],
     stage_completed: ['Welcome to the family', 'The adoption is complete. Thank you!'],
     transport: d => [`${d} is on the way to you`, `Today is transport day. ${d} is on the way.`],
-    news: (title) => ['News from Bihać', title || 'There is news.'],
+    news: (title) => ['News from Bosnia', title || 'There is news.'],
     task: d => ['New task', d ? `There is a new task for ${d}.` : 'There is a new task for you.'],
     approval: d => ['Please check', d ? `Photos of ${d} are waiting for your approval.` : 'A finished task is waiting for your approval.'],
     team_chat: ['Team chat', 'New message in the team chat.'],
@@ -80,6 +80,8 @@ export const TEXTS = {
 export function textFor(row, lang) {
   if (lang === 'bs' && TEXTS.bs[row.kind]) { const b = TEXTS.bs[row.kind]; return typeof b === 'function' ? b(String(row.detail || '').slice(0, 40)) : b; }
   const T = TEXTS[lang === 'en' ? 'en' : 'de'];
+  // SQL 59: the main admin's own push ("Mitteilung senden" in the app): their title + text as written
+  if (row.kind === 'custom') return [String(row.title || 'Ein Herz für Hunde').slice(0, 60), String(row.detail || '').slice(0, 180)];
   if (row.kind === 'task' || row.kind === 'approval') return T[row.kind](String(row.detail || '').slice(0, 40));
   if (row.kind === 'team_chat') return T.team_chat;
   if (row.kind === 'message') return row.view === 'admin' ? T.message_admin : T.message_user;
