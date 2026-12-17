@@ -38,7 +38,7 @@ export default async function handler(req, res) {
         id: p.id, title: p.title || '',
         text: text.length > 220 ? text.slice(0, 220).replace(/\s+\S*$/, '') + ' …' : text,
         photo: storagePhoto(postCover(p)),
-        focus: /^\d{1,3}% \d{1,3}%( [1-3](\.\d{1,2})?)?$/.test(String(p.cover_focus || '')) ? p.cover_focus : null,   // SQL 66 crop
+        focus: /^\d{1,3}% \d{1,3}%( f?[1-3](\.\d{1,2})?)?$/.test(String(p.cover_focus || '')) ? p.cover_focus : null,   // SQL 66 crop ("x% y% z" zoom in, "x% y% fS" zoomed out)
         date: p.published_at, url: `${PORTAL_PAGE}?view=aus-bihac&beitrag=${p.id}`, instagram: p.permalink || null
       };
     });
