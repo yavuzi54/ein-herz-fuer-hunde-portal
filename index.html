@@ -841,6 +841,7 @@
   .kast-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;} .kast-tags i{font-style:normal;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:99px;background:#f1ede8;} .kast-ftag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#FFF1DB;color:#9a5a00;margin-left:6px;}
   .give-filter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;} .give-filter button{border:1px solid var(--line,#ddd);background:#fff;color:inherit;border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;} .give-filter button.on{background:var(--ink,#24322B);color:#fff;border-color:transparent;} .give-filter small{opacity:.7;margin-left:5px;}
   .give-sum{font-size:.85rem;margin:0 0 8px;color:var(--muted,#666);} .give-tx{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;word-break:break-all;color:inherit;} .give-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;}
+  .kast-slides{margin:14px 0 6px;} .kast-slides .hint{margin:4px 0 10px;} .kast-slides-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 10px;} .kast-slides-row figure{margin:0;text-align:center;font-size:.8rem;} .kast-slides-row img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:10px;border:1px solid var(--line,#ddd);background:#f4f1ee;margin-bottom:6px;} .kast-slides-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;} @media (max-width:700px){ .kast-slides-row{grid-template-columns:1fr 1fr;} }
   .kast-animals img,.kast-nopic{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:2.4rem;background:#f4f1ee;} .kast-thumb{overflow:hidden;line-height:0;} .kast-crop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin:12px 0 4px;padding:14px;border:1px dashed var(--line,#ccc);border-radius:12px;background:#faf8f5;} .kast-crop figure{margin:0;text-align:center;font-size:.78rem;color:#666;} .kast-tile{width:180px;height:180px;overflow:hidden;border-radius:16px;background:#f4f1ee;cursor:grab;touch-action:none;margin-bottom:6px;} .kast-tile:active{cursor:grabbing;} .kast-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;} .kast-crop label{display:block;margin:6px 0 10px;font-size:.85rem;} .kast-crop input[type=range]{width:100%;max-width:280px;display:block;} .kast-crop-btns{display:flex;gap:8px;flex-wrap:wrap;} .kast-crop .hint{margin:4px 0 6px;} @media (max-width:560px){ .kast-crop{grid-template-columns:1fr;justify-items:center;text-align:center;} .kast-crop input[type=range]{margin:0 auto;} .kast-crop-btns{justify-content:center;} } .kast-animals figcaption{padding:8px 10px;font-size:.8rem;line-height:1.4;}
   .admin-sub svg{width:18px;height:18px;}
   .post-row{display:flex;align-items:center;gap:12px;}
@@ -12541,6 +12542,7 @@ Object.assign(I18N.de, {
   kast_animals:'Tiere (Galerie)', kast_animal_add:'Tier eintragen', kast_species:'Tierart', kast_dog:'Hund', kast_cat:'Katze', kast_sex:'Geschlecht', kast_f:'weiblich', kast_m:'männlich', kast_unknown:'–',
   kast_name:'Name des Tieres (freiwillig)', kast_origin:'Herkunft', kast_home:'hat eine Familie', kast_street:'Straßentier', kast_chip:'Chipnummer (wenn vorhanden)', kast_date:'Datum', kast_photo:'Foto',
   kast_crop_pv:'So erscheint es im Karussell', kast_crop_hint:'Mit Finger oder Maus verschieben, bis das Tier gut zu sehen ist. Tippt jemand auf der Website auf das Foto, sieht er das ganze Bild.', kast_crop_btn:'Ausschnitt', kast_crop_save:'Ausschnitt speichern', kast_crop_cancel:'Abbrechen',
+  kast_sl_title:'Update-Bilder für Instagram & Facebook', kast_sl_hint:'4 Bilder (1080 × 1350) mit dem Stand von jetzt: Summe, offenes Promise, unsere Wirkung und was zuletzt passiert ist. Genau die Zahlen der Website, Namen nur wie dort (sonst „Anonym“). Statt Screenshots einfach posten.', kast_sl_make:'Bilder erstellen', kast_sl_again:'Neu erstellen', kast_sl_save:'Speichern', kast_sl_all:'Alle 4 speichern', kast_sl_share:'Alle 4 teilen', kast_sl_err:'Die Bilder konnten nicht erstellt werden. Bitte gleich noch einmal versuchen.', kast_sl_at:'Stand {d}',
   kast_round_pick:'Promise', kast_no_round:'ohne Promise', kast_animal_del:'Dieses Tier aus der Galerie löschen?', kast_privacy:'Nur das Tier zeigen, keine Gesichter, keine Namen oder Adressen der Familien. Bei Tieren mit Familie: Foto und Chipnummer nur, wenn die Familie zugestimmt hat.',
   kast_income:'Einnahmen ohne Stripe (nur Hauptzugang)', kast_income_hint:'Überweisungen oder Bargeld für den Topf. Minus = Korrektur.', kast_amount:'Betrag (€)', kast_label:'Wofür / woher', kast_income_add:'Hinzufügen', kast_income_del:'Diesen Eintrag löschen?',
   kast_donors:'Spender:innen (nur Hauptzugang)', kast_monthly:'monatlich, {n} Monat(e)', kast_none:'Noch keine.', kast_funded_toast:'🎉 Promise {no} ist voll finanziert!', kast_err_amount:'Bitte einen Betrag eingeben.',
@@ -12577,6 +12579,7 @@ Object.assign(I18N.en, {
   kast_animals:'Neutered animals (gallery)', kast_animal_add:'Add animal', kast_species:'Species', kast_dog:'Dog', kast_cat:'Cat', kast_sex:'Sex', kast_f:'female', kast_m:'male', kast_unknown:'–',
   kast_name:'Animal’s name (optional)', kast_origin:'Origin', kast_home:'has a family', kast_street:'street animal', kast_chip:'Chip number (if any)', kast_date:'Date', kast_photo:'Photo',
   kast_crop_pv:'This is how it looks in the carousel', kast_crop_hint:'Drag with your finger or mouse until the animal shows well. When someone taps the photo on the website, they see the whole picture.', kast_crop_btn:'Crop', kast_crop_save:'Save crop', kast_crop_cancel:'Cancel',
+  kast_sl_title:'Update pictures for Instagram & Facebook', kast_sl_hint:'4 pictures (1080 × 1350) with the numbers right now: total, open promise, our impact and what happened last. The same numbers as the website, names only as shown there (else “Anonym”). Post them instead of screenshots. The pictures are in German.', kast_sl_make:'Make pictures', kast_sl_again:'Make again', kast_sl_save:'Save', kast_sl_all:'Save all 4', kast_sl_share:'Share all 4', kast_sl_err:'The pictures could not be made. Please try again in a moment.', kast_sl_at:'As of {d}',
   kast_round_pick:'Promise', kast_no_round:'no promise', kast_animal_del:'Delete this animal from the gallery?', kast_privacy:'Show only the animal: no faces, no names or addresses of the families. Animals with a family: photo and chip number only if the family agreed.',
   kast_income:'Income without Stripe (main login only)', kast_income_hint:'Bank transfers or cash for the pool. Minus = correction.', kast_amount:'Amount (€)', kast_label:'What for / from where', kast_income_add:'Add',
   kast_income_del:'Delete this entry?', kast_donors:'Donors (main login only)', kast_monthly:'monthly, {n} month(s)', kast_none:'None yet.', kast_funded_toast:'🎉 Promise {no} is fully funded!', kast_err_amount:'Please enter an amount.',
@@ -12705,6 +12708,7 @@ function adminKastTab(){
   const animals = K.animals || [];
   return head + `
   <p class="hint">${t('kast_lede', { goal: fmtEuro(open ? open.goal_cents : 80000), slots: open ? open.slots : 10 })}</p>
+  ${kastSlidesHTML()}
   ${open ? `<div class="card kast-sum">
     <div class="kast-pool"><span>${t('kast_pool', { no: open.no })}</span><b>${fmtEuro(pool)}</b> <span>${t('kast_of', { goal: fmtEuro(open.goal_cents) })}</span>
       <div class="kast-bar"><i style="width:${pct}%"></i></div></div>
@@ -12832,6 +12836,147 @@ document.addEventListener('change', (e) => {
   const url = URL.createObjectURL(file); box.dataset.url = url;
   box.innerHTML = kastCropHTML('new', url, '');
 });
+// Update pictures (Michael, 17 Dec 2026): 4 slides from public_kastration, the same data and rules as the website. Text on them is German.
+const KAST_ASSETS = 'https://www.einherzfuerhunde.com/assets/hilft/';   // served with CORS *, so the canvas stays exportable
+let kastSlides = null;   // { at, items: [{ url, blob, name }] } or { busy: true } / { error }
+function kastSlidesHTML(){
+  const S = kastSlides || {};
+  return `<div class="card kast-slides" id="kastSlides"><h3 class="kast-h4" style="margin-top:0;">${t('kast_sl_title')}</h3><p class="hint">${t('kast_sl_hint')}</p>
+    ${S.items ? `<div class="kast-slides-row">${S.items.map((x, i) => `<figure><img src="${x.url}" alt="${i + 1}"><a class="btn-ghost btn-small" href="${x.url}" download="${x.name}">${t('kast_sl_save')}</a></figure>`).join('')}</div>` : ''}
+    ${S.error ? `<p class="error-text" style="display:block;">${t('kast_sl_err')}</p>` : ''}
+    <div class="kast-slides-btns"><button type="button" class="btn-primary btn-small" data-action="kast-slides" ${S.busy ? 'disabled' : ''}>${S.busy ? t('working') : S.items ? t('kast_sl_again') : t('kast_sl_make')}</button>
+    ${S.items ? `<button type="button" class="btn-ghost btn-small" data-action="kast-slides-all">${t('kast_sl_all')}</button>${navigator.share ? `<button type="button" class="btn-ghost btn-small" data-action="kast-slides-share">${t('kast_sl_share')}</button>` : ''}<span class="hint" style="margin:0;">${t('kast_sl_at', { d: kastSlideWhen(S.at) })}</span>` : ''}</div></div>`;
+}
+function kastSlideWhen(d){ try{ return new Date(d).toLocaleString('de-AT', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }catch(_){ return ''; } }
+function kastEur(c){ const v = (Number(c) || 0) / 100; return v.toLocaleString('de-DE', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; }
+function kastNum(n){ return (Number(n) || 0).toLocaleString('de-DE'); }
+function kastPic(name){
+  return new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = KAST_ASSETS + name; setTimeout(() => res(null), 8000); });
+}
+function kastFit(g, text, font, size, min, max, rows){
+  for(;;){
+    g.font = font.replace('{s}', size);
+    const lines = []; let line = '';
+    String(text).split(' ').forEach(w => { const tt = line ? line + ' ' + w : w; if(line && g.measureText(tt).width > max){ lines.push(line); line = w; } else line = tt; });
+    if(line) lines.push(line);
+    if(lines.length <= rows || size <= min) return { lines, size };
+    size -= 4;
+  }
+}
+function kastRound(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+// the numbers, worked out like the website (jerry-hilft.js): funded = places of every filled promise + filled places of the open one; the vets add 1 per 10
+function kastSlideData(d){
+  const c = d.current || {}, goal = Number(c.goal_cents) || 80000, slots = Number(c.slots) || 10, per = goal / slots, raised = Math.min(Number(c.raised_cents) || 0, goal);
+  const rs = d.rounds || [], funded = rs.reduce((a, r) => a + (Number(r.slots) || 10), 0) + Math.floor(raised / per);
+  const feed = (Array.isArray(d.feed) ? d.feed : []).filter(e => ['gift', 'round', 'done', 'doc'].includes(e.t)).slice(0, 5);
+  return { no: c.no || 1, goal, slots, per, raised, rounds: rs.length, funded, free: Math.floor(funded / 10), done: (Number(d.dogs) || 0) + (Number(d.cats) || 0),
+    kept: rs.filter(r => r.status === 'completed').length, total: Number(d.total_cents) || 0, gifts: Number(d.gifts) || 0, monthly: Number(d.monthly) || 0, feed };
+}
+const KAST_FUNDS_DE = { chip: 'Chip & Registrierung', einfangen: 'Einfangen', komplett: 'Das ganze Promise' };
+function kastFeedLine(e){
+  if(e.t === 'gift') return { who: e.name || 'Anonym', what: (e.monthly ? (e.first ? 'Monatliche Unterstützung gestartet (' + kastEur(e.cents) + ' im Monat)' : kastEur(e.cents) + ' monatlich gespendet') : kastEur(e.cents) + ' gespendet') + (KAST_FUNDS_DE[e.fund] ? ' · ' + KAST_FUNDS_DE[e.fund] : '') };
+  if(e.t === 'round') return { who: 'Unsere Community', what: 'Promise ' + e.no + ' ist finanziert: ' + (Number(e.slots) || 10) + ' Kastrationen' };
+  if(e.t === 'done'){
+    const x = [e.dogs && (e.dogs + (e.dogs == 1 ? ' Hund' : ' Hunde')), e.cats && (e.cats + (e.cats == 1 ? ' Katze' : ' Katzen'))].filter(Boolean).join(' und ');
+    return { who: 'Unsere Community', what: x ? 'Promise ' + e.no + ' eingelöst: ' + x + ' kastriert' : 'Promise ' + e.no + ' eingelöst' };
+  }
+  return { who: 'Unsere Community', what: 'Rechnung und Belege für Promise ' + e.no + ' sind online' };
+}
+async function kastMakeSlides(d){
+  const W = 1080, H = 1350, RED = '#D2223E', INK = '#111', FONT = "'Public Sans','Helvetica Neue',Arial,sans-serif", URL_TXT = 'einherzfuerhunde.com/jerrys-promise';
+  const X = kastSlideData(d), now = new Date();
+  const faces = ['d1', 'c1', 'd2', 'c2', 'd3', 'c3', 'd4', 'c4', 'd5', 'c5'];
+  const [heart, nameW, nameB, logo, ...pics] = await Promise.all(['herz-weiss.webp', 'name-weiss.webp', 'name-schwarz.webp', 'logo-promise.webp'].concat(faces.map(f => f + '-l.webp')).map(kastPic));
+  if(document.fonts && document.fonts.load) await Promise.all(['800 80px', '700 100px', '600 40px', '500 40px'].map(f => document.fonts.load(f + " 'Public Sans'").catch(() => {})));
+  const make = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.textBaseline = 'top'; return [c, g]; };
+  const center = (g, txt, y) => { g.textAlign = 'center'; g.fillText(txt, W / 2, y); };
+  const lettering = (g, img, w, y, color) => {   // Michael's logo lettering, else the name in letters
+    if(img){ const h = w * img.naturalHeight / img.naturalWidth; g.drawImage(img, (W - w) / 2, y, w, h); return h; }
+    g.fillStyle = color; g.font = '800 ' + Math.round(w / 7.5) + 'px ' + FONT; center(g, 'JERRY’S PROMISE', y); return w / 7.5;
+  };
+  const badge = (g, light) => {   // the new Jerry's Promise logo, small, as a tilted white sticker (Michael, 17 Dec)
+    if(!logo) return; const bw = 150, bh = bw * logo.naturalHeight / logo.naturalWidth, pad = 12;
+    g.save(); g.translate(64 + bw / 2, 56 + bh / 2); g.rotate(-0.07);
+    g.shadowColor = 'rgba(0,0,0,' + (light ? .14 : .22) + ')'; g.shadowBlur = 24; g.shadowOffsetY = 6;
+    g.fillStyle = '#fff'; kastRound(g, -bw / 2 - pad, -bh / 2 - pad, bw + 2 * pad, bh + 2 * pad, 22); g.fill();
+    g.shadowColor = 'transparent'; g.drawImage(logo, -bw / 2, -bh / 2, bw, bh); g.restore();
+  };
+  const footer = (g, color) => { badge(g, color !== '#fff');  g.fillStyle = color; g.font = '600 36px ' + FONT; center(g, URL_TXT, H - 96); };
+  const day = now.toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+  const out = [];
+  // 1: the total, on the page's red
+  { const [c, g] = make(); g.fillStyle = RED; g.fillRect(0, 0, W, H); g.fillStyle = '#fff';
+    let y = 120;
+    if(heart){ const iw = 140, ih = iw * heart.naturalHeight / heart.naturalWidth; g.drawImage(heart, (W - iw) / 2, y, iw, ih); y += ih + 46; }
+    y += lettering(g, nameW, 520, y, '#fff') + 40;
+    g.globalAlpha = .45; g.fillRect(170, y, W - 340, 3); g.globalAlpha = 1; y += 70;
+    g.font = '600 42px ' + FONT; g.globalAlpha = .92; center(g, 'Update vom ' + day, y); g.globalAlpha = 1; y += 110;
+    const big = kastFit(g, kastEur(X.total), '800 {s}px ' + FONT, 190, 110, 940, 1); g.font = '800 ' + big.size + 'px ' + FONT; center(g, big.lines[0], y); y += big.size * 1.08 + 28;
+    g.font = '600 52px ' + FONT; center(g, 'gemeinsam gespendet', y); y += 120;
+    const sm = kastFit(g, 'Kostenlose Kastrationen für Hunde und Katzen in Bihać.', '500 {s}px ' + FONT, 44, 34, 860, 2);
+    g.font = '500 ' + sm.size + 'px ' + FONT; sm.lines.forEach(l => { center(g, l, y); y += sm.size * 1.35; });
+    footer(g, '#fff'); out.push(c); }
+  // 2: the open promise with its 10 places, like the pool card
+  { const [c, g] = make(); g.fillStyle = '#F2F2F2'; g.fillRect(0, 0, W, H);
+    let y = 110; y += lettering(g, nameB, 380, y, INK) + 70;
+    g.fillStyle = INK; g.font = '800 104px ' + FONT; center(g, 'Promise ' + X.no, y); y += 140;
+    g.font = '700 64px ' + FONT; g.textAlign = 'center';
+    const a = kastEur(X.raised), b = ' von ' + kastEur(X.goal), wa = g.measureText(a).width, wb = g.measureText(b).width;
+    g.textAlign = 'left'; g.fillStyle = RED; g.fillText(a, (W - wa - wb) / 2, y); g.fillStyle = INK; g.fillText(b, (W - wa - wb) / 2 + wa, y); y += 120;
+    const cols = 5, gap = 22, sz = (W - 2 * 90 - (cols - 1) * gap) / cols;
+    for(let i = 0; i < X.slots && i < 10; i++){
+      const x = 90 + (i % cols) * (sz + gap), yy = y + Math.floor(i / cols) * (sz + gap), f = Math.max(0, Math.min(1, (X.raised - i * X.per) / X.per));
+      g.save(); kastRound(g, x, yy, sz, sz, 30); g.clip(); g.fillStyle = '#fff'; g.fillRect(x, yy, sz, sz);
+      if(f > 0){ g.fillStyle = RED; g.fillRect(x, yy + sz * (1 - f), sz, sz * f); }
+      const im = pics[i % pics.length]; if(im) g.drawImage(im, x + sz * .1, yy + sz * .1, sz * .8, sz * .8);
+      g.restore();
+    }
+    y += 2 * sz + gap + 70;
+    const rest = X.raised >= X.goal ? 'Dieses Promise ist finanziert. Danke!' : 'Noch ' + kastEur(X.goal - X.raised) + ' bis zu den nächsten ' + X.slots + ' Kastrationen.';
+    const r1 = kastFit(g, rest, '600 {s}px ' + FONT, 46, 34, 900, 2); g.fillStyle = INK; g.font = '600 ' + r1.size + 'px ' + FONT; r1.lines.forEach(l => { center(g, l, y); y += r1.size * 1.3; }); y += 26;
+    if(X.rounds){ g.font = '500 40px ' + FONT; g.fillStyle = '#555'; center(g, X.rounds === 1 ? '1 Promise ist schon finanziert.' : X.rounds + ' Promises sind schon finanziert.', y); }
+    footer(g, RED); out.push(c); }
+  // 3: our shared impact (the four numbers of the website)
+  { const [c, g] = make(); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    let y = 90; y += lettering(g, nameB, 320, y, INK) + 50;
+    g.fillStyle = INK; const h1 = kastFit(g, 'Unsere gemeinsame Wirkung', '800 {s}px ' + FONT, 84, 60, 940, 1); g.font = '800 ' + h1.size + 'px ' + FONT; center(g, h1.lines[0], y); y += 125;
+    const cells = [['Finanzierte Kastrationen', kastNum(X.funded), X.free ? ' + ' + kastNum(X.free) : '', true], ['Durchgeführte Kastrationen', kastNum(X.done), '', true],
+                   ['Eingelöste Promises', kastNum(X.kept), '', false], ['Gesammelte Spenden', kastEur(X.total), '', false]];
+    const bw = (W - 2 * 80 - 30) / 2, bh = 270;
+    cells.forEach((cl, i) => {
+      const x = 80 + (i % 2) * (bw + 30), yy = y + Math.floor(i / 2) * (bh + 30);
+      g.fillStyle = '#F4F2EF'; kastRound(g, x, yy, bw, bh, 36); g.fill();
+      g.textAlign = 'left'; g.fillStyle = '#555'; const lb = kastFit(g, cl[0], '500 {s}px ' + FONT, 34, 24, bw - 76, 1); g.font = '500 ' + lb.size + 'px ' + FONT; g.fillText(lb.lines[0], x + 38, yy + 36);
+      const big = kastFit(g, cl[1], '800 {s}px ' + FONT, 112, 60, bw - 76 - (cl[2] ? 120 : 0), 1); g.font = '800 ' + big.size + 'px ' + FONT;
+      g.fillStyle = cl[3] ? RED : INK; g.fillText(big.lines[0], x + 38, yy + bh - 40 - big.size); const bwid = g.measureText(big.lines[0]).width;
+      if(cl[2]){ g.font = '700 ' + Math.round(big.size * .5) + 'px ' + FONT; g.fillText(cl[2], x + 38 + bwid, yy + bh - 40 - big.size * .5); }
+    });
+    y += 2 * bh + 30 + 56; g.fillStyle = '#444';
+    const lines = [];
+    if(X.free) lines.push('+ ' + kastNum(X.free) + ' schenken unsere Tierärzte dazu: eine pro 10 Kastrationen');
+    if(X.gifts) lines.push(kastNum(X.gifts) + ' Spenden, davon ' + kastNum(X.monthly) + ' monatlich.');
+    lines.forEach(l => { const f = kastFit(g, l, '500 {s}px ' + FONT, 38, 30, 920, 2); g.font = '500 ' + f.size + 'px ' + FONT; f.lines.forEach(x => { center(g, x, y); y += f.size * 1.35; }); y += 10; });
+    footer(g, RED); out.push(c); }
+  // 4: what happened last (the live list), and the way to give
+  { const [c, g] = make(); g.fillStyle = RED; g.fillRect(0, 0, W, H);
+    let y = 100; y += lettering(g, nameW, 360, y, '#fff') + 56;
+    g.fillStyle = '#fff'; const h1 = kastFit(g, 'Gemeinsam verändern wir etwas', '800 {s}px ' + FONT, 72, 52, 940, 1); g.font = '800 ' + h1.size + 'px ' + FONT; center(g, h1.lines[0], y); y += h1.size + 50;
+    const rows = X.feed.length ? X.feed.map(kastFeedLine) : [{ who: 'Unsere Community', what: 'Noch keine Spenden. Sei die erste Person!' }], rh = 112;
+    rows.forEach((r, i) => {
+      const e = X.feed[i], yy = y + i * (rh + 14);
+      g.fillStyle = 'rgba(255,255,255,.96)'; kastRound(g, 70, yy, W - 140, rh, 26); g.fill();
+      g.textAlign = 'left'; g.fillStyle = INK; g.font = '700 34px ' + FONT; g.fillText(r.who, 104, yy + 18);
+      const when = e && e.at ? new Date(e.at).toLocaleDateString('de-AT', { day: 'numeric', month: 'short' }) : '';
+      g.textAlign = 'right'; g.fillStyle = '#777'; g.font = '500 28px ' + FONT; if(when) g.fillText(when, W - 104, yy + 22);
+      g.textAlign = 'left'; g.fillStyle = '#333'; const w = kastFit(g, r.what, '500 {s}px ' + FONT, 31, 24, W - 220, 1); g.font = '500 ' + w.size + 'px ' + FONT; g.fillText(w.lines[0], 104, yy + 62);
+    });
+    y = H - 270; const cta = 'Jetzt gemeinsam Tierleid verhindern'; g.font = '800 42px ' + FONT; const cw = g.measureText(cta).width + 100;
+    g.fillStyle = '#fff'; kastRound(g, (W - cw) / 2, y, cw, 96, 48); g.fill(); g.fillStyle = RED; center(g, cta, y + 26);
+    footer(g, '#fff'); out.push(c); }
+  const stamp = now.toISOString().slice(0, 10);
+  const blobs = await Promise.all(out.map(c => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/png'))));
+  return { at: now.toISOString(), items: blobs.map((b, i) => ({ blob: b, url: URL.createObjectURL(b), name: `jerrys-promise-${stamp}-${i + 1}.png` })) };
+}
 function kastFundedToast(r){ ((r && r.funded) || []).forEach(x => toast(t('kast_funded_toast', { no: x.no }))); }
 document.addEventListener('click', async (e) => {
   const el = e.target.closest && e.target.closest('[data-action^="kast-"]');
@@ -12850,6 +12995,27 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if(a === 'kast-mail'){ await kastSendMail(id, el.getAttribute('data-no'), el); return; }
+  if(a === 'kast-slides'){
+    const old = kastSlides; kastSlides = { busy: true }; render();
+    try{
+      const { data, error } = await sb.rpc('public_kastration');
+      if(error || !data) throw error || new Error('no data');
+      const made = await kastMakeSlides(data);
+      if(old && old.items) old.items.forEach(x => URL.revokeObjectURL(x.url));
+      kastSlides = made;
+    }catch(err){ kastSlides = Object.assign({}, old && old.items ? old : {}, { error: String((err && err.message) || err) }); }
+    render(); return;
+  }
+  if(a === 'kast-slides-all'){
+    (kastSlides && kastSlides.items || []).forEach((x, i) => setTimeout(() => { const l = document.createElement('a'); l.href = x.url; l.download = x.name; document.body.appendChild(l); l.click(); l.remove(); }, i * 400));
+    return;
+  }
+  if(a === 'kast-slides-share'){
+    const files = (kastSlides && kastSlides.items || []).map(x => new File([x.blob], x.name, { type: 'image/png' }));
+    if(navigator.canShare && !navigator.canShare({ files })) { toast(t('kast_sl_err')); return; }
+    try{ await navigator.share({ files }); }catch(_){}
+    return;
+  }
   if(a === 'kast-crop-open'){ kastCropOpen = id; render(); const b = document.querySelector(`[data-kast-crop="${CSS.escape(id)}"]`); if(b) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   if(a === 'kast-crop-close'){ kastCropOpen = null; render(); return; }
   if(a === 'kast-crop-reset'){ applyKastCrop(el.getAttribute('data-key'), ''); return; }
