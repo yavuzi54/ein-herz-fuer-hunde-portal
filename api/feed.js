@@ -1,7 +1,7 @@
 import { rpc, thumbOf, PORTAL_PAGE } from './_lib.js';
 
 // Public read endpoint for the website strip "Neu aus Bihać": the latest published public posts.
-// GET /api/feed?limit=3 -> { posts: [{ id, title, text, photo, date, url, instagram }] }
+// GET /api/feed?limit=3 -> { posts: [{ id, title, text, photo, focus, date, url, instagram }] }  (focus = cover crop, SQL 66)
 // Cached at Vercel's edge for 10 minutes, so visitors do not hit Supabase.
 // The website's CSP only allows images from the Supabase host, so other links (old dog photos) are left out.
 function storagePhoto(u) {
@@ -38,6 +38,7 @@ export default async function handler(req, res) {
         id: p.id, title: p.title || '',
         text: text.length > 220 ? text.slice(0, 220).replace(/\s+\S*$/, '') + ' …' : text,
         photo: storagePhoto(postCover(p)),
+        focus: /^\d{1,3}% \d{1,3}%( [1-3](\.\d{1,2})?)?$/.test(String(p.cover_focus || '')) ? p.cover_focus : null,   // SQL 66 crop
         date: p.published_at, url: `${PORTAL_PAGE}?view=aus-bihac&beitrag=${p.id}`, instagram: p.permalink || null
       };
     });
