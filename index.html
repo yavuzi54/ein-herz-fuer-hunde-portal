@@ -203,6 +203,8 @@
   .stage-completed{background:var(--moss);color:#fff;}
   .stage-rejected{background:#EFE3E3;color:#8A3B3B;}
   .stage-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+  .applicant-source-tabs{padding-bottom:10px;border-bottom:1px solid rgba(17,17,17,0.12);}
+  .applicant-source-tabs .unread-badge{margin-left:2px;}
   /* Christmas cards (admin) */
   .soc-seg{display:flex;flex-wrap:wrap;gap:6px;}
   .soc-search{display:block;width:100%;margin:14px 0 4px;padding:12px 16px;border:1px solid #ddd;border-radius:999px;font:inherit;font-size:1rem;background:#fff;}
@@ -1783,6 +1785,10 @@
   .coop-hero .coop-by{font-size:1.05rem;}
   .coop-hero .coop-lede{font-size:1.05rem;line-height:1.6;}
   .coop-site{display:inline-flex;margin-top:10px;text-decoration:none;}
+  .coop-help{display:flex;flex-direction:column;align-items:center;gap:6px;margin:40px auto 0;text-align:center;}
+  .coop-help .coop-help-ill{width:150px;height:auto;display:block;}
+  .coop-help-btn{text-decoration:none;}
+  .coop-help-heart{color:#D2233F;}
   .coop-hero .coop-photos img{width:96px;height:120px;border-radius:48px 48px 10px 10px;}
   .coop-photos{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px;}
   .coop-photo{padding:0;border:0;background:none;cursor:zoom-in;}
@@ -2286,7 +2292,7 @@ Object.assign(I18N.de, {
   section_hero_title:'Überschrift (Startseite)', section_hero_lede:'Einleitungstext (Startseite)',
   section_about_text:'Text „Zur Vermittlung"', section_about_questions:'Fragen zum Überlegen (eine pro Zeile)',
   section_process_text:'Text „Ablauf der Vermittlung"', section_legal_text:'Rechtlicher Hinweis', section_datenschutz:'Datenschutzerklärung',
-  admin_applicants_title:'Interessenten', admin_applicants_empty:'Noch keine Selbstauskünfte eingegangen.', received:'eingegangen',
+  applicant_source_open:'neu oder ungelesen', admin_applicants_title:'Interessenten', admin_applicants_empty:'Noch keine Selbstauskünfte eingegangen.', received:'eingegangen',
   status_pending:'Zu prüfen', status_approved:'Freigegeben', status_rejected:'Abgelehnt',
   admin_dogs_title:'Hunde', admin_add_dog:'+ Hund hinzufügen', admin_dogs_empty:'Noch keine Hunde angelegt.', admin_edit:'Bearbeiten', admin_delete:'Löschen', admin_delete_confirm:'Diesen Hund wirklich löschen?', admin_delete_confirm_generic:'Wirklich löschen?', delete_applicant:'Profil löschen', delete_applicant_confirm:'Profil von {name} endgültig löschen? Alle Angaben aus der Selbstauskunft und die Zugangsdaten werden entfernt. Das kann nicht rückgängig gemacht werden.', delete_applicant_contract_warning:'Achtung: Diese Person hat bereits einen Schutzvertrag unterschrieben. Die Unterschrift wird mitgelöscht. Bitte vorher sichern, falls ihr sie aufbewahren müsst.', toast_applicant_deleted:'Profil gelöscht',
   discard_confirm:'Hochgeladene Fotos gehen verloren, wenn du jetzt schließt. Wirklich schließen?', read_more:'Weiterlesen', read_less:'Weniger anzeigen', chip_later_label:'Chip-Nummer nachtragen', chip_later_hint:'Kann jederzeit nach der Unterschrift ergänzt werden. Im Vertrag steht dann „nachgetragen am …“.', chip_later_added:'Nachgetragen am {date}. Erscheint so im Vertrag und im PDF.', admin_tab_transports:'Transporte', transport_new:'+ Neuer Transport', transport_new_title:'Neuer Transport', transport_intro:'Alle Transporte mit Datum, Hunden und Papieren (TRACES, Gesundheitszeugnisse …). Nur im Admin-Bereich sichtbar.', transport_empty:'Noch keine Transporte erfasst.', transport_untitled:'Transport', transport_dogs_n:'{n} Hunde', docs_n:'{n} Dokumente', transport_date:'Datum', transport_title:'Bezeichnung', transport_title_ph:'z. B. Transport Oktober', transport_route:'Strecke', transport_route_ph:'z. B. Bihać → Draßmarkt', transport_notes:'Notizen', transport_dogs:'Hunde auf diesem Transport', transport_docs_after_save:'Nach dem Speichern kannst du hier Dokumente hochladen.', transport_delete:'Transport löschen', transport_delete_confirm:'Diesen Transport wirklich löschen? Die Hunde bleiben erhalten.', transport_deleted:'Transport gelöscht', transport_need_date:'Bitte mindestens Datum oder Bezeichnung eintragen.', docs_title:'Dokumente', docs_empty:'Noch keine Dokumente.', docs_private_hint:'PDF, Fotos oder Word/Excel, max. 25 MB. Privat gespeichert: nur über den Admin-Bereich abrufbar.', doc_type_label:'Art des Dokuments', doctype_traces:'TRACES', doctype_health:'Gesundheit / Impfpass', doctype_contract:'Vertrag', doctype_invoice:'Rechnung', doctype_other:'Sonstiges', doc_upload:'📎 Dokument hochladen', doc_uploading:'Wird hochgeladen …', doc_open:'Öffnen', doc_too_big:'Die Datei ist zu groß (max. 25 MB).', doc_upload_error:'Hochladen fehlgeschlagen', doc_open_error:'Das Dokument konnte nicht geöffnet werden.', doc_delete_confirm:'Dieses Dokument endgültig löschen?', doc_delete_error:'Löschen fehlgeschlagen.', doc_deleted:'Dokument gelöscht', archive_needs_update:'Transporte und Dokumente sind noch nicht eingerichtet (SQL-Update fehlt).', dogfile_btn:'Akte', qphoto_btn:'📷 Foto für Quarantäne', qphoto_hint:'Bild mit Name, Geschlecht und Geburtsdatum für die Quarantäne in Sarajevo.', qphoto_no_photo:'Dieser Hund hat noch kein Foto.', qphoto_error:'Das Foto konnte nicht erstellt werden.', dogfile_adoption:'Vermittlung', dogfile_adopted_on:'Vermittelt am', dogfile_open_applicant:'Interessent öffnen', dogfile_no_adoption:'Noch keine Vermittlung im Portal erfasst.', dogfile_transport:'Transport', dogfile_no_transport:'Keinem Transport zugeordnet. Das geht im Tab „Transporte“.', dogfile_transport_docs:'Dokumente vom Transport:', dogfile_docs:'Dokumente zu diesem Hund', edit_story_title:'Happy End bearbeiten', edit_discard_confirm:'Änderungen verwerfen und schließen?', remove_video:'Video entfernen', video_fullscreen:'⛶ Vollbild', film_title:'So funktioniert\'s, als Film', film_label:'Animierter Film: ein Straßenhund wird gefunden, adoptiert und schläft am Ende auf der Couch', film_credit:'Musik: <i>Heartwarming</i> von Kevin MacLeod (incompetech.com), Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>', philo_eyebrow:'Unsere Philosophie', philo_quote:'„Wir können ihre Vergangenheit nicht ändern. Aber wir können alles dafür tun, dass ihre Zukunft so voller Liebe ist, dass die Vergangenheit nicht mehr wehtut.“',
@@ -2428,7 +2434,7 @@ Object.assign(I18N.en, {
   section_hero_title:'Headline (homepage)', section_hero_lede:'Intro text (homepage)',
   section_about_text:'"Before you adopt" text', section_about_questions:'Questions to consider (one per line)',
   section_process_text:'"How the process works" text', section_legal_text:'Legal note', section_datenschutz:'Privacy Policy',
-  admin_applicants_title:'Applicants', admin_applicants_empty:'No applications yet.', received:'received',
+  applicant_source_open:'new or unread', admin_applicants_title:'Applicants', admin_applicants_empty:'No applications yet.', received:'received',
   status_pending:'Needs review', status_approved:'Approved', status_rejected:'Rejected',
   admin_dogs_title:'Dogs', admin_add_dog:'+ Add dog', admin_dogs_empty:'No dogs added yet.', admin_edit:'Edit', admin_delete:'Delete', admin_delete_confirm:'Really delete this dog?', admin_delete_confirm_generic:'Really delete this?', delete_applicant:'Delete profile', delete_applicant_confirm:'Permanently delete the profile of {name}? All self-disclosure answers and login details will be removed. This cannot be undone.', delete_applicant_contract_warning:'Warning: this person has already signed an adoption contract. The signature will be deleted too. Please save it first if you need to keep it.', toast_applicant_deleted:'Profile deleted',
   discard_confirm:'Uploaded photos will be lost if you close now. Really close?', read_more:'Read more', read_less:'Show less', chip_later_label:'Add chip number', chip_later_hint:'Can be added any time after signing. The contract then shows “nachgetragen am …”.', chip_later_added:'Added on {date}. Shown like this in the contract and PDF.', admin_tab_transports:'Transports', transport_new:'+ New transport', transport_new_title:'New transport', transport_intro:'All transports with date, dogs and papers (TRACES, health certificates …). Only visible in the admin area.', transport_empty:'No transports yet.', transport_untitled:'Transport', transport_dogs_n:'{n} dogs', docs_n:'{n} documents', transport_date:'Date', transport_title:'Name', transport_title_ph:'e.g. October transport', transport_route:'Route', transport_route_ph:'e.g. Bihać → Draßmarkt', transport_notes:'Notes', transport_dogs:'Dogs on this transport', transport_docs_after_save:'After saving you can upload documents here.', transport_delete:'Delete transport', transport_delete_confirm:'Really delete this transport? The dogs are kept.', transport_deleted:'Transport deleted', transport_need_date:'Please enter at least a date or a name.', docs_title:'Documents', docs_empty:'No documents yet.', docs_private_hint:'PDF, photos or Word/Excel, max. 25 MB. Stored privately: only accessible through the admin area.', doc_type_label:'Document type', doctype_traces:'TRACES', doctype_health:'Health / vaccination', doctype_contract:'Contract', doctype_invoice:'Invoice', doctype_other:'Other', doc_upload:'📎 Upload document', doc_uploading:'Uploading …', doc_open:'Open', doc_too_big:'The file is too large (max. 25 MB).', doc_upload_error:'Upload failed', doc_open_error:'The document could not be opened.', doc_delete_confirm:'Delete this document permanently?', doc_delete_error:'Delete failed.', doc_deleted:'Document deleted', archive_needs_update:'Transports and documents are not set up yet (SQL update missing).', dogfile_btn:'File', qphoto_btn:'📷 Quarantine photo', qphoto_hint:'Picture with name, sex and date of birth for the quarantine in Sarajevo.', qphoto_no_photo:'This dog has no photo yet.', qphoto_error:'The photo could not be created.', dogfile_adoption:'Adoption', dogfile_adopted_on:'Adopted on', dogfile_open_applicant:'Open applicant', dogfile_no_adoption:'No adoption recorded in the portal yet.', dogfile_transport:'Transport', dogfile_no_transport:'Not assigned to a transport. You can do that in the “Transports” tab.', dogfile_transport_docs:'Documents from the transport:', dogfile_docs:'Documents for this dog', edit_story_title:'Edit Happy End', edit_discard_confirm:'Discard changes and close?', remove_video:'Remove video', video_fullscreen:'⛶ Full screen', film_title:'How it works, as a film', film_label:'Animated film: a street dog is found, adopted and ends up asleep on the couch', film_credit:'Music: <i>Heartwarming</i> by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>', philo_eyebrow:'Our philosophy', philo_quote:'“We cannot change their past. But we can do everything to make their future so full of love that the past no longer hurts.”',
@@ -3691,6 +3697,7 @@ function viewAllDogs(){
       ${sorted.length ? filterBarHTML('public', filtered.length, inGroup.length) : ''}
       ${!sorted.length ? emptyBlock(coop ? t('coop_no_dogs') : t('admin_dogs_empty')) : !inGroup.length ? emptyBlock(t('admin_dogs_none_in_group')) : filtered.length ? `<div class="dog-grid">${visible.map(publicDogCardHTML).join('')}</div>` : emptyBlock(t('filter_none'))}
       ${hasMore ? `<div style="text-align:center;margin-top:28px;"><button class="btn-secondary" data-action="load-more-dogs">${t('load_more_dogs')}</button></div>` : ''}
+      ${coop ? `<div class="coop-help">${ill('herzglas', 'coop-help-ill')}<a class="btn-secondary btn-small coop-help-btn" href="${TEAMING_URL}" target="_blank" rel="noopener">${t('coop_help_link')} <span class="coop-help-heart" aria-hidden="true">♥</span></a></div>` : ''}
     </div>
   </section>`;
 }
@@ -6879,18 +6886,30 @@ async function approveApplicant(id){
 }
 
 let applicantStageFilter = 'active';
+let applicantSource = ''; // '' = Ein Herz für Hunde, else a cooperations.slug: applications for that partner's dogs get their own tab
+function applicantCoop(a){ const d = a && a.chosenDogId ? state.dogs.find(x => x.id === a.chosenDogId) : null; return d && d.cooperation ? d.cooperation : ''; }
 let applicantSearch = '';
 function adminInteressentenTab(){
   const counts = state.applicantCounts || {};
-  const byStage = st => state.applicants.filter(a => stageOf(a) === st).length;
+  const coopsUsed = coopsForAdmin().filter(c => c.active !== false || state.applicants.some(a => applicantCoop(a) === c.slug));
+  if(applicantSource && !coopsUsed.some(c => c.slug === applicantSource)) applicantSource = '';
+  const allApplicants = state.applicants;
+  const srcList = slug => allApplicants.filter(a => (applicantCoop(a) && coopsUsed.some(c => c.slug === applicantCoop(a)) ? applicantCoop(a) : '') === slug);
+  const srcOpen = slug => srcList(slug).filter(a => stageOf(a) === 'review' || (counts[a.id] || {}).unread > 0).length;
+  const sourceTabs = coopsUsed.length ? `<div class="stage-tabs applicant-source-tabs" role="group" aria-label="${esc(t('coop_tabs_label'))}">
+    ${[['', t('coop_own_tab')], ...coopsUsed.map(c => [c.slug, c.name])].map(([slug, label]) => { const n = srcList(slug).length, o = srcOpen(slug);
+      return `<button type="button" class="chip ${applicantSource === slug ? 'on' : ''}" data-action="set-applicant-source" data-source="${esc(slug)}">${esc(label)} <span class="chip-n">${n}</span>${o ? ` <span class="unread-badge" title="${esc(t('applicant_source_open'))}">${o}</span>` : ''}</button>`; }).join('')}
+  </div>` : '';
+  const state_applicants = coopsUsed.length ? srcList(applicantSource) : allApplicants;
+  const byStage = st => state_applicants.filter(a => stageOf(a) === st).length;
   const groups = [
-    ['active', t('stage_filter_active'), state.applicants.filter(a => a.status !== 'rejected' && !['completed','rejected'].includes(stageOf(a))).length],
+    ['active', t('stage_filter_active'), state_applicants.filter(a => a.status !== 'rejected' && !['completed','rejected'].includes(stageOf(a))).length],
     ...STAGES.map(st => [st, stageLabel(st), byStage(st)]),
-    ['all', t('stage_filter_all'), state.applicants.length]
+    ['all', t('stage_filter_all'), state_applicants.length]
   ];
   const q = applicantSearch.trim().toLowerCase();
   const order = { review:0, contract:1, homecheck:2, approved:3, completed:4, rejected:5 };
-  const list = state.applicants
+  const list = state_applicants
     .filter(a => applicantStageFilter === 'all' || (applicantStageFilter === 'active' ? a.status !== 'rejected' && !['completed','rejected'].includes(stageOf(a)) : stageOf(a) === applicantStageFilter))
     .filter(a => !q || [a.name, a.email, a.phone, a.zipCity].some(x => String(x||'').toLowerCase().includes(q)))
     .sort((a, b) => ((counts[b.id]||{}).unread > 0) - ((counts[a.id]||{}).unread > 0)
@@ -6898,6 +6917,7 @@ function adminInteressentenTab(){
   const dateLocale = lang==='de' ? 'de-DE' : 'en-GB';
   return `
   <div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('admin_applicants_title')}</h1></div>
+  ${sourceTabs}
   <div class="stage-tabs">
     ${groups.map(([key, label, n]) => `<button type="button" class="chip ${applicantStageFilter===key?'on':''}" data-action="set-stage-filter" data-stage="${key}">${label} <span class="chip-n">${n}</span></button>`).join('')}
   </div>
@@ -6915,7 +6935,7 @@ function adminInteressentenTab(){
       </div>
       ${stagePill(a)}
     </div>
-  `;}).join('') : emptyBlock(state.applicants.length ? t('applicants_none_in_group') : t('admin_applicants_empty'))}
+  `;}).join('') : emptyBlock(state_applicants.length ? t('applicants_none_in_group') : t('admin_applicants_empty'))}
   `;
 }
 
@@ -8109,6 +8129,7 @@ document.addEventListener('click', async (e) => {
   if(action === 'set-public-dog-status'){ publicDogStatus = actionEl.getAttribute('data-status') || 'all'; allDogsShown = 12; render(); return; }
   if(action === 'set-dog-status-filter'){ adminDogStatus = actionEl.getAttribute('data-status'); render(); return; }
   if(action === 'set-stage-filter'){ applicantStageFilter = actionEl.getAttribute('data-stage'); render(); return; }
+  if(action === 'set-applicant-source'){ applicantSource = actionEl.getAttribute('data-source') || ''; render(); return; }
   if(action === 'detail-tab'){
     adminDetailTab = actionEl.getAttribute('data-tab');
     render();
@@ -9450,6 +9471,7 @@ async function saveCoopForm(formEl){
 Object.assign(I18N.de, {
   coop_tabs_label:'Bereich:', coop_own_tab:'Ein Herz für Hunde', coop_back:'Alle Hunde', coop_kicker:'Ein Herz für Hunde × {name}', coop_by:'Ein Projekt von {partner}',
   coop_note:'Die Vermittlung der Hunde von {name} läuft über Ein Herz für Hunde: gleiche Selbstauskunft, gleicher Ablauf, gleicher Schutzvertrag.',
+  coop_help_link:'Ein Herz für Hunde unterstützen',
   coop_count:'{count} Hunde suchen gerade ein Zuhause', coop_website:'Zur Website', coop_no_dogs:'Gerade sind hier keine Hunde online. Schau bald wieder vorbei.',
   coop_field:'Kooperation', coop_none:'Keine (Ein Herz für Hunde)', coop_hidden:'ausgeblendet', coop_field_hint:'Der Hund erscheint dann im Tab des Partners statt bei „Ein Herz für Hunde“.',
   coop_admin_title:'Kooperationen', coop_admin_hint:'Partner mit eigener Seite in der Hundeliste. Hunde ordnest du im Hundeformular zu. Der Partner braucht keinen Zugang.',
@@ -9460,6 +9482,7 @@ Object.assign(I18N.de, {
 Object.assign(I18N.en, {
   coop_tabs_label:'Section:', coop_own_tab:'Ein Herz für Hunde', coop_back:'All dogs', coop_kicker:'Ein Herz für Hunde × {name}', coop_by:'A project by {partner}',
   coop_note:'Dogs from {name} are adopted through Ein Herz für Hunde: same application, same process, same adoption contract.',
+  coop_help_link:'Support Ein Herz für Hunde',
   coop_count:'{count} dogs are looking for a home right now', coop_website:'Visit website', coop_no_dogs:'No dogs are online here right now. Check back soon.',
   coop_field:'Cooperation', coop_none:'None (Ein Herz für Hunde)', coop_hidden:'hidden', coop_field_hint:'The dog then shows in the partner tab instead of under "Ein Herz für Hunde".',
   coop_admin_title:'Cooperations', coop_admin_hint:'Partners with their own page in the dog list. Assign dogs in the dog form. The partner needs no access.',
