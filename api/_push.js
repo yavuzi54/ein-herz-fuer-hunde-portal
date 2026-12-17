@@ -131,6 +131,7 @@ async function sendFcm(sa, token, title, body, view) {
 
 // ---------- APNs (iOS) ----------
 let apnsJwt = null;
+let apnsLastError = '';   // Apple's reason of the last refused push, shown in the cron answer (no token or text in it)
 function apnsToken(env) {
   if (apnsJwt && apnsJwt.at > Date.now() - 40 * 60000) return apnsJwt.token;   // Apple: renew every 20-60 min
   const now = Math.floor(Date.now() / 1000);
@@ -151,8 +152,12 @@ function sendApns(env, session, token, title, body, view) {
     let status = 0, data = '';
     req.on('response', h => { status = h[':status']; });
     req.on('data', c => { data += c; });
-    req.on('end', () => resolve(status === 200 ? 'ok' : (status === 410 || /BadDeviceToken|Unregistered|DeviceTokenNotForTopic/.test(data)) ? 'bad' : 'fail'));
-    req.on('error', () => resolve('fail'));
+    req.on('end', () => {
+      const r = status === 200 ? 'ok' : (status === 410 || /BadDeviceToken|Unregistered|DeviceTokenNotForTopic/.test(data)) ? 'bad' : 'fail';
+      if (r !== 'ok') { let why = ''; try { why = JSON.parse(data).reason || ''; } catch (_) { why = String(data).slice(0, 80); } apnsLastError = `${status} ${why}`.trim(); }
+      resolve(r);
+    });
+    req.on('error', e => { apnsLastError = 'connect ' + String(e && e.code || e && e.message || e).slice(0, 80); resolve('fail'); });
     req.end(JSON.stringify({ aps: { alert: { title, body }, sound: 'default' }, view }));
   });
 }
@@ -173,9 +178,10 @@ export async function pushHandler(req, res) {
   const sent = [], failed = [], bad = [], stats = { ok: 0, bad: 0, fail: 0, waiting: 0, double: 0 };
   const seen = new Set();   // one post can come as several rows (dog topic + 'paten'): one push per phone (SQL 46 gives post_id)
   let session = null;
+  apnsLastError = '';
   try {
     for (const row of rows || []) {
-      let rowFail = false;
+      let rowFail = false, rowOk = false;   // a row that reached at least one phone counts as sent (no repeats on the others every 5 min)
       for (const t of row.tokens || []) {
         if (row.post_id) { const k = row.post_id + '|' + t.token; if (seen.has(k)) { stats.double++; continue; } seen.add(k); }
         const [title, body] = textFor(row, t.lang);
@@ -187,14 +193,15 @@ export async function pushHandler(req, res) {
           r = await sendApns(env, session, t.token, title, body, row.view);
         }
         stats[r]++;
+        if (r === 'ok') rowOk = true;
         if (r === 'bad') bad.push(t.token);
         if (r === 'fail') rowFail = true;
       }
-      (rowFail ? failed : sent).push(row.id);
+      (rowFail && !rowOk ? failed : sent).push(row.id);
     }
   } finally { if (session) session.close(); }
   await rpc('server_push_done', { p_sent: sent, p_failed: failed, p_bad_tokens: bad });
-  return res.status(200).json({ rows: (rows || []).length, ...stats, staff, extra });
+  return res.status(200).json({ rows: (rows || []).length, ...stats, ...(apnsLastError ? { apns: apnsLastError } : {}), staff, extra });
 }
 
 // Money-related emails (wish donors, Paten) go out from spende@ and replies come back there, like api/pay.js
