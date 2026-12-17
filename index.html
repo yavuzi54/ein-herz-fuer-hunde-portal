@@ -841,7 +841,8 @@
   .kast-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;} .kast-tags i{font-style:normal;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:99px;background:#f1ede8;} .kast-ftag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#FFF1DB;color:#9a5a00;margin-left:6px;}
   .give-filter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;} .give-filter button{border:1px solid var(--line,#ddd);background:#fff;color:inherit;border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;} .give-filter button.on{background:var(--ink,#24322B);color:#fff;border-color:transparent;} .give-filter small{opacity:.7;margin-left:5px;}
   .give-sum{font-size:.85rem;margin:0 0 8px;color:var(--muted,#666);} .give-tx{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;word-break:break-all;color:inherit;} .give-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;}
-  .kast-slides{margin:14px 0 6px;} .kast-slides .hint{margin:4px 0 10px;} .kast-slides-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 10px;} .kast-slides-row figure{margin:0;text-align:center;font-size:.8rem;} .kast-slides-row img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:10px;border:1px solid var(--line,#ddd);background:#f4f1ee;margin-bottom:6px;} .kast-slides-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;} @media (max-width:700px){ .kast-slides-row{grid-template-columns:1fr 1fr;} }
+  .kast-slides{margin:14px 0 6px;} .kast-slides .hint{margin:4px 0 10px;} .kast-slides-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 10px;} .kast-slides-row figure{margin:0;text-align:center;font-size:.8rem;} .kast-slides-row img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:10px;border:1px solid var(--line,#ddd);background:#f4f1ee;margin-bottom:6px;} .kast-slides-opt{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.92rem;cursor:pointer;} .kast-slides-opt input{width:18px;height:18px;margin:0;}
+ .kast-slides-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;} @media (max-width:700px){ .kast-slides-row{grid-template-columns:1fr 1fr;} }
   .kast-animals img,.kast-nopic{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:2.4rem;background:#f4f1ee;} .kast-thumb{overflow:hidden;line-height:0;} .kast-crop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin:12px 0 4px;padding:14px;border:1px dashed var(--line,#ccc);border-radius:12px;background:#faf8f5;} .kast-crop figure{margin:0;text-align:center;font-size:.78rem;color:#666;} .kast-tile{width:180px;height:180px;overflow:hidden;border-radius:16px;background:#f4f1ee;cursor:grab;touch-action:none;margin-bottom:6px;} .kast-tile:active{cursor:grabbing;} .kast-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;} .kast-crop label{display:block;margin:6px 0 10px;font-size:.85rem;} .kast-crop input[type=range]{width:100%;max-width:280px;display:block;} .kast-crop-btns{display:flex;gap:8px;flex-wrap:wrap;} .kast-crop .hint{margin:4px 0 6px;} @media (max-width:560px){ .kast-crop{grid-template-columns:1fr;justify-items:center;text-align:center;} .kast-crop input[type=range]{margin:0 auto;} .kast-crop-btns{justify-content:center;} } .kast-animals figcaption{padding:8px 10px;font-size:.8rem;line-height:1.4;}
   .admin-sub svg{width:18px;height:18px;}
   .post-row{display:flex;align-items:center;gap:12px;}
@@ -12542,7 +12543,7 @@ Object.assign(I18N.de, {
   kast_animals:'Tiere (Galerie)', kast_animal_add:'Tier eintragen', kast_species:'Tierart', kast_dog:'Hund', kast_cat:'Katze', kast_sex:'Geschlecht', kast_f:'weiblich', kast_m:'männlich', kast_unknown:'–',
   kast_name:'Name des Tieres (freiwillig)', kast_origin:'Herkunft', kast_home:'hat eine Familie', kast_street:'Straßentier', kast_chip:'Chipnummer (wenn vorhanden)', kast_date:'Datum', kast_photo:'Foto',
   kast_crop_pv:'So erscheint es im Karussell', kast_crop_hint:'Mit Finger oder Maus verschieben, bis das Tier gut zu sehen ist. Tippt jemand auf der Website auf das Foto, sieht er das ganze Bild.', kast_crop_btn:'Ausschnitt', kast_crop_save:'Ausschnitt speichern', kast_crop_cancel:'Abbrechen',
-  kast_sl_title:'Update-Bilder für Instagram & Facebook', kast_sl_hint:'4 Bilder (1080 × 1350) mit dem Stand von jetzt: Summe, offenes Promise, unsere Wirkung und was zuletzt passiert ist. Genau die Zahlen der Website, Namen nur wie dort (sonst „Anonym“). Statt Screenshots einfach posten.', kast_sl_make:'Bilder erstellen', kast_sl_again:'Neu erstellen', kast_sl_save:'Speichern', kast_sl_all:'Alle 4 speichern', kast_sl_share:'Alle 4 teilen', kast_sl_err:'Die Bilder konnten nicht erstellt werden. Bitte gleich noch einmal versuchen.', kast_sl_at:'Stand {d}',
+  kast_sl_title:'Update-Bilder für Instagram & Facebook', kast_sl_hint:'4 Bilder (1080 × 1350) mit dem Stand von jetzt: Summe, offenes Promise, unsere Wirkung und was zuletzt passiert ist. Genau die Zahlen der Website, Namen nur wie dort (sonst „Anonym“). Statt Screenshots einfach posten.', kast_sl_make:'Bilder erstellen', kast_sl_again:'Neu erstellen', kast_sl_save:'Speichern', kast_sl_all:'Alle 4 speichern', kast_sl_share:'Alle 4 teilen', kast_sl_err:'Die Bilder konnten nicht erstellt werden. Bitte gleich noch einmal versuchen.', kast_sl_at:'Stand {d}', kast_sl_allfunds:'Alle drei Töpfe zeigen (Gesamtsumme + Kastration, Chip, Einfangen als kleine Balken)',
   kast_round_pick:'Promise', kast_no_round:'ohne Promise', kast_animal_del:'Dieses Tier aus der Galerie löschen?', kast_privacy:'Nur das Tier zeigen, keine Gesichter, keine Namen oder Adressen der Familien. Bei Tieren mit Familie: Foto und Chipnummer nur, wenn die Familie zugestimmt hat.',
   kast_income:'Einnahmen ohne Stripe (nur Hauptzugang)', kast_income_hint:'Überweisungen oder Bargeld für den Topf. Minus = Korrektur.', kast_amount:'Betrag (€)', kast_label:'Wofür / woher', kast_income_add:'Hinzufügen', kast_income_del:'Diesen Eintrag löschen?',
   kast_donors:'Spender:innen (nur Hauptzugang)', kast_monthly:'monatlich, {n} Monat(e)', kast_none:'Noch keine.', kast_funded_toast:'🎉 Promise {no} ist voll finanziert!', kast_err_amount:'Bitte einen Betrag eingeben.',
@@ -12579,7 +12580,7 @@ Object.assign(I18N.en, {
   kast_animals:'Neutered animals (gallery)', kast_animal_add:'Add animal', kast_species:'Species', kast_dog:'Dog', kast_cat:'Cat', kast_sex:'Sex', kast_f:'female', kast_m:'male', kast_unknown:'–',
   kast_name:'Animal’s name (optional)', kast_origin:'Origin', kast_home:'has a family', kast_street:'street animal', kast_chip:'Chip number (if any)', kast_date:'Date', kast_photo:'Photo',
   kast_crop_pv:'This is how it looks in the carousel', kast_crop_hint:'Drag with your finger or mouse until the animal shows well. When someone taps the photo on the website, they see the whole picture.', kast_crop_btn:'Crop', kast_crop_save:'Save crop', kast_crop_cancel:'Cancel',
-  kast_sl_title:'Update pictures for Instagram & Facebook', kast_sl_hint:'4 pictures (1080 × 1350) with the numbers right now: total, open promise, our impact and what happened last. The same numbers as the website, names only as shown there (else “Anonym”). Post them instead of screenshots. The pictures are in German.', kast_sl_make:'Make pictures', kast_sl_again:'Make again', kast_sl_save:'Save', kast_sl_all:'Save all 4', kast_sl_share:'Share all 4', kast_sl_err:'The pictures could not be made. Please try again in a moment.', kast_sl_at:'As of {d}',
+  kast_sl_title:'Update pictures for Instagram & Facebook', kast_sl_hint:'4 pictures (1080 × 1350) with the numbers right now: total, open promise, our impact and what happened last. The same numbers as the website, names only as shown there (else “Anonym”). Post them instead of screenshots. The pictures are in German.', kast_sl_make:'Make pictures', kast_sl_again:'Make again', kast_sl_save:'Save', kast_sl_all:'Save all 4', kast_sl_share:'Share all 4', kast_sl_err:'The pictures could not be made. Please try again in a moment.', kast_sl_at:'As of {d}', kast_sl_allfunds:'Show all three funds (grand total + neutering, chip, catching as small bars)',
   kast_round_pick:'Promise', kast_no_round:'no promise', kast_animal_del:'Delete this animal from the gallery?', kast_privacy:'Show only the animal: no faces, no names or addresses of the families. Animals with a family: photo and chip number only if the family agreed.',
   kast_income:'Income without Stripe (main login only)', kast_income_hint:'Bank transfers or cash for the pool. Minus = correction.', kast_amount:'Amount (€)', kast_label:'What for / from where', kast_income_add:'Add',
   kast_income_del:'Delete this entry?', kast_donors:'Donors (main login only)', kast_monthly:'monthly, {n} month(s)', kast_none:'None yet.', kast_funded_toast:'🎉 Promise {no} is fully funded!', kast_err_amount:'Please enter an amount.',
@@ -12838,12 +12839,16 @@ document.addEventListener('change', (e) => {
 });
 // Update pictures (Michael, 17 Dec 2026): 4 slides from public_kastration, the same data and rules as the website. Text on them is German.
 const KAST_ASSETS = 'https://www.einherzfuerhunde.com/assets/hilft/';   // served with CORS *, so the canvas stays exportable
+// big plain white heart, no logo inside (Michael, 17 Dec 2026): the site's heart-logo, all white, same file as the website share cards
+const KAST_HEART = 'data:image/webp;base64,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anBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggujeFPhYcSpnH2KCzty2w8t3PU3gspAL1hMqUL4AIMEikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKH8X1wLywgfP+gKLj5KvmEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMyx6r9/IKTcwt7upqKDAI5EzGf6G1f/pjyO/ithpyv9ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQUyZmxlbmd0aBkWhwAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQxZjViZWEzLWQ2YWItNGM5Yi05NmYzLTc0NDg5MWJiYWFjNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRhMjU5OGIwLWIxNjUtNDk1OS04ZjA1LTFiYzc2NTBmNzAxN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC6N4U+FhxKmcfYoLO3LbDy3c9TeCykAvWEypQvgAgwSKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZ1PEzjaY9NqOU2yRQqGlIoBaM+EPjVSTwMyrt4mkqSeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggeJj0AZjWQiD9ZJUUNj7FAA/oCiv0f6l6IDhzKFXbKEJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOFxe/Cmc+lZt7t+v86X+j0sy6iqrz/2IaI+l5ssKgSAjbwSEc3OP6t7oTsxQvmwFf9gFfiAcsFgRdu9vWtR3gwA';
+let kastSlidesAll = false;   // switch in the box: Kastration only (default, Michael) or all three funds with three small bars (Yavuz, 17 Dec)
 let kastSlides = null;   // { at, items: [{ url, blob, name }] } or { busy: true } / { error }
 function kastSlidesHTML(){
   const S = kastSlides || {};
   return `<div class="card kast-slides" id="kastSlides"><h3 class="kast-h4" style="margin-top:0;">${t('kast_sl_title')}</h3><p class="hint">${t('kast_sl_hint')}</p>
     ${S.items ? `<div class="kast-slides-row">${S.items.map((x, i) => `<figure><img src="${x.url}" alt="${i + 1}"><a class="btn-ghost btn-small" href="${x.url}" download="${x.name}">${t('kast_sl_save')}</a></figure>`).join('')}</div>` : ''}
     ${S.error ? `<p class="error-text" style="display:block;">${t('kast_sl_err')}</p>` : ''}
+    <label class="kast-slides-opt"><input type="checkbox" data-action="kast-slides-mode" ${kastSlidesAll ? 'checked' : ''}> ${t('kast_sl_allfunds')}</label>
     <div class="kast-slides-btns"><button type="button" class="btn-primary btn-small" data-action="kast-slides" ${S.busy ? 'disabled' : ''}>${S.busy ? t('working') : S.items ? t('kast_sl_again') : t('kast_sl_make')}</button>
     ${S.items ? `<button type="button" class="btn-ghost btn-small" data-action="kast-slides-all">${t('kast_sl_all')}</button>${navigator.share ? `<button type="button" class="btn-ghost btn-small" data-action="kast-slides-share">${t('kast_sl_share')}</button>` : ''}<span class="hint" style="margin:0;">${t('kast_sl_at', { d: kastSlideWhen(S.at) })}</span>` : ''}</div></div>`;
 }
@@ -12870,8 +12875,15 @@ function kastSlideData(d){
   const rs = d.rounds || [], funded = rs.reduce((a, r) => a + (Number(r.slots) || 10), 0) + Math.floor(raised / per);
   const feed = (Array.isArray(d.feed) ? d.feed : []).filter(e => ['gift', 'round', 'done', 'doc'].includes(e.t)).slice(0, 5);
   return { no: c.no || 1, goal, slots, per, raised, rounds: rs.length, funded, free: Math.floor(funded / 10), done: (Number(d.dogs) || 0) + (Number(d.cats) || 0),
-    kept: rs.filter(r => r.status === 'completed').length, total: Number(d.total_cents) || 0, gifts: Number(d.gifts) || 0, monthly: Number(d.monthly) || 0, feed };
+    kept: rs.filter(r => r.status === 'completed').length, total: kastSlidesAll ? kastAll(d) : Number(d.total_cents) || 0, funds: kastSlidesAll ? kastFundRows(d) : null, gifts: Number(d.gifts) || 0, monthly: Number(d.monthly) || 0, feed };
 }
+// all three funds, like "Unser Topf" on the website (Michael, 17 Dec 2026): "Das ganze Promise" is already split into them, so nothing counts twice
+function kastFundRows(d){
+  const F = d.funds || {}; if(!F.chip) return null;
+  return [['Kastration', Number(d.total_cents) || 0, Number(d.spent_cents) || 0], ['Chip, Impfung & Registrierung', Number(F.chip.raised_cents) || 0, Number(F.chip.spent_cents) || 0],
+    ['Einfangen mit Sedierung', Number((F.einfangen || {}).raised_cents) || 0, Number((F.einfangen || {}).spent_cents) || 0]];
+}
+function kastAll(d){ const r = kastFundRows(d); return r ? r.reduce((a, x) => a + x[1], 0) : Number(d.total_cents) || 0; }
 const KAST_FUNDS_DE = { chip: 'Chip & Registrierung', einfangen: 'Einfangen', komplett: 'Das ganze Promise' };
 function kastFeedLine(e){
   if(e.t === 'gift') return { who: e.name || 'Anonym', what: (e.monthly ? (e.first ? 'Monatliche Unterstützung gestartet (' + kastEur(e.cents) + ' im Monat)' : kastEur(e.cents) + ' monatlich gespendet') : kastEur(e.cents) + ' gespendet') + (KAST_FUNDS_DE[e.fund] ? ' · ' + KAST_FUNDS_DE[e.fund] : '') };
@@ -12887,6 +12899,7 @@ async function kastMakeSlides(d){
   const X = kastSlideData(d), now = new Date();
   const faces = ['d1', 'c1', 'd2', 'c2', 'd3', 'c3', 'd4', 'c4', 'd5', 'c5'];
   const [heart, nameW, nameB, logo, ...pics] = await Promise.all(['herz-weiss.webp', 'name-weiss.webp', 'name-schwarz.webp', 'logo-promise.webp'].concat(faces.map(f => f + '-l.webp')).map(kastPic));
+  const bigHeart = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = KAST_HEART; });
   if(document.fonts && document.fonts.load) await Promise.all(['800 80px', '700 100px', '600 40px', '500 40px'].map(f => document.fonts.load(f + " 'Public Sans'").catch(() => {})));
   const make = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.textBaseline = 'top'; return [c, g]; };
   const center = (g, txt, y) => { g.textAlign = 'center'; g.fillText(txt, W / 2, y); };
@@ -12906,16 +12919,36 @@ async function kastMakeSlides(d){
   const out = [];
   // 1: the total, on the page's red
   { const [c, g] = make(); g.fillStyle = RED; g.fillRect(0, 0, W, H); g.fillStyle = '#fff';
-    let y = 120;
-    if(heart){ const iw = 140, ih = iw * heart.naturalHeight / heart.naturalWidth; g.drawImage(heart, (W - iw) / 2, y, iw, ih); y += ih + 46; }
-    y += lettering(g, nameW, 520, y, '#fff') + 40;
-    g.globalAlpha = .45; g.fillRect(170, y, W - 340, 3); g.globalAlpha = 1; y += 70;
-    g.font = '600 42px ' + FONT; g.globalAlpha = .92; center(g, 'Update vom ' + day, y); g.globalAlpha = 1; y += 110;
-    const big = kastFit(g, kastEur(X.total), '800 {s}px ' + FONT, 190, 110, 940, 1); g.font = '800 ' + big.size + 'px ' + FONT; center(g, big.lines[0], y); y += big.size * 1.08 + 28;
-    g.font = '600 52px ' + FONT; center(g, 'gemeinsam gespendet', y); y += 120;
+    const FR = X.funds, tight = !!FR;   // with the three funds the top is tighter, the bars go under the total
+    let y = tight ? 80 : 120;
+    const hImg = bigHeart || heart;
+    if(hImg){ const iw = bigHeart ? (tight ? 120 : 210) : 140, ih = iw * hImg.naturalHeight / hImg.naturalWidth; g.drawImage(hImg, (W - iw) / 2, y, iw, ih); y += ih + (tight ? 28 : 40); }
+    y += lettering(g, nameW, tight ? 300 : 380, y, '#fff') + (tight ? 22 : 32);
+    g.globalAlpha = .45; g.fillRect(170, y, W - 340, 3); g.globalAlpha = 1; y += tight ? 44 : 70;
+    g.font = '600 42px ' + FONT; g.globalAlpha = .92; center(g, 'Update vom ' + day, y); g.globalAlpha = 1; y += tight ? 74 : 104;
+    const big = kastFit(g, kastEur(X.total), '800 {s}px ' + FONT, tight ? 160 : 175, 110, 940, 1); g.font = '800 ' + big.size + 'px ' + FONT; center(g, big.lines[0], y); y += big.size * 1.08 + (tight ? 18 : 28);
+    g.font = '600 52px ' + FONT; center(g, 'gemeinsam gespendet', y); y += tight ? 84 : 100;
+    if(FR){   // three small bars: black = paid to the vet, white = still in the pot
+      const x0 = 90, rw = W - 180, rh = 92;
+      FR.forEach(r => {
+        g.fillStyle = 'rgba(255,255,255,.14)'; kastRound(g, x0, y, rw, rh, 26); g.fill();
+        g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '600 32px ' + FONT; g.fillText(r[0], x0 + 28, y + 14);
+        g.textAlign = 'right'; g.font = '800 40px ' + FONT; g.fillText(kastEur(r[1]), x0 + rw - 28, y + 10);
+        const bx = x0 + 28, bw = rw - 56, by = y + 60, paid = r[1] ? Math.min(Math.max(r[2], 0), r[1]) / r[1] : 0;
+        g.fillStyle = '#fff'; kastRound(g, bx, by, bw, 14, 7); g.fill();
+        if(paid > 0){ g.fillStyle = INK; kastRound(g, bx, by, Math.max(14, bw * paid), 14, 7); g.fill(); }
+        y += rh + 12;
+      });
+      g.font = '500 30px ' + FONT; g.textAlign = 'left';
+      const l1 = 'beim Tierarzt bezahlt', l2 = 'noch im Topf', w1 = g.measureText(l1).width, w2 = g.measureText(l2).width, tw = 30 + w1 + 44 + 30 + w2;
+      let lx = (W - tw) / 2; y += 4;
+      g.fillStyle = INK; kastRound(g, lx, y + 6, 20, 20, 5); g.fill(); g.fillStyle = '#fff'; g.fillText(l1, lx + 30, y); lx += 30 + w1 + 44;
+      kastRound(g, lx, y + 6, 20, 20, 5); g.fill(); g.fillText(l2, lx + 30, y);
+      footer(g, '#fff'); out.push(c);
+    } else {
     const sm = kastFit(g, 'Kostenlose Kastrationen für Hunde und Katzen in Bihać.', '500 {s}px ' + FONT, 44, 34, 860, 2);
     g.font = '500 ' + sm.size + 'px ' + FONT; sm.lines.forEach(l => { center(g, l, y); y += sm.size * 1.35; });
-    footer(g, '#fff'); out.push(c); }
+    footer(g, '#fff'); out.push(c); } }
   // 2: the open promise with its 10 places, like the pool card
   { const [c, g] = make(); g.fillStyle = '#F2F2F2'; g.fillRect(0, 0, W, H);
     let y = 110; y += lettering(g, nameB, 380, y, INK) + 70;
@@ -12977,6 +13010,17 @@ async function kastMakeSlides(d){
   const blobs = await Promise.all(out.map(c => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/png'))));
   return { at: now.toISOString(), items: blobs.map((b, i) => ({ blob: b, url: URL.createObjectURL(b), name: `jerrys-promise-${stamp}-${i + 1}.png` })) };
 }
+async function kastSlidesRun(){
+  const old = kastSlides; kastSlides = { busy: true }; render();
+  try{
+    const { data, error } = await sb.rpc('public_kastration');
+    if(error || !data) throw error || new Error('no data');
+    const made = await kastMakeSlides(data);
+    if(old && old.items) old.items.forEach(x => URL.revokeObjectURL(x.url));
+    kastSlides = made;
+  }catch(err){ kastSlides = Object.assign({}, old && old.items ? old : {}, { error: String((err && err.message) || err) }); }
+  render();
+}
 function kastFundedToast(r){ ((r && r.funded) || []).forEach(x => toast(t('kast_funded_toast', { no: x.no }))); }
 document.addEventListener('click', async (e) => {
   const el = e.target.closest && e.target.closest('[data-action^="kast-"]');
@@ -12995,17 +13039,8 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if(a === 'kast-mail'){ await kastSendMail(id, el.getAttribute('data-no'), el); return; }
-  if(a === 'kast-slides'){
-    const old = kastSlides; kastSlides = { busy: true }; render();
-    try{
-      const { data, error } = await sb.rpc('public_kastration');
-      if(error || !data) throw error || new Error('no data');
-      const made = await kastMakeSlides(data);
-      if(old && old.items) old.items.forEach(x => URL.revokeObjectURL(x.url));
-      kastSlides = made;
-    }catch(err){ kastSlides = Object.assign({}, old && old.items ? old : {}, { error: String((err && err.message) || err) }); }
-    render(); return;
-  }
+  if(a === 'kast-slides-mode'){ kastSlidesAll = !!el.checked; if(kastSlides && kastSlides.items) await kastSlidesRun(); else render(); return; }
+  if(a === 'kast-slides'){ await kastSlidesRun(); return; }
   if(a === 'kast-slides-all'){
     (kastSlides && kastSlides.items || []).forEach((x, i) => setTimeout(() => { const l = document.createElement('a'); l.href = x.url; l.download = x.name; document.body.appendChild(l); l.click(); l.remove(); }, i * 400));
     return;
