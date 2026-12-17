@@ -755,8 +755,10 @@
   .feed-preview-card{grid-template-columns:minmax(0,320px);margin:0 0 12px;}
   .post-cover-row{display:flex;gap:12px;align-items:center;}
   .post-cover-row .hint{margin:0;}
-  .news-crop .kast-tile.news-tile{width:240px;height:150px;}
-  .news-crop .news-tile img{object-position:50% 30%;}
+  .news-crop .kast-tile.news-tile{width:240px;height:150px;position:relative;}
+  .news-crop .news-tile img{object-position:50% 30%;position:relative;}
+  .news-bg{position:absolute;inset:-14px;background:#F4EEE8 center/cover no-repeat;filter:blur(14px) brightness(.92);}
+  .feed-cover img{position:relative;}
   .post-slot .slot-star{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(17,17,17,.6);color:#FFFFFF;font-size:13px;line-height:24px;padding:0;cursor:pointer;}
   .post-slot .slot-star.on{background:#D2223E;}
   @media (max-width:600px){.feed-grid{grid-template-columns:1fr;gap:14px;}.feed-open .story-video video,.feed-open .multi-video .slide-img,.feed-open .multi-video .slide-img img{max-height:55vh;}}
@@ -9145,7 +9147,7 @@ Object.assign(I18N.de, {
   login_supporter_hint:'Gerade registriert? Bitte zuerst den Link in der Bestätigungs-E-Mail anklicken.',
   feed_title:'News aus Bosnien', feed_lede:'Ganz nah an unserer täglichen Tierschutzarbeit in Bosnien. Hier teilen wir aktuelle Einblicke und Updates von unseren Social-Media-Kanälen. Von Rettungseinsätzen, Fütterungen und tiermedizinischen Notfällen bis hin zu den Sorgen, Herausforderungen und vielen schönen Momenten, die unsere Arbeit begleiten. Ehrlich, ungefiltert und mitten aus unserem Tierschutzalltag.', feed_all:'Alle Beiträge', feed_mine:'Meine Hunde',
   feed_empty:'Noch keine Beiträge.', feed_empty_mine:'Noch keine Beiträge zu deinen Hunden. Folge Hunden, dann erscheinen ihre Neuigkeiten hier.',
-  feed_more:'Ältere Beiträge laden', feed_read:'Weiterlesen', feed_back:'Alle Neuigkeiten', feed_video:'Video', post_cover:'Titelbild für die Übersicht', news_crop_pv:'So erscheint es in der Übersicht', news_crop_hint:'Mit Finger oder Maus verschieben, bis das Wichtigste gut zu sehen ist (zum Beispiel ein Gesicht). Mit dem Regler kannst du hineinzoomen. Gilt für die Karten im Portal, auf der Website und in der App.', post_cover_hint:'Ohne Titelbild zeigen wir das erste Foto, nie ein Standbild aus dem Video. Du kannst auch bei einem Foto oben auf ★ tippen.', post_cover_set:'Dieses Bild sieht man auf der Karte in der Übersicht.', post_cover_pick:'Als Titelbild nehmen', post_cover_remove:'Titelbild entfernen', feed_on_instagram:'Auf Instagram ansehen', feed_paten_only:'Nur für Paten', feed_supporters_only:'Für Unterstützer:innen',
+  feed_more:'Ältere Beiträge laden', feed_read:'Weiterlesen', feed_back:'Alle Neuigkeiten', feed_video:'Video', post_cover:'Titelbild für die Übersicht', news_crop_pv:'So erscheint es in der Übersicht', news_crop_hint:'Mit Finger oder Maus verschieben, bis das Wichtigste gut zu sehen ist (zum Beispiel ein Gesicht). Mit dem Regler zoomst du hinein oder heraus (ganz links: das ganze Bild, daneben unscharf dasselbe Foto). Gilt für die Karten im Portal, auf der Website und in der App.', post_cover_hint:'Ohne Titelbild zeigen wir das erste Foto, nie ein Standbild aus dem Video. Du kannst auch bei einem Foto oben auf ★ tippen.', post_cover_set:'Dieses Bild sieht man auf der Karte in der Übersicht.', post_cover_pick:'Als Titelbild nehmen', post_cover_remove:'Titelbild entfernen', feed_on_instagram:'Auf Instagram ansehen', feed_paten_only:'Nur für Paten', feed_supporters_only:'Für Unterstützer:innen',
   feed_signup_box:'Mehr sehen und keinen Beitrag verpassen?',
   hb_box_title:'Der Herzensbrief', hb_box_text:'Einmal im Monat die schönsten Neuigkeiten aus Bihać per E-Mail.', hb_box_email:'Deine E-Mail-Adresse', hb_box_btn:'Anmelden',
   hb_box_done:'Danke! Bitte bestätige die Anmeldung über den Link in der E-Mail.', hb_box_err:'Bitte eine gültige E-Mail-Adresse angeben.',
@@ -9211,7 +9213,7 @@ Object.assign(I18N.en, {
   login_supporter_hint:'Just signed up? Please click the link in the confirmation email first.',
   feed_title:'News from Bosnia', feed_lede:'Up close with our daily animal rescue work in Bosnia. Here we share the latest insights and updates from our social media channels. From rescues, feedings and veterinary emergencies to the worries, challenges and many beautiful moments that come with our work. Honest, unfiltered and straight from our everyday rescue life.', feed_all:'All posts', feed_mine:'My dogs',
   feed_empty:'No posts yet.', feed_empty_mine:'No posts about your dogs yet. Follow dogs and their news shows up here.',
-  feed_more:'Load older posts', feed_read:'Read more', feed_back:'All news', feed_video:'Video', post_cover:'Cover picture for the overview', news_crop_pv:'This is how it looks in the overview', news_crop_hint:'Drag with your finger or mouse until the important part shows well (a face, for example). Use the slider to zoom in. Applies to the cards in the portal, on the website and in the app.', post_cover_hint:'Without a cover we show the first photo, never a still from the video. You can also tap ★ on a photo above.', post_cover_set:'This picture is shown on the card in the overview.', post_cover_pick:'Use as cover', post_cover_remove:'Remove cover', feed_on_instagram:'View on Instagram', feed_paten_only:'Sponsors only', feed_supporters_only:'For supporters',
+  feed_more:'Load older posts', feed_read:'Read more', feed_back:'All news', feed_video:'Video', post_cover:'Cover picture for the overview', news_crop_pv:'This is how it looks in the overview', news_crop_hint:'Drag with your finger or mouse until the important part shows well (a face, for example). Use the slider to zoom in or out (far left: the whole picture, with a blurred copy of the photo beside it). Applies to the cards in the portal, on the website and in the app.', post_cover_hint:'Without a cover we show the first photo, never a still from the video. You can also tap ★ on a photo above.', post_cover_set:'This picture is shown on the card in the overview.', post_cover_pick:'Use as cover', post_cover_remove:'Remove cover', feed_on_instagram:'View on Instagram', feed_paten_only:'Sponsors only', feed_supporters_only:'For supporters',
   feed_signup_box:'See more and never miss a post?',
   hb_box_title:'The Herzensbrief', hb_box_text:'Once a month, the best news from Bihać by email.', hb_box_email:'Your email address', hb_box_btn:'Sign up',
   hb_box_done:'Thank you! Please confirm with the link in the email.', hb_box_err:'Please enter a valid email address.',
@@ -9704,23 +9706,65 @@ function postCover(p){
 }
 // SQL 66: crop of the news cover = "x% y%" or "x% y% zoom" (same rule as the Galerie, SQL 62); empty = 50% 30%
 const NEWS_FOCUS0 = '50% 30%';
-function newsImgStyle(v){ return kastImgStyle(v || NEWS_FOCUS0); }
+// "x% y%", "x% y% z" (cover zoom 1-3) or "x% y% fS" (zoomed out: the whole picture, scale S 1-3, blurred copy behind)
+function newsParse(v){
+  const m = /^(\d{1,3})% (\d{1,3})%(?: (f?)(\d(?:\.\d{1,2})?))?$/.exec(String(v || '')) || /^(\d{1,3})% (\d{1,3})%()()$/.exec(NEWS_FOCUS0);
+  const z = m[4] ? Math.min(3, Math.max(1, parseFloat(m[4]) || 1)) : 1;
+  return { x: Math.min(100, +m[1]), y: Math.min(100, +m[2]), z, fit: m[3] === 'f' };
+}
+function newsVal(x, y, z, fit){
+  x = Math.round(Math.min(100, Math.max(0, x))); y = Math.round(Math.min(100, Math.max(0, y))); z = Math.round(Math.min(3, Math.max(1, z)) * 100) / 100;
+  return `${x}% ${y}%` + (fit ? ` f${z}` : z > 1 ? ` ${Math.round(z * 10) / 10}` : '');
+}
+function newsImgStyle(v){
+  const f = newsParse(v), pos = `${f.x}% ${f.y}%`;
+  return `${f.fit ? 'object-fit:contain;' : ''}object-position:${pos};transform-origin:${pos};transform:scale(${f.z});`;
+}
+function newsBgHTML(src, v, always){ return always || newsParse(v).fit ? `<span class="news-bg" style="background-image:url('${esc(src)}')"></span>` : ''; }
+// slider 50-300: 100-300 = zoom in (cover), 50-99 = zoom out (50 = the whole picture); r = how much bigger cover is than "whole picture"
+function newsRatio(){ const i = document.querySelector('[data-news-drag] img'); const a = i && i.naturalWidth && i.naturalHeight ? i.naturalWidth / i.naturalHeight : 0.5625; return Math.min(3, Math.max(1, a / 1.6, 1.6 / a)); }
+function newsSlider(v){ const f = newsParse(v); if(!f.fit) return Math.round(f.z * 100); const r = newsRatio(); return r > 1 ? Math.min(99, Math.round(50 + (f.z - 1) / (r - 1) * 50)) : 50; }
 function newsCropHTML(src, val){
-  kastCropVals.news = val || NEWS_FOCUS0;
   return `<div class="kast-crop news-crop" data-kast-crop="news">
-    <figure><div class="kast-tile news-tile" data-kast-drag="news"><img src="${esc(src)}" alt="" draggable="false" style="${newsImgStyle(val)}"></div><figcaption>${t('news_crop_pv')}</figcaption></figure>
+    <figure><div class="kast-tile news-tile" data-news-drag>${newsBgHTML(src, val, true)}<img src="${esc(src)}" alt="" draggable="false" style="${newsImgStyle(val)}"></div><figcaption>${t('news_crop_pv')}</figcaption></figure>
     <div><b>${t('ca_crop_title')}</b><p class="hint">${t('news_crop_hint')}</p>
-      <label>${t('ca_zoom')}<input type="range" min="100" max="300" step="10" value="${Math.round(certZoom(val) * 100)}" data-kast-zoom="news" aria-label="${esc(t('ca_zoom'))}"></label>
+      <label>${t('ca_zoom')}<input type="range" min="50" max="300" step="5" value="${newsSlider(val)}" data-news-zoom aria-label="${esc(t('ca_zoom'))}"></label>
       <div class="kast-crop-btns"><button type="button" class="btn-ghost btn-small" data-action="kast-crop-reset" data-key="news">${t('focus_reset')}</button></div>
     </div></div>`;
 }
+// moves the crop without re-rendering the form (typed text stays); the preview card is redrawn
+function newsApply(val, fromSlider){
+  val = val || NEWS_FOCUS0; if(postEdit) postEdit.coverFocus = val;
+  const box = document.querySelector('[data-kast-crop="news"]'); if(!box) return;
+  box.querySelector('[data-news-drag] img').setAttribute('style', newsImgStyle(val));
+  const z = box.querySelector('[data-news-zoom]'); if(z && !fromSlider) z.value = newsSlider(val);
+  const pv = document.querySelector('#postPreview .feed-preview-card'); if(pv && postEdit){ const t0 = document.createElement('div'); t0.innerHTML = postPreviewHTML(); pv.replaceWith(t0.firstElementChild); }
+}
+let newsDrag = null;
+document.addEventListener('pointerdown', (e) => {
+  const tile = e.target.closest && e.target.closest('[data-news-drag]'); if(!tile || !postEdit) return;
+  newsDrag = { ...newsParse(postEdit.coverFocus), sx: e.clientX, sy: e.clientY, w: tile.clientWidth || 240, h: tile.clientHeight || 150 };
+  try{ tile.setPointerCapture(e.pointerId); }catch(_){}
+  e.preventDefault();
+});
+document.addEventListener('pointermove', (e) => {
+  if(!newsDrag) return;
+  const d = newsDrag, k = 100 / d.z;   // dragging the picture right shows more of its left side
+  newsApply(newsVal(d.x - (e.clientX - d.sx) / d.w * k, d.y - (e.clientY - d.sy) / d.h * k, d.z, d.fit));
+});
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { newsDrag = null; }));
+document.addEventListener('input', (e) => {
+  const r = e.target.closest && e.target.closest('[data-news-zoom]'); if(!r || !postEdit) return;
+  const f = newsParse(postEdit.coverFocus), v = Number(r.value);
+  newsApply(v >= 100 ? newsVal(f.x, f.y, v / 100, false) : newsVal(f.x, f.y, 1 + (v - 50) / 50 * (newsRatio() - 1), true), true);
+});
 function feedExcerpt(b){
   b = String(b || '').split('[Instagram-Text]')[0].replace(/\s+/g, ' ').trim();
   return b.length > 220 ? b.slice(0, 220).replace(/\s+\S*$/, '') + ' …' : b;
 }
 function feedCardHTML(p, preview){
   const c = postCover(p), nv = postVideos(p).length, ex = feedExcerpt(p.body);
-  const inner = `<span class="feed-cover ${c ? '' : 'feed-cover-empty'}">${c ? `<img src="${esc(thumbUrl(c))}" alt="" loading="lazy" style="${newsImgStyle(p.cover_focus)}" onerror="this.style.visibility='hidden'">` : ic.paw}${nv ? `<span class="feed-play">▶ ${nv > 1 ? t('vid_videos', { n: nv }) : t('feed_video')}</span>` : ''}</span>
+  const inner = `<span class="feed-cover ${c ? '' : 'feed-cover-empty'}">${c ? `${newsBgHTML(thumbUrl(c), p.cover_focus)}<img src="${esc(thumbUrl(c))}" alt="" loading="lazy" style="${newsImgStyle(p.cover_focus)}" onerror="this.style.visibility='hidden'">` : ic.paw}${nv ? `<span class="feed-play">▶ ${nv > 1 ? t('vid_videos', { n: nv }) : t('feed_video')}</span>` : ''}</span>
     <span class="feed-card-body"><span class="post-meta">${fmtLongDate(p.published_at || p.created_at)} ${postAudienceTag(p)}</span>
       ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}${ex ? `<p>${esc(ex)}</p>` : ''}<span class="feed-read">${t('feed_read')} ›</span></span>`;
   return preview ? `<div class="feed-card">${inner}</div>`
@@ -12818,10 +12862,7 @@ function kastCropHTML(key, src, val){
 }
 // moves the crop without re-rendering (typed values and the chosen file stay)
 function applyKastCrop(key, val){
-  if(key === 'news'){   // news cover (SQL 66): empty = 50% 30%; keep the editor state and the preview card in step
-    val = val || NEWS_FOCUS0; if(postEdit) postEdit.coverFocus = val;
-    const pv = document.querySelector('#postPreview .feed-cover img'); if(pv) pv.setAttribute('style', newsImgStyle(val));
-  }
+  if(key === 'news'){ newsApply(val); return; }   // news cover (SQL 66): reset button
   kastCropVals[key] = val;
   const box = document.querySelector(`[data-kast-crop="${CSS.escape(key)}"]`); if(!box) return;
   box.querySelector('.kast-tile img').setAttribute('style', kastImgStyle(val));
