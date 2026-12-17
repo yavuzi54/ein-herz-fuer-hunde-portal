@@ -733,6 +733,31 @@
   .check-row{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:0.9rem;line-height:1.45;}
   .check-row input{margin-top:3px;flex-shrink:0;}
   .feed-wrap{max-width:720px;}
+  /* SQL 64: News aus Bosnien as compact cards with a cover picture; the full post opens on tap (Michael 17 Dec: "too big") */
+  .feed-wrap.is-grid{max-width:1060px;}
+  .feed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:18px;}
+  .feed-card{display:flex;flex-direction:column;background:#FFFFFF;border:2px solid #111111;border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s ease;}
+  a.feed-card:hover{transform:translateY(-3px);}
+  a.feed-card:focus-visible{outline:3px solid #D2223E;outline-offset:3px;}
+  .feed-cover{position:relative;display:block;aspect-ratio:16/10;background:#F4EEE8;overflow:hidden;}
+  .feed-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;}
+  .feed-cover-empty{display:flex;align-items:center;justify-content:center;color:#D2223E;}
+  .feed-cover-empty svg{width:44px;height:44px;opacity:.55;}
+  .feed-play{position:absolute;left:10px;bottom:10px;background:rgba(17,17,17,.8);color:#FFFFFF;border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700;}
+  .feed-card-body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1;}
+  .feed-card-body .post-meta{margin:0;}
+  .feed-card h3{font-size:1.12rem;line-height:1.25;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+  .feed-card p{margin:0;font-size:.92rem;line-height:1.5;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+  .feed-read{margin-top:auto;padding-top:4px;font-weight:700;font-size:.9rem;color:#A81A31;}
+  .feed-back{margin:4px 0 14px;}
+  .feed-open .story-video video,.feed-open .multi-video .slide-img,.feed-open .multi-video .slide-img img{max-height:60vh;}
+  .feed-open .post-photos.n1 .post-photo{max-height:60vh;}
+  .feed-preview-card{grid-template-columns:minmax(0,320px);margin:0 0 12px;}
+  .post-cover-row{display:flex;gap:12px;align-items:center;}
+  .post-cover-row .hint{margin:0;}
+  .post-slot .slot-star{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(17,17,17,.6);color:#FFFFFF;font-size:13px;line-height:24px;padding:0;cursor:pointer;}
+  .post-slot .slot-star.on{background:#D2223E;}
+  @media (max-width:600px){.feed-grid{grid-template-columns:1fr;gap:14px;}.feed-open .story-video video,.feed-open .multi-video .slide-img,.feed-open .multi-video .slide-img img{max-height:55vh;}}
   .feed-list{display:flex;flex-direction:column;gap:22px;margin-top:18px;}
   .post-card{background:var(--paper-card);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
   .post-photos{display:grid;gap:3px;background:var(--line-soft);}
@@ -9116,7 +9141,7 @@ Object.assign(I18N.de, {
   login_supporter_hint:'Gerade registriert? Bitte zuerst den Link in der Bestätigungs-E-Mail anklicken.',
   feed_title:'News aus Bosnien', feed_lede:'Ganz nah an unserer täglichen Tierschutzarbeit in Bosnien. Hier teilen wir aktuelle Einblicke und Updates von unseren Social-Media-Kanälen. Von Rettungseinsätzen, Fütterungen und tiermedizinischen Notfällen bis hin zu den Sorgen, Herausforderungen und vielen schönen Momenten, die unsere Arbeit begleiten. Ehrlich, ungefiltert und mitten aus unserem Tierschutzalltag.', feed_all:'Alle Beiträge', feed_mine:'Meine Hunde',
   feed_empty:'Noch keine Beiträge.', feed_empty_mine:'Noch keine Beiträge zu deinen Hunden. Folge Hunden, dann erscheinen ihre Neuigkeiten hier.',
-  feed_more:'Ältere Beiträge laden', feed_on_instagram:'Auf Instagram ansehen', feed_paten_only:'Nur für Paten', feed_supporters_only:'Für Unterstützer:innen',
+  feed_more:'Ältere Beiträge laden', feed_read:'Weiterlesen', feed_back:'Alle Neuigkeiten', feed_video:'Video', post_cover:'Titelbild für die Übersicht', post_cover_hint:'Ohne Titelbild zeigen wir das erste Foto, nie ein Standbild aus dem Video. Du kannst auch bei einem Foto oben auf ★ tippen.', post_cover_set:'Dieses Bild sieht man auf der Karte in der Übersicht.', post_cover_pick:'Als Titelbild nehmen', post_cover_remove:'Titelbild entfernen', feed_on_instagram:'Auf Instagram ansehen', feed_paten_only:'Nur für Paten', feed_supporters_only:'Für Unterstützer:innen',
   feed_signup_box:'Mehr sehen und keinen Beitrag verpassen?',
   hb_box_title:'Der Herzensbrief', hb_box_text:'Einmal im Monat die schönsten Neuigkeiten aus Bihać per E-Mail.', hb_box_email:'Deine E-Mail-Adresse', hb_box_btn:'Anmelden',
   hb_box_done:'Danke! Bitte bestätige die Anmeldung über den Link in der E-Mail.', hb_box_err:'Bitte eine gültige E-Mail-Adresse angeben.',
@@ -9182,7 +9207,7 @@ Object.assign(I18N.en, {
   login_supporter_hint:'Just signed up? Please click the link in the confirmation email first.',
   feed_title:'News from Bosnia', feed_lede:'Up close with our daily animal rescue work in Bosnia. Here we share the latest insights and updates from our social media channels. From rescues, feedings and veterinary emergencies to the worries, challenges and many beautiful moments that come with our work. Honest, unfiltered and straight from our everyday rescue life.', feed_all:'All posts', feed_mine:'My dogs',
   feed_empty:'No posts yet.', feed_empty_mine:'No posts about your dogs yet. Follow dogs and their news shows up here.',
-  feed_more:'Load older posts', feed_on_instagram:'View on Instagram', feed_paten_only:'Sponsors only', feed_supporters_only:'For supporters',
+  feed_more:'Load older posts', feed_read:'Read more', feed_back:'All news', feed_video:'Video', post_cover:'Cover picture for the overview', post_cover_hint:'Without a cover we show the first photo, never a still from the video. You can also tap ★ on a photo above.', post_cover_set:'This picture is shown on the card in the overview.', post_cover_pick:'Use as cover', post_cover_remove:'Remove cover', feed_on_instagram:'View on Instagram', feed_paten_only:'Sponsors only', feed_supporters_only:'For supporters',
   feed_signup_box:'See more and never miss a post?',
   hb_box_title:'The Herzensbrief', hb_box_text:'Once a month, the best news from Bihać by email.', hb_box_email:'Your email address', hb_box_btn:'Sign up',
   hb_box_done:'Thank you! Please confirm with the link in the email.', hb_box_err:'Please enter a valid email address.',
@@ -9235,7 +9260,7 @@ const PATENSCHAFT_URL = 'https://einherzfuerhunde.com/patenschaft/';
 const TEAMING_URL = 'https://www.teaming.net/einherzfuerhunde';
 let supporter = { me: null, meError: false };
 let impact = null;                                 // public_impact()
-let feed = { posts: [], loading: false, done: false, mine: false, loaded: false };
+let feed = { posts: [], loading: false, done: false, mine: false, loaded: false, open: null };
 let signupDone = false, hbBoxDone = false;
 let adminPosts = null, adminSupporters = null, adminIg = null;
 let postPicks = new Set();                         // drafts ticked in the list for "Zusammenfassen"
@@ -9666,22 +9691,42 @@ function postCardHTML(p, opts = {}){
 }
 
 /* ---------- views ---------- */
+// SQL 64: cover of a news card. Same rule as /api/feed and the app: the picture the team picked, else the first real
+// photo (never a video frame); only a post with nothing but videos shows its first poster.
+function postCover(p){
+  if(p.cover) return p.cover;
+  const photos = (p.photos || []).filter(Boolean), posters = postPosters(p).filter(Boolean);
+  return photos.find(u => !posters.includes(u)) || posters[0] || null;
+}
+function feedExcerpt(b){
+  b = String(b || '').split('[Instagram-Text]')[0].replace(/\s+/g, ' ').trim();
+  return b.length > 220 ? b.slice(0, 220).replace(/\s+\S*$/, '') + ' …' : b;
+}
+function feedCardHTML(p, preview){
+  const c = postCover(p), nv = postVideos(p).length, ex = feedExcerpt(p.body);
+  const inner = `<span class="feed-cover ${c ? '' : 'feed-cover-empty'}">${c ? `<img src="${esc(thumbUrl(c))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ic.paw}${nv ? `<span class="feed-play">▶ ${nv > 1 ? t('vid_videos', { n: nv }) : t('feed_video')}</span>` : ''}</span>
+    <span class="feed-card-body"><span class="post-meta">${fmtLongDate(p.published_at || p.created_at)} ${postAudienceTag(p)}</span>
+      ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}${ex ? `<p>${esc(ex)}</p>` : ''}<span class="feed-read">${t('feed_read')} ›</span></span>`;
+  return preview ? `<div class="feed-card">${inner}</div>`
+    : `<a class="feed-card" href="?view=aus-bihac&amp;beitrag=${esc(p.id)}" data-action="feed-open" data-id="${esc(p.id)}">${inner}</a>`;
+}
 function viewFeed(){
   if(!feed.loaded && !feed.loading){ loadFeed(true).then(render); }
   const loggedIn = !!session.token;
+  const open = feed.open && feed.posts.find(p => p.id === feed.open);
   return `
   <section class="section">
-    <div class="wrap feed-wrap">
+    <div class="wrap feed-wrap ${open ? 'feed-open' : 'is-grid'}">
+      ${open ? `<button type="button" class="btn-ghost btn-small feed-back" data-action="feed-close">‹ ${t('feed_back')}</button>
+      ${postCardHTML(open)}` : `
       ${ill('karte','ill-head')}<h1 class="page-title">${accentLast(t('feed_title'))}</h1>
       <p class="page-lede">${t('feed_lede')}</p>
       ${loggedIn ? `<div class="stage-tabs" style="margin:18px 0 6px;">
         <button type="button" class="chip ${!feed.mine ? 'on' : ''}" data-action="feed-mine" data-mine="0">${t('feed_all')}</button>
         <button type="button" class="chip ${feed.mine ? 'on' : ''}" data-action="feed-mine" data-mine="1">${ic2.heart} ${t('feed_mine')}</button>
       </div>` : ''}
-      <div class="feed-list">
-        ${feed.posts.length ? feed.posts.map(p => postCardHTML(p)).join('') : (feed.loaded && !feed.loading ? emptyBlock(feed.mine ? t('feed_empty_mine') : t('feed_empty')) : `<p class="hint">${t('working')}</p>`)}
-      </div>
-      ${feed.posts.length && !feed.done ? `<div style="text-align:center;margin:18px 0;"><button class="btn-secondary" data-action="feed-more" ${feed.loading ? 'disabled' : ''}>${feed.loading ? t('working') : t('feed_more')}</button></div>` : ''}
+      ${feed.posts.length ? `<div class="feed-grid">${feed.posts.map(p => feedCardHTML(p)).join('')}</div>` : (feed.loaded && !feed.loading ? emptyBlock(feed.mine ? t('feed_empty_mine') : t('feed_empty')) : `<p class="hint">${t('working')}</p>`)}
+      ${feed.posts.length && !feed.done ? `<div style="text-align:center;margin:18px 0;"><button class="btn-secondary" data-action="feed-more" ${feed.loading ? 'disabled' : ''}>${feed.loading ? t('working') : t('feed_more')}</button></div>` : ''}`}
       ${!loggedIn ? `
         <div class="feed-cta">
           <p><b>${t('feed_signup_box')}</b></p>
@@ -9910,7 +9955,8 @@ function openPostEditor(p){
   const parts = splitPostBody(p ? p.body : '');
   postEdit = { id: p ? p.id : null, title: p ? p.title || '' : '', body: parts.news, igText: parts.ig, transcript: parts.tr, photos, loading: Array(8).fill(false),
     dogIds: p ? (p.dog_ids || []).slice() : [], audience: p ? p.audience : 'public', jerry: !!(p && p.topic === 'jerry'), video_url: p ? p.video_url : null, videos: p ? postVideos(p) : [], mergeIds: [],
-    permalink: p ? p.permalink : null, published: !!(p && p.published_at), source: p ? p.source : 'team', event: p ? p.event : null, dogQ: '' };
+    permalink: p ? p.permalink : null, published: !!(p && p.published_at), source: p ? p.source : 'team', event: p ? p.event : null, dogQ: '',
+    cover: p ? p.cover || null : null, coverLoading: false };
   render();
 }
 // Instagram drafts keep their sources in the body: "news\n\n[Instagram-Text]\ncaption\n\n[Transkript]\ntranscript".
@@ -9928,8 +9974,9 @@ function joinPostBody(e){
 }
 function postPreviewHTML(){
   const e = postEdit;
-  return postCardHTML({ id: 'preview', title: e.title, body: e.body, photos: e.photos.filter(Boolean), video_url: e.videos[0] || null, videos: e.videos, permalink: e.permalink,
-    source: e.source, dog_ids: e.dogIds, audience: e.audience, created_at: new Date().toISOString() }, { noFollow: true });
+  const p = { id: 'preview', title: e.title, body: e.body, photos: e.photos.filter(Boolean), video_url: e.videos[0] || null, videos: e.videos, permalink: e.permalink,
+    source: e.source, dog_ids: e.dogIds, audience: e.audience, created_at: new Date().toISOString(), cover: e.cover };
+  return `<div class="feed-grid feed-preview-card">${feedCardHTML(p, true)}</div>` + postCardHTML(p, { noFollow: true });
 }
 function adminPostOverlay(){
   const e = postEdit;
@@ -9951,11 +9998,15 @@ function adminPostOverlay(){
         <div class="field"><label>${t('post_photos')}</label>
           <div class="post-slots">${e.photos.map((u, i) => `
             <div class="post-slot">
-              ${e.loading[i] ? `<span class="hint">…</span>` : u ? `<img src="${esc(thumbUrl(u))}" alt=""><button type="button" class="slot-x" data-action="post-photo-remove" data-i="${i}" aria-label="${t('post_delete')}">✕</button>`
+              ${e.loading[i] ? `<span class="hint">…</span>` : u ? `<img src="${esc(thumbUrl(u))}" alt=""><button type="button" class="slot-x" data-action="post-photo-remove" data-i="${i}" aria-label="${t('post_delete')}">✕</button><button type="button" class="slot-star ${e.cover === u ? 'on' : ''}" data-action="post-cover-pick" data-i="${i}" aria-label="${t('post_cover_pick')}" title="${t('post_cover_pick')}">★</button>`
                 : `<label class="slot-add">+<input type="file" accept="image/*" data-post-photo="${i}" hidden></label>`}
             </div>`).join('')}</div>
           ${photoErrors.post ? `<div class="photo-error" role="alert">${esc(photoErrors.post)}</div>` : ''}
         </div>
+        <div class="field"><label>${t('post_cover')}</label>
+          <div class="post-cover-row"><div class="post-slot post-cover-slot">${e.coverLoading ? `<span class="hint">…</span>` : e.cover ? `<img src="${esc(thumbUrl(e.cover))}" alt=""><button type="button" class="slot-x" data-action="post-cover-remove" aria-label="${t('post_cover_remove')}" title="${t('post_cover_remove')}">✕</button>`
+            : `<label class="slot-add">+<input type="file" accept="image/*" data-post-cover hidden></label>`}</div>
+          <p class="hint">${t(e.cover ? 'post_cover_set' : 'post_cover_hint')}</p></div></div>
         ${e.mergeIds.length ? `<p class="hint combine-note">🔗 ${t('post_combine_note', { n: e.mergeIds.length + 1, m: e.mergeIds.length })}</p>` : ''}
         ${e.videos.length === 1 ? `<div class="field"><label>${t('post_video')}</label><div class="story-video"><video controls playsinline preload="none" src="${esc(e.videos[0])}"></video></div></div>` : ''}
         ${e.videos.length > 1 ? `<div class="field"><label>${t('post_videos', { n: e.videos.length })}</label><div class="post-videos">${e.videos.map((v, i) => `
@@ -10258,7 +10309,9 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if(a === 'signup-for'){ navigate(session.token ? 'profil' : 'unterstuetzen', { dogId: id }); return; }
-  if(a === 'feed-mine'){ feed.mine = el.getAttribute('data-mine') === '1'; await loadFeed(true); render(); return; }
+  if(a === 'feed-mine'){ feed.mine = el.getAttribute('data-mine') === '1'; feed.open = null; await loadFeed(true); render(); return; }
+  if(a === 'feed-open'){ e.preventDefault(); feed.open = id; render(); window.scrollTo(0, 0); return; }
+  if(a === 'feed-close'){ const was = feed.open; feed.open = null; render(); const c = was && document.querySelector(`.feed-card[data-id="${was}"]`); if(c) c.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); return; }
   if(a === 'feed-my'){ feed.mine = true; feed.loaded = false; navigate('aus-bihac'); return; }
   if(a === 'feed-dog'){ feed.mine = true; feed.loaded = false; navigate('aus-bihac'); return; }
   if(a === 'feed-more'){ await loadFeed(false); render(); return; }
@@ -10307,6 +10360,8 @@ document.addEventListener('click', async (e) => {
     }
     return;
   }
+  if(a === 'post-cover-remove'){ postEditSync(); postEdit.cover = null; render(); return; }
+  if(a === 'post-cover-pick'){ postEditSync(); const u = postEdit.photos[Number(el.getAttribute('data-i'))]; postEdit.cover = postEdit.cover === u ? null : u; render(); return; }
   if(a === 'post-photo-remove'){ postEditSync(); postEdit.photos[Number(el.getAttribute('data-i'))] = null; render(); return; }
   if(a === 'post-video-remove'){ postEditSync(); postEdit.videos.splice(Number(el.getAttribute('data-i')), 1); postEdit.video_url = postEdit.videos[0] || null; render(); return; }
   if(a === 'post-pick'){
@@ -10450,6 +10505,17 @@ document.addEventListener('change', async (e) => {
   }
   if(el.matches('[data-hb-post]')){ hbReadForm(); render(); return; }
   if(el.form && el.form.id === 'hbForm' && el.name === 'month'){ hbReadForm(); hb.post_ids = null; render(); return; }
+  if(el.matches('[data-post-cover]') && postEdit){
+    const file = el.files && el.files[0]; el.value = '';
+    if(!file) return;
+    postEditSync();
+    photoErrors.post = photoInputError(file);
+    if(photoErrors.post){ render(); return; }
+    postEdit.coverLoading = true; render();
+    try{ postEdit.cover = await uploadPhoto('dog-photos', file); }
+    catch(err){ photoErrors.post = photoUploadMessage(err); }
+    postEdit.coverLoading = false; render(); return;
+  }
   if(el.matches('[data-post-photo]') && postEdit){
     const file = el.files && el.files[0]; el.value = '';
     if(!file) return;
@@ -10523,16 +10589,20 @@ document.addEventListener('submit', async (e) => {
     const nameInput = f.querySelector('[data-team-name]'); if(nameInput) setTeamName(nameInput.value);
     let photos = postEdit.photos.filter(Boolean);
     if(!postEdit.title.trim() && !postEdit.body.trim() && !photos.length){ toast(t('post_need_text')); return; }
-    if(postEdit.loading.some(Boolean)){ toast(t('story_wait_upload')); return; }
+    if(postEdit.loading.some(Boolean) || postEdit.coverLoading){ toast(t('story_wait_upload')); return; }
     const btns = f.querySelectorAll('button'); btns.forEach(b => b.disabled = true);
-    if(publish && photos.some(u => !isOptimized(u))){ toast(t('post_optimizing')); photos = await optimizePostPhotos(photos); }
+    let cover = postEdit.cover || '';
+    if(publish && (photos.some(u => !isOptimized(u)) || (cover && !isOptimized(cover)))){
+      toast(t('post_optimizing')); const ci = photos.indexOf(cover); photos = await optimizePostPhotos(photos);
+      cover = ci >= 0 ? photos[ci] : cover ? (await optimizePostPhotos([cover]))[0] : '';
+    }
     // combined post: hide the other drafts first (SQL 19), so nothing is saved half
     if(postEdit.mergeIds.length){
       const m = await sb.rpc('admin_merge_posts', { p_password: adminPassword, p_target: postEdit.id, p_ids: postEdit.mergeIds });
       if(m.error){ btns.forEach(b => b.disabled = false); toast(/function|schema cache/i.test(m.error.message) ? t('sup_needs_update') : 'Fehler: ' + m.error.message); return; }
     }
     const row = { title: postEdit.title.trim(), body: publish ? postEdit.body.split('[Instagram-Text]')[0].trim() : joinPostBody(postEdit), photos, dog_ids: postEdit.dogIds, audience: postEdit.audience,
-      video_url: postEdit.videos[0] || postEdit.video_url || '', author: teamName || '' };
+      video_url: postEdit.videos[0] || postEdit.video_url || '', author: teamName || '', cover };
     const hadMany = (adminPosts || []).some(p => p.id === postEdit.id && (p.videos || []).length > 1);
     if(postEdit.videos.length > 1 || postEdit.mergeIds.length || hadMany) row.videos = postEdit.videos;
     const { data: savedId, error } = await sb.rpc('admin_save_post', { p_password: adminPassword, p_id: postEdit.id, p_publish: publish, p_row: row });
@@ -12255,6 +12325,8 @@ function routeFromQuery(search){
   let r = null;
   const viewParam = qs.get('view');
   if(viewParam && DEEP_LINK_VIEWS[viewParam]) r = { view: DEEP_LINK_VIEWS[viewParam] };
+  const postParam = qs.get('beitrag');
+  if(r && r.view === 'aus-bihac' && /^[0-9a-f-]{36}$/i.test(postParam || '')) feed.open = postParam;
   const storyParam = qs.get('geschichte');
   if(r && r.view === 'happy-tails' && /^[0-9a-f-]{36}$/i.test(storyParam || '')) pendingStoryOpen = storyParam;
   const statusParam = qs.get('status');
