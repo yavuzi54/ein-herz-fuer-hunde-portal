@@ -3728,7 +3728,7 @@ function viewAllDogs(){
       ${sorted.length ? filterBarHTML('public', filtered.length, inGroup.length) : ''}
       ${!sorted.length ? emptyBlock(coop ? t('coop_no_dogs') : t('admin_dogs_empty')) : !inGroup.length ? emptyBlock(t('admin_dogs_none_in_group')) : filtered.length ? `<div class="dog-grid">${visible.map(publicDogCardHTML).join('')}</div>` : emptyBlock(t('filter_none'))}
       ${hasMore ? `<div style="text-align:center;margin-top:28px;"><button class="btn-secondary" data-action="load-more-dogs">${t('load_more_dogs')}</button></div>` : ''}
-      ${coop ? `<div class="coop-help">${ill('herzglas', 'coop-help-ill')}<a class="btn-secondary btn-small coop-help-btn" href="${TEAMING_URL}" target="_blank" rel="noopener">${t('coop_help_link')} <span class="coop-help-heart" aria-hidden="true">♥</span></a></div>` : ''}
+      ${sorted.length ? `<div class="coop-help">${ill('herzglas', 'coop-help-ill')}<a class="btn-secondary btn-small coop-help-btn" href="${TEAMING_URL}" target="_blank" rel="noopener">${t('coop_help_link')} <span class="coop-help-heart" aria-hidden="true">♥</span></a></div>` : ''}
     </div>
   </section>`;
 }
