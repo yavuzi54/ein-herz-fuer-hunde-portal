@@ -1488,6 +1488,38 @@
   .sp-move select{max-width:100%;}
   .sp-move .form-actions{margin:0;}
   .sp-end-online{color:#A81A31;}
+  /* SQL 63: team in Bosnia */
+  .tb-wrap{max-width:900px;}
+  .tb-card{background:#fff;border:1px solid var(--line,#e5dccb);border-radius:16px;padding:16px;margin-bottom:14px;}
+  .tb-card h3{margin:0 0 10px;font-size:1.05rem;}
+  .tb-private{border-color:#D2233F;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .tb-sum-row{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid #eee5d6;}
+  .tb-sum-row span{width:130px;color:var(--ink-soft);}
+  .tb-sum-row b.soft{color:var(--ink-soft);font-weight:400;}
+  .tb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .tb-rec{padding:10px 0;border-bottom:1px solid #eee5d6;}
+  .tb-rec .meta,.tb-bubble .meta,.tb-task .meta{font-size:.82rem;color:var(--ink-soft);margin-bottom:4px;}
+  .tb-text{white-space:pre-wrap;}
+  .tb-trbtn{font-size:.8rem;}
+  .tb-pics{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}
+  .tb-pic{position:relative;width:88px;height:88px;border-radius:12px;overflow:hidden;border:0;padding:0;background:#eee5d6;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+  .tb-pic img{width:100%;height:100%;object-fit:cover;}
+  .tb-pic span{position:absolute;top:2px;right:6px;color:#fff;font-weight:700;text-shadow:0 0 3px #000;}
+  .tb-upload{display:inline-block;margin-bottom:12px;cursor:pointer;}
+  .tb-dog{text-align:left;cursor:pointer;font:inherit;color:inherit;padding:0;}
+  .tb-dog-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee5d6;display:block;}
+  .tb-badge-private,.badge-private{background:#FFF4F5;color:#A81A31;}
+  .tb-chat{max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .tb-bubble{background:#fff;border:1px solid #eee5d6;border-radius:14px;padding:10px 12px;max-width:85%;}
+  .tb-bubble.mine{align-self:flex-end;background:#F3EEE4;}
+  .tb-bubble.office{border-color:#c9b99a;}
+  .tb-chat-form{display:flex;gap:8px;align-items:flex-end;}
+  .tb-chat-form textarea{flex:1;min-height:60px;}
+  .tb-langs{display:flex;gap:6px;margin-bottom:12px;}
+  .tb-adm-sh{display:inline-flex;flex-wrap:wrap;gap:10px;}
+  .tb-adm-person{flex-wrap:wrap;}
+  .hidden-dogs{margin-bottom:22px;padding:14px;border-radius:16px;background:#FFF4F5;}
+
   .thanks-msgs{margin:34px auto 0;max-width:620px;text-align:left;} .sp-reply{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
   .sp-reply textarea,.sp-msg-form textarea{width:100%;border:1px solid var(--line,#ddd);border-radius:14px;padding:12px;font:inherit;}
   .sp-chat{display:flex;flex-direction:column;gap:8px;margin:12px 0;} .sp-msg{max-width:85%;background:#F2F2F2;border-radius:16px;padding:10px 14px;}
@@ -1955,7 +1987,8 @@ document.documentElement.classList.add('deeplink-wait');setTimeout(function(){do
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- served by the portal itself, pinned (security review 20 Dec 2026: before, any future 2.x came from jsDelivr unchecked) -->
+<script src="vendor/supabase-js-2.120.1.js"></script>
 <script>
 /* ---------------------------------------------------------
    STATE
@@ -1974,7 +2007,8 @@ function rowToDog(r){
     status: r.status, coat: r.coat || 'tan', photos: r.photos || [], desc: r.description || '',
     birthEstimate: r.birth_estimate || '', sex: r.sex || '', photoFocus: r.photo_focus || '', neutered: r.neutered || '',
     vaccinated: !!r.vaccinated, chipped: !!r.chipped, location: r.location || '', city: r.location_city || '',
-    seeksSponsor: !!r.seeks_sponsor, certPhoto: r.cert_photo || '', certFocus: r.cert_focus || '', cooperation: r.cooperation || '', adoptable: r.adoptable !== false
+    seeksSponsor: !!r.seeks_sponsor, certPhoto: r.cert_photo || '', certFocus: r.cert_focus || '', cooperation: r.cooperation || '', adoptable: r.adoptable !== false,
+    shelterId: r.shelter_id || '', hidden: r.hidden === true, addedBy: r.added_by || '', shelterName: r.shelter_name || ''
   };
 }
 function dogToRow(d){
@@ -2057,7 +2091,21 @@ function rowToApplicant(r){
 async function refreshDogs(){
   const { data, error } = await sb.from('dogs').select('*').order('created_at');
   if(error){ console.error('Hunde konnten nicht geladen werden', error); return; }
-  state.dogs = (data || []).map(rowToDog);
+  state.dogs = (data || []).map(rowToDog).filter(d => !d.hidden);
+  if(session.admin && adminPassword) await refreshHiddenDogs();
+}
+// SQL 63: dogs the team in Bosnia added (private until the office releases them). Main + team logins see them.
+async function refreshHiddenDogs(){
+  if(!adminPassword) return;
+  const { data, error } = await sb.rpc('admin_hidden_dogs', { p_password: adminPassword });
+  state.hiddenDogs = error ? [] : (data || []).map(rowToDog);
+}
+function anyDogById(id){ return state.dogs.find(x => x.id === id) || (state.hiddenDogs || []).find(x => x.id === id); }
+// SQL 63: station list for the dog form (null = not loaded, false = SQL 63 missing)
+let adminShelters = null;
+async function loadAdminShelters(){
+  const { data, error } = await sb.rpc('admin_dog_stations', { p_password: adminPassword, p_dog: null });
+  adminShelters = error ? false : (data && data.shelters) || [];
 }
 let adminPassword = null; // only held in memory while an admin session is active
 // SQL 36: who is logged in. role 'team' = no money, wishes or Jerry questions
@@ -2314,7 +2362,7 @@ Object.assign(I18N.de, {
   about_prefix:'Über ', locked_title:'Vollständiges Profil nach Freigabe',
   locked_desc:'Weitere Fotos, Angaben zu Kindern, Garten und Vorerfahrung sowie die ausführliche Beschreibung siehst du, sobald deine Selbstauskunft geprüft und freigegeben wurde.',
   datenschutz_title:'Datenschutzerklärung',
-  datenschutz_body:'Das Wichtigste in Kürze. Die vollständige Datenschutzerklärung für Website, Vermittlungsportal und App finden Sie auf unserer Website (Link unten).\n\nVerantwortlich\nEin Herz für Hunde (Verein, ZVR 1111221788), Muttendorf 18d, 8143 Dobl-Zwaring, Österreich, info@einherzfuerhunde.com\n\nWofür wir Ihre Daten verwenden\nIhre Selbstauskunft, Ihr Konto, Ihre Nachrichten an unser Team und Ihren Schutzvertrag verwenden wir nur für die Vermittlung unserer Hunde (Art. 6 Abs. 1 lit. a und b DSGVO). Freiwillige Angaben zu Allergien im Haushalt sind Gesundheitsdaten; wir verarbeiten sie nur mit Ihrer ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Spenden, Patenschaften und Wünsche wickeln wir über Stripe ab; Ihre Zahlungsdaten sehen wir nicht. Ihr Name wird nur öffentlich gezeigt, wenn Sie das selbst ankreuzen.\n\nWer Ihre Daten bekommt\nNur unser Team und Dienstleister, die in unserem Auftrag arbeiten: Supabase (Datenbank, Server in der EU), Vercel (Hosting), Resend (E-Mail-Versand), Stripe (Zahlungen) und jsDelivr (Programmbibliotheken). Wir setzen keine Cookies, kein Tracking und keine Werbung ein und verkaufen keine Daten.\n\nWie lange\nSo lange, wie es für die Vermittlung oder Ihre Spende nötig ist oder das Gesetz es verlangt (Buchungsdaten in der Regel sieben Jahre). Ihr Konto können Sie unter Mein Bereich selbst löschen.\n\nIhre Rechte\nAuskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Widerruf Ihrer Einwilligung: Schreiben Sie an info@einherzfuerhunde.com oder vermittlung@einherzfuerhunde.com. Beschwerden können Sie bei der Datenschutzbehörde einreichen (www.dsb.gv.at).',
+  datenschutz_body:'Das Wichtigste in Kürze. Die vollständige Datenschutzerklärung für Website, Vermittlungsportal und App finden Sie auf unserer Website (Link unten).\n\nVerantwortlich\nEin Herz für Hunde (Verein, ZVR 1111221788), Muttendorf 18d, 8143 Dobl-Zwaring, Österreich, info@einherzfuerhunde.com\n\nWofür wir Ihre Daten verwenden\nIhre Selbstauskunft, Ihr Konto, Ihre Nachrichten an unser Team und Ihren Schutzvertrag verwenden wir nur für die Vermittlung unserer Hunde (Art. 6 Abs. 1 lit. a und b DSGVO). Freiwillige Angaben zu Allergien im Haushalt sind Gesundheitsdaten; wir verarbeiten sie nur mit Ihrer ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO). Spenden, Patenschaften und Wünsche wickeln wir über Stripe ab; Ihre Zahlungsdaten sehen wir nicht. Ihr Name wird nur öffentlich gezeigt, wenn Sie das selbst ankreuzen.\n\nWer Ihre Daten bekommt\nNur unser Team und Dienstleister, die in unserem Auftrag arbeiten: Supabase (Datenbank, Server in der EU), Vercel (Hosting), Resend (E-Mail-Versand) und Stripe (Zahlungen). Wir setzen keine Cookies, kein Tracking und keine Werbung ein und verkaufen keine Daten.\n\nWie lange\nSo lange, wie es für die Vermittlung oder Ihre Spende nötig ist oder das Gesetz es verlangt (Buchungsdaten in der Regel sieben Jahre). Ihr Konto können Sie unter Mein Bereich selbst löschen.\n\nIhre Rechte\nAuskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Widerruf Ihrer Einwilligung: Schreiben Sie an info@einherzfuerhunde.com oder vermittlung@einherzfuerhunde.com. Beschwerden können Sie bei der Datenschutzbehörde einreichen (www.dsb.gv.at).',
   privacy_full_link:'Vollständige Datenschutzerklärung lesen',
   admin_tab_staff:'🔑 Zugänge', staff_logged_in_as:'Angemeldet als {name}', staff_hint:'Jede Person bekommt ihr eigenes Passwort. „Team“ sieht alles außer Spenden, Wünschen, Paten und Jerry-Fragen. „Admin“ sieht alles. Dein Hauptpasswort bleibt wie es ist.', staff_none:'Noch keine eigenen Zugänge.', staff_add:'Neuer Zugang', staff_add_btn:'Zugang anlegen', staff_name:'Name', staff_pw:'Passwort', staff_new_pw_ph:'Neues Passwort (leer = bleibt)', staff_role_team:'Team', staff_role_admin:'Admin (alles)', staff_pw_hint:'Das Passwort ist schon ausgefüllt. Nach dem Speichern kannst du es kopieren und der Person schicken. Mindestens 10 Zeichen.', staff_pw_copy:'Passwort für {name} (jetzt kopieren und weitergeben):', staff_delete:'Löschen', staff_delete_confirm:'Zugang von {name} löschen? Die Person kann sich dann nicht mehr anmelden.', staff_deleted:'Zugang gelöscht', staff_needs_sql:'Zugänge sind noch nicht eingerichtet (SQL 36 fehlt).', admin_login_title:'Interner Zugang', admin_login_lede:'Nur für Vereinsmitarbeitende.', admin_login_error:'Falsches Passwort.', admin_login_submit:'Anmelden', admin_login_note:'',
   admin_heading:'Admin-Bereich', admin_tab_applicants:'Interessenten', admin_tab_dogs:'Hunde', admin_tab_texts:'Texte', admin_logout:'Abmelden',
@@ -2343,7 +2391,7 @@ Object.assign(I18N.de, {
   toast_wrong_type:'Nur JPG- oder PNG-Dateien sind erlaubt', toast_too_big:'Datei zu groß, maximal 5 MB pro Foto', toast_read_error:'Foto konnte nicht gelesen werden',
   footer_org:'Ein Herz für Hunde: Vermittlungsportal', footer_privacy:'Datenschutz', footer_admin:'Interner Zugang',
   follow_us:'Folge uns:', social_facebook:'Facebook', social_facebook_group:'Facebook-Gruppe', social_instagram:'Instagram', social_willhaben:'Willhaben-Anzeigen',
-  fact_birth:'Geschätztes Geburtsdatum', fact_neutered:'Kastriert', fact_vaccinated:'Geimpft', fact_chipped:'Gechippt', make_main_photo:'Als Titelbild', main_photo_tag:'★ Titelbild', focus_title:'Titelbild-Ausschnitt', focus_hint:'Tippe auf das Gesicht des Hundes. So wird das Foto überall passend zugeschnitten. Rechts siehst du, wie es aussieht.', pv_card:'Karte (Computer)', pv_phone:'Handy', pv_round:'Startseite', focus_reset:'Ausschnitt zurücksetzen', cert_photo_title:'Foto für die Urkunde', cert_photo_hint:'Wähle das Foto für die Paten-Urkunde und tippe auf das Gesicht des Hundes. Rechts siehst du den Ausschnitt.', cert_photo_pv:'Urkunde', mail_pv:'E-Mail', mail_pv_title:'Danke!', zoom_in:'Vergrößern', zoom_out:'Verkleinern', pw_tip:'Tipp: Du kannst das Passwort aus der E-Mail jederzeit durch ein eigenes ersetzen.', pw_tip_link:'Passwort ändern', pw_change_title:'Passwort ändern', pw_current:'Aktuelles Passwort', pw_new:'Neues Passwort', pw_new_repeat:'Neues Passwort wiederholen', pw_rules:'Mindestens 10 Zeichen.', pw_change_btn:'Passwort speichern', pw_err_short:'Das neue Passwort muss mindestens 10 Zeichen haben.', pw_err_match:'Die neuen Passwörter stimmen nicht überein.', pw_err_current:'Das aktuelle Passwort ist falsch.', pw_changed:'Passwort geändert', contract_intro_real:'Bitte prüfen Sie Ihre Angaben, lesen Sie den Vertrag sorgfältig durch und unterschreiben Sie ihn unten, um die Vermittlung von {dog} verbindlich abzuschließen.', contract_german_note:'', contract_prefill_note:'Aus Ihrer Selbstauskunft übernommen. Bitte prüfen und bei Bedarf korrigieren.', contract_id_copy_note:'Eine Kopie des Ausweises senden Sie uns bitte per E-Mail. Die Anleitung dazu kommt nach der Unterschrift.', contract_accept_label:'Ich habe den gesamten Schutzvertrag (Punkte 1 bis 22) gelesen und verstanden, erkenne ihn an und verpflichte mich zu seiner Einhaltung.', contract_signature_label_real:'Unterschrift: Ihr vollständiger Name', contract_place_label:'Ort', contract_sign_note:'Mit dem Absenden unterschreiben Sie den Vertrag elektronisch. Datum und Uhrzeit werden automatisch gespeichert. Sie und der Verein erhalten eine Kopie per E-Mail.', contract_submit_real:'Vertrag verbindlich unterschreiben', contract_missing_fields:'Bitte füllen Sie alle Felder aus und bestätigen Sie den Vertrag.', contract_signed_copy_note:'Eine Kopie des unterschriebenen Vertrags wurde an Ihre E-Mail-Adresse gesendet (bitte auch im Spam-Ordner nachsehen).', next_steps_title:'So geht es weiter', next_step_deposit:'Bitte überweise die Anzahlung von <b>{amount}</b>:', payment_reference:'Verwendungszweck', next_step_id:'Sende uns eine Kopie deines Ausweises per E-Mail an vermittlung@einherzfuerhunde.com (oder antworte einfach auf die Vertrags-E-Mail).', next_step_travel:'Sobald beides da ist, organisieren wir die Reise von {dog} und melden uns mit dem Abholtermin.', contract_view_print:'Vertrag ansehen / drucken', popup_blocked:'Bitte Pop-ups für diese Seite erlauben, um den Vertrag zu öffnen.', contract_template_missing:'Der Vertrag konnte nicht geladen werden. Bitte versuchen Sie es später erneut.', contract_terms_hint:'Diese Angaben erscheinen im Vertrag. Name, Rasse, Geburtsdatum, Geschlecht und Kastration kommen automatisch aus dem Hundeprofil.', contract_terms_edit_hint:'Diese Angaben erscheinen im Vertrag und können geändert werden, bis die Person unterschreibt.', contract_terms_save:'Vertragsdaten speichern', contract_terms_saved:'Vertragsdaten gespeichert', filter_search_ph:'Name oder Rasse suchen', filter_puppy:'Welpen', filter_adult:'Erwachsen', filter_count:'{shown} von {total} Hunden', filter_reset:'Filter zurücksetzen', filter_none:'Keine Hunde passen zu diesen Filtern.', release_all_label:'Alle Hunde freigeben', release_all_hint:'Diese Person sieht alle verfügbaren Hunde, auch neu hinzugefügte.', release_select_shown:'Alle angezeigten auswählen', release_select_match:'Passende auswählen', release_clear:'Auswahl leeren', release_count:'{n} ausgewählt', share_dog:'Teilen', copy_dog_link:'Link kopieren', share_text:'{name} sucht ein Zuhause!', link_copied:'Link kopiert', link_copy_prompt:'Link zum Kopieren:', optimize_title:'Fotos verkleinern (einmalig)', optimize_hint:'{n} ältere Fotos werden noch in voller Größe geladen. Verkleinern spart Datenvolumen und lädt schneller. Die Fotos bleiben in guter Qualität.', optimize_btn:'Jetzt verkleinern', optimize_running:'Fotos werden verkleinert: {done} von {total}. Bitte Seite offen lassen …', optimize_done:'Alle Fotos verkleinert', optimize_done_errors:'Fertig, {n} Fotos konnten nicht verkleinert werden', back_to_happyends:'Zurück zu den Happy Ends', field_story_dog_name:'Name deines Hundes', story_dog_hint:'Jeder Name ist möglich, auch wenn dein Hund nicht mehr auf der Website zu sehen ist.', field_story_email:'Deine E-Mail-Adresse (optional)', story_email_hint:'Nur für Rückfragen, wird nicht veröffentlicht.', story_consent:'Ich bin einverstanden, dass meine Geschichte mit Vornamen, Fotos und Video nach Prüfung auf der Website veröffentlicht wird, und habe die Rechte an den Fotos.', story_missing:'Bitte Name, Hund, Geschichte (mind. ein Satz) ausfüllen und die Zustimmung bestätigen.', story_wait_upload:'Bitte warten, bis alle Fotos und das Video hochgeladen sind.', story_cta_title:'Dein Hund ist von uns?', story_cta_text:'Erzähl uns, wie es ihm geht. Ganz ohne Anmeldung.', story_cta_btn:'Happy End einreichen', source_public:'Ohne Konto eingereicht', story_dog_not_listed:'Hund nicht im Portal', photo_types_hint:'Fotos (JPG, PNG, HEIC) werden beim Hochladen automatisch verkleinert. Max. 30 MB pro Foto.', photo_err_type:'Diese Datei ist kein Foto. Bitte ein JPG-, PNG- oder HEIC-Foto wählen.', photo_err_size:'Dieses Foto ist zu groß (über 30 MB). Bitte ein kleineres Foto wählen.', photo_err_decode:'Dieses Foto-Format kann dein Gerät hier nicht öffnen (oft HEIC-Fotos vom iPhone). Bitte das Foto als JPG speichern, oder einen Screenshot davon machen und diesen hochladen.', photo_err_upload:'Das Foto konnte nicht hochgeladen werden. Bitte erneut versuchen.', tab_contract:'Schutzvertrag', contract_signed_short:'Unterschrieben am {date}.', contract_unlocked_short:'Freigeschaltet für {dog}, noch nicht unterschrieben.', contract_not_unlocked_short:'Noch nicht freigeschaltet.', contract_open_tab:'Zum Schutzvertrag', contract_tab_need_approval:'Der Schutzvertrag ist verfügbar, sobald die Person freigegeben ist.', pickup_q:'Kannst du deinen Hund persönlich in der Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt (Österreich) abholen?', pickup_required:'Bitte beantworte zuerst die Frage zur Abholung in Draßmarkt.', pickup_no_msg:'Leider können wir nur an Personen vermitteln, die ihren Hund persönlich in der Tierpension Schandl in Draßmarkt (Österreich) abholen können. Eine Bewerbung ist daher leider nicht möglich.', pickup_label_short:'Abholung in Draßmarkt möglich', admin_dogs_none_in_group:'In dieser Gruppe sind gerade keine Hunde.', application_pdf:'Als PDF herunterladen', contract_pdf:'Vertrag als PDF', application_print_short:'Drucken', my_application_pdf:'Meine Selbstauskunft (PDF)', confirm_pdf:'Selbstauskunft als PDF herunterladen', pdf_error:'Das PDF konnte nicht erstellt werden. Bitte später noch einmal versuchen.', pdf_message:'Nachricht', stage_review:'Bewerbung in Prüfung', stage_approved:'Freigegeben', stage_homecheck:'Vorkontrolle läuft', stage_contract:'Schutzvertrag läuft', stage_completed:'Vermittlung abgeschlossen', stage_rejected:'Abgelehnt', stage_filter_active:'Aktiv', stage_filter_all:'Alle', stage_label:'Status', stage_since:'seit', stage_confirm_approve:'{name} freigeben? Die Person erhält ihre Zugangsdaten per E-Mail.', stage_confirm_reject:'Bewerbung von {name} ablehnen? Der Zugang bleibt aktiv: Die Person kann sich weiter anmelden und sich für einen anderen Hund bewerben.', reject_application:'Bewerbung ablehnen', block_access:'Zugang sperren', unblock_access:'Zugang wieder freigeben', blocked_badge:'Zugang gesperrt', blocked_note:'Diese Person kann sich nicht anmelden. „Zugang wieder freigeben“ schickt ein neues Passwort per E-Mail.', block_confirm:'Zugang von {name} sperren? Die Person wird sofort abgemeldet und kann sich nicht mehr anmelden. Die Bewerbung bleibt gespeichert.', block_hint:'Nur verwenden, wenn die Person das Portal gar nicht mehr nutzen soll. Für eine einzelne Absage reicht „Bewerbung ablehnen“.', toast_blocked:'Zugang gesperrt', toast_application_rejected:'Bewerbung abgelehnt, Zugang bleibt aktiv', applicant_rejected_note:'Deine letzte Bewerbung konnte leider nicht berücksichtigt werden. Dein Zugang bleibt aktiv: Du kannst dich jederzeit für einen anderen Hund bewerben. Bei Fragen schreib uns gern unter „Nachrichten“.', stage_need_approval:'Bitte die Person zuerst freigeben.', stage_mark_dog_adopted:'Soll {dog} jetzt auch als „Vermittelt“ markiert werden?', applicant_search_ph:'Name, E-Mail, Telefon oder Ort suchen', applicants_none_in_group:'In dieser Gruppe ist gerade niemand.', notes_count:'{n} Notizen', tab_overview:'Übersicht', tab_application:'Selbstauskunft', tab_messages:'Nachrichten', tab_notes:'Notizen', application_print:'Als Dokument öffnen / drucken', application_saved_note:'Eingereicht am {date}, unverändert gespeichert.', application_doc_title:'Selbstauskunft', application_doc_received:'eingereicht am', team_name_label:'Dein Name:', team_name_ph:'z. B. Michael', team_name_missing:'Bitte zuerst deinen Namen eintragen (wird auf diesem Gerät gespeichert).', chat_team:'Vermittlungsteam', chat_you:'Du', chat_applicant:'Interessent:in', chat_empty_team:'Noch keine Nachrichten. Schreib die erste!', chat_empty_applicant:'Noch keine Nachrichten. Hier kannst du dem Vermittlungsteam schreiben.', chat_ph_team:'Nachricht an {name} …', chat_ph_applicant:'Deine Nachricht an das Vermittlungsteam …', chat_send:'Senden', chat_email_note_team:'Die Person bekommt eine kurze E-Mail-Benachrichtigung.', chat_email_note_applicant:'Das Team wird per E-Mail benachrichtigt.', chat_not_approved_hint:'Diese Person ist noch nicht freigegeben und kann Nachrichten erst nach der Freigabe lesen.', chat_unread:'Ungelesene Nachrichten', chat_needs_update:'Nachrichten sind noch nicht eingerichtet (SQL-Update fehlt).', chat_intro_applicant:'Hier kannst du direkt mit unserem Vermittlungsteam schreiben. Alle Nachrichten bleiben an einem Ort.', notes_hint:'Nur für das Vermittlungsteam sichtbar, nie für die Interessent:innen.', notes_ph:'Notiz hinzufügen, z. B. „Telefonat am 12.10., Vorkontrolle nächste Woche“', notes_add:'Notiz speichern', notes_empty:'Noch keine Notizen.', notes_delete_confirm:'Diese Notiz löschen?', nav_messages:'Nachrichten', my_application:'Meine Selbstauskunft', progress_applied:'Selbstauskunft eingereicht', progress_approved:'Freigegeben', progress_contract:'Schutzvertrag', progress_contract_signed:'Schutzvertrag unterschrieben', progress_completed:'Vermittlung abgeschlossen', fact_sex:'Geschlecht', field_sex:'Geschlecht', sex_f:'Hündin', sex_m:'Rüde', please_choose:'Bitte wählen', opt_month_unknown:'Monat', opt_year:'Jahr', field_age_fallback:'Alter (nur ohne Geburtsdatum)', hint_birth:'Monat und Jahr genügen. Das Alter wird dann automatisch berechnet und aktualisiert sich von selbst.', hint_age_auto:'Aktuelles Alter: {age} (wird automatisch berechnet)', hint_birth_old:'Bisheriger Eintrag: „{v}“. Bitte Monat und Jahr auswählen.', age_under_month:'unter 1 Monat', month_one:'Monat', year_one:'Jahr', apply_named:'Für {name} bewerben', opt_dog_interest_open:'Noch offen / Beratung gewünscht', working:'Einen Moment …', fact_location:'Aufenthaltsort', zoom_hint:'Zum Vergrößern klicken', lb_close:'Schließen', loc_at:'Österreich', loc_ba:'Bosnien', loc_de:'Deutschland', badge_loc_at:'In Österreich', badge_loc_ba:'In Bosnien', badge_loc_de:'In Deutschland',
+  fact_birth:'Geschätztes Geburtsdatum', fact_neutered:'Kastriert', fact_vaccinated:'Geimpft', fact_chipped:'Gechippt', make_main_photo:'Als Titelbild', main_photo_tag:'★ Titelbild', focus_title:'Titelbild-Ausschnitt', focus_hint:'Tippe auf das Gesicht des Hundes. So wird das Foto überall passend zugeschnitten. Rechts siehst du, wie es aussieht.', pv_card:'Karte (Computer)', pv_phone:'Handy', pv_round:'Startseite', focus_reset:'Ausschnitt zurücksetzen', cert_photo_title:'Foto für die Urkunde', cert_photo_hint:'Wähle das Foto für die Paten-Urkunde und tippe auf das Gesicht des Hundes. Rechts siehst du den Ausschnitt.', cert_photo_pv:'Urkunde', mail_pv:'E-Mail', mail_pv_title:'Danke!', zoom_in:'Vergrößern', zoom_out:'Verkleinern', pw_tip:'Tipp: Du kannst das Passwort aus der E-Mail jederzeit durch ein eigenes ersetzen.', pw_tip_link:'Passwort ändern', pw_change_title:'Passwort ändern', pw_current:'Aktuelles Passwort', pw_new:'Neues Passwort', pw_new_repeat:'Neues Passwort wiederholen', pw_rules:'Mindestens 10 Zeichen.', pw_change_btn:'Passwort speichern', pw_err_short:'Das neue Passwort muss mindestens 10 Zeichen haben.', pw_err_match:'Die neuen Passwörter stimmen nicht überein.', pw_err_current:'Das aktuelle Passwort ist falsch.', pw_changed:'Passwort geändert', contract_intro_real:'Bitte prüfen Sie Ihre Angaben, lesen Sie den Vertrag sorgfältig durch und unterschreiben Sie ihn unten, um die Vermittlung von {dog} verbindlich abzuschließen.', contract_german_note:'', contract_prefill_note:'Aus Ihrer Selbstauskunft übernommen. Bitte prüfen und bei Bedarf korrigieren.', contract_id_copy_note:'Eine Kopie des Ausweises senden Sie uns bitte per E-Mail. Die Anleitung dazu kommt nach der Unterschrift.', contract_accept_label:'Ich habe den gesamten Schutzvertrag (Punkte 1 bis 22) gelesen und verstanden, erkenne ihn an und verpflichte mich zu seiner Einhaltung.', contract_signature_label_real:'Unterschrift: Ihr vollständiger Name', contract_place_label:'Ort', contract_sign_note:'Mit dem Absenden unterschreiben Sie den Vertrag elektronisch. Datum und Uhrzeit werden automatisch gespeichert. Sie und der Verein erhalten eine Kopie per E-Mail.', contract_submit_real:'Vertrag verbindlich unterschreiben', contract_missing_fields:'Bitte füllen Sie alle Felder aus und bestätigen Sie den Vertrag.', contract_signed_copy_note:'Eine Kopie des unterschriebenen Vertrags wurde an Ihre E-Mail-Adresse gesendet (bitte auch im Spam-Ordner nachsehen).', next_steps_title:'So geht es weiter', next_step_deposit:'Bitte überweise die Anzahlung von <b>{amount}</b>:', payment_reference:'Verwendungszweck', next_step_id:'Sende uns eine Kopie deines Ausweises per E-Mail an vermittlung@einherzfuerhunde.com (oder antworte einfach auf die Vertrags-E-Mail).', next_step_travel:'Sobald beides da ist, organisieren wir die Reise von {dog} und melden uns mit dem Abholtermin.', contract_view_print:'Vertrag ansehen / drucken', popup_blocked:'Bitte Pop-ups für diese Seite erlauben, um den Vertrag zu öffnen.', contract_template_missing:'Der Vertrag konnte nicht geladen werden. Bitte versuchen Sie es später erneut.', contract_terms_hint:'Diese Angaben erscheinen im Vertrag. Name, Rasse, Geburtsdatum, Geschlecht und Kastration kommen automatisch aus dem Hundeprofil.', contract_terms_edit_hint:'Diese Angaben erscheinen im Vertrag und können geändert werden, bis die Person unterschreibt.', contract_terms_save:'Vertragsdaten speichern', contract_terms_saved:'Vertragsdaten gespeichert', filter_search_ph:'Name oder Rasse suchen', filter_puppy:'Welpen', filter_adult:'Erwachsen', filter_count:'{shown} von {total} Hunden', filter_reset:'Filter zurücksetzen', filter_none:'Keine Hunde passen zu diesen Filtern.', release_all_label:'Alle Hunde freigeben', release_all_hint:'Diese Person sieht alle verfügbaren Hunde, auch neu hinzugefügte.', release_select_shown:'Alle angezeigten auswählen', release_select_match:'Passende auswählen', release_clear:'Auswahl leeren', release_count:'{n} ausgewählt', share_dog:'Teilen', copy_dog_link:'Link kopieren', share_text:'{name} sucht ein Zuhause!', link_copied:'Link kopiert', link_copy_prompt:'Link zum Kopieren:', optimize_title:'Fotos verkleinern (einmalig)', optimize_hint:'{n} ältere Fotos werden noch in voller Größe geladen. Verkleinern spart Datenvolumen und lädt schneller. Die Fotos bleiben in guter Qualität.', optimize_btn:'Jetzt verkleinern', optimize_running:'Fotos werden verkleinert: {done} von {total}. Bitte Seite offen lassen …', optimize_done:'Alle Fotos verkleinert', optimize_done_errors:'Fertig, {n} Fotos konnten nicht verkleinert werden', back_to_happyends:'Zurück zu den Happy Ends', field_story_dog_name:'Name deines Hundes', story_dog_hint:'Jeder Name ist möglich, auch wenn dein Hund nicht mehr auf der Website zu sehen ist.', field_story_email:'Deine E-Mail-Adresse (optional)', story_email_hint:'Nur für Rückfragen, wird nicht veröffentlicht.', story_consent:'Ich bin einverstanden, dass meine Geschichte mit Vornamen, Fotos und Video nach Prüfung auf der Website veröffentlicht wird, und habe die Rechte an den Fotos.', story_missing:'Bitte Name, Hund, Geschichte (mind. ein Satz) ausfüllen und die Zustimmung bestätigen.', story_wait_upload:'Bitte warten, bis alle Fotos und das Video hochgeladen sind.', story_cta_title:'Dein Hund ist von uns?', story_cta_text:'Erzähl uns, wie es ihm geht. Ganz ohne Anmeldung.', story_cta_btn:'Happy End einreichen', source_public:'Ohne Konto eingereicht', story_dog_not_listed:'Hund nicht im Portal', photo_types_hint:'Fotos (JPG, PNG, HEIC) werden beim Hochladen automatisch verkleinert. Max. 30 MB pro Foto.', photo_err_type:'Diese Datei ist kein Foto. Bitte ein JPG-, PNG- oder HEIC-Foto wählen.', photo_err_size:'Dieses Foto ist zu groß (über 30 MB). Bitte ein kleineres Foto wählen.', photo_err_decode:'Dieses Foto-Format kann dein Gerät hier nicht öffnen (oft HEIC-Fotos vom iPhone). Bitte das Foto als JPG speichern, oder einen Screenshot davon machen und diesen hochladen.', photo_err_upload:'Das Foto konnte nicht hochgeladen werden. Bitte erneut versuchen.', photo_err_busy:'Gerade kommen sehr viele Fotos an. Bitte versuch es in einer Stunde noch einmal.', tab_contract:'Schutzvertrag', contract_signed_short:'Unterschrieben am {date}.', contract_unlocked_short:'Freigeschaltet für {dog}, noch nicht unterschrieben.', contract_not_unlocked_short:'Noch nicht freigeschaltet.', contract_open_tab:'Zum Schutzvertrag', contract_tab_need_approval:'Der Schutzvertrag ist verfügbar, sobald die Person freigegeben ist.', pickup_q:'Kannst du deinen Hund persönlich in der Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt (Österreich) abholen?', pickup_required:'Bitte beantworte zuerst die Frage zur Abholung in Draßmarkt.', pickup_no_msg:'Leider können wir nur an Personen vermitteln, die ihren Hund persönlich in der Tierpension Schandl in Draßmarkt (Österreich) abholen können. Eine Bewerbung ist daher leider nicht möglich.', pickup_label_short:'Abholung in Draßmarkt möglich', admin_dogs_none_in_group:'In dieser Gruppe sind gerade keine Hunde.', application_pdf:'Als PDF herunterladen', contract_pdf:'Vertrag als PDF', application_print_short:'Drucken', my_application_pdf:'Meine Selbstauskunft (PDF)', confirm_pdf:'Selbstauskunft als PDF herunterladen', pdf_error:'Das PDF konnte nicht erstellt werden. Bitte später noch einmal versuchen.', pdf_message:'Nachricht', stage_review:'Bewerbung in Prüfung', stage_approved:'Freigegeben', stage_homecheck:'Vorkontrolle läuft', stage_contract:'Schutzvertrag läuft', stage_completed:'Vermittlung abgeschlossen', stage_rejected:'Abgelehnt', stage_filter_active:'Aktiv', stage_filter_all:'Alle', stage_label:'Status', stage_since:'seit', stage_confirm_approve:'{name} freigeben? Die Person erhält ihre Zugangsdaten per E-Mail.', stage_confirm_reject:'Bewerbung von {name} ablehnen? Der Zugang bleibt aktiv: Die Person kann sich weiter anmelden und sich für einen anderen Hund bewerben.', reject_application:'Bewerbung ablehnen', block_access:'Zugang sperren', unblock_access:'Zugang wieder freigeben', blocked_badge:'Zugang gesperrt', blocked_note:'Diese Person kann sich nicht anmelden. „Zugang wieder freigeben“ schickt ein neues Passwort per E-Mail.', block_confirm:'Zugang von {name} sperren? Die Person wird sofort abgemeldet und kann sich nicht mehr anmelden. Die Bewerbung bleibt gespeichert.', block_hint:'Nur verwenden, wenn die Person das Portal gar nicht mehr nutzen soll. Für eine einzelne Absage reicht „Bewerbung ablehnen“.', toast_blocked:'Zugang gesperrt', toast_application_rejected:'Bewerbung abgelehnt, Zugang bleibt aktiv', applicant_rejected_note:'Deine letzte Bewerbung konnte leider nicht berücksichtigt werden. Dein Zugang bleibt aktiv: Du kannst dich jederzeit für einen anderen Hund bewerben. Bei Fragen schreib uns gern unter „Nachrichten“.', stage_need_approval:'Bitte die Person zuerst freigeben.', stage_mark_dog_adopted:'Soll {dog} jetzt auch als „Vermittelt“ markiert werden?', applicant_search_ph:'Name, E-Mail, Telefon oder Ort suchen', applicants_none_in_group:'In dieser Gruppe ist gerade niemand.', notes_count:'{n} Notizen', tab_overview:'Übersicht', tab_application:'Selbstauskunft', tab_messages:'Nachrichten', tab_notes:'Notizen', application_print:'Als Dokument öffnen / drucken', application_saved_note:'Eingereicht am {date}, unverändert gespeichert.', application_doc_title:'Selbstauskunft', application_doc_received:'eingereicht am', team_name_label:'Dein Name:', team_name_ph:'z. B. Michael', team_name_missing:'Bitte zuerst deinen Namen eintragen (wird auf diesem Gerät gespeichert).', chat_team:'Vermittlungsteam', chat_you:'Du', chat_applicant:'Interessent:in', chat_empty_team:'Noch keine Nachrichten. Schreib die erste!', chat_empty_applicant:'Noch keine Nachrichten. Hier kannst du dem Vermittlungsteam schreiben.', chat_ph_team:'Nachricht an {name} …', chat_ph_applicant:'Deine Nachricht an das Vermittlungsteam …', chat_send:'Senden', chat_email_note_team:'Die Person bekommt eine kurze E-Mail-Benachrichtigung.', chat_email_note_applicant:'Das Team wird per E-Mail benachrichtigt.', chat_not_approved_hint:'Diese Person ist noch nicht freigegeben und kann Nachrichten erst nach der Freigabe lesen.', chat_unread:'Ungelesene Nachrichten', chat_needs_update:'Nachrichten sind noch nicht eingerichtet (SQL-Update fehlt).', chat_intro_applicant:'Hier kannst du direkt mit unserem Vermittlungsteam schreiben. Alle Nachrichten bleiben an einem Ort.', notes_hint:'Nur für das Vermittlungsteam sichtbar, nie für die Interessent:innen.', notes_ph:'Notiz hinzufügen, z. B. „Telefonat am 12.10., Vorkontrolle nächste Woche“', notes_add:'Notiz speichern', notes_empty:'Noch keine Notizen.', notes_delete_confirm:'Diese Notiz löschen?', nav_messages:'Nachrichten', my_application:'Meine Selbstauskunft', progress_applied:'Selbstauskunft eingereicht', progress_approved:'Freigegeben', progress_contract:'Schutzvertrag', progress_contract_signed:'Schutzvertrag unterschrieben', progress_completed:'Vermittlung abgeschlossen', fact_sex:'Geschlecht', field_sex:'Geschlecht', sex_f:'Hündin', sex_m:'Rüde', please_choose:'Bitte wählen', opt_month_unknown:'Monat', opt_year:'Jahr', field_age_fallback:'Alter (nur ohne Geburtsdatum)', hint_birth:'Monat und Jahr genügen. Das Alter wird dann automatisch berechnet und aktualisiert sich von selbst.', hint_age_auto:'Aktuelles Alter: {age} (wird automatisch berechnet)', hint_birth_old:'Bisheriger Eintrag: „{v}“. Bitte Monat und Jahr auswählen.', age_under_month:'unter 1 Monat', month_one:'Monat', year_one:'Jahr', apply_named:'Für {name} bewerben', opt_dog_interest_open:'Noch offen / Beratung gewünscht', working:'Einen Moment …', fact_location:'Aufenthaltsort', zoom_hint:'Zum Vergrößern klicken', lb_close:'Schließen', loc_at:'Österreich', loc_ba:'Bosnien', loc_de:'Deutschland', badge_loc_at:'In Österreich', badge_loc_ba:'In Bosnien', badge_loc_de:'In Deutschland',
   val_yes_short:'Ja', val_no_short:'Nein',
   about_adoption_title:'Zur Vermittlung',
   about_adoption_text:'Ein Hund bereichert das Leben, bringt aber auch Verantwortung mit sich. Bitte überlege dir daher gut, ob ein Hund aktuell in dein Leben passt. Wenn einer unserer Schützlinge bei dir einzieht, soll er sein Zuhause für immer gefunden haben.',
@@ -2359,7 +2407,7 @@ Object.assign(I18N.de, {
   downloads_title:'Downloads', follow_us_more:'Unsere Hunde findest du auch hier:', willhaben_link:'Willhaben-Anzeigen', facebook_group_link:'Facebook-Gruppe',
   field_birth:'Geschätztes Geburtsdatum', field_neutered:'Kastriert', field_vaccinated:'Geimpft', field_chipped:'Gechippt', field_location:'Aufenthaltsort', field_country:'Aufenthaltsort (Land)', field_city:'Ort / Stadt (optional)', ph_city:'z. B. Graz',
   ph_birth:'z. B. Mai 2026', ph_neutered:'z. B. Bei entsprechendem Alter',
-  nav_forgot:'Passwort vergessen', forgot_title:'Passwort vergessen', forgot_lede:'Gib die E-Mail-Adresse ein, mit der du dich beworben hast. Falls ein freigegebener Zugang existiert, senden wir dir neue Zugangsdaten zu.',
+  nav_forgot:'Passwort vergessen', forgot_title:'Passwort vergessen', forgot_lede:'Gib die E-Mail-Adresse ein, mit der du dich beworben hast. Falls ein freigegebener Zugang existiert, schicken wir dir einen Link, mit dem du ein neues Passwort festlegst.',
   nav_happytails:'Happy Ends', happytails_title:'Happy Ends', happytails_intro:'Echte Geschichten von Hunden, die bei uns ein neues Zuhause gefunden haben.',
   nav_all_dogs:'Alle Hunde', all_dogs_title:'Alle Hunde', all_dogs_intro:'{count} Hunde warten aktuell auf ein neues Zuhause.', dog_adopted_title:'{name} hat schon ein Zuhause gefunden', dog_adopted_text:'Dieser Hund wurde bereits vermittelt. Viele andere warten noch auf ihre Familie.', load_more_dogs:'Weitere Hunde anzeigen',
   happytails_empty:'Noch keine Geschichten veröffentlicht. Schau bald wieder vorbei.', happytails_reviews_title:'Was andere über uns sagen', fb_follow_desc:'Echte Bewertungen und Erfahrungen unserer Community, direkt auf Facebook.', fb_follow_btn:'Zur Facebook-Seite',
@@ -2374,7 +2422,7 @@ Object.assign(I18N.de, {
   change_password_btn:'Passwort ändern', password_mismatch_error:'Die neuen Passwörter stimmen nicht überein.', password_changed_success:'Passwort erfolgreich geändert.',
   feature_story:'Auf Startseite hervorheben', unfeature_story:'Nicht mehr hervorheben', toast_story_updated:'Aktualisiert', toast_story_deleted:'Geschichte gelöscht',
   homepage_happytails_title:'Happy Ends', see_all_stories:'Alle Geschichten ansehen', video_too_big:'Video zu groß, maximal 20 MB', video_wrong_type:'Nur MP4, MOV oder WebM erlaubt',
-  spam_hint:'Wichtig: Unsere E-Mails landen manchmal im Spam-Ordner. Bitte prüfe diesen und markiere unsere Nachricht als „Kein Spam“, damit du alle weiteren Infos sicher erhältst.', forgot_submit:'Neue Zugangsdaten anfordern', forgot_note_generic:'Falls zu dieser E-Mail-Adresse ein freigegebener Zugang existiert, wurden soeben neue Zugangsdaten versendet. Bitte prüfe auch deinen Spam-Ordner.', forgot_back_login:'Zurück zum Login',
+  spam_hint:'Wichtig: Unsere E-Mails landen manchmal im Spam-Ordner. Bitte prüfe diesen und markiere unsere Nachricht als „Kein Spam“, damit du alle weiteren Infos sicher erhältst.', forgot_submit:'Link anfordern', forgot_note_generic:'Falls zu dieser E-Mail-Adresse ein freigegebener Zugang existiert, haben wir dir gerade einen Link geschickt. Er gilt 2 Stunden. Bitte prüfe auch deinen Spam-Ordner.', forgot_back_login:'Zurück zum Login',
   contract_section_title:'Schutzvertrag', contract_choose_dog:'Für welchen Hund?', contract_choose_dog_placeholder:'Bitte wählen …', contract_dogs_first:'Angefragt / freigegeben', contract_dogs_other:'Alle weiteren Hunde', contract_unlock_btn:'Schutzvertrag freischalten',
   applicant_requested_dog:'Interessent:in hat sich beworben für:', requested_dog_badge:'Wunschhund:',
   contract_unlocked_for:'Schutzvertrag freigeschaltet für', contract_not_yet_submitted:'Noch nicht ausgefüllt.', contract_submitted_on:'Vertrag eingereicht am',
@@ -2456,7 +2504,7 @@ Object.assign(I18N.en, {
   about_prefix:'About ', locked_title:'Full profile after approval',
   locked_desc:'You will see more photos, details on kids, garden and experience needed, plus the full description, once your application has been reviewed and approved.',
   datenschutz_title:'Privacy Policy',
-  datenschutz_body:'The essentials in short. The full privacy policy for the website, the adoption portal and the app is on our website (link below; the German version applies).\n\nData controller\nEin Herz für Hunde (association, ZVR 1111221788), Muttendorf 18d, 8143 Dobl-Zwaring, Austria, info@einherzfuerhunde.com\n\nWhat we use your data for\nWe use your application, your account, your messages to our team and your adoption contract only to place our dogs (Art. 6 (1) a and b GDPR). Voluntary details about allergies in your household are health data; we only process them with your explicit consent (Art. 9 (2) a GDPR). Donations, sponsorships and wishes are processed by Stripe; we never see your payment details. Your name is only shown publicly if you tick that box yourself.\n\nWho receives your data\nOnly our team and service providers working on our behalf: Supabase (database, servers in the EU), Vercel (hosting), Resend (email delivery), Stripe (payments) and jsDelivr (code libraries). We use no cookies, no tracking and no advertising, and we never sell data.\n\nHow long\nAs long as needed for the adoption or your donation, or as long as the law requires (accounting records usually seven years). You can delete your account yourself under My area.\n\nYour rights\nAccess, correction, deletion, restriction, data portability, objection and withdrawal of consent: write to info@einherzfuerhunde.com or vermittlung@einherzfuerhunde.com. You can complain to the Austrian Data Protection Authority (www.dsb.gv.at).',
+  datenschutz_body:'The essentials in short. The full privacy policy for the website, the adoption portal and the app is on our website (link below; the German version applies).\n\nData controller\nEin Herz für Hunde (association, ZVR 1111221788), Muttendorf 18d, 8143 Dobl-Zwaring, Austria, info@einherzfuerhunde.com\n\nWhat we use your data for\nWe use your application, your account, your messages to our team and your adoption contract only to place our dogs (Art. 6 (1) a and b GDPR). Voluntary details about allergies in your household are health data; we only process them with your explicit consent (Art. 9 (2) a GDPR). Donations, sponsorships and wishes are processed by Stripe; we never see your payment details. Your name is only shown publicly if you tick that box yourself.\n\nWho receives your data\nOnly our team and service providers working on our behalf: Supabase (database, servers in the EU), Vercel (hosting), Resend (email delivery) and Stripe (payments). We use no cookies, no tracking and no advertising, and we never sell data.\n\nHow long\nAs long as needed for the adoption or your donation, or as long as the law requires (accounting records usually seven years). You can delete your account yourself under My area.\n\nYour rights\nAccess, correction, deletion, restriction, data portability, objection and withdrawal of consent: write to info@einherzfuerhunde.com or vermittlung@einherzfuerhunde.com. You can complain to the Austrian Data Protection Authority (www.dsb.gv.at).',
   privacy_full_link:'Read the full privacy policy',
   admin_tab_staff:'🔑 Logins', staff_logged_in_as:'Logged in as {name}', staff_hint:'Each person gets their own password. “Team” sees everything except donations, wishes, sponsors and Jerry questions. “Admin” sees everything. Your main password stays as it is.', staff_none:'No personal logins yet.', staff_add:'New login', staff_add_btn:'Create login', staff_name:'Name', staff_pw:'Password', staff_new_pw_ph:'New password (empty = keep)', staff_role_team:'Team', staff_role_admin:'Admin (everything)', staff_pw_hint:'The password is already filled in. After saving you can copy it and send it to the person. At least 10 characters.', staff_pw_copy:'Password for {name} (copy it now and pass it on):', staff_delete:'Delete', staff_delete_confirm:'Delete the login of {name}? They can no longer log in.', staff_deleted:'Login deleted', staff_needs_sql:'Logins are not set up yet (SQL 36 missing).', admin_login_title:'Staff access', admin_login_lede:'For shelter staff only.', admin_login_error:'Incorrect password.', admin_login_submit:'Log in', admin_login_note:'',
   admin_heading:'Admin area', admin_tab_applicants:'Applicants', admin_tab_dogs:'Dogs', admin_tab_texts:'Content', admin_logout:'Log out',
@@ -2485,7 +2533,7 @@ Object.assign(I18N.en, {
   toast_wrong_type:'Only JPG or PNG files are allowed', toast_too_big:'File too large, 5 MB maximum per photo', toast_read_error:'Could not read photo',
   footer_org:'Ein Herz für Hunde: Adoption portal', footer_privacy:'Privacy', footer_admin:'Staff access',
   follow_us:'Follow us:', social_facebook:'Facebook', social_facebook_group:'Facebook Group', social_instagram:'Instagram', social_willhaben:'Willhaben Listings',
-  fact_birth:'Estimated birth date', fact_neutered:'Neutered', fact_vaccinated:'Vaccinated', fact_chipped:'Chipped', make_main_photo:'Set as cover', main_photo_tag:'★ Cover photo', focus_title:'Cover photo crop', focus_hint:'Tap the dog\'s face. The photo is then cropped around it everywhere. The previews show how it looks.', pv_card:'Card (computer)', pv_phone:'Phone', pv_round:'Start page', focus_reset:'Reset crop', cert_photo_title:'Photo for the certificate', cert_photo_hint:'Choose the photo for the sponsorship certificate and tap the dog\'s face. The preview shows the crop.', cert_photo_pv:'Certificate', mail_pv:'Email', mail_pv_title:'Thank you!', zoom_in:'Zoom in', zoom_out:'Zoom out', pw_tip:'Tip: you can replace the password from the email with your own at any time.', pw_tip_link:'Change password', pw_change_title:'Change password', pw_current:'Current password', pw_new:'New password', pw_new_repeat:'Repeat new password', pw_rules:'At least 10 characters.', pw_change_btn:'Save password', pw_err_short:'The new password must have at least 10 characters.', pw_err_match:'The new passwords do not match.', pw_err_current:'The current password is wrong.', pw_changed:'Password changed', contract_intro_real:'Please check your details, read the contract carefully and sign it below to complete the adoption of {dog}.', contract_german_note:'The contract is in German, as this is the legally binding version.', contract_prefill_note:'Taken from your application. Please check and correct if needed.', contract_id_copy_note:'Please send us a copy of your ID by email. Instructions follow after signing.', contract_accept_label:'I have read and understood the entire adoption contract (points 1 to 22), accept it and commit to complying with it.', contract_signature_label_real:'Signature: your full name', contract_place_label:'Place', contract_sign_note:'By submitting, you sign the contract electronically. Date and time are saved automatically. You and the shelter receive a copy by email.', contract_submit_real:'Sign contract', contract_missing_fields:'Please fill in all fields and confirm the contract.', contract_signed_copy_note:'A copy of the signed contract was sent to your email address (please also check your spam folder).', next_steps_title:'What happens next', next_step_deposit:'Please transfer the deposit of <b>{amount}</b>:', payment_reference:'Payment reference', next_step_id:'Send us a copy of your ID by email to vermittlung@einherzfuerhunde.com (or simply reply to the contract email).', next_step_travel:'Once both have arrived, we organise the journey of {dog} and get in touch with the pickup date.', contract_view_print:'View / print contract', popup_blocked:'Please allow pop-ups for this page to open the contract.', contract_template_missing:'The contract could not be loaded. Please try again later.', contract_terms_hint:'These details appear in the contract. Name, breed, birth date, sex and neutering come from the dog profile automatically.', contract_terms_edit_hint:'These details appear in the contract and can be changed until the person signs.', contract_terms_save:'Save contract details', contract_terms_saved:'Contract details saved', filter_search_ph:'Search name or breed', filter_puppy:'Puppies', filter_adult:'Adults', filter_count:'{shown} of {total} dogs', filter_reset:'Reset filters', filter_none:'No dogs match these filters.', release_all_label:'Release all dogs', release_all_hint:'This person sees all available dogs, including newly added ones.', release_select_shown:'Select all shown', release_select_match:'Select matching', release_clear:'Clear selection', release_count:'{n} selected', share_dog:'Share', copy_dog_link:'Copy link', share_text:'{name} is looking for a home!', link_copied:'Link copied', link_copy_prompt:'Link to copy:', optimize_title:'Shrink photos (one-time)', optimize_hint:'{n} older photos are still loaded at full size. Shrinking saves bandwidth and loads faster. The photos stay in good quality.', optimize_btn:'Shrink now', optimize_running:'Shrinking photos: {done} of {total}. Please keep this page open …', optimize_done:'All photos shrunk', optimize_done_errors:'Done, {n} photos could not be shrunk', back_to_happyends:'Back to Happy Ends', field_story_dog_name:'Your dog\'s name', story_dog_hint:'Any name works, even if your dog is no longer shown on the website.', field_story_email:'Your email address (optional)', story_email_hint:'Only for questions, never published.', story_consent:'I agree that my story with first name, photos and video may be published on the website after review, and I own the rights to the photos.', story_missing:'Please fill in name, dog, story (at least one sentence) and confirm the consent.', story_wait_upload:'Please wait until all photos and the video are uploaded.', story_cta_title:'Your dog came from us?', story_cta_text:'Tell us how they are doing. No account needed.', story_cta_btn:'Submit a Happy End', source_public:'Submitted without account', story_dog_not_listed:'Dog not in portal', photo_types_hint:'Photos (JPG, PNG, HEIC) are shrunk automatically when uploading. Max. 30 MB per photo.', photo_err_type:'This file is not a photo. Please choose a JPG, PNG or HEIC photo.', photo_err_size:'This photo is too large (over 30 MB). Please choose a smaller one.', photo_err_decode:'Your device cannot open this photo format here (often HEIC photos from iPhones). Please save the photo as JPG, or take a screenshot of it and upload that.', photo_err_upload:'The photo could not be uploaded. Please try again.', tab_contract:'Contract', contract_signed_short:'Signed on {date}.', contract_unlocked_short:'Unlocked for {dog}, not signed yet.', contract_not_unlocked_short:'Not unlocked yet.', contract_open_tab:'Open contract', contract_tab_need_approval:'The contract is available once the person is approved.', pickup_q:'Are you able to personally pick up your adopted dog at Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt, Austria?', pickup_required:'Please answer the pickup question first.', pickup_no_msg:'Unfortunately we can only place dogs with people who can personally pick up their dog at Tierpension Schandl in Draßmarkt, Austria. An application is therefore not possible.', pickup_label_short:'Can pick up in Draßmarkt', admin_dogs_none_in_group:'No dogs in this group right now.', application_pdf:'Download as PDF', contract_pdf:'Contract as PDF', application_print_short:'Print', my_application_pdf:'My application (PDF)', confirm_pdf:'Download application as PDF', pdf_error:'The PDF could not be created. Please try again later.', pdf_message:'Message', stage_review:'Application under review', stage_approved:'Approved', stage_homecheck:'Home check in progress', stage_contract:'Adoption contract in progress', stage_completed:'Adoption completed', stage_rejected:'Rejected', stage_filter_active:'Active', stage_filter_all:'All', stage_label:'Status', stage_since:'since', stage_confirm_approve:'Approve {name}? They will receive their login details by email.', stage_confirm_reject:'Reject the application of {name}? Their access stays active: they can still log in and apply for another dog.', reject_application:'Reject application', block_access:'Block access', unblock_access:'Restore access', blocked_badge:'Access blocked', blocked_note:'This person cannot log in. “Restore access” sends a new password by email.', block_confirm:'Block access for {name}? They are logged out right away and can no longer log in. The application stays saved.', block_hint:'Only use this if the person should not use the portal at all anymore. For a single refusal, “Reject application” is enough.', toast_blocked:'Access blocked', toast_application_rejected:'Application rejected, access stays active', applicant_rejected_note:'Unfortunately we could not consider your last application. Your access stays active: you can apply for another dog at any time. If you have questions, just write to us under “Messages”.', stage_need_approval:'Please approve the person first.', stage_mark_dog_adopted:'Mark {dog} as “Adopted” now as well?', applicant_search_ph:'Search name, email, phone or town', applicants_none_in_group:'Nobody in this group right now.', notes_count:'{n} notes', tab_overview:'Overview', tab_application:'Application', tab_messages:'Messages', tab_notes:'Notes', application_print:'Open / print as document', application_saved_note:'Submitted on {date}, stored unchanged.', application_doc_title:'Application', application_doc_received:'submitted on', team_name_label:'Your name:', team_name_ph:'e.g. Michael', team_name_missing:'Please enter your name first (saved on this device).', chat_team:'Adoption team', chat_you:'You', chat_applicant:'Applicant', chat_empty_team:'No messages yet. Write the first one!', chat_empty_applicant:'No messages yet. You can write to the adoption team here.', chat_ph_team:'Message to {name} …', chat_ph_applicant:'Your message to the adoption team …', chat_send:'Send', chat_email_note_team:'The person gets a short email notification.', chat_email_note_applicant:'The team is notified by email.', chat_not_approved_hint:'This person is not approved yet and can only read messages after approval.', chat_unread:'Unread messages', chat_needs_update:'Messages are not set up yet (SQL update missing).', chat_intro_applicant:'Here you can write directly to our adoption team. All messages stay in one place.', notes_hint:'Only visible to the adoption team, never to applicants.', notes_ph:'Add a note, e.g. “Phone call on 12 Oct, home visit next week”', notes_add:'Save note', notes_empty:'No notes yet.', notes_delete_confirm:'Delete this note?', nav_messages:'Messages', my_application:'My application', progress_applied:'Application submitted', progress_approved:'Approved', progress_contract:'Adoption contract', progress_contract_signed:'Contract signed', progress_completed:'Adoption completed', fact_sex:'Sex', field_sex:'Sex', sex_f:'Female', sex_m:'Male', please_choose:'Please choose', opt_month_unknown:'Month', opt_year:'Year', field_age_fallback:'Age (only without birth date)', hint_birth:'Month and year are enough. The age is then calculated automatically and updates itself.', hint_age_auto:'Current age: {age} (calculated automatically)', hint_birth_old:'Previous entry: “{v}”. Please choose month and year.', age_under_month:'under 1 month', month_one:'month', year_one:'year', apply_named:'Apply for {name}', opt_dog_interest_open:'Not decided yet / advice wanted', working:'One moment …', fact_location:'Current location', zoom_hint:'Click to enlarge', lb_close:'Close', loc_at:'Austria', loc_ba:'Bosnia', loc_de:'Germany', badge_loc_at:'In Austria', badge_loc_ba:'In Bosnia', badge_loc_de:'In Germany',
+  fact_birth:'Estimated birth date', fact_neutered:'Neutered', fact_vaccinated:'Vaccinated', fact_chipped:'Chipped', make_main_photo:'Set as cover', main_photo_tag:'★ Cover photo', focus_title:'Cover photo crop', focus_hint:'Tap the dog\'s face. The photo is then cropped around it everywhere. The previews show how it looks.', pv_card:'Card (computer)', pv_phone:'Phone', pv_round:'Start page', focus_reset:'Reset crop', cert_photo_title:'Photo for the certificate', cert_photo_hint:'Choose the photo for the sponsorship certificate and tap the dog\'s face. The preview shows the crop.', cert_photo_pv:'Certificate', mail_pv:'Email', mail_pv_title:'Thank you!', zoom_in:'Zoom in', zoom_out:'Zoom out', pw_tip:'Tip: you can replace the password from the email with your own at any time.', pw_tip_link:'Change password', pw_change_title:'Change password', pw_current:'Current password', pw_new:'New password', pw_new_repeat:'Repeat new password', pw_rules:'At least 10 characters.', pw_change_btn:'Save password', pw_err_short:'The new password must have at least 10 characters.', pw_err_match:'The new passwords do not match.', pw_err_current:'The current password is wrong.', pw_changed:'Password changed', contract_intro_real:'Please check your details, read the contract carefully and sign it below to complete the adoption of {dog}.', contract_german_note:'The contract is in German, as this is the legally binding version.', contract_prefill_note:'Taken from your application. Please check and correct if needed.', contract_id_copy_note:'Please send us a copy of your ID by email. Instructions follow after signing.', contract_accept_label:'I have read and understood the entire adoption contract (points 1 to 22), accept it and commit to complying with it.', contract_signature_label_real:'Signature: your full name', contract_place_label:'Place', contract_sign_note:'By submitting, you sign the contract electronically. Date and time are saved automatically. You and the shelter receive a copy by email.', contract_submit_real:'Sign contract', contract_missing_fields:'Please fill in all fields and confirm the contract.', contract_signed_copy_note:'A copy of the signed contract was sent to your email address (please also check your spam folder).', next_steps_title:'What happens next', next_step_deposit:'Please transfer the deposit of <b>{amount}</b>:', payment_reference:'Payment reference', next_step_id:'Send us a copy of your ID by email to vermittlung@einherzfuerhunde.com (or simply reply to the contract email).', next_step_travel:'Once both have arrived, we organise the journey of {dog} and get in touch with the pickup date.', contract_view_print:'View / print contract', popup_blocked:'Please allow pop-ups for this page to open the contract.', contract_template_missing:'The contract could not be loaded. Please try again later.', contract_terms_hint:'These details appear in the contract. Name, breed, birth date, sex and neutering come from the dog profile automatically.', contract_terms_edit_hint:'These details appear in the contract and can be changed until the person signs.', contract_terms_save:'Save contract details', contract_terms_saved:'Contract details saved', filter_search_ph:'Search name or breed', filter_puppy:'Puppies', filter_adult:'Adults', filter_count:'{shown} of {total} dogs', filter_reset:'Reset filters', filter_none:'No dogs match these filters.', release_all_label:'Release all dogs', release_all_hint:'This person sees all available dogs, including newly added ones.', release_select_shown:'Select all shown', release_select_match:'Select matching', release_clear:'Clear selection', release_count:'{n} selected', share_dog:'Share', copy_dog_link:'Copy link', share_text:'{name} is looking for a home!', link_copied:'Link copied', link_copy_prompt:'Link to copy:', optimize_title:'Shrink photos (one-time)', optimize_hint:'{n} older photos are still loaded at full size. Shrinking saves bandwidth and loads faster. The photos stay in good quality.', optimize_btn:'Shrink now', optimize_running:'Shrinking photos: {done} of {total}. Please keep this page open …', optimize_done:'All photos shrunk', optimize_done_errors:'Done, {n} photos could not be shrunk', back_to_happyends:'Back to Happy Ends', field_story_dog_name:'Your dog\'s name', story_dog_hint:'Any name works, even if your dog is no longer shown on the website.', field_story_email:'Your email address (optional)', story_email_hint:'Only for questions, never published.', story_consent:'I agree that my story with first name, photos and video may be published on the website after review, and I own the rights to the photos.', story_missing:'Please fill in name, dog, story (at least one sentence) and confirm the consent.', story_wait_upload:'Please wait until all photos and the video are uploaded.', story_cta_title:'Your dog came from us?', story_cta_text:'Tell us how they are doing. No account needed.', story_cta_btn:'Submit a Happy End', source_public:'Submitted without account', story_dog_not_listed:'Dog not in portal', photo_types_hint:'Photos (JPG, PNG, HEIC) are shrunk automatically when uploading. Max. 30 MB per photo.', photo_err_type:'This file is not a photo. Please choose a JPG, PNG or HEIC photo.', photo_err_size:'This photo is too large (over 30 MB). Please choose a smaller one.', photo_err_decode:'Your device cannot open this photo format here (often HEIC photos from iPhones). Please save the photo as JPG, or take a screenshot of it and upload that.', photo_err_upload:'The photo could not be uploaded. Please try again.', photo_err_busy:'A lot of photos are arriving right now. Please try again in an hour.', tab_contract:'Contract', contract_signed_short:'Signed on {date}.', contract_unlocked_short:'Unlocked for {dog}, not signed yet.', contract_not_unlocked_short:'Not unlocked yet.', contract_open_tab:'Open contract', contract_tab_need_approval:'The contract is available once the person is approved.', pickup_q:'Are you able to personally pick up your adopted dog at Tierpension Schandl, Mühlgasse 200, 7372 Draßmarkt, Austria?', pickup_required:'Please answer the pickup question first.', pickup_no_msg:'Unfortunately we can only place dogs with people who can personally pick up their dog at Tierpension Schandl in Draßmarkt, Austria. An application is therefore not possible.', pickup_label_short:'Can pick up in Draßmarkt', admin_dogs_none_in_group:'No dogs in this group right now.', application_pdf:'Download as PDF', contract_pdf:'Contract as PDF', application_print_short:'Print', my_application_pdf:'My application (PDF)', confirm_pdf:'Download application as PDF', pdf_error:'The PDF could not be created. Please try again later.', pdf_message:'Message', stage_review:'Application under review', stage_approved:'Approved', stage_homecheck:'Home check in progress', stage_contract:'Adoption contract in progress', stage_completed:'Adoption completed', stage_rejected:'Rejected', stage_filter_active:'Active', stage_filter_all:'All', stage_label:'Status', stage_since:'since', stage_confirm_approve:'Approve {name}? They will receive their login details by email.', stage_confirm_reject:'Reject the application of {name}? Their access stays active: they can still log in and apply for another dog.', reject_application:'Reject application', block_access:'Block access', unblock_access:'Restore access', blocked_badge:'Access blocked', blocked_note:'This person cannot log in. “Restore access” sends a new password by email.', block_confirm:'Block access for {name}? They are logged out right away and can no longer log in. The application stays saved.', block_hint:'Only use this if the person should not use the portal at all anymore. For a single refusal, “Reject application” is enough.', toast_blocked:'Access blocked', toast_application_rejected:'Application rejected, access stays active', applicant_rejected_note:'Unfortunately we could not consider your last application. Your access stays active: you can apply for another dog at any time. If you have questions, just write to us under “Messages”.', stage_need_approval:'Please approve the person first.', stage_mark_dog_adopted:'Mark {dog} as “Adopted” now as well?', applicant_search_ph:'Search name, email, phone or town', applicants_none_in_group:'Nobody in this group right now.', notes_count:'{n} notes', tab_overview:'Overview', tab_application:'Application', tab_messages:'Messages', tab_notes:'Notes', application_print:'Open / print as document', application_saved_note:'Submitted on {date}, stored unchanged.', application_doc_title:'Application', application_doc_received:'submitted on', team_name_label:'Your name:', team_name_ph:'e.g. Michael', team_name_missing:'Please enter your name first (saved on this device).', chat_team:'Adoption team', chat_you:'You', chat_applicant:'Applicant', chat_empty_team:'No messages yet. Write the first one!', chat_empty_applicant:'No messages yet. You can write to the adoption team here.', chat_ph_team:'Message to {name} …', chat_ph_applicant:'Your message to the adoption team …', chat_send:'Send', chat_email_note_team:'The person gets a short email notification.', chat_email_note_applicant:'The team is notified by email.', chat_not_approved_hint:'This person is not approved yet and can only read messages after approval.', chat_unread:'Unread messages', chat_needs_update:'Messages are not set up yet (SQL update missing).', chat_intro_applicant:'Here you can write directly to our adoption team. All messages stay in one place.', notes_hint:'Only visible to the adoption team, never to applicants.', notes_ph:'Add a note, e.g. “Phone call on 12 Oct, home visit next week”', notes_add:'Save note', notes_empty:'No notes yet.', notes_delete_confirm:'Delete this note?', nav_messages:'Messages', my_application:'My application', progress_applied:'Application submitted', progress_approved:'Approved', progress_contract:'Adoption contract', progress_contract_signed:'Contract signed', progress_completed:'Adoption completed', fact_sex:'Sex', field_sex:'Sex', sex_f:'Female', sex_m:'Male', please_choose:'Please choose', opt_month_unknown:'Month', opt_year:'Year', field_age_fallback:'Age (only without birth date)', hint_birth:'Month and year are enough. The age is then calculated automatically and updates itself.', hint_age_auto:'Current age: {age} (calculated automatically)', hint_birth_old:'Previous entry: “{v}”. Please choose month and year.', age_under_month:'under 1 month', month_one:'month', year_one:'year', apply_named:'Apply for {name}', opt_dog_interest_open:'Not decided yet / advice wanted', working:'One moment …', fact_location:'Current location', zoom_hint:'Click to enlarge', lb_close:'Close', loc_at:'Austria', loc_ba:'Bosnia', loc_de:'Germany', badge_loc_at:'In Austria', badge_loc_ba:'In Bosnia', badge_loc_de:'In Germany',
   val_yes_short:'Yes', val_no_short:'No',
   about_adoption_title:'Before you adopt',
   about_adoption_text:'A dog enriches your life, but also comes with real responsibility. Please think carefully about whether a dog fits into your life right now. When one of our dogs moves in with you, we want it to have found its forever home.',
@@ -2501,7 +2549,7 @@ Object.assign(I18N.en, {
   downloads_title:'Downloads', follow_us_more:'You can also find our dogs here:', willhaben_link:'Willhaben Listings', facebook_group_link:'Facebook Group',
   field_birth:'Estimated birth date', field_neutered:'Neutered', field_vaccinated:'Vaccinated', field_chipped:'Chipped', field_location:'Current location', field_country:'Current location (country)', field_city:'Town / city (optional)', ph_city:'e.g. Graz',
   ph_birth:'e.g. May 2026', ph_neutered:'e.g. Once old enough',
-  nav_forgot:'Forgot password', forgot_title:'Forgot password', forgot_lede:'Enter the email address you applied with. If an approved account exists, we will send you new login details.',
+  nav_forgot:'Forgot password', forgot_title:'Forgot password', forgot_lede:'Enter the email address you applied with. If an approved account exists, we will send you a link to set a new password.',
   nav_happytails:'Happy Ends', happytails_title:'Happy Ends', happytails_intro:'Real stories from dogs who found a new home with us.',
   nav_all_dogs:'All Dogs', all_dogs_title:'All Dogs', all_dogs_intro:'{count} dogs are currently waiting for a home.', dog_adopted_title:'{name} has already found a home', dog_adopted_text:'This dog has already been adopted. Many others are still waiting for their family.', load_more_dogs:'Show more dogs',
   happytails_empty:'No stories published yet. Check back soon.', happytails_reviews_title:'What others say about us', fb_follow_desc:'Real reviews and stories from our community, straight from Facebook.', fb_follow_btn:'Visit our Facebook page',
@@ -2516,7 +2564,7 @@ Object.assign(I18N.en, {
   change_password_btn:'Change password', password_mismatch_error:'The new passwords do not match.', password_changed_success:'Password changed successfully.',
   feature_story:'Feature on homepage', unfeature_story:'Remove from homepage', toast_story_updated:'Updated', toast_story_deleted:'Story deleted',
   homepage_happytails_title:'Happy Ends', see_all_stories:'See all stories', video_too_big:'Video too large, 20 MB maximum', video_wrong_type:'Only MP4, MOV or WebM allowed',
-  spam_hint:'Important: our emails sometimes end up in the spam folder. Please check it and mark our message as “not spam” so you receive all further information.', forgot_submit:'Request new login details', forgot_note_generic:'If an approved account exists for this email address, new login details were just sent. Please also check your spam folder.', forgot_back_login:'Back to login',
+  spam_hint:'Important: our emails sometimes end up in the spam folder. Please check it and mark our message as “not spam” so you receive all further information.', forgot_submit:'Send link', forgot_note_generic:'If an approved account exists for this email address, we just sent you a link. It works for 2 hours. Please also check your spam folder.', forgot_back_login:'Back to login',
   contract_section_title:'Adoption contract', contract_choose_dog:'For which dog?', contract_choose_dog_placeholder:'Please choose …', contract_dogs_first:'Requested / released', contract_dogs_other:'All other dogs', contract_unlock_btn:'Unlock adoption contract',
   applicant_requested_dog:'Applicant has applied for:', requested_dog_badge:'Requested:',
   contract_unlocked_for:'Adoption contract unlocked for', contract_not_yet_submitted:'Not filled out yet.', contract_submitted_on:'Contract submitted on',
@@ -2571,9 +2619,40 @@ async function shrinkImage(blob, maxSide, quality){
   if(bmp.close) bmp.close();
   return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/jpeg', quality));
 }
+// Upload links from the server (security review 20 Dec 2026): the public key alone can no longer put files into storage.
+// api/admin-docs.js picks the file name and checks who uploads (admin password, the Bosnia team login for team-media,
+// or a visitor with a brake). Returns null when the server does not know this yet (older api files) or can't be reached:
+// then the file goes up the old way, which works until SQL 72 closes it. A clear "no" from the server (password, brake,
+// file type) is shown as it is.
+// The team panel (?view=team) keeps its login in tbToken / localStorage 'ehfh_team_token'; portals without it have neither.
+function mediaTeamToken(){
+  try{ if(typeof tbToken === 'string' && tbToken) return tbToken; }catch(_){}
+  try{ return localStorage.getItem('ehfh_team_token') || ''; }catch(_){ return ''; }
+}
+// Cooperation partners (partner area, SQL 22) add and edit their own dogs: their login goes along for dog photos.
+function mediaPartner(){
+  try{ if(typeof partnerSession !== 'undefined' && partnerSession && partnerPassword) return { slug: partnerSession.slug, password: partnerPassword }; }catch(_){}
+  return null;
+}
+async function mediaLinks(bucket, kind, size, ext){
+  const body = { action:'media-upload-url', bucket, kind, size: Number(size) || 0, ext: String(ext || '') };
+  if(session.admin && adminPassword) body.adminPassword = adminPassword;
+  else if(bucket === 'dog-photos'){ const pa = mediaPartner(); if(pa){ body.partnerSlug = pa.slug; body.partnerPassword = pa.password; } }
+  if(bucket === 'team-media'){ const tok = mediaTeamToken(); if(tok) body.staffToken = tok; }
+  const r = await apiPost('/api/admin-docs', body);
+  if(r.ok) return r.data && Array.isArray(r.data.uploads) && r.data.uploads.length ? r.data : null;
+  if(!r.status || r.status === 404 || (r.status === 400 && r.data && /^(Missing fields|Unknown action)$/.test(r.data.error || ''))) return null;
+  const err = new Error((r.data && r.data.error) || t('form_error'));
+  if(r.data && r.data.code === 'busy') err.code = 'busy';
+  throw err;
+}
+// one file: through the upload link when there is one (link.uploads[i]), else straight to storage as before
+function putMedia(bucket, link, i, path, blob, opts){
+  return link ? sb.storage.from(bucket).uploadToSignedUrl(link.uploads[i].path, link.uploads[i].token, blob, opts)
+              : sb.storage.from(bucket).upload(path, blob, opts);
+}
 // Uploads an optimized photo (+ small version). Returns the public URL of the large one.
 async function uploadPhoto(bucket, file){
-  const base = `opt/${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
   let full, thumb;
   try{
     full = await shrinkImage(file, 1600, 0.82);
@@ -2583,15 +2662,18 @@ async function uploadPhoto(bucket, file){
     const plain = /\.(png|jpe?g)$/i.test(file.name || '') || ['image/jpeg','image/png'].includes(file.type);
     if(!plain || file.size > MAX_PHOTO_BYTES){ const err = new Error('decode'); err.code = 'decode'; throw err; }
     const ext = (file.name && (file.name.match(/\.(png|jpe?g)$/i) || [])[0]) || '.jpg';
-    const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
-    const { error } = await sb.storage.from(bucket).upload(path, file, { upsert:false, cacheControl: IMG_CACHE });
+    const link = await mediaLinks(bucket, 'plain', file.size, ext);
+    const path = link ? link.uploads[0].path : `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
+    const { error } = await putMedia(bucket, link, 0, path, file, { upsert:false, cacheControl: IMG_CACHE });
     if(error) throw error;
     return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
   }
   const opts = { upsert:false, cacheControl: IMG_CACHE, contentType: 'image/jpeg' };
-  const r1 = await sb.storage.from(bucket).upload(`${base}.jpg`, full, opts);
+  const link = await mediaLinks(bucket, 'photo', full.size);
+  const base = link ? link.uploads[0].path.replace(/\.jpg$/, '') : `opt/${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  const r1 = await putMedia(bucket, link, 0, `${base}.jpg`, full, opts);
   if(r1.error) throw r1.error;
-  const r2 = await sb.storage.from(bucket).upload(`${base}-t.jpg`, thumb, opts);
+  const r2 = await putMedia(bucket, link, 1, `${base}-t.jpg`, thumb, opts);
   if(r2.error) console.warn('Vorschaubild fehlt', r2.error);
   return sb.storage.from(bucket).getPublicUrl(`${base}.jpg`).data.publicUrl;
 }
@@ -4375,7 +4457,7 @@ function loadQrLib(){
   if(!qrLibPromise){
     qrLibPromise = new Promise((resolve, reject) => {
       const sc = document.createElement('script');
-      sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+      sc.src = 'vendor/qrcode-generator-1.4.4.js';
       sc.onload = () => window.qrcode ? resolve(window.qrcode) : reject(new Error('qrcode'));
       sc.onerror = () => { qrLibPromise = null; reject(new Error('qrcode')); };
       document.head.appendChild(sc);
@@ -6594,7 +6676,7 @@ function loadPdfLib(){
   if(!pdfLibPromise){
     pdfLibPromise = new Promise((resolve, reject) => {
       const sc = document.createElement('script');
-      sc.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+      sc.src = 'vendor/pdf-lib-1.17.1.min.js';
       sc.onload = () => window.PDFLib ? resolve(window.PDFLib) : reject(new Error('pdf-lib'));
       sc.onerror = () => { pdfLibPromise = null; reject(new Error('pdf-lib')); };
       document.head.appendChild(sc);
@@ -6976,12 +7058,35 @@ function adminDogList(){
     .filter(d => adminDogStatus === 'all' || d.status === adminDogStatus)
     .filter(d => !q || [d.name, d.breed, d.city].some(x => String(x||'').toLowerCase().includes(q)));
 }
+function hiddenDogsHTML(){
+  if(state.hiddenDogs === undefined){ refreshHiddenDogs().then(render); return ''; }
+  const list = state.hiddenDogs || [];
+  if(!list.length) return '';
+  return `<div class="hidden-dogs" id="hiddenDogs"><h3 class="admin-sub">${t('tb_private_title')} <span class="chip-n">${list.length}</span></h3>
+    <p class="hint">${t('tb_private_hint')}</p>
+    <div class="dog-grid">${list.map(d => `
+    <div class="dog-card" id="hdog-${esc(d.id)}">
+      ${photoBlock(d)}
+      <div class="dog-body">
+        <div class="dog-name">${esc(d.name)}${sexIcon(d)}</div>
+        <div class="dog-badges"><span class="badge badge-private">🔒 ${t('tb_private')}</span>${d.shelterName ? `<span class="badge">${esc(d.shelterName)}</span>` : ''}</div>
+        ${d.addedBy ? `<div class="dog-meta">${t('tb_added_by', { name: esc(d.addedBy) })}</div>` : ''}
+        ${d.desc ? `<div class="dog-meta">${esc(d.desc).slice(0, 160)}</div>` : ''}
+        <div class="action-row">
+          <button class="btn-primary btn-small" data-action="dog-release" data-id="${esc(d.id)}">${t('tb_release')}</button>
+          <button class="btn-secondary btn-small" data-action="edit-dog" data-id="${esc(d.id)}">${t('admin_edit')}</button>
+          <button class="btn-danger-outline" data-action="delete-dog" data-id="${esc(d.id)}">${t('admin_delete')}</button>
+        </div>
+      </div>
+    </div>`).join('')}</div></div>`;
+}
 function adminHundeTab(){
   return `
   <div class="admin-header">
     <h1 class="page-title" style="font-size:1.6rem;">${t('admin_dogs_title')}</h1>
     <button class="btn-primary btn-small" data-action="new-dog">${t('admin_add_dog')}</button>
   </div>
+  ${hiddenDogsHTML()}
   ${(() => {
     const todo = state.dogs.reduce((n, d) => n + (d.photos||[]).filter(u => u && !isOptimized(u)).length, 0);
     if(photoOptimizeProgress) return `<div class="optimize-box"><span class="spinner"></span> ${t('optimize_running', photoOptimizeProgress)}</div>`;
@@ -7463,9 +7568,17 @@ function adminDetailOverlay(){
   </div>`;
 }
 
+function dogStationFieldHTML(d){
+  if(adminShelters === null){ loadAdminShelters().then(render); return ''; }
+  if(adminShelters === false || !adminShelters.length) return '';
+  return `<div class="field"><label>${t('tb_station')}</label><select name="station" id="dogStationSel">
+    <option value="">${t('tb_station_none')}</option>
+    ${adminShelters.map(s => `<option value="${esc(s.id)}" ${d.shelterId === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+  </select><small class="hint">${t('tb_station_hint')}</small></div>`;
+}
 function adminDogFormOverlay(){
   const editing = adminEditingDog !== 'new';
-  const d = editing ? state.dogs.find(x=>x.id===adminEditingDog) : {name:'',breed:'',age:1,ageUnit:'years',size:'mittel',kidsOk:true,needsGarden:false,minExperience:'keine',status:'verfuegbar',desc:''};
+  const d = editing ? anyDogById(adminEditingDog) : {name:'',breed:'',age:1,ageUnit:'years',size:'mittel',kidsOk:true,needsGarden:false,minExperience:'keine',status:'verfuegbar',desc:''};
   const birthParsed = parseBirth(d.birthEstimate);
   if(adminDogFormCoat === null) adminDogFormCoat = editing ? (d.coat||'tan') : randomCoat();
   if(adminDogFormPhotos === undefined){
@@ -7624,6 +7737,7 @@ function adminDogFormOverlay(){
         ${isPartnerMode() ? '' : `<div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="seeksSponsor" id="seeksSponsorChk" ${d.seeksSponsor?'checked':''}><label for="seeksSponsorChk">♥ ${t('seeks_sponsor')}</label></div>`}
         <div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="adoptable" id="adoptableChk" ${d.adoptable!==false?'checked':''}><label for="adoptableChk">${t('adoptable_chk')}</label></div>
         ${coopSelectHTML(d)}
+        ${isPartnerMode() ? '' : dogStationFieldHTML(d)}
         <div class="field full"><label>${t('field_desc')}</label><textarea name="desc" style="min-height:160px;">${esc(d.desc)}</textarea></div>
         <div class="form-actions"><button type="submit" class="btn-primary">${editing?t('save'):t('create_dog')}</button></div>
       </form>
@@ -7690,6 +7804,7 @@ function renderInner(){
     case 'mein-bereich': html = session.applicantId ? viewMyArea() : viewLogin(); break;
     case 'admin': html = viewAdmin(); break;
     case 'partner': html = viewPartner(); break;
+    case 'team': html = viewTeam(); break;
     default: html = viewHome();
   }
   // keep scroll positions of the admin detail panel and lists when re-rendering
@@ -8033,7 +8148,7 @@ document.addEventListener('click', async (e) => {
     applyConfirmDogId = null;
     render();
   }
-  if(action === 'admin-logout'){ appLogoutHook(); session.admin = false; adminPassword = null; adminMe = { role: 'admin', name: null, main: true }; adminStaff = null; state.applicants = []; state.supportersAdmin = []; adminPosts = null; adminSupporters = null; adminIg = null; postEdit = null; adminJerry = null; adminGiving = null; navigate('admin'); }
+  if(action === 'admin-logout'){ appLogoutHook(); session.admin = false; adminPassword = null; adminMe = { role: 'admin', name: null, main: true }; adminStaff = null; state.applicants = []; state.supportersAdmin = []; adminPosts = null; adminSupporters = null; adminIg = null; postEdit = null; adminJerry = null; adminGiving = null; state.hiddenDogs = undefined; adminShelters = null; adminTeamBs = null; navigate('admin'); }
   if(action === 'open-applicant'){ adminDetailId = actionEl.getAttribute('data-id'); adminDetailTab = 'overview'; adminChat = { applicantId:null, messages:null }; adminNotes = { applicantId:null, notes:null }; render(); }
   if(action === 'close-overlay-bg' && e.target !== actionEl){
     /* click happened inside the panel on an element with no data-action of its own - ignore, don't close */
@@ -8116,6 +8231,21 @@ document.addEventListener('click', async (e) => {
     await refreshSiteDocuments();
     render();
     toast(t('toast_saved'));
+  }
+  if(action === 'tbadm-person-del' || action === 'tbadm-shelter-del'){
+    const id = actionEl.getAttribute('data-id'), person = action === 'tbadm-person-del';
+    const name = ((person ? (adminTeamBs && adminTeamBs.staff) : (adminTeamBs && adminTeamBs.shelters)) || []).find(x => x.id === id);
+    if(!confirm(t(person ? 'staff_delete_confirm' : 'tb_station_del_q', { name: name ? name.name : '' }))) return;
+    const { error } = await sb.rpc(person ? 'admin_delete_field_staff' : 'admin_delete_shelter', { p_password: adminPassword, p_id: id });
+    if(error){ toast(error.message); return; }
+    await refreshTeamBs(); adminShelters = null; render(); toast(t('staff_deleted')); return;
+  }
+  if(action === 'dog-release'){
+    const id = actionEl.getAttribute('data-id'), d = anyDogById(id);
+    if(!confirm(t('tb_release_q', { name: d ? d.name : '' }))) return;
+    const { error } = await sb.rpc('admin_set_dog_hidden', { p_password: adminPassword, p_dog: id, p_hidden: false });
+    if(error){ toast('Fehler: ' + error.message); return; }
+    await refreshDogs(); render(); toast(t('tb_released', { name: d ? d.name : '' })); return;
   }
   if(action === 'delete-dog'){
     const id = actionEl.getAttribute('data-id');
@@ -8412,6 +8542,7 @@ function photoInputError(file){
   return '';
 }
 function photoUploadMessage(err){
+  if(err && err.code === 'busy') return t('photo_err_busy');
   return err && err.code === 'decode' ? t('photo_err_decode') : t('photo_err_upload') + (err && err.message ? ' (' + err.message + ')' : '');
 }
 const ALLOWED_VIDEO_TYPES = ['video/mp4','video/quicktime','video/webm'];
@@ -8539,10 +8670,14 @@ document.addEventListener('change', async (e) => {
     adminStoryFormVideoLoading = true; render();
     toast(t('video_uploading'));
     const ext = (file.name.match(/\.(mp4|mov|webm)$/i) || ['.mp4'])[0];
-    const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
-    const { error: upErr } = await sb.storage.from('happy-tails-media').upload(path, file, { upsert: false, cacheControl: IMG_CACHE });
+    let link = null, upErr = null, path = '';
+    try{
+      link = await mediaLinks('happy-tails-media', 'video', file.size, ext);
+      path = link ? link.uploads[0].path : `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
+      upErr = (await putMedia('happy-tails-media', link, 0, path, file, { upsert: false, cacheControl: IMG_CACHE })).error;
+    }catch(err){ upErr = err; }
     adminStoryFormVideoLoading = false;
-    if(upErr){ toast(t('toast_read_error') + ': ' + upErr.message); render(); return; }
+    if(upErr){ toast(upErr.code === 'busy' ? t('photo_err_busy') : t('toast_read_error') + ': ' + upErr.message); render(); return; }
     const { data: pub } = sb.storage.from('happy-tails-media').getPublicUrl(path);
     adminStoryFormVideo = pub.publicUrl;
     render();
@@ -8582,10 +8717,14 @@ document.addEventListener('change', async (e) => {
     storyFormVideoLoading = true; render();
     toast(t('video_uploading'));
     const ext = (file.name.match(/\.(mp4|mov|webm)$/i) || ['.mp4'])[0];
-    const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
-    const { error: upErr } = await sb.storage.from('happy-tails-media').upload(path, file, { upsert: false, cacheControl: IMG_CACHE });
+    let link = null, upErr = null, path = '';
+    try{
+      link = await mediaLinks('happy-tails-media', 'video', file.size, ext);
+      path = link ? link.uploads[0].path : `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
+      upErr = (await putMedia('happy-tails-media', link, 0, path, file, { upsert: false, cacheControl: IMG_CACHE })).error;
+    }catch(err){ upErr = err; }
     storyFormVideoLoading = false;
-    if(upErr){ toast(t('toast_read_error') + ': ' + upErr.message); render(); return; }
+    if(upErr){ toast(upErr.code === 'busy' ? t('photo_err_busy') : t('toast_read_error') + ': ' + upErr.message); render(); return; }
     const { data: pub } = sb.storage.from('happy-tails-media').getPublicUrl(path);
     storyFormVideo = pub.publicUrl;
     render();
@@ -8604,8 +8743,12 @@ document.addEventListener('change', async (e) => {
     siteDocUploading = true; render();
     toast(t('document_uploading'));
     const ext = (file.name.match(/\.[a-z0-9]+$/i) || ['.pdf'])[0];
-    const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
-    const { error: upErr } = await sb.storage.from('site-documents').upload(path, file, { upsert: false });
+    let link = null, upErr = null, path = '';
+    try{
+      link = await mediaLinks('site-documents', 'doc', file.size, ext);
+      path = link ? link.uploads[0].path : `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`;
+      upErr = (await putMedia('site-documents', link, 0, path, file, { upsert: false })).error;
+    }catch(err){ upErr = err; }
     if(upErr){ siteDocUploading = false; toast(t('toast_read_error') + ': ' + upErr.message); render(); return; }
     const { data: pub } = sb.storage.from('site-documents').getPublicUrl(path);
     const { error: dbErr } = await sb.rpc('admin_add_site_document', { p_password: adminPassword, p_label: label, p_file_url: pub.publicUrl });
@@ -8901,6 +9044,7 @@ document.addEventListener('submit', async (e) => {
   }
 
   if(e.target.matches && e.target.matches('form[data-staff-form]') && session.admin){ e.preventDefault(); await saveStaffForm(e.target); return; }
+  if(e.target.matches && e.target.matches('form[data-tbadm]') && session.admin){ e.preventDefault(); await saveTeamBsForm(e.target); return; }
   if(e.target.matches && e.target.matches('form[data-coop-form]') && session.admin){ e.preventDefault(); await saveCoopForm(e.target); return; }
 
   if(e.target.id === 'siteTextForm'){
@@ -9081,7 +9225,7 @@ document.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
     // Birth date from the month/year dropdowns. Old free-text values are kept if nothing new is chosen.
-    const oldDog = adminEditingDog !== 'new' ? state.dogs.find(x => x.id === adminEditingDog) : null;
+    const oldDog = adminEditingDog !== 'new' ? anyDogById(adminEditingDog) : null;
     const by = f.get('birthYear'), bm = f.get('birthMonth');
     let birth = '';
     if(by) birth = bm ? `${by}-${String(bm).padStart(2,'0')}` : String(by);
@@ -9111,6 +9255,17 @@ document.addEventListener('submit', async (e) => {
     } else
     ({ error } = await sb.rpc('admin_save_dog', { p_password: adminPassword, p_id: adminEditingDog === 'new' ? null : adminEditingDog, p_row: row }));
     if(error){ toast('Fehler: ' + error.message); return; }
+    // SQL 63: station (Bosnia team sees the dogs of its station). New dogs: the newest dog with this name.
+    if(!isPartnerMode() && f.has('station')){
+      const want = String(f.get('station') || '');
+      let id = adminEditingDog === 'new' ? null : adminEditingDog;
+      if(!id){ await refreshDogs(); const same = state.dogs.filter(x => x.name === row.name); id = same.length ? same[same.length - 1].id : null; }
+      const had = id && anyDogById(id) ? anyDogById(id).shelterId : '';
+      if(id && want !== (had || '')){
+        const { error: sErr } = await sb.rpc('admin_set_dog_shelter', { p_password: adminPassword, p_dog: id, p_shelter: want || null });
+        if(sErr) toast('Fehler: ' + sErr.message);
+      }
+    }
     adminEditingDog = null;
     adminDogFormCoat = null;
     adminDogFormPhotos = undefined; adminDogFormFocus = undefined; adminDogFormCert = undefined;
@@ -10154,7 +10309,66 @@ function adminStaffTab(){
       <button type="submit" class="btn-primary btn-small">${t('staff_add_btn')}</button>
     </form>
     <p class="hint" style="margin-top:10px;">${t('staff_pw_hint')}</p>
+  </div>
+  ${teamBsAdminHTML()}`;
+}
+// SQL 41 + 63: logins for the team in Bosnia (name + password, own panel at ?view=team and in the app)
+let adminTeamBs = null;
+async function refreshTeamBs(){
+  const { data, error } = await sb.rpc('admin_staff_overview', { p_password: adminPassword });
+  adminTeamBs = error ? { error: error.message } : data;
+}
+function teamBsAdminHTML(){
+  if(adminTeamBs === null){ refreshTeamBs().then(render); return `<p class="hint">${t('working')}</p>`; }
+  if(adminTeamBs.error) return `<div class="admin-panel" id="teamBs"><h2>${t('tb_admin_title')}</h2><p class="error-text">${esc(adminTeamBs.error)}</p></div>`;
+  const sh = adminTeamBs.shelters || [], people = adminTeamBs.staff || [];
+  const langSel = v => `<select name="lang">${[['bs', 'Bosanski'], ['de', 'Deutsch'], ['en', 'English']].map(([k, l]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const shBoxes = (ids, key) => sh.length ? `<span class="tb-adm-sh">${sh.map(s => `<label><input type="checkbox" name="sh" value="${esc(s.id)}" ${(ids || []).includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('')}</span>` : `<small class="hint">${t('tb_no_stations')}</small>`;
+  const url = (API_BASE || PORTAL_API_ORIGIN) + '/?view=team';
+  return `<div class="admin-panel" id="teamBs" style="margin-top:22px;">
+    <h2>${t('tb_admin_title')}</h2>
+    <p class="hint">${t('tb_admin_hint', { url: esc(url) })}</p>
+    <div class="form-section-label">${t('tb_stations')}</div>
+    ${sh.map(s => `<form class="staff-row" data-tbadm="shelter" data-id="${esc(s.id)}" id="tbShForm-${esc(s.id)}">
+      <input name="name" value="${esc(s.name)}" maxlength="60" required aria-label="${t('tb_station')}"> <small class="hint">${t('tb_n_dogs', { n: s.dogs || 0 })}</small>
+      <button type="submit" class="btn-secondary btn-small">${t('save')}</button>
+      <button type="button" class="btn-ghost btn-small" data-action="tbadm-shelter-del" data-id="${esc(s.id)}">${t('staff_delete')}</button></form>`).join('')}
+    <form class="staff-row" data-tbadm="shelter" id="tbShNew"><input name="name" maxlength="60" required placeholder="${t('tb_station_new')}" aria-label="${t('tb_station_new')}"><button type="submit" class="btn-primary btn-small">${t('tb_station_add')}</button></form>
+    <div class="form-section-label" style="margin-top:18px;">${t('tb_people')}</div>
+    ${people.map(x => `<form class="staff-row tb-adm-person" data-tbadm="person" data-id="${esc(x.id)}" id="tbPerson-${esc(x.id)}">
+      <input name="name" value="${esc(x.name)}" maxlength="40" required aria-label="${t('staff_name')}">
+      ${langSel(x.lang)}
+      <label class="tb-adm-active"><input type="checkbox" name="active" ${x.active !== false ? 'checked' : ''}> ${t('tb_active')}</label>
+      ${shBoxes(x.shelter_ids)}
+      <input name="pw" type="text" autocomplete="off" placeholder="${t('staff_new_pw_ph')}" aria-label="${t('staff_new_pw_ph')}">
+      <button type="submit" class="btn-secondary btn-small">${t('save')}</button>
+      <button type="button" class="btn-ghost btn-small" data-action="tbadm-person-del" data-id="${esc(x.id)}">${t('staff_delete')}</button>
+    </form>`).join('') || `<p class="hint">${t('staff_none')}</p>`}
+    <div class="form-section-label" style="margin-top:18px;">${t('tb_person_add')}</div>
+    <form class="staff-row tb-adm-person" data-tbadm="person" id="tbPersonNew">
+      <input name="name" maxlength="40" required placeholder="${t('staff_name')}" aria-label="${t('staff_name')}">
+      ${langSel('bs')}
+      ${shBoxes([])}
+      <input name="pw" type="text" autocomplete="off" value="${staffPassword()}" aria-label="${t('staff_pw')}">
+      <button type="submit" class="btn-primary btn-small">${t('staff_add_btn')}</button>
+    </form>
+    <p class="hint" style="margin-top:10px;">${t('tb_pw_hint')}</p>
   </div>`;
+}
+async function saveTeamBsForm(f){
+  const fd = new FormData(f), id = f.getAttribute('data-id') || null, kind = f.getAttribute('data-tbadm');
+  if(kind === 'shelter'){
+    const { error } = await sb.rpc('admin_save_shelter', { p_password: adminPassword, p_id: id, p_name: String(fd.get('name') || '').trim() });
+    if(error){ toast(error.message); return; }
+  } else {
+    const pw = String(fd.get('pw') || '').trim(), name = String(fd.get('name') || '').trim();
+    const row = { name, lang: String(fd.get('lang') || 'bs'), password: pw, shelter_ids: fd.getAll('sh').map(String) };
+    if(id) row.active = fd.get('active') === 'on';
+    const { error } = await sb.rpc('admin_save_field_staff', { p_password: adminPassword, p_id: id, p_row: row });
+    if(error){ toast(error.message); return; }
+    if(pw) prompt(t('staff_pw_copy', { name }), pw);
+  }
+  dropKeptForms.add(f.id || ''); await refreshTeamBs(); adminShelters = null; render(); toast(t('toast_saved'));
 }
 async function saveStaffForm(f){
   const fd = new FormData(f), id = f.getAttribute('data-id') || null, pw = String(fd.get('pw') || '').trim();
@@ -12383,6 +12597,331 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && giveForm){ 
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && (camp.lb >= 0 || campPics.mail)){ camp.lb = -1; campPics.mail = null; render(); } });
 
 
+Object.assign(I18N.de, {"tb_station": "Station (Team in Bosnien)", "tb_station_none": "Keine Station", "tb_station_hint": "Das Team dieser Station sieht den Hund in seinem Bereich (Akte, Aufgaben).", "tb_private_title": "🔒 Neu vom Team in Bosnien", "tb_private": "Privat", "tb_private_hint": "Diese Hunde hat das Team eingetragen. Sie sind noch nicht öffentlich. Prüfen, ergänzen (Bearbeiten) und dann freigeben.", "tb_added_by": "eingetragen von {name}", "tb_release": "Zur Vermittlung freigeben", "tb_release_q": "{name} jetzt öffentlich zeigen (Vermittlung)?", "tb_released": "{name} ist jetzt in der Vermittlung.", "tb_admin_title": "🇧🇦 Team in Bosnien", "tb_admin_hint": "Jede Person meldet sich mit Name + Passwort an: in der App (Konto → Team Bihać) oder im Browser unter {url}. Sie sieht nur die Hunde ihrer Station(en).", "tb_stations": "Stationen", "tb_station_new": "Name der neuen Station", "tb_station_add": "Station anlegen", "tb_n_dogs": "{n} Hunde", "tb_station_del_q": "Station {name} löschen? Die Hunde bleiben, sind dann aber keiner Station zugeordnet.", "tb_people": "Personen", "tb_person_add": "Neue Person", "tb_active": "aktiv", "tb_no_stations": "Erst eine Station anlegen.", "tb_pw_hint": "Das Passwort ist schon ausgefüllt. Nach dem Speichern kopieren und der Person schicken (mindestens 8 Zeichen). Neues Passwort = alte Anmeldungen enden."});
+Object.assign(I18N.en, {"tb_station": "Station (team in Bosnia)", "tb_station_none": "No station", "tb_station_hint": "The team of this station sees the dog in its area (records, tasks).", "tb_private_title": "🔒 New from the team in Bosnia", "tb_private": "Private", "tb_private_hint": "The team added these dogs. They are not public yet. Check, complete (Edit), then release.", "tb_added_by": "added by {name}", "tb_release": "Release for adoption", "tb_release_q": "Show {name} publicly now (adoption)?", "tb_released": "{name} is now up for adoption.", "tb_admin_title": "🇧🇦 Team in Bosnia", "tb_admin_hint": "Each person logs in with name + password: in the app (Account → Team Bihać) or in the browser at {url}. They only see the dogs of their station(s).", "tb_stations": "Stations", "tb_station_new": "Name of the new station", "tb_station_add": "Add station", "tb_n_dogs": "{n} dogs", "tb_station_del_q": "Delete station {name}? The dogs stay but belong to no station.", "tb_people": "People", "tb_person_add": "New person", "tb_active": "active", "tb_no_stations": "Add a station first.", "tb_pw_hint": "The password is filled in already. After saving, copy it and send it to the person (at least 8 characters). New password = old logins end."});
+/* ---------------------------------------------------------
+   TEAM IN BOSNIEN (SQL 41 + 63, 17 Dec 2026): own login per person (name + password from "🔑 Zugänge"),
+   reached at ?view=team. A person sees ONLY the dogs of their own station(s): health records with quick
+   entries + summary, a new private dog with photos (the office releases it later), edit their own private
+   dogs, tasks, team chat. Vet notes + office messages are translated automatically (api/_translate.js).
+   Texts bs/de/en = the app's texts (native/src/lib/staffText.ts), language from the person's login.
+--------------------------------------------------------- */
+const TB_TEXTS = {"bs":{"add_record":"Novi unos","app":"Tim Bihać","back":"Nazad","bad_date":"Datum nije ispravan (DD.MM.GGGG).","chat":"Timski chat","chat_empty":"Još nema poruka.","count_open":"{n} otvoreno","dictate_hint":"🎤 Savjet: dodirni mikrofon na tastaturi i samo pričaj. Tekst se automatski prevodi za kancelariju.","dogs":"Psi","done_ok":"Hvala! Zadatak je završen.","due":"Rok: {date}","edit_dog":"Uredi psa","edit_dog_lede":"Samo dok je pas privatan. Nakon toga promjene radi ured.","edit_locked":"Ovaj pas je već za udomljavanje: promjene radi ured.","error":"Nije uspjelo: {msg}","expired":"Odjavljen/a si. Prijavi se ponovo.","found_photos":"Fotografije (1 do 8)","found_sex":"Spol","gallery":"Iz galerije","hello":"Zdravo, {name}","k_general":"Zadatak","k_reminder":"Podsjetnik","k_update":"Kumovi žele novosti","k_wish":"Ispuni želju","language":"Jezik","locked":"Previše pokušaja. Pokušaj ponovo za 10 minuta.","login":"Prijava","login_lede":"Prijavi se svojim imenom i lozinkom koju ti je dao Michael.","login_title":"Prijava za tim","logout":"Odjava","mark_done":"Označi kao završeno","my_tasks":"Moji zadaci","name":"Ime","need_name":"Molim upiši ime.","need_photo":"Dodaj barem jednu fotografiju.","need_station":"Molim izaberi stanicu.","need_text":"Upiši nešto.","need_weight":"Upiši težinu.","newdog":"Novi pas","newdog_lede":"Novi pas na tvojoj stanici? Uslikaj ga i upiši ime. Pas je privatan: vide ga samo tim i kancelarija. Kancelarija ga kasnije stavlja na udomljavanje.","newdog_name":"Ime psa","newdog_notes":"Bilješka (odakle, stanje, starost …)","newdog_send":"Sačuvaj psa","newdog_sent":"Sačuvano. {name} je sada na tvojoj listi.","newdog_station":"Stanica","no_dogs":"Još ti nisu dodijeljeni psi. Javi se Michaelu.","no_tasks":"Nema zadataka. Bravo!","note":"Napomena (nije obavezno)","note_update":"Par riječi za kumove (nije obavezno)","office":"Ured","office_note":"Napomena iz ureda: {note}","offline":"Nema veze. Provjeri internet i pokušaj ponovo.","open_tasks":"Otvoreni zadaci","password":"Lozinka","photo_decode":"Preglednik ne može pročitati ovu fotografiju. Molim probaj JPG.","private":"🔒 Privatno","private_by":"🔒 Privatno · upisao/la {name}","q_deworm":"🪱 Očišćen od glista","q_neutered":"✂️ Kastriran","q_parasite":"🕷 Bravecto / paraziti","q_rabies":"💉 Bjesnilo","q_vacc1":"💉 1. vakcina","q_vacc2":"💉 2. vakcina","q_vet":"🩺 Posjeta veterinaru","quick":"Brzi unos","r_behaviour":"Ponašanje","r_by":"upisao/la {name}","r_date":"Datum (DD.MM.GGGG)","r_details":"Detalji","r_deworm":"Dehelmintizacija","r_empty":"Još nema unosa.","r_health":"Zdravlje","r_kind":"Vrsta","r_medication":"Lijekovi","r_neuter":"Kastracija","r_next":"Sljedeći termin (nije obavezno, DD.MM.GGGG)","r_next_due":"Sljedeći termin: {date}","r_note":"Bilješka","r_parasite":"Paraziti (buhe/krpelji)","r_save":"Sačuvaj","r_saved":"Sačuvano.","r_title":"Naziv (npr. bjesnoća)","r_vaccination":"Vakcinacija","r_vet":"Veterinar","r_weight":"Težina","r_weight_kg":"Težina u kg","records":"Karton","reload":"Učitaj ponovo","save_dog":"Sačuvaj","send":"Pošalji","send_approval":"Pošalji na odobrenje","sex_f":"Ženka","sex_m":"Mužjak","st_cancelled":"Otkazano","st_done":"Završeno","st_open":"Otvoreno","st_overdue":"Kasni","st_submitted":"Čeka odobrenje","submitted_ok":"Hvala! Ured će to pogledati.","sum_deworm":"Očišćen od glista","sum_last":"zadnji put {date}","sum_n_last":"{n}×, zadnji put {date}","sum_neutered":"Kastriran","sum_none":"još nije upisano","sum_parasite":"Paraziti","sum_title":"Zdravlje ukratko","sum_vacc":"Vakcine","sum_yes_on":"da, {date}","t_neutered":"Kastriran","t_rabies":"Vakcina protiv bjesnila","t_vacc1":"1. vakcina","t_vacc2":"2. vakcina","take_photo":"Fotografiši","tr_orig_show":"Prikaži original","tr_tr_show":"Prikaži prijevod","tr_wait":"prevodi se …","unknown":"Ne znam","update_hint":"Nakon odobrenja fotografije i video idu direktno kumovima ovog psa.","wish_hint":"Fotografija ide donatorima čim je ured odobri.","write":"Napiši poruku …","wrong":"Ime ili lozinka nisu tačni."},"de":{"add_record":"Neuer Eintrag","app":"Team Bihać","back":"Zurück","bad_date":"Das Datum stimmt nicht (TT.MM.JJJJ).","chat":"Team-Chat","chat_empty":"Noch keine Nachrichten.","count_open":"{n} offen","dictate_hint":"🎤 Tipp: Tippe auf das Mikrofon der Tastatur und sprich einfach. Der Text wird automatisch für das Büro übersetzt.","dogs":"Hunde","done_ok":"Danke! Die Aufgabe ist erledigt.","due":"Bis {date}","edit_dog":"Hund bearbeiten","edit_dog_lede":"Nur solange der Hund privat ist. Danach macht das Büro die Änderungen.","edit_locked":"Dieser Hund ist schon in der Vermittlung: Änderungen macht das Büro.","error":"Das hat nicht geklappt: {msg}","expired":"Du wurdest abgemeldet. Bitte melde dich neu an.","found_photos":"Fotos (1 bis 8)","found_sex":"Geschlecht","gallery":"Aus der Galerie","hello":"Hallo, {name}","k_general":"Aufgabe","k_reminder":"Erinnerung","k_update":"Paten wünschen ein Update","k_wish":"Wunsch erfüllen","language":"Sprache","locked":"Zu viele Versuche. Bitte in 10 Minuten noch einmal.","login":"Anmelden","login_lede":"Melde dich mit deinem Namen und dem Passwort an, das du von Michael bekommen hast.","login_title":"Anmeldung für das Team","logout":"Abmelden","mark_done":"Als erledigt markieren","my_tasks":"Meine Aufgaben","name":"Name","need_name":"Bitte einen Namen eintragen.","need_photo":"Bitte mindestens ein Foto hinzufügen.","need_station":"Bitte die Station wählen.","need_text":"Bitte etwas eintragen.","need_weight":"Bitte das Gewicht eintragen.","newdog":"Neuer Hund","newdog_lede":"Ein neuer Hund auf deiner Station? Foto machen, Namen eintragen. Er ist privat: nur das Team und das Büro sehen ihn. Das Büro stellt ihn später in die Vermittlung.","newdog_name":"Name des Hundes","newdog_notes":"Notiz (woher, Zustand, Alter …)","newdog_send":"Hund speichern","newdog_sent":"Gespeichert. {name} ist jetzt in deiner Liste.","newdog_station":"Station","no_dogs":"Dir sind noch keine Hunde zugeteilt. Bitte melde dich bei Michael.","no_tasks":"Keine Aufgaben. Super!","note":"Notiz (freiwillig)","note_update":"Ein paar Worte für die Paten (freiwillig)","office":"Büro","office_note":"Hinweis vom Büro: {note}","offline":"Keine Verbindung. Bitte Internet prüfen und noch einmal versuchen.","open_tasks":"Offene Aufgaben","password":"Passwort","photo_decode":"Dieses Foto kann der Browser nicht lesen. Bitte als JPG versuchen.","private":"🔒 Privat","private_by":"🔒 Privat · eingetragen von {name}","q_deworm":"🪱 Entwurmt","q_neutered":"✂️ Kastriert","q_parasite":"🕷 Bravecto / Parasiten","q_rabies":"💉 Tollwut","q_vacc1":"💉 1. Impfung","q_vacc2":"💉 2. Impfung","q_vet":"🩺 Tierarzt-Besuch","quick":"Schnell eintragen","r_behaviour":"Verhalten","r_by":"von {name}","r_date":"Datum (TT.MM.JJJJ)","r_details":"Details","r_deworm":"Entwurmung","r_empty":"Noch keine Einträge.","r_health":"Gesundheit","r_kind":"Art","r_medication":"Medikament","r_neuter":"Kastration","r_next":"Nächster Termin (freiwillig, TT.MM.JJJJ)","r_next_due":"Nächster Termin: {date}","r_note":"Notiz","r_parasite":"Parasiten (Floh/Zecke)","r_save":"Speichern","r_saved":"Gespeichert.","r_title":"Bezeichnung (z. B. Tollwut)","r_vaccination":"Impfung","r_vet":"Tierarzt","r_weight":"Gewicht","r_weight_kg":"Gewicht in kg","records":"Akte","reload":"Neu laden","save_dog":"Speichern","send":"Senden","send_approval":"Zur Freigabe schicken","sex_f":"Hündin","sex_m":"Rüde","st_cancelled":"Abgesagt","st_done":"Erledigt","st_open":"Offen","st_overdue":"Überfällig","st_submitted":"Wartet auf Freigabe","submitted_ok":"Danke! Das Büro schaut es sich an.","sum_deworm":"Entwurmt","sum_last":"zuletzt {date}","sum_n_last":"{n}×, zuletzt {date}","sum_neutered":"Kastriert","sum_none":"noch nicht eingetragen","sum_parasite":"Parasiten","sum_title":"Gesundheit auf einen Blick","sum_vacc":"Impfungen","sum_yes_on":"ja, am {date}","t_neutered":"Kastriert","t_rabies":"Tollwut-Impfung","t_vacc1":"1. Impfung","t_vacc2":"2. Impfung","take_photo":"Foto machen","tr_orig_show":"Original zeigen","tr_tr_show":"Übersetzung zeigen","tr_wait":"wird übersetzt …","unknown":"Weiß nicht","update_hint":"Fotos und Videos gehen nach der Freigabe direkt an die Paten dieses Hundes.","wish_hint":"Das Foto geht an die Spender:innen, sobald das Büro es freigibt.","write":"Nachricht schreiben …","wrong":"Name oder Passwort ist nicht richtig."},"en":{"add_record":"New entry","app":"Team Bihać","back":"Back","bad_date":"The date is not right (DD.MM.YYYY).","chat":"Team chat","chat_empty":"No messages yet.","count_open":"{n} open","dictate_hint":"🎤 Tip: tap the microphone on the keyboard and just speak. The text is translated for the office automatically.","dogs":"Dogs","done_ok":"Thank you! The task is done.","due":"Due {date}","edit_dog":"Edit dog","edit_dog_lede":"Only while the dog is private. After that the office makes changes.","edit_locked":"This dog is already up for adoption: the office makes changes.","error":"That did not work: {msg}","expired":"You were logged out. Please log in again.","found_photos":"Photos (1 to 8)","found_sex":"Sex","gallery":"From gallery","hello":"Hello, {name}","k_general":"Task","k_reminder":"Reminder","k_update":"Sponsors would like an update","k_wish":"Fulfil a wish","language":"Language","locked":"Too many attempts. Please try again in 10 minutes.","login":"Log in","login_lede":"Log in with your name and the password Michael gave you.","login_title":"Team login","logout":"Log out","mark_done":"Mark as done","my_tasks":"My tasks","name":"Name","need_name":"Please enter a name.","need_photo":"Please add at least one photo.","need_station":"Please choose the station.","need_text":"Please enter something.","need_weight":"Please enter the weight.","newdog":"New dog","newdog_lede":"A new dog at your station? Take a photo, enter a name. It is private: only the team and the office see it. The office puts it up for adoption later.","newdog_name":"Name of the dog","newdog_notes":"Note (where from, condition, age …)","newdog_send":"Save dog","newdog_sent":"Saved. {name} is now in your list.","newdog_station":"Station","no_dogs":"No dogs are assigned to you yet. Please contact Michael.","no_tasks":"No tasks. Great!","note":"Note (optional)","note_update":"A few words for the sponsors (optional)","office":"Office","office_note":"Note from the office: {note}","offline":"No connection. Please check the internet and try again.","open_tasks":"Open tasks","password":"Password","photo_decode":"The browser cannot read this photo. Please try a JPG.","private":"🔒 Private","private_by":"🔒 Private · added by {name}","q_deworm":"🪱 Dewormed","q_neutered":"✂️ Neutered","q_parasite":"🕷 Bravecto / parasites","q_rabies":"💉 Rabies","q_vacc1":"💉 1st vaccination","q_vacc2":"💉 2nd vaccination","q_vet":"🩺 Vet visit","quick":"Quick entry","r_behaviour":"Behaviour","r_by":"by {name}","r_date":"Date (DD.MM.YYYY)","r_details":"Details","r_deworm":"Deworming","r_empty":"No entries yet.","r_health":"Health","r_kind":"Type","r_medication":"Medication","r_neuter":"Neutering","r_next":"Next date (optional, DD.MM.YYYY)","r_next_due":"Next: {date}","r_note":"Note","r_parasite":"Parasites (flea/tick)","r_save":"Save","r_saved":"Saved.","r_title":"Name (e.g. rabies)","r_vaccination":"Vaccination","r_vet":"Vet","r_weight":"Weight","r_weight_kg":"Weight in kg","records":"Records","reload":"Reload","save_dog":"Save","send":"Send","send_approval":"Send for approval","sex_f":"Female","sex_m":"Male","st_cancelled":"Cancelled","st_done":"Done","st_open":"Open","st_overdue":"Overdue","st_submitted":"Waiting for approval","submitted_ok":"Thank you! The office will have a look.","sum_deworm":"Dewormed","sum_last":"last {date}","sum_n_last":"{n}×, last {date}","sum_neutered":"Neutered","sum_none":"not entered yet","sum_parasite":"Parasites","sum_title":"Health at a glance","sum_vacc":"Vaccinations","sum_yes_on":"yes, on {date}","t_neutered":"Neutered","t_rabies":"Rabies vaccination","t_vacc1":"1st vaccination","t_vacc2":"2nd vaccination","take_photo":"Take photo","tr_orig_show":"Show original","tr_tr_show":"Show translation","tr_wait":"translating …","unknown":"Don't know","update_hint":"After approval, photos and videos go straight to this dog's sponsors.","wish_hint":"The photo goes to the donors as soon as the office approves it.","write":"Write a message …","wrong":"Name or password is not correct."}};
+let tbToken = (() => { try{ return localStorage.getItem('ehfh_team_token') || null; }catch(_){ return null; } })();
+let tbMe = null, tbTab = 'dogs', tbDogs = null, tbTasks = null, tbMsgs = null, tbDog = null, tbEdit = null, tbErr = '', tbMsg = '', tbLoading = false;
+const tbTr = {}, tbOrig = {}, tbAsked = new Set();
+let tbPreLang = (() => { try{ return localStorage.getItem('ehfh_team_lang') || ''; }catch(_){ return ''; } })();
+const tbLang = () => (tbMe && tbMe.lang) || tbPreLang || 'bs';
+function tb(k, v){ const L = TB_TEXTS[tbLang()] || TB_TEXTS.de; const s = L[k] != null ? L[k] : (TB_TEXTS.de[k] != null ? TB_TEXTS.de[k] : k); return String(s).replace(/\{(\w+)\}/g, (_, x) => (v || {})[x] != null ? v[x] : ''); }
+function tbDrop(){ tbToken = null; tbMe = null; tbDogs = tbTasks = tbMsgs = tbDog = tbEdit = null; try{ localStorage.removeItem('ehfh_team_token'); }catch(_){} }
+async function tbCall(fn, args = {}){
+  const { data, error } = await sb.rpc(fn, { p_token: tbToken, ...args });
+  if(error){ if(/Sitzung abgelaufen/i.test(error.message || '')){ tbDrop(); tbErr = tb('expired'); } throw error; }
+  return data;
+}
+function tbErrText(e){ const m = String((e && e.message) || e || ''); return /fetch|network/i.test(m) ? tb('offline') : tb('error', { msg: m }); }
+function tbDay(iso){ if(!iso) return ''; const p = String(iso).slice(0, 10).split('-'); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : String(iso); }
+function tbToday(){ const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`; }
+function tbParseDay(s){
+  const m = String(s || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/); if(!m) return null;
+  const iso = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`, dt = new Date(iso + 'T12:00:00Z');
+  return isNaN(dt) || dt.getUTCDate() !== Number(m[1]) ? null : iso;
+}
+function tbTime(iso){ try{ return new Date(iso).toLocaleString(tbLang() === 'en' ? 'en-GB' : tbLang() === 'bs' ? 'bs-BA' : 'de-AT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }); }catch(_){ return tbDay(iso); } }
+async function tbLoad(){
+  if(tbLoading) return; tbLoading = true;
+  try{
+    tbMe = await tbCall('field_me');
+    const [d, tk] = await Promise.all([tbCall('field_dogs'), tbCall('field_tasks')]);
+    tbDogs = Array.isArray(d) ? d : []; tbTasks = Array.isArray(tk) ? tk : [];
+  }catch(e){ if(tbToken) tbErr = tbErrText(e); }
+  tbLoading = false; render();
+}
+async function tbOpenDog(id){
+  const base = (tbDogs || []).find(x => x.id === id) || { id, name: '' };
+  tbDog = { ...base, records: null, tasks: [] }; tbMsg = ''; tbErr = ''; render(); window.scrollTo({ top: 0 });
+  try{ const r = await tbCall('field_dog_records', { p_dog: id }); tbDog = { ...tbDog, records: r.records || [], tasks: r.tasks || [] }; }
+  catch(e){ tbErr = tbErrText(e); tbDog = { ...tbDog, records: [] }; }
+  render(); tbAutoTranslate();
+}
+// translation: vet notes written in another language + (for the team) the office's chat messages
+async function tbTranslate(key, ref){
+  if(tbAsked.has(key)) return; tbAsked.add(key);
+  const r = await apiPost('/api/feed?action=translate', { ...ref, to: tbLang(), staffToken: tbToken });
+  if(r.ok && r.data && r.data.text) { tbTr[key] = r.data.text; render(); }
+}
+function tbAutoTranslate(){
+  const L = tbLang();
+  if(tbDog && tbDog.records) tbDog.records.filter(r => r.lang && r.lang !== L && !(r.tr || {})[L]).slice(0, 15).forEach(r => tbTranslate('r' + r.id, { recordId: r.id }));
+  if(tbTab === 'chat' && tbMsgs && L !== 'de') tbMsgs.filter(m => m.from_office).slice(-30).forEach(m => tbTranslate('m' + m.id, { messageId: m.id }));
+}
+function tbTrBlock(key, orig, tr, id){
+  if(!tr || tr.trim() === String(orig || '').trim()) return `<div class="tb-text">${esc(orig)}</div>`;
+  const showOrig = !!tbOrig[key];
+  return `<div class="tb-text" data-tb-tr="${esc(key)}">${esc(showOrig ? orig : tr)}</div>
+    <button type="button" class="link-btn tb-trbtn" data-tb="tr-toggle" data-key="${esc(key)}" id="${id}">${showOrig ? tb('tr_tr_show') : tb('tr_orig_show')}</button>`;
+}
+function tbSummary(recs){
+  const of = k => recs.filter(r => r.kind === k);
+  const neuter = of('neuter')[0], vacc = of('vaccination'), dew = of('deworm')[0], par = of('parasite')[0];
+  const rows = [
+    ['neutered', tb('sum_neutered'), neuter ? tb('sum_yes_on', { date: tbDay(neuter.occurred_on) }) : ''],
+    ['vacc', tb('sum_vacc'), vacc.length ? tb('sum_n_last', { n: vacc.length, date: tbDay(vacc[0].occurred_on) }) + (vacc[0].title ? ` (${vacc[0].title})` : '') : ''],
+    ['deworm', tb('sum_deworm'), dew ? tb('sum_last', { date: tbDay(dew.occurred_on) }) : ''],
+    ['parasite', tb('sum_parasite'), par ? tb('sum_last', { date: tbDay(par.occurred_on) }) + (par.title ? ` (${par.title})` : '') : ''],
+  ];
+  return `<div class="tb-sum" id="tbSummary">${rows.map(([k, l, v]) => `<div class="tb-sum-row" id="tbSum-${k}"><span>${esc(l)}</span><b class="${v ? '' : 'soft'}">${esc(v || tb('sum_none'))}</b></div>`).join('')}</div>`;
+}
+const TB_KINDS = ['vaccination', 'neuter', 'deworm', 'parasite', 'health', 'medication', 'vet', 'weight', 'behaviour', 'note'];
+const TB_QUICK = [['q_vacc1', 'vaccination', 't_vacc1'], ['q_vacc2', 'vaccination', 't_vacc2'], ['q_rabies', 'vaccination', 't_rabies'], ['q_deworm', 'deworm', ''],
+  ['q_parasite', 'parasite', 'Bravecto'], ['q_neutered', 'neuter', 't_neutered'], ['q_vet', 'vet', '']];
+function tbDogView(){
+  const d = tbDog, L = tbLang();
+  const recs = d.records;
+  return `<button type="button" class="link-btn" data-tb="back" id="tbBack">← ${tb('back')}</button>
+  <div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${esc(d.name || '')}</h1></div>
+  ${tbErr ? `<p class="error-text" id="tbError">${esc(tbErr)}</p>` : ''}${tbMsg ? `<div class="notice" id="tbMsg">${esc(tbMsg)}</div>` : ''}
+  ${d.hidden ? `<div class="tb-card tb-private" id="tbPrivate"><b>${esc(d.added_by ? tb('private_by', { name: d.added_by }) : tb('private'))}</b>
+    <button type="button" class="btn-secondary btn-small" data-tb="edit-dog" data-id="${esc(d.id)}" id="tbEditDog">✏️ ${tb('edit_dog')}</button></div>` : ''}
+  ${recs === null ? `<p class="hint">${t('working')}</p>` : `
+  <div class="tb-card"><h3>${tb('sum_title')}</h3>${tbSummary(recs)}</div>
+  ${d.tasks && d.tasks.length ? `<div class="tb-card"><h3>${tb('open_tasks')}</h3>${d.tasks.map(x => `<div class="tb-row"><b>${esc(x.title)}</b>${x.due_on ? ` · ${tb('due', { date: tbDay(x.due_on) })}` : ''}</div>`).join('')}</div>` : ''}
+  <div class="tb-card"><h3>${tb('add_record')}</h3>
+    <div class="form-section-label">${tb('quick')}</div>
+    <div class="tb-chips">${TB_QUICK.map(([k, kind, title]) => `<button type="button" class="chip" data-tb="quick" data-kind="${kind}" data-title="${esc(title.startsWith('t_') ? tb(title) : title)}" id="tbQ-${k}">${esc(tb(k))}</button>`).join('')}</div>
+    <form id="tbRecForm-${esc(d.id)}" data-tb-form="record">
+      <div class="form-grid">
+        <div class="field"><label>${tb('r_kind')}</label><select name="kind">${TB_KINDS.map(k => `<option value="${k}">${esc(tb('r_' + k))}</option>`).join('')}</select></div>
+        <div class="field"><label>${tb('r_date')}</label><input name="date" value="${tbToday()}" inputmode="numeric"></div>
+      </div>
+      <div class="field"><label>${tb('r_title')}</label><input name="title" maxlength="200"></div>
+      <div class="field"><label>${tb('r_details')}</label><textarea name="details" maxlength="4000" style="min-height:90px;"></textarea><small class="hint">${tb('dictate_hint')}</small></div>
+      <div class="form-grid">
+        <div class="field"><label>${tb('r_weight_kg')}</label><input name="weight" inputmode="decimal"></div>
+        <div class="field"><label>${tb('r_next')}</label><input name="next" inputmode="numeric"></div>
+      </div>
+      <button type="submit" class="btn-primary">${tb('r_save')}</button>
+    </form></div>
+  <div class="tb-card" id="tbRecords"><h3>${tb('records')}</h3>
+    ${recs.length ? recs.map(r => {
+      const orig = [r.title, r.details].filter(Boolean).join('\n'), tr = (r.tr || {})[L] || tbTr['r' + r.id] || '';
+      const waiting = r.lang && r.lang !== L && !tr;
+      return `<div class="tb-rec" id="tbRec-${esc(r.id)}">
+        <div class="meta"><b>${esc(tb('r_' + r.kind))}</b> · ${tbDay(r.occurred_on)}${r.weight_kg ? ` · ${esc(r.weight_kg)} kg` : ''}</div>
+        ${orig ? tbTrBlock('r' + r.id, orig, tr, 'tbRecTr-' + r.id) : ''}${waiting ? `<small class="hint">${tb('tr_wait')}</small>` : ''}
+        ${r.next_due ? `<div class="hint">${tb('r_next_due', { date: tbDay(r.next_due) })}</div>` : ''}
+        <div class="hint">${r.created_by ? tb('r_by', { name: r.created_by }) + ' · ' : ''}${tbTime(r.created_at)}</div>
+      </div>`; }).join('') : `<p class="hint">${tb('r_empty')}</p>`}
+  </div>`}`;
+}
+function tbEditView(){
+  const e = tbEdit, st = (tbMe && tbMe.shelters) || [];
+  return `<button type="button" class="link-btn" data-tb="edit-cancel" id="tbBack">← ${tb('back')}</button>
+  <h1 class="page-title" style="font-size:1.6rem;">${e.id ? tb('edit_dog') : tb('newdog')}</h1>
+  <p class="page-lede">${e.id ? tb('edit_dog_lede') : tb('newdog_lede')}</p>
+  ${tbErr ? `<p class="error-text" id="tbError">${esc(tbErr)}</p>` : ''}
+  <form id="tbDogForm-${esc(e.id || 'new')}" data-tb-form="dog" class="tb-card">
+    <div class="form-section-label">${tb('found_photos')}</div>
+    <div class="tb-pics">${e.photos.map((u, i) => `<button type="button" class="tb-pic" data-tb="pic-remove" data-i="${i}" id="tbPic-${i}" aria-label="×"><img src="${esc(thumbUrl(u))}" alt=""><span>×</span></button>`).join('')}
+      ${e.uploading ? `<span class="tb-pic tb-pic-wait"><span class="spinner"></span></span>` : ''}</div>
+    ${e.photos.length < 8 ? `<label class="btn-secondary btn-small tb-upload">📷 ${tb('take_photo')} / ${tb('gallery')}<input type="file" accept="image/*" multiple data-tb-file id="tbFile" hidden></label>` : ''}
+    <div class="field"><label>${tb('newdog_name')}</label><input name="name" maxlength="60" value="${esc(e.name)}" required></div>
+    <div class="field"><label>${tb('found_sex')}</label><select name="sex">
+      <option value="?" ${e.sex !== 'f' && e.sex !== 'm' ? 'selected' : ''}>${tb('unknown')}</option><option value="f" ${e.sex === 'f' ? 'selected' : ''}>${tb('sex_f')}</option><option value="m" ${e.sex === 'm' ? 'selected' : ''}>${tb('sex_m')}</option></select></div>
+    ${!e.id && st.length > 1 ? `<div class="field"><label>${tb('newdog_station')}</label><select name="station"><option value="">…</option>${st.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select></div>` : ''}
+    <div class="field"><label>${tb('newdog_notes')}</label><textarea name="notes" maxlength="2000" style="min-height:90px;">${esc(e.notes)}</textarea></div>
+    <button type="submit" class="btn-primary" ${e.uploading ? 'disabled' : ''}>${e.id ? tb('save_dog') : tb('newdog_send')}</button>
+  </form>`;
+}
+function tbTasksView(){
+  const list = tbTasks || [];
+  if(!list.length) return emptyBlock(tb('no_tasks'));
+  const today = new Date().toISOString().slice(0, 10);
+  return list.map(x => {
+    const late = x.status === 'open' && x.due_on && x.due_on < today;
+    const st = late ? 'overdue' : x.status;
+    return `<div class="tb-card tb-task" id="tbTask-${esc(x.id)}">
+      <div class="meta"><span class="badge">${esc(tb('st_' + st))}</span> ${esc(tb('k_' + x.kind))}${x.dog_name ? ` · 🐾 ${esc(x.dog_name)}` : ''}${x.due_on ? ` · ${tb('due', { date: tbDay(x.due_on) })}` : ''}</div>
+      <h3>${esc(x.title)}</h3>${x.body ? `<p>${esc(x.body)}</p>` : ''}${x.office_note ? `<p class="hint">${esc(tb('office_note', { note: x.office_note }))}</p>` : ''}
+      ${x.status === 'open' ? `<form id="tbTaskForm-${esc(x.id)}" data-tb-form="task" data-id="${esc(x.id)}" data-kind="${esc(x.kind)}">
+        ${x.kind === 'update' ? `<p class="hint">${tb('update_hint')}</p>` : x.kind === 'wish' ? `<p class="hint">${tb('wish_hint')}</p>` : ''}
+        <div class="tb-pics">${(tbTaskPics[x.id] || []).map((u, i) => `<button type="button" class="tb-pic" data-tb="task-pic-remove" data-id="${esc(x.id)}" data-i="${i}" aria-label="×"><img src="${esc(thumbUrl(u))}" alt=""><span>×</span></button>`).join('')}</div>
+        <label class="btn-secondary btn-small tb-upload">📷 ${tb('take_photo')} / ${tb('gallery')}<input type="file" accept="image/*" multiple data-tb-taskfile="${esc(x.id)}" hidden></label>
+        <div class="field"><label>${x.kind === 'update' ? tb('note_update') : tb('note')}</label><textarea name="note" maxlength="4000"></textarea></div>
+        <button type="submit" class="btn-primary btn-small">${x.needs_approval ? tb('send_approval') : tb('mark_done')}</button>
+      </form>` : ''}
+    </div>`; }).join('');
+}
+const tbTaskPics = {};
+function tbChatView(){
+  if(tbMsgs === null){ tbLoadChat(); return `<p class="hint">${t('working')}</p>`; }
+  const me = tbMe && tbMe.id;
+  return `<div class="tb-chat" id="tbChat">${tbMsgs.length ? tbMsgs.map(m => {
+      const mine = !m.from_office && m.staff_id === me, tr = tbTr['m' + m.id] || '';
+      return `<div class="tb-bubble ${mine ? 'mine' : ''} ${m.from_office ? 'office' : ''}" id="tbMsg-${esc(m.id)}">
+        <div class="meta">${esc(m.from_office ? tb('office') + (m.author ? ' · ' + m.author : '') : m.author)} · ${tbTime(m.created_at)}</div>
+        ${tbTrBlock('m' + m.id, m.body, tr, 'tbMsgTr-' + m.id)}</div>`; }).join('') : `<p class="hint">${tb('chat_empty')}</p>`}</div>
+    <form id="tbChatForm" data-tb-form="chat" class="tb-chat-form"><textarea name="body" maxlength="4000" placeholder="${esc(tb('write'))}" required></textarea><button type="submit" class="btn-primary btn-small">${tb('send')}</button></form>`;
+}
+async function tbLoadChat(){
+  try{ const m = await tbCall('field_team_messages'); tbMsgs = Array.isArray(m) ? m : []; }
+  catch(e){ tbMsgs = tbMsgs || []; tbErr = tbErrText(e); }
+  render(); tbAutoTranslate();
+  const box = document.getElementById('tbChat'); if(box) box.scrollTop = box.scrollHeight;
+}
+function viewTeam(){
+  if(!tbToken){
+    return `<div class="admin-login-wrap"><div class="card" style="width:380px;">
+      <p class="coop-kicker">${tb('app')}</p>
+      <h2 style="margin-bottom:6px;">${tb('login_title')}</h2>
+      <p style="color:var(--ink-soft);font-size:0.88rem;margin-bottom:12px;">${tb('login_lede')}</p>
+      <div class="tb-langs">${['bs', 'de', 'en'].map(l => `<button type="button" class="chip ${tbLang() === l ? 'on' : ''}" data-tb="pre-lang" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
+      <form id="tbLoginForm" data-tb-form="login">
+        <div class="field"><label>${tb('name')}</label><input name="name" required autocomplete="username"></div>
+        <div class="field"><label>${tb('password')}</label><input type="password" name="password" required autocomplete="current-password"></div>
+        ${tbErr ? `<div class="error-text" id="tbLoginError">${esc(tbErr)}</div>` : ''}
+        <button type="submit" class="btn-primary" style="width:100%;">${tb('login')}</button>
+      </form></div></div>`;
+  }
+  if(!tbMe || tbDogs === null){ if(!tbErr) tbLoad(); return `<section class="section"><div class="wrap">${tbErr ? `<p class="error-text" id="tbError">${esc(tbErr)}</p><button class="btn-secondary btn-small" data-tb="reload">${tb('reload')}</button>` : `<p class="hint">${t('working')}</p>`}</div></section>`; }
+  const open = (tbTasks || []).filter(x => x.status === 'open').length;
+  let body;
+  if(tbEdit) body = tbEditView();
+  else if(tbDog) body = tbDogView();
+  else {
+    const tabs = [['dogs', '🐾 ' + tb('dogs'), (tbDogs || []).length], ['tasks', '✅ ' + tb('my_tasks'), open], ['chat', '💬 ' + tb('chat'), null]];
+    body = `<div class="stage-tabs">${tabs.map(([k, l, n]) => `<button type="button" class="chip ${tbTab === k ? 'on' : ''}" data-tb="tab" data-tab="${k}" id="tbTab-${k}">${esc(l)}${n != null ? ` <span class="chip-n">${n}</span>` : ''}</button>`).join('')}</div>
+    ${tbErr ? `<p class="error-text" id="tbError">${esc(tbErr)}</p>` : ''}${tbMsg ? `<div class="notice" id="tbMsg">${esc(tbMsg)}</div>` : ''}
+    ${tbTab === 'tasks' ? tbTasksView() : tbTab === 'chat' ? tbChatView() : `
+      ${(tbMe.shelters || []).length ? `<button class="btn-primary btn-small" data-tb="new-dog" id="tbNewDog" style="margin-bottom:14px;">➕ ${tb('newdog')}</button>` : ''}
+      ${(tbDogs || []).length ? `<div class="dog-grid">${tbDogs.map(d => `
+        <button type="button" class="dog-card tb-dog" data-tb="open-dog" data-id="${esc(d.id)}" id="tbDog-${esc(d.id)}">
+          ${d.photo ? `<img class="tb-dog-img" src="${esc(thumbUrl(d.photo))}" alt="" loading="lazy">` : `<div class="tb-dog-img"></div>`}
+          <div class="dog-body"><div class="dog-name">${esc(d.name)}${d.sex === 'f' ? ' ♀' : d.sex === 'm' ? ' ♂' : ''}</div>
+            <div class="dog-meta">${esc(d.shelter_name || '')}</div>
+            ${d.hidden ? `<div class="badge tb-badge-private" id="tbPriv-${esc(d.id)}">${esc(d.added_by ? tb('private_by', { name: d.added_by }) : tb('private'))}</div>` : ''}
+            ${d.open_tasks ? `<div class="hint">${tb('count_open', { n: d.open_tasks })}</div>` : ''}
+            ${d.next_due ? `<div class="hint">${tb('r_next_due', { date: tbDay(d.next_due) })}</div>` : ''}</div>
+        </button>`).join('')}</div>` : emptyBlock(tb('no_dogs'))}`}`;
+  }
+  return `<section class="section"><div class="wrap tb-wrap">
+    <div class="admin-header">
+      <div><p class="coop-kicker">${tb('app')}${(tbMe.shelters || []).length ? ' · ' + esc(tbMe.shelters.map(s => s.name).join(', ')) : ''}</p><h1 class="page-title" style="font-size:1.6rem;" id="tbHello">${esc(tb('hello', { name: tbMe.name }))}</h1></div>
+      <div class="action-row">
+        <select data-tb-lang aria-label="${esc(tb('language'))}" id="tbLang">${['bs', 'de', 'en'].map(l => `<option value="${l}" ${tbLang() === l ? 'selected' : ''}>${l === 'bs' ? 'Bosanski' : l === 'de' ? 'Deutsch' : 'English'}</option>`).join('')}</select>
+        <button class="btn-secondary btn-small" data-tb="logout" id="tbLogout">${tb('logout')}</button>
+      </div>
+    </div>
+    ${body}
+  </div></section>`;
+}
+async function tbUpload(files, onUrl, onDone){
+  for(const f of files){
+    try{ onUrl(await uploadPhoto('team-media', f)); }
+    catch(e){ tbErr = e && e.code === 'decode' ? tb('photo_decode') : tbErrText(e); }
+    render();
+  }
+  onDone && onDone(); render();
+}
+document.addEventListener('click', async e => {
+  const el = e.target.closest && e.target.closest('[data-tb]'); if(!el) return;
+  const a = el.getAttribute('data-tb'), id = el.getAttribute('data-id');
+  if(a === 'pre-lang'){ try{ localStorage.setItem('ehfh_team_lang', el.getAttribute('data-lang')); }catch(_){} tbPreLang = el.getAttribute('data-lang'); render(); return; }
+  if(a === 'reload'){ tbErr = ''; tbLoad(); return; }
+  if(a === 'logout'){ const tok = tbToken; tbDrop(); tbErr = ''; render(); sb.rpc('field_logout', { p_token: tok, p_push_token: '' }).then(() => {}, () => {}); return; }
+  if(a === 'tab'){ tbTab = el.getAttribute('data-tab'); tbErr = ''; tbMsg = ''; if(tbTab === 'chat'){ tbMsgs = null; } render(); return; }
+  if(a === 'open-dog'){ tbOpenDog(id); return; }
+  if(a === 'back'){ tbDog = null; tbMsg = ''; tbErr = ''; render(); tbLoad(); return; }
+  if(a === 'new-dog'){ tbEdit = { id: null, name: '', sex: '?', notes: '', photos: [], client: 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) }; tbErr = ''; render(); return; }
+  if(a === 'edit-dog'){
+    tbErr = '';
+    try{ const d = await tbCall('field_dog_detail', { p_dog: id });
+      if(!d.can_edit){ tbErr = tb('edit_locked'); render(); return; }
+      tbEdit = { id, name: d.name || '', sex: d.sex || '?', notes: d.notes || '', photos: d.photos || [] }; }
+    catch(err){ tbErr = tbErrText(err); }
+    render(); return;
+  }
+  if(a === 'edit-cancel'){ tbEdit = null; tbErr = ''; render(); return; }
+  if(a === 'pic-remove' && tbEdit){ tbEdit.photos.splice(Number(el.getAttribute('data-i')), 1); render(); return; }
+  if(a === 'task-pic-remove'){ (tbTaskPics[id] || []).splice(Number(el.getAttribute('data-i')), 1); render(); return; }
+  if(a === 'tr-toggle'){ const k = el.getAttribute('data-key'); tbOrig[k] = !tbOrig[k]; render(); return; }
+  if(a === 'quick'){
+    const f = el.closest('.tb-card').querySelector('form[data-tb-form="record"]'); if(!f) return;
+    f.elements.kind.value = el.getAttribute('data-kind'); f.elements.title.value = el.getAttribute('data-title') || '';
+    f.elements[el.getAttribute('data-title') ? 'details' : 'title'].focus(); return;
+  }
+});
+document.addEventListener('change', async e => {
+  const el = e.target;
+  if(el.matches && el.matches('[data-tb-lang]')){
+    const l = el.value; if(tbMe) tbMe.lang = l; Object.keys(tbTr).forEach(k => delete tbTr[k]); tbAsked.clear(); render(); tbAutoTranslate();
+    if(tbToken) sb.rpc('field_set_lang', { p_token: tbToken, p_lang: l }).then(() => {}, () => {});
+    return;
+  }
+  if(el.matches && el.matches('[data-tb-file]') && tbEdit){
+    const files = Array.from(el.files || []).slice(0, 8 - tbEdit.photos.length); if(!files.length) return;
+    const ed = tbEdit; ed.uploading = true; tbErr = ''; render();
+    await tbUpload(files, u => ed.photos.push(u), () => { ed.uploading = false; });
+    return;
+  }
+  if(el.matches && el.matches('[data-tb-taskfile]')){
+    const id = el.getAttribute('data-tb-taskfile'), arr = tbTaskPics[id] = tbTaskPics[id] || [];
+    await tbUpload(Array.from(el.files || []).slice(0, 12 - arr.length), u => arr.push(u));
+    return;
+  }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target; const kind = f.getAttribute && f.getAttribute('data-tb-form'); if(!kind) return;
+  e.preventDefault();
+  const fd = new FormData(f), btn = f.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  tbErr = ''; tbMsg = '';
+  try{
+    if(kind === 'login'){
+      const { data, error } = await sb.rpc('field_login', { p_name: String(fd.get('name') || '').trim(), p_password: String(fd.get('password') || '') });
+      if(error){ tbErr = /Versuche/.test(error.message) ? tb('locked') : /Name oder Passwort/.test(error.message) ? tb('wrong') : tbErrText(error); }
+      else if(!data || data.error || !data.token){ tbErr = tb('wrong'); }
+      else { tbToken = data.token; try{ localStorage.setItem('ehfh_team_token', tbToken); }catch(_){} tbMe = null; tbDogs = null; tbTab = 'dogs'; }
+      render(); return;
+    }
+    if(kind === 'record'){
+      const occurred = tbParseDay(fd.get('date')), nextRaw = String(fd.get('next') || '').trim(), next = nextRaw ? tbParseDay(nextRaw) : '';
+      const k = String(fd.get('kind')), title = String(fd.get('title') || '').trim(), details = String(fd.get('details') || '').trim(), kg = String(fd.get('weight') || '').trim().replace(',', '.');
+      if(!occurred || next === null){ tbErr = tb('bad_date'); render(); return; }
+      if(k === 'weight' && !(Number(kg) > 0)){ tbErr = tb('need_weight'); render(); return; }
+      if(k !== 'weight' && !title && !details){ tbErr = tb('need_text'); render(); return; }
+      await tbCall('field_save_record', { p_dog: tbDog.id, p_id: null, p_row: { kind: k, title, details, weight_kg: kg ? Number(kg) : null, occurred_on: occurred, next_due: next || null, lang: tbLang() } });
+      dropKeptForms.add(f.id); tbMsg = tb('r_saved');
+      await tbOpenDog(tbDog.id); return;
+    }
+    if(kind === 'dog'){
+      const ed = tbEdit, name = String(fd.get('name') || '').trim(), st = (tbMe.shelters || []);
+      const station = ed.id ? null : (String(fd.get('station') || '') || (st.length === 1 ? st[0].id : ''));
+      if(!ed.photos.length){ tbErr = tb('need_photo'); render(); return; }
+      if(!name){ tbErr = tb('need_name'); render(); return; }
+      if(!ed.id && !station){ tbErr = tb('need_station'); render(); return; }
+      const row = { name, sex: String(fd.get('sex') || '?'), notes: String(fd.get('notes') || '').trim(), photos: ed.photos };
+      if(ed.id){ await tbCall('field_update_dog', { p_dog: ed.id, p_row: row }); tbEdit = null; tbMsg = tb('r_saved'); if(tbDog) tbDog.name = name; }
+      else { await tbCall('field_add_dog', { p_row: { ...row, shelter_id: station, client_id: ed.client } }); tbEdit = null; tbDog = null; tbTab = 'dogs'; tbMsg = tb('newdog_sent', { name }); }
+      dropKeptForms.add(f.id);
+      const d = await tbCall('field_dogs'); tbDogs = Array.isArray(d) ? d : tbDogs; render(); return;
+    }
+    if(kind === 'task'){
+      const id = f.getAttribute('data-id'), tk = f.getAttribute('data-kind'), pics = tbTaskPics[id] || [];
+      if((tk === 'update' || tk === 'wish') && !pics.length){ tbErr = tb('need_photo'); render(); return; }
+      const r = await tbCall('field_submit_task', { p_id: id, p_note: String(fd.get('note') || ''), p_photos: pics, p_videos: [] });
+      delete tbTaskPics[id]; dropKeptForms.add(f.id); tbMsg = r === 'submitted' ? tb('submitted_ok') : tb('done_ok');
+      const tk2 = await tbCall('field_tasks'); tbTasks = Array.isArray(tk2) ? tk2 : tbTasks; render(); return;
+    }
+    if(kind === 'chat'){
+      const body = String(fd.get('body') || '').trim(); if(!body) return;
+      await tbCall('field_team_message_add', { p_body: body }); dropKeptForms.add(f.id); f.reset(); await tbLoadChat(); return;
+    }
+  }catch(err){ if(!tbErr) tbErr = tbErrText(err); render(); }
+  finally{ if(btn && btn.isConnected) btn.disabled = false; }
+});
+setInterval(() => { if(route.view === 'team' && tbToken && tbTab === 'chat' && !tbDog && !tbEdit && Array.isArray(tbMsgs) && !document.querySelector('#tbChatForm textarea:focus')) tbLoadChat(); }, 20000);
+
 /* ---------------------------------------------------------
    INIT
 --------------------------------------------------------- */
@@ -12390,7 +12929,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && (camp.lb >=
    asks the iframe to switch page without reloading (postMessage 'ehfh-open'). Returns null = keep default. */
 const DEEP_LINK_VIEWS = { hunde:'alle-hunde', 'happy-ends':'happy-tails', selbstauskunft:'bewerbung', zugang:'login', start:'home',
   'happy-end-einreichen':'submit-happytail', geschichte:'submit-happytail', nachrichten:'nachrichten',
-  'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', teilen:'teilen', 'bilder-teilen':'teilen', partner:'partner', 'partner-zugang':'partner', wunschzettel:'wunschzettel', wuensche:'wunschzettel', 'aktion-starten':'aktion-starten', spendenaktion:'aktion-starten' };
+  'aus-bihac':'aus-bihac', neuigkeiten:'aus-bihac', unterstuetzen:'unterstuetzen', 'unterstuetzer-werden':'unterstuetzen', 'mein-bereich':'mein-bereich', teilen:'teilen', 'bilder-teilen':'teilen', partner:'partner', 'partner-zugang':'partner', team:'team', 'team-bosnien':'team', tim:'team', wunschzettel:'wunschzettel', wuensche:'wunschzettel', 'aktion-starten':'aktion-starten', spendenaktion:'aktion-starten' };
 function routeFromQuery(search){
   const qs = new URLSearchParams(search || '');
   let r = null;
