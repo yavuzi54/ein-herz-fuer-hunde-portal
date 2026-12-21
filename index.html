@@ -5305,7 +5305,8 @@ function adminSocialTab(pub){
       <button type="button" class="btn-primary" data-action="soc-zip" ${socBusy ? 'disabled' : ''}>${socBusy ? esc(socBusy) : t(socIsPrint(soc.format) ? 'soc_pdf_selected' : 'soc_zip_selected', { n: nSel })}</button>
     </div>
   </div>
-  <p class="page-lede" style="margin-bottom:18px;">${t('soc_intro')}</p>`}
+  <p class="page-lede" style="margin-bottom:18px;">${t('soc_intro')}</p>
+  ${shpSocialHTML()}`}
   <div class="xmas-layout">
     <div>
       <div class="card xmas-settings">
@@ -7210,8 +7211,11 @@ function adminHappyTailsTab(){
         ${s.status !== 'rejected' ? `<button class="btn-danger-outline" data-action="reject-story" data-id="${s.id}">${t('reject')}</button>` : ''}
         ${s.status === 'approved' ? `<button class="btn-secondary btn-small" data-action="toggle-feature-story" data-id="${s.id}" data-featured="${s.featured?'1':'0'}">${s.featured ? t('unfeature_story') : t('feature_story')}</button>` : ''}
         <button class="btn-secondary btn-small" data-action="edit-story" data-id="${s.id}">${t('admin_edit')}</button>
+        ${s.status === 'approved' ? `<button class="btn-secondary btn-small" data-action="shp-copy-story" data-id="${s.id}">${t('shp_copy_link')}</button>` : ''}
+        ${s.photos.length ? `<button class="btn-secondary btn-small" data-action="shp-make" data-kind="he" data-id="${s.id}" ${shp.he && shp.he.busy && shp.he.id === s.id ? 'disabled' : ''}>${shp.he && shp.he.busy && shp.he.id === s.id ? t('working') : t('shp_he_btn')}</button>` : ''}
         <button class="btn-danger-outline" data-action="delete-story" data-id="${s.id}">${t('admin_delete')}</button>
       </div>
+      ${shpStoryHTML(s)}
     </div>
   `).join('') : emptyBlock(t('admin_happytails_empty'))}
   `;
@@ -13630,6 +13634,298 @@ async function kastSlidesRun(){
   }catch(err){ kastSlides = Object.assign({}, old && old.items ? old : {}, { error: String((err && err.message) || err) }); }
   render();
 }
+// Share pictures (Michael via Yavuz, 21 Dec 2026): Teaming, Jerry's Rescue Center and one set per Happy End, made like the
+// Jerry's Promise update pictures (1080 × 1350 PNG, text on them is German). Teaming + Rescue Center sit on top of the Social Media tab,
+// "Bilder zum Teilen" is a button on every Happy End with a photo.
+Object.assign(I18N.de, {
+  shp_title:'Bilder zum Teilen', shp_hint:'Fertige Bilder (1080 × 1350) für Instagram, Facebook und WhatsApp. Antippen zum Speichern oder alle auf einmal teilen.',
+  shp_teaming:'Teaming', shp_teaming_hint:'3 Bilder: die Karte von der Website, das Futterbild und „1 € im Monat“.',
+  shp_jrc:'Jerry’s Rescue & Rehab Center', shp_jrc_hint:'7 Bilder: die Karte von der Website, der Spendenstand wie auf der Website (mit den Online-Spenden von jetzt), das Gelände heute, die sechs Bereiche, die Schritte, was ein Container kostet, und der Satz vom Ende der Seite.',
+  shp_he_btn:'Bilder zum Teilen', shp_he_hint:'Bild 1 mit dem ersten Foto, dann ein Auszug aus der Geschichte, bei 3 oder mehr Fotos eine Collage, zum Schluss die rote Karte. Das erste Foto ist das Titelbild: im Bearbeiten-Fenster lässt sich die Reihenfolge ändern.',
+  shp_save_all:'Alle speichern', shp_share_all:'Alle teilen', shp_close:'Schließen', shp_copy_link:'Link kopieren', shp_link_copied:'Link zu dieser Geschichte kopiert'
+});
+Object.assign(I18N.en, {
+  shp_title:'Pictures to share', shp_hint:'Ready pictures (1080 × 1350) for Instagram, Facebook and WhatsApp. Tap to save, or share them all at once. The pictures are in German.',
+  shp_teaming:'Teaming', shp_teaming_hint:'3 pictures: the card from the website, the feeding photo and “1 € a month”.',
+  shp_jrc:'Jerry’s Rescue & Rehab Center', shp_jrc_hint:'7 pictures: the card from the website, the amount raised as on the website (with today’s online donations), the site today, the six areas, the steps, what a container costs, and the line from the end of the page.',
+  shp_he_btn:'Pictures to share', shp_he_hint:'Picture 1 with the first photo, then a quote from the story, a collage with 3 or more photos, and the red card last. The first photo is the cover: change the order in the edit window.',
+  shp_save_all:'Save all', shp_share_all:'Share all', shp_close:'Close', shp_copy_link:'Copy link', shp_link_copied:'Link to this story copied'
+});
+const SHP_WWW = 'https://www.einherzfuerhunde.com/assets/';   // served with CORS *, so the canvas stays exportable
+const SHP_FONT = "'Public Sans','Helvetica Neue',Arial,sans-serif", SHP_RED = '#D2223E', SHP_INK = '#111', SHP_CREAM = '#F7F2EC';
+let shp = {};   // teaming / jrc / he: { busy } or { at, items: [{ url, blob, name }] } or { error }; he also carries the story id
+function shpImg(src){ return new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; setTimeout(() => res(null), 12000); }); }
+function shpCover(g, img, x, y, w, h, fx, fy){   // object-fit: cover with object-position fx fy (0..1)
+  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / s, sh = h / s;
+  g.drawImage(img, (img.naturalWidth - sw) * fx, (img.naturalHeight - sh) * fy, sw, sh, x, y, w, h);
+}
+// the whole photo in a frame: close in shape = fill it, else the full photo on a soft blurred copy of itself (Yavuz 21 Dec: nothing cut off)
+function shpFit(g, img, x, y, w, h){
+  const ra = img.naturalWidth / img.naturalHeight, rb = w / h;
+  if(Math.max(ra / rb, rb / ra) < 1.3){ shpCover(g, img, x, y, w, h, .5, .4); return; }
+  g.save(); g.filter = 'blur(28px) brightness(.82)'; shpCover(g, img, x - 40, y - 40, w + 80, h + 80, .5, .5); g.restore();
+  const s = Math.min(w / img.naturalWidth, h / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+  g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+function shpCanvas(bg){ const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'); g.textBaseline = 'top'; g.textAlign = 'center'; if(bg){ g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350); } return [c, g]; }
+async function shpPrep(){
+  if(document.fonts && document.fonts.load) await Promise.all(['800 80px', '700 100px', '600 40px', '500 40px'].map(f => document.fonts.load(f + " 'Public Sans'").catch(() => {})));
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = KAST_HEART; });
+}
+// lines of text, centred (or left) from y; returns the y under the last line
+function shpText(g, text, weight, size, min, max, rows, x, y, lh, color, align){
+  const f = kastFit(g, text, weight + ' {s}px ' + SHP_FONT, size, min, max, rows);
+  g.font = weight + ' ' + f.size + 'px ' + SHP_FONT; g.fillStyle = color; g.textAlign = align || 'center';
+  f.lines.forEach(l => { g.fillText(l, x, y); y += f.size * lh; });
+  return y;
+}
+function shpTextH(g, text, weight, size, min, max, rows, lh){ const f = kastFit(g, text, weight + ' {s}px ' + SHP_FONT, size, min, max, rows); return f.lines.length * f.size * lh; }
+// the website share card (share-card.js): red, white heart with the logo, big line, small line, address
+function shpRedCard(heart, big, small, url){
+  const [c, g] = shpCanvas(SHP_RED), W = 1080, H = 1350, lw = 340, lh = heart ? lw * heart.naturalHeight / heart.naturalWidth : 0;
+  const bh = shpTextH(g, big, 700, 92, 64, 900, 3, 1.1), sh = shpTextH(g, small, 500, 44, 34, 840, 3, 1.38);
+  let y = Math.max(56, (H - ((lh ? lh + 50 : 0) + bh + 36 + sh + 64 + 40)) / 2);
+  if(lh){ g.drawImage(heart, (W - lw) / 2, y, lw, lh); y += lh + 50; }
+  y = shpText(g, big, 700, 92, 64, 900, 3, W / 2, y, 1.1, '#fff') + 36;
+  g.globalAlpha = .9; y = shpText(g, small, 500, 44, 34, 840, 3, W / 2, y, 1.38, '#fff') + 64; g.globalAlpha = 1;
+  g.font = '600 38px ' + SHP_FONT; g.fillText(url, W / 2, y);
+  return c;
+}
+function shpSticker(g, heart, x, y, w){   // the white heart as a small sticker on a photo
+  if(!heart) return; const h = w * heart.naturalHeight / heart.naturalWidth;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 26; g.shadowOffsetY = 6; g.drawImage(heart, x, y, w, h); g.restore();
+}
+function shpFoot(g, txt, color){ g.font = '600 36px ' + SHP_FONT; g.fillStyle = color; g.textAlign = 'center'; g.fillText(txt, 540, 1350 - 96); }
+async function shpPack(canvases, base){
+  const now = new Date(), stamp = now.toISOString().slice(0, 10);
+  const blobs = await Promise.all(canvases.map(c => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/png'))));
+  return { at: now.toISOString(), items: blobs.map((b, i) => ({ blob: b, url: URL.createObjectURL(b), name: `${base}-${stamp}-${i + 1}.png` })) };
+}
+async function shpTeaming(){
+  const [heart, photo] = await Promise.all([shpPrep(), shpImg(SHP_WWW + 'help-feeding-van.webp')]);
+  const W = 1080, H = 1350, URL_T = 'teaming.net/einherzfuerhunde', out = [];
+  out.push(shpRedCard(heart, 'Mit nur 1 Euro im Monat kannst auch du Straßenhunden eine Perspektive ermöglichen.', 'Ich bin Teamer bei Ein Herz für Hunde. Mach mit!', URL_T));   // Yavuz 21 Dec
+  // 2: the feeding photo, the homepage line under it
+  { const [c, g] = shpCanvas('#fff'), ph = 780;
+    if(photo) shpCover(g, photo, 0, 0, W, ph, .5, .62); else { g.fillStyle = SHP_CREAM; g.fillRect(0, 0, W, ph); }
+    shpSticker(g, heart, 56, 50, 150);
+    let y = ph + 64;
+    y = shpText(g, 'Allein ist es ein Kaffee.', 800, 68, 50, 940, 1, W / 2, y, 1.12, SHP_INK);
+    y = shpText(g, 'Zusammen macht es unsere Hunde satt.', 800, 68, 50, 940, 2, W / 2, y, 1.12, SHP_RED) + 30;
+    shpText(g, 'Teaming sammelt von vielen Menschen je 1 Euro im Monat. Du kannst jederzeit aufhören.', 500, 38, 30, 900, 2, W / 2, y, 1.38, '#444');
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // 3: the big 1 € of the Helfen page
+  { const [c, g] = shpCanvas('#F4F2EF');
+    let y = 230;
+    g.fillStyle = SHP_RED; g.font = '800 400px ' + SHP_FONT; g.fillText('1 €', W / 2, y); y += 440;
+    y = shpText(g, 'im Monat, gemeinsam', 700, 76, 56, 940, 1, W / 2, y, 1.1, SHP_INK) + 56;
+    g.globalAlpha = .45; g.fillStyle = SHP_INK; g.fillRect(240, y, W - 480, 3); g.globalAlpha = 1; y += 60;
+    y = shpText(g, 'Unsere Teamer sind die Grundlage, auf die wir uns jeden Monat verlassen können.', 500, 44, 34, 880, 3, W / 2, y, 1.38, '#333') + 40;
+    const cta = 'Teamer werden'; g.font = '800 44px ' + SHP_FONT; const cw = g.measureText(cta).width + 110;
+    g.fillStyle = SHP_RED; kastRound(g, (W - cw) / 2, y, cw, 100, 50); g.fill(); g.fillStyle = '#fff'; g.fillText(cta, W / 2, y + 27);
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  return shpPack(out, 'teaming');
+}
+// same numbers as the website: site-data.js (raised, goal, asOf) plus the Stripe donations for the center (public_campaign, SQL 38)
+async function shpShelter(){
+  const S = { goal: 250000, raised: 150000, asOf: '2026-12', donors: 0 };
+  try{
+    const txt = await (await fetch(SHP_WWW + 'site-data.js', { cache: 'no-store' })).text(), m = txt.match(/shelter:\s*\{([^}]*)\}/);
+    if(m){ const n = k => { const x = m[1].match(new RegExp(k + ':\\s*([0-9.]+)')); return x ? Number(x[1]) : null; }, a = m[1].match(/asOf:\s*'([^']+)'/);
+      if(n('goal')) S.goal = n('goal'); if(n('raised') != null) S.raised = n('raised'); if(a) S.asOf = a[1]; }
+  }catch(_){}
+  try{ const { data } = await sb.rpc('public_campaign', { p_slug: 'jerrys-rescue-center' }); if(data){ S.raised += Math.floor((Number(data.raised_cents) || 0) / 100); S.donors = Number(data.donors) || 0; } }catch(_){}
+  return S;
+}
+async function shpJrc(){
+  const [heart, drone, logo, S, drone2, render3d, plan, cont] = await Promise.all([shpPrep(), shpImg(SHP_WWW + 'jerrys/drohne-1.webp'), shpImg(SHP_WWW + 'jerrys-logo.webp'), shpShelter(),
+    shpImg(SHP_WWW + 'jerrys/drohne-2.webp'), shpImg(SHP_WWW + 'jerrys/r-gelaende-luft.webp'), shpImg(SHP_WWW + 'jerrys/gelaende-plan.webp'), shpImg(SHP_WWW + 'jerrys/container-szene.webp')]);
+  const W = 1080, H = 1350, URL_T = 'einherzfuerhunde.com/jerrys-rescue-center', eur = v => Number(v).toLocaleString('de-DE') + ' €', out = [];
+  out.push(shpRedCard(heart, 'Gemeinsam bauen wir ein Zuhause für die Hunde von Bihać.', 'Ich baue mit am Jerry’s Rescue & Rehab Center.', URL_T));
+  // 2: the funding goal, like the box on the page
+  { const [c, g] = shpCanvas(SHP_CREAM), ph = 600;
+    if(drone) shpCover(g, drone, 0, 0, W, ph, .5, .5);
+    if(logo){ const s = 250, x = (W - s) / 2, y0 = ph - s / 2 - 10;
+      g.save(); g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 30; g.shadowOffsetY = 8; g.fillStyle = SHP_CREAM; kastRound(g, x - 8, y0 - 8, s + 16, s + 16, 40); g.fill(); g.restore();
+      g.save(); kastRound(g, x, y0, s, s, 34); g.clip(); g.drawImage(logo, x, y0, s, s); g.restore(); }
+    let y = ph + 150;
+    y = shpText(g, 'Unser nächstes gemeinsames Finanzierungsziel', 500, 40, 30, 940, 1, W / 2, y, 1.2, '#555') + 10;
+    const big = kastFit(g, eur(S.raised), '800 {s}px ' + SHP_FONT, 150, 90, 940, 1); g.font = '800 ' + big.size + 'px ' + SHP_FONT; g.fillStyle = SHP_RED; g.fillText(big.lines[0], W / 2, y); y += big.size * 1.1 + 18;
+    const bx = 90, bw = W - 180, p = S.goal ? Math.min(1, S.raised / S.goal) : 0;
+    g.fillStyle = '#E4D9CC'; kastRound(g, bx, y, bw, 30, 15); g.fill();
+    if(p > 0){ g.fillStyle = SHP_RED; kastRound(g, bx, y, Math.max(30, bw * p), 30, 15); g.fill(); }
+    y += 50; g.font = '500 36px ' + SHP_FONT; g.fillStyle = '#444';
+    g.textAlign = 'left'; g.fillText('bereits gesammelt', bx, y); g.textAlign = 'right'; g.fillText('Ziel: ' + eur(S.goal), bx + bw, y); g.textAlign = 'center'; y += 80;
+    if(S.donors > 0){ y = shpText(g, 'Schon ' + S.donors + (S.donors === 1 ? ' Mensch baut' : ' Menschen bauen') + ' mit', 700, 46, 34, 940, 1, W / 2, y, 1.2, SHP_INK); }
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // More about the center (Yavuz 21 Dec: "we need more infos"). Every line is from the Rescue Center page; change it here when the page changes.
+  const photoTop = (g, img, h, cap) => {
+    if(img) shpCover(g, img, 0, 0, W, h, .5, .5); else { g.fillStyle = '#E4D9CC'; g.fillRect(0, 0, W, h); }
+    if(cap){ g.font = '600 26px ' + SHP_FONT; const cw = g.measureText(cap).width + 36; g.fillStyle = 'rgba(0,0,0,.55)'; kastRound(g, 40, h - 64, cw, 44, 22); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(cap, 58, h - 56); g.textAlign = 'center'; }
+  };
+  // 3: facts about the site today
+  { const [c, g] = shpCanvas(SHP_CREAM), ph = 470;
+    photoTop(g, drone2, ph, 'So sieht das Gelände heute aus');
+    let y = shpText(g, 'Das ist Jerry’s Center.', 800, 70, 50, 940, 1, W / 2, ph + 44, 1.1, SHP_INK) + 26;
+    [['über 40.000 m²', 'bei Bihać, gekauft mit euren Spenden'], ['1. Juli 2026', 'Kaufvertrag unterschrieben, 105.000 € für das Land bezahlt'],
+     ['rund 150', 'gerettete Hunde versorgen wir heute in drei Unterkünften'], ['ab 2027', 'geplanter Baubeginn, Schritt für Schritt']].forEach(r => {
+      g.fillStyle = '#fff'; kastRound(g, 70, y, W - 140, 132, 28); g.fill();
+      const v = kastFit(g, r[0], '800 {s}px ' + SHP_FONT, 50, 34, 300, 1); g.font = '800 ' + v.size + 'px ' + SHP_FONT; g.fillStyle = SHP_RED; g.textAlign = 'left'; g.fillText(v.lines[0], 104, y + 66 - v.size / 2);
+      const tl = kastFit(g, r[1], '500 {s}px ' + SHP_FONT, 32, 24, 540, 2); g.font = '500 ' + tl.size + 'px ' + SHP_FONT; g.fillStyle = '#333';
+      const ty = y + 66 - tl.lines.length * tl.size * 1.3 / 2; tl.lines.forEach((l, i) => g.fillText(l, 420, ty + i * tl.size * 1.3));
+      g.textAlign = 'center'; y += 148;
+    });
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // 4: the six areas, on the design picture
+  { const [c, g] = shpCanvas(SHP_CREAM), ph = 470;
+    photoTop(g, render3d, ph, 'Visualisierung des Entwurfs');
+    let y = shpText(g, 'So soll das Center aussehen.', 800, 66, 48, 940, 1, W / 2, ph + 44, 1.1, SHP_INK) + 30;
+    const A = [['Rescue & Care Center', '11 Innenboxen, 11 Außenboxen, 6 Quarantäneboxen'], ['Medical Center', 'OP, Röntgen, Ultraschall und Labor vor Ort'],
+      ['Rescue Village', '16 Container mit 32 Unterkünften'], ['Rehab Park', 'Freilauf, Training, Agility, Wasserbecken'],
+      ['Infrastructure & Safety', 'Zäune, Strom, Wasser und Wege'], ['Freedom Sanctuary', 'ein Zuhause für unvermittelbare Hunde']];
+    const cw = (W - 140 - 24) / 2, rh = 158;
+    A.forEach((a, i) => { const x = 70 + (i % 2) * (cw + 24), yy = y + Math.floor(i / 2) * (rh + 16);
+      g.fillStyle = '#fff'; kastRound(g, x, yy, cw, rh, 26); g.fill();
+      g.fillStyle = SHP_RED; g.beginPath(); g.arc(x + 46, yy + 46, 24, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.font = '800 28px ' + SHP_FONT; g.fillText(String(i + 1), x + 46, yy + 31);
+      g.textAlign = 'left'; const n = kastFit(g, a[0], '700 {s}px ' + SHP_FONT, 32, 24, cw - 110, 1); g.font = '700 ' + n.size + 'px ' + SHP_FONT; g.fillStyle = SHP_INK; g.fillText(n.lines[0], x + 86, yy + 30);
+      const d = kastFit(g, a[1], '500 {s}px ' + SHP_FONT, 28, 22, cw - 56, 2); g.font = '500 ' + d.size + 'px ' + SHP_FONT; g.fillStyle = '#444'; d.lines.forEach((l, k) => g.fillText(l, x + 28, yy + 86 + k * d.size * 1.3));
+      g.textAlign = 'center'; });
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // 5: the steps, like the timeline on the page
+  { const [c, g] = shpCanvas(SHP_CREAM), ph = 400;
+    photoTop(g, plan, ph, 'Das Grundstück von oben');
+    let y = shpText(g, 'Jeder große Traum beginnt mit einem ersten Schritt.', 800, 58, 42, 940, 2, W / 2, ph + 40, 1.1, SHP_INK) + 30;
+    const ST = [['Das Grundstück', 'Erfolgreich abgeschlossen', 'done'], ['Architektur und Planung', '50 % bezahlt', 'half'], ['Die Finanzierung der Umsetzung', 'Aktuelle Phase', 'now'],
+      ['Baubeginn und Umsetzung', 'Geplant ab 2027', ''], ['Die ersten Hunde ziehen ein', 'Unser Ziel', '']], rh = 104, x0 = 120;
+    g.fillStyle = '#D9CBBB'; g.fillRect(x0 - 2, y + 30, 4, (ST.length - 1) * rh);
+    ST.forEach((st, i) => { const yy = y + i * rh, on = st[2] === 'done' || st[2] === 'half', now = st[2] === 'now';
+      g.beginPath(); g.arc(x0, yy + 30, 22, 0, Math.PI * 2); g.fillStyle = on || now ? SHP_RED : '#fff'; g.fill(); g.lineWidth = 4; g.strokeStyle = SHP_RED; g.stroke();
+      if(st[2] === 'done'){ g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.moveTo(x0 - 10, yy + 31); g.lineTo(x0 - 3, yy + 38); g.lineTo(x0 + 11, yy + 22); g.stroke(); }
+      g.textAlign = 'left'; g.fillStyle = SHP_INK; g.font = (now ? '800 ' : '700 ') + '36px ' + SHP_FONT; g.fillText(st[0], x0 + 50, yy + 8);
+      g.fillStyle = now ? SHP_RED : '#555'; g.font = (now ? '700 ' : '500 ') + '30px ' + SHP_FONT; g.fillText(st[1], x0 + 50, yy + 52); g.textAlign = 'center'; });
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // 6: what 5.000 € build
+  { const [c, g] = shpCanvas(SHP_CREAM), ph = 560;
+    if(cont) shpCover(g, cont, 0, 0, W, ph, .5, .5);
+    let y = shpText(g, 'Was 5.000 € bauen: ein ganzer Container', 800, 62, 44, 940, 2, W / 2, ph + 46, 1.1, SHP_INK) + 24;
+    y = shpText(g, 'Jeder Hund bekommt ein warmes, trockenes Zuhause, und neue Hunde eine sichere Außenquarantäne.', 500, 38, 30, 900, 3, W / 2, y, 1.38, '#444') + 30;
+    const pills = ['16 Container', '32 Unterkünfte']; g.font = '800 40px ' + SHP_FONT;
+    const pw = pills.map(t => g.measureText(t).width + 70), tot = pw[0] + pw[1] + 20; let px = (W - tot) / 2;
+    pills.forEach((t, i) => { g.fillStyle = SHP_RED; kastRound(g, px, y, pw[i], 88, 44); g.fill(); g.fillStyle = '#fff'; g.fillText(t, px + pw[i] / 2, y + 23); px += pw[i] + 20; });
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // 3: the line from the end of the page, with the center's logo
+  { const [c, g] = shpCanvas(SHP_CREAM);
+    let y = 80;
+    if(logo){ const s = 520; g.drawImage(logo, (W - s) / 2, y, s, s); y += s + 40; }
+    y = shpText(g, 'Irgendwann wird hier ein Hund zum ersten Mal ohne Angst einschlafen.', 800, 62, 44, 920, 3, W / 2, y, 1.14, SHP_INK) + 26;
+    y = shpText(g, 'Und du wirst sagen können, dass du mitgeholfen hast, diesen Ort zu bauen.', 500, 40, 30, 880, 2, W / 2, y, 1.38, '#444') + 36;
+    const cta = 'Ich baue Zukunft.'; g.font = '800 42px ' + SHP_FONT; const cw = g.measureText(cta).width + 100;
+    g.fillStyle = SHP_RED; kastRound(g, (W - cw) / 2, y, cw, 94, 47); g.fill(); g.fillStyle = '#fff'; g.fillText(cta, W / 2, y + 26);
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  return shpPack(out, 'jerrys-rescue-center');
+}
+// a quote from the story: whole sentences up to about 230 characters, else cut at a word with …
+function shpExcerpt(text){
+  // no emoji (they draw as boxes on some computers) and no greeting line like "Liebes Team!" at the start
+  let tx = String(text || '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu, '').replace(/([^.!?:,;\s])[ \t]*\n+/g, '$1.\n').replace(/\s+/g, ' ').replace(/\s+([.,!?;:])/g, '$1').trim();
+  tx = tx.replace(/^(hallo|hey|hi|liebes|liebe|servus|guten tag)\b[^.!?,]{0,30}[!,.]\s*/i, '').trim();
+  if(tx.length <= 240) return tx;
+  const parts = tx.match(/[^.!?]+[.!?]+["“”»]?\s*/g) || [tx]; let out = '';
+  for(const p of parts){ if((out + p).length > 240) break; out += p; }
+  if(out.trim().length >= 90) return out.trim();
+  const cut = tx.slice(0, 230), sp = cut.lastIndexOf(' ');
+  return (sp > 150 ? cut.slice(0, sp) : cut).replace(/[,;:\s]+$/, '') + ' …';
+}
+async function shpHappyEnd(s){
+  const W = 1080, H = 1350, URL_T = 'einherzfuerhunde.com/happy-ends', out = [];   // redirects to the Happy Ends list (website vercel.json, Yavuz 21 Dec)
+  const srcs = (s.photos || []).filter(Boolean).slice(0, 5);
+  const [heart, ...pics] = await Promise.all([shpPrep()].concat(srcs.map(shpImg)));
+  const P = pics.filter(Boolean), dog = String(s.dogName || '').trim(), who = String(s.authorName || '').trim();
+  if(!P.length) throw new Error('no photo');
+  // 1: the first photo, full size, dog's name on it
+  { const [c, g] = shpCanvas('#000');
+    shpCover(g, P[0], 0, 0, W, H, .5, .35);
+    const gr = g.createLinearGradient(0, H * .45, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.78)'); g.fillStyle = gr; g.fillRect(0, H * .45, W, H * .55);
+    shpSticker(g, heart, 56, 50, 150);
+    const title = dog ? 'Happy End für ' + dog : 'Ein Happy End', th = shpTextH(g, title, 800, 100, 64, 940, 2, 1.06);
+    let y = H - 150 - th - (who ? 64 : 0);
+    y = shpText(g, title, 800, 100, 64, 940, 2, W / 2, y, 1.06, '#fff') + 14;
+    if(who){ g.globalAlpha = .92; shpText(g, 'Erzählt von ' + who, 500, 42, 30, 900, 1, W / 2, y, 1.2, '#fff'); g.globalAlpha = 1; }
+    shpFoot(g, URL_T, '#fff'); out.push(c); }
+  // 2: a quote from the story
+  const q = shpExcerpt(s.storyText);
+  if(q){ const [c, g] = shpCanvas('#fff'), im = P[1] || P[0];
+    let qs = 46, qh = shpTextH(g, q, 600, qs, 32, 900, 7, 1.36); if(qh > 420){ qs = 40; qh = shpTextH(g, q, 600, qs, 30, 900, 7, 1.36); }
+    const ph = Math.max(480, Math.min(720, H - 70 - 60 - 96 - qh - (who ? 64 : 0) - 150 - 20));
+    const fw = Math.min(W - 140, Math.max(ph * .7, ph * im.naturalWidth / im.naturalHeight)), fx = (W - fw) / 2;   // the frame takes the photo's shape, so a phone photo stays whole
+    g.save(); kastRound(g, fx, 70, fw, ph, 36); g.clip(); shpFit(g, im, fx, 70, fw, ph); g.restore();
+    let y = 70 + ph + 50;
+    g.fillStyle = SHP_RED; g.font = '800 120px Georgia,serif'; g.fillText('“', W / 2, y); y += 96;
+    y = shpText(g, q, 600, qs, 30, 900, 7, W / 2, y, 1.36, SHP_INK) + 22;
+    if(who) shpText(g, who + (dog ? ' über ' + dog : ''), 700, 36, 28, 900, 1, W / 2, y, 1.2, SHP_RED);
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // 3: collage when there are 3 or more photos
+  if(P.length >= 3){ const [c, g] = shpCanvas(SHP_RED), gap = 22, x0 = 70, tw = W - 140;
+    const top = 640, bh = 400, hw = (tw - gap) / 2;
+    const tile = (im, x, y, w, h) => { g.save(); kastRound(g, x, y, w, h, 30); g.clip(); shpFit(g, im, x, y, w, h); g.restore(); };
+    const R = P.slice(2).concat(P.slice(0, 2)).slice(0, 3)   // the photos after the quote picture first, so few repeat
+      .sort((a, b) => b.naturalWidth / b.naturalHeight - a.naturalWidth / a.naturalHeight);   // the widest photo gets the wide frame on top
+    let yEnd;
+    if(R.filter(im => im.naturalHeight > im.naturalWidth * 1.1).length >= 2){   // mostly phone photos (upright): one tall photo, two beside it
+      const T = R.slice().sort((a, b) => a.naturalWidth / a.naturalHeight - b.naturalWidth / b.naturalHeight), lw = 576, rw = tw - lw - gap, lh = 990, sh = (lh - gap) / 2;
+      tile(T[0], x0, 70, lw, lh); tile(T[1], x0 + lw + gap, 70, rw, sh); tile(T[2], x0 + lw + gap, 70 + sh + gap, rw, sh); yEnd = 70 + lh;
+    } else { tile(R[0], x0, 70, tw, top); tile(R[1], x0, 70 + top + gap, hw, bh); tile(R[2], x0 + hw + gap, 70 + top + gap, hw, bh); yEnd = 70 + top + gap + bh; }
+    const hy = yEnd + Math.max(30, (H - 150 - yEnd - 70) / 2);
+    shpText(g, dog || 'Happy End', 800, 64, 44, 940, 1, W / 2, hy, 1.1, '#fff');
+    shpFoot(g, URL_T, '#fff'); out.push(c); }
+  // 4: the red card
+  out.push(shpRedCard(heart, 'Jeder Hund verdient ein Happy End.', 'Vielleicht beginnt das nächste bei dir.', URL_T));
+  const slug = (dog || 'happy-end').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'happy-end';
+  return shpPack(out, 'happy-end-' + slug);
+}
+function shpRowHTML(key, S){
+  S = S || {};
+  return `${S.items ? `<div class="kast-slides-row">${S.items.map((x, i) => `<figure><img src="${x.url}" alt="${i + 1}"><a class="btn-ghost btn-small" href="${x.url}" download="${x.name}">${t('kast_sl_save')}</a></figure>`).join('')}</div>` : ''}
+    ${S.error ? `<p class="error-text" style="display:block;">${t('kast_sl_err')}</p>` : ''}
+    <div class="kast-slides-btns"><button type="button" class="btn-primary btn-small" data-action="shp-make" data-kind="${key}" ${S.id ? `data-id="${esc(S.id)}"` : ''} ${S.busy ? 'disabled' : ''}>${S.busy ? t('working') : S.items ? t('kast_sl_again') : t('kast_sl_make')}</button>
+    ${S.items ? `<button type="button" class="btn-ghost btn-small" data-action="shp-all" data-kind="${key}">${t('shp_save_all')}</button>${navigator.share ? `<button type="button" class="btn-ghost btn-small" data-action="shp-share" data-kind="${key}">${t('shp_share_all')}</button>` : ''}` : ''}</div>`;
+}
+function shpSocialHTML(){
+  return `<div class="card kast-slides" id="shpBox" style="margin-bottom:20px;"><h3 class="kast-h4" style="margin-top:0;">${t('shp_title')}</h3><p class="hint">${t('shp_hint')}</p>
+    <h4 style="margin:16px 0 2px;">${t('shp_teaming')}</h4><p class="hint">${t('shp_teaming_hint')}</p>${shpRowHTML('teaming', shp.teaming)}
+    <h4 style="margin:22px 0 2px;">${t('shp_jrc')}</h4><p class="hint">${t('shp_jrc_hint')}</p>${shpRowHTML('jrc', shp.jrc)}</div>`;
+}
+function shpStoryHTML(s){
+  if(!shp.he || shp.he.id !== s.id) return '';
+  return `<div class="kast-slides" data-shp-story="${esc(s.id)}" style="border-top:1px solid var(--line,#ddd);padding-top:12px;"><p class="hint">${t('shp_he_hint')}</p>${shpRowHTML('he', shp.he)}
+    <button type="button" class="btn-ghost btn-small" data-action="shp-close" style="margin-top:8px;">${t('shp_close')}</button></div>`;
+}
+async function shpRun(kind, id){
+  const old = shp[kind]; shp[kind] = { busy: true, id }; render();
+  try{
+    let made;
+    if(kind === 'teaming') made = await shpTeaming();
+    else if(kind === 'jrc') made = await shpJrc();
+    else { const s = (state.happyTailsAdmin || []).find(x => x.id === id); if(!s) throw new Error('story'); made = await shpHappyEnd(s); made.id = id; }
+    if(old && old.items) old.items.forEach(x => URL.revokeObjectURL(x.url));
+    shp[kind] = made;
+  }catch(err){ console.warn('share pictures', err); shp[kind] = Object.assign({}, old && old.items && old.id === id ? old : {}, { id, error: String((err && err.message) || err) }); }
+  render();
+}
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest && e.target.closest('[data-action^="shp-"]');
+  if(!el || !session.admin) return;
+  const a = el.getAttribute('data-action'), kind = el.getAttribute('data-kind'), S = shp[kind];
+  if(a === 'shp-make'){ await shpRun(kind, el.getAttribute('data-id') || undefined); if(kind === 'he'){ const b = document.querySelector('[data-shp-story]'); if(b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } return; }
+  if(a === 'shp-copy-story'){ copyText(`${PUBLIC_PORTAL_URL}?view=happy-ends&geschichte=${encodeURIComponent(el.getAttribute('data-id'))}`, t('shp_link_copied')); return; }   // opens the story on the website (Yavuz 21 Dec)
+  if(a === 'shp-close'){ if(shp.he && shp.he.items) shp.he.items.forEach(x => URL.revokeObjectURL(x.url)); shp.he = null; render(); return; }
+  if(a === 'shp-all'){ (S && S.items || []).forEach((x, i) => setTimeout(() => { const l = document.createElement('a'); l.href = x.url; l.download = x.name; document.body.appendChild(l); l.click(); l.remove(); }, i * 400)); return; }
+  if(a === 'shp-share'){
+    const files = (S && S.items || []).map(x => new File([x.blob], x.name, { type: 'image/png' }));
+    if(navigator.canShare && !navigator.canShare({ files })){ toast(t('kast_sl_err')); return; }
+    try{ await navigator.share({ files }); }catch(_){}
+  }
+});
 function kastFundedToast(r){ ((r && r.funded) || []).forEach(x => toast(t('kast_funded_toast', { no: x.no }))); }
 document.addEventListener('click', async (e) => {
   const el = e.target.closest && e.target.closest('[data-action^="kast-"]');
