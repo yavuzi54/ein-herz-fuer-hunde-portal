@@ -1,4 +1,4 @@
-import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto } from './_lib.js';
+import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto, brake, hasLink } from './_lib.js';
 import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND, KAST_FUNDS, KAST_POOL_FUNDS } from './_giving.js';
 // All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
 // Voluntary "I cover the fees" (Michael, 6 Dec 2026): Stripe EEA card price 1,5 % + 0,25 €, rounded up so the Verein keeps the full donation.
@@ -46,6 +46,10 @@ async function rawBody(req) {
 }
 const parseJson = s => { try { return s ? JSON.parse(s) : {}; } catch (_) { return {}; } };
 const slugOk = s => (/^[a-z0-9-]{1,80}$/.test(String(s || '')) ? s : '');
+// Per visitor (SQL 69): before, the only brake was global (60 open checkouts in 10 minutes), so one script could stop
+// every donor. Now one visitor may start 12 checkouts in 10 minutes and 3 Spendenaktionen an hour (security review 20 Dec 2026).
+const PAY_BRAKE = [12, 600], CAMPAIGN_BRAKE = [3, 3600];
+const busy = res => res.status(429).json({ error: 'busy', code: 'busy' });
 
 export default async function handler(req, res) {
   const q = req.query || {};
@@ -80,6 +84,7 @@ async function checkout(req, res, b) {
   const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
   if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'not_configured', code: 'not_configured' });
+  if (!(await brake(req, 'pay', ...PAY_BRAKE))) return busy(res);
   const lang = lang2(b.lang);
   let p;
   try {
@@ -126,6 +131,7 @@ async function donate(req, res, b) {
   const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
   if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'not_configured', code: 'not_configured' });
+  if (!(await brake(req, 'pay', ...PAY_BRAKE))) return busy(res);
   const lang = lang2(b.lang);
   let p;
   try {
@@ -404,6 +410,9 @@ async function campaignNew(req, res, b) {
   if (String(b.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
   const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
   if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
+  // name + title go into a mail to the typed address: no links in them (spam guard, security review 20 Dec 2026)
+  if (hasLink(name) || /(https?:\/\/|www\.|@)/i.test(String(b.title || ''))) return res.status(400).json({ error: 'invalid', code: 'invalid' });
+  if (!(await brake(req, 'campaign', ...CAMPAIGN_BRAKE))) return busy(res);
   let c;
   try {
     c = await rpc('server_campaign_create', { p_row: { name, email, lang: lang2(b.lang), title: String(b.title || '').slice(0, 80),

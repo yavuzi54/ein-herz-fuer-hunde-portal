@@ -1,4 +1,4 @@
-import { rpc, sendEmail, onlyPost, page, supporterTemplates, isEmail, lang2, API_ORIGIN } from './_lib.js';
+import { rpc, sendEmail, onlyPost, page, supporterTemplates, isEmail, lang2, API_ORIGIN, brake } from './_lib.js';
 
 // Herzensbrief (monthly newsletter), double opt-in.
 //   POST JSON { email, lang, token? }       -> sign up (logged in with a confirmed account: on at once)
@@ -47,6 +47,8 @@ export default async function handler(req, res) {
   const token = String(body.token || '');
   if (String(body.website || '').trim()) return res.status(200).json({ ok: true, mode: 'confirm' });
   if (!token && !isEmail(email)) return res.status(400).json({ error: 'email', code: 'email' });
+  // anonymous sign-ups send a confirm mail to the typed address: at most 5 per visitor an hour (SQL 69, security review 20 Dec 2026)
+  if (!token && !(await brake(req, 'newsletter', 5, 3600))) return res.status(429).json({ error: 'busy', code: 'busy' });
   try {
     const r = await rpc('server_newsletter_subscribe', { p_email: email, p_lang: lang2(body.lang), p_token: token });
     if (r && r.mode === 'confirm') {

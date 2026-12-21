@@ -32,6 +32,12 @@ export const TEXTS = {
     update_review: d => ['Bitte prüfen', d ? `Ein Update zu ${d} wartet auf Freigabe.` : 'Ein Update wartet auf Freigabe.'],
     report: () => ['Meldung', 'Ein Beitrag oder Kommentar wurde gemeldet.'],
     found: d => ['Fundhund gemeldet', d ? `${d} hat einen gefundenen Hund gemeldet.` : 'Ein gefundener Hund wurde gemeldet.'],
+    newdog: d => ['Neuer Hund vom Team', d ? `${d} (privat, noch nicht in der Vermittlung)` : 'Das Team in Bosnien hat einen neuen Hund eingetragen.'],   // SQL 63
+    match: d => ['Neuer Hund für dich', d ? `${d} sucht ein Zuhause und passt zu deiner Suche.` : 'Ein neuer Hund passt zu deiner Suche.'],   // SQL 71
+    // SQL 75: Zuhause-Jubiläum (detail "year|2|Oskar"), same titles as the app's card
+    homeday: (k, n, name) => { const d = name || 'Dein Hund'; return [({ week: `${d} ist seit einer Woche bei dir!`, month1: `${d} ist seit einem Monat bei dir!`,
+      days100: `100 Tage zuhause: ${d}!`, month6: `${d} ist seit einem halben Jahr bei dir!`, year: n > 1 ? `${d} ist seit ${n} Jahren bei dir!` : `${d} ist seit einem Jahr bei dir!` })[k]
+      || `${d} ist bei dir zuhause!`, name ? `Wie geht es ${name}? Teil ein Foto mit allen, die ${name} kennen.` : 'Wie geht es deinem Hund? Teil ein Foto mit der Community.']; },
     // SQL 51: transport day live (detail "abfahrt|Luna"), lost dogs, foster homes
     transport_step: (s, d) => ({
       abfahrt: [`${d || 'Dein Hund'} ist losgefahren`, 'Der Transport aus Bihać ist jetzt unterwegs.'],
@@ -61,6 +67,11 @@ export const TEXTS = {
     update_review: d => ['Please check', d ? `An update about ${d} is waiting for approval.` : 'An update is waiting for approval.'],
     report: () => ['Report', 'A post or comment was reported.'],
     found: d => ['Found dog reported', d ? `${d} reported a found dog.` : 'A found dog was reported.'],
+    newdog: d => ['New dog from the team', d ? `${d} (private, not up for adoption yet)` : 'The team in Bosnia added a new dog.'],
+    match: d => ['A new dog for you', d ? `${d} is looking for a home and fits your search.` : 'A new dog fits your search.'],
+    homeday: (k, n, name) => { const d = name || 'Your dog'; return [({ week: `${d} has been with you for a week!`, month1: `${d} has been with you for a month!`,
+      days100: `100 days at home: ${d}!`, month6: `${d} has been with you for half a year!`, year: n > 1 ? `${d} has been with you for ${n} years!` : `${d} has been with you for a year!` })[k]
+      || `${d} is at home with you!`, name ? `How is ${name} doing? Share a photo with everyone who knows ${name}.` : 'How is your dog doing? Share a photo with the community.']; },
     transport_step: (s, d) => ({
       abfahrt: [`${d || 'Your dog'} is on the road`, 'The transport from Bihać has left.'],
       grenze: [`${d || 'Your dog'} is at the border`, 'The transport is at the border right now.'],
@@ -89,6 +100,10 @@ export function textFor(row, lang) {
   if (row.kind === 'stage') return T['stage_' + row.detail] || T.stage_approved;
   if (row.kind === 'transport') return T.transport(String(row.detail || 'Dein Hund').slice(0, 40));
   if (COMMUNITY_KINDS.includes(row.kind)) return T[row.kind](String(row.detail || '').slice(0, 40));
+  if (row.kind === 'homeday') {
+    const [k, n, ...name] = String(row.detail || '').split('|');
+    return T.homeday(k, Number(n) || 1, name.join('|').trim().slice(0, 40));
+  }
   if (row.kind === 'transport_step') {
     const [step, dog] = String(row.detail || '').split('|');
     const r = T.transport_step(step, String(dog || '').slice(0, 40));
@@ -96,7 +111,24 @@ export function textFor(row, lang) {
   }
   return T.news(row.title ? String(row.title).slice(0, 120) : '');
 }
-const COMMUNITY_KINDS = ['story', 'story_ok', 'comment', 'update_review', 'report', 'found', 'lost', 'lost_found', 'foster'];
+const COMMUNITY_KINDS = ['story', 'story_ok', 'comment', 'update_review', 'report', 'found', 'lost', 'lost_found', 'foster', 'newdog', 'match'];
+
+// Quiet night (21 Dec 2026, rule of the app ideas doc: "no pushes at night"): pushes that can wait (news posts, dog updates, comments,
+// "your update is online", a new dog that fits a saved search, the anniversary push) stay in the queue from 22:00 to 7:30 Vienna time and go
+// out with the first run in the morning. Chat, adoption steps, transport day, lost dogs, the main admin's own push and
+// everything for the team always go out at once. PUSH_QUIET_HOURS="22:00-07:30" (default) or "off".
+export const pushClock = { now: () => new Date() };   // tests set another time
+export function canWait(row) {
+  return ['story', 'story_ok', 'comment', 'match', 'news', 'homeday'].includes(row.kind) || (!row.kind && row.view === 'news');
+}
+export function quietNow(now = pushClock.now(), spec = process.env.PUSH_QUIET_HOURS || '22:00-07:30') {
+  const m = /^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/.exec(String(spec).trim());
+  if (!m) return false;                                                     // "off" or anything else: no quiet hours
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vienna', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now);
+  const t = Number(parts.find(x => x.type === 'hour').value) * 60 + Number(parts.find(x => x.type === 'minute').value);
+  const from = +m[1] * 60 + +m[2], to = +m[3] * 60 + +m[4];
+  return from > to ? (t >= from || t < to) : (t >= from && t < to);
+}
 
 const b64url = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 
@@ -174,13 +206,17 @@ export async function pushHandler(req, res) {
   if (!sa && !apnsOn) return res.status(200).json({ skipped: 'no push keys yet', staff, extra });
 
   try { await rpc('server_push_transport_day', {}); } catch (e) { console.warn('transport day', e.message); }
-  const rows = await rpc('server_push_pending', { p_limit: 50 });
-  const sent = [], failed = [], bad = [], stats = { ok: 0, bad: 0, fail: 0, waiting: 0, double: 0 };
+  try { await rpc('server_push_homeday', {}); } catch (e) { console.warn('homeday', e.message); }   // SQL 75 (before: function missing)
+  const quiet = quietNow();
+  // at night the held rows stay at the front of the queue: look at more rows, so a chat message behind them still goes out
+  const rows = await rpc('server_push_pending', { p_limit: quiet ? 200 : 50 });
+  const sent = [], failed = [], bad = [], stats = { ok: 0, bad: 0, fail: 0, waiting: 0, double: 0, night: 0 };
   const seen = new Set();   // one post can come as several rows (dog topic + 'paten'): one push per phone (SQL 46 gives post_id)
   let session = null;
   apnsLastError = '';
   try {
     for (const row of rows || []) {
+      if (quiet && canWait(row)) { stats.night++; continue; }   // neither sent nor failed: waits for the morning
       let rowFail = false, rowOk = false;   // a row that reached at least one phone counts as sent (no repeats on the others every 5 min)
       for (const t of row.tokens || []) {
         if (row.post_id) { const k = row.post_id + '|' + t.token; if (seen.has(k)) { stats.double++; continue; } seen.add(k); }

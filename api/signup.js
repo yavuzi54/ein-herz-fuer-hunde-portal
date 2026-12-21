@@ -1,4 +1,4 @@
-import { rpc, sendEmail, onlyPost, cors, page, supporterTemplates, isEmail, lang2, API_ORIGIN } from './_lib.js';
+import { rpc, sendEmail, onlyPost, cors, page, supporterTemplates, isEmail, lang2, API_ORIGIN, brake, hasLink } from './_lib.js';
 
 // Supporter sign-up ("Unterstützer werden"): name, email, own password, optional Herzensbrief.
 //   POST JSON { name, email, password, lang, newsletter, website }  -> always { ok: true }
@@ -37,6 +37,10 @@ export default async function handler(req, res) {
   if (String(body.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
   if (name.length < 2 || !isEmail(email)) return res.status(400).json({ error: 'missing', code: 'missing' });
   if (password.length < 10) return res.status(400).json({ error: 'password', code: 'password' });
+  // spam guard (security review 20 Dec 2026): the name goes into a mail to the typed address, so no links in it (same
+  // quiet answer as the honeypot), and one visitor may start at most 5 sign-ups an hour (SQL 69)
+  if (hasLink(name)) return res.status(200).json({ ok: true });
+  if (!(await brake(req, 'signup', 5, 3600))) return res.status(429).json({ error: 'busy', code: 'busy' });
 
   try {
     const r = await rpc('server_supporter_signup', { p_name: name, p_email: email, p_password: password, p_lang: lang, p_newsletter: !!body.newsletter });

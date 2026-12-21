@@ -1,4 +1,5 @@
-import { rpc, onlyPost, sendBatch, lang2 } from './_lib.js';
+import { rpc, onlyPost, sendBatch, lang2, brake } from './_lib.js';
+import crypto from 'node:crypto';
 import { givingTemplates, GIVING_FROM, TEAM_EMAIL } from './_giving.js';
 
 // Private documents (TRACES, Verträge …) in the private "admin-docs" bucket.
@@ -29,6 +30,7 @@ const safeName = n => String(n || 'datei')
 export default async function handler(req, res) {
   if (!onlyPost(req, res)) return;
   const { adminPassword, staffToken, action, fileName, size, id } = req.body || {};
+  if (action === 'media-upload-url') return mediaUpload(req, res);
   if (staffToken && action) return staffDocs(req, res);
   if (!adminPassword || !action) return res.status(400).json({ error: 'Missing fields' });
   try {
@@ -144,5 +146,82 @@ export async function staffDocs(req, res) {
   } catch (e) {
     const denied = /Sitzung|Kein Zugriff/.test(e.message);
     return res.status(denied ? 401 : 500).json({ error: denied ? e.message : 'Fehler beim Dokument' });
+  }
+}
+
+// ---------- Upload links for the public buckets (security review 20 Dec 2026, #3 + #6) ----------
+// Until now the portal and the app uploaded photos with the public key, so anyone could put any file into dog-photos,
+// happy-tails-media, site-documents or team-media. Now they ask here for one-time upload links, for names chosen here
+// (the same shapes as before, so every URL check in the database still matches). Team buckets need the admin password
+// (staff logins count) or a Bosnia team login; dog-photos also takes a cooperation partner's login (partner area: they
+// add and edit their own dogs, SQL 22). The Happy-End bucket also takes visitors (public Happy End form, family
+// and partner updates in the app), with a brake per visitor and an hourly cap for everyone. SQL 72 then removes the old
+// "anyone may upload / list" rules, so it runs only after the new index.html is live.
+//   photo = opt/<id>.jpg + opt/<id>-t.jpg (1600 + 640 px JPG)   plain = <id>.jpg|png (photo the browser could not shrink)
+//   video = <id>.mp4|mov|webm (team-media: v/<id>.mp4|mov)       doc = <id>.pdf|png|jpg (site documents)
+const MEDIA = {
+  'dog-photos':        { admin: true, partner: true, kinds: ['photo', 'plain'] },
+  'happy-tails-media': { admin: true, visitor: true, kinds: ['photo', 'plain', 'video'] },
+  'site-documents':    { admin: true, kinds: ['doc'] },
+  'team-media':        { admin: true, staff: true, kinds: ['photo', 'video'] },
+};
+const MEDIA_EXT = { plain: ['jpg', 'jpeg', 'png'], video: ['mp4', 'mov', 'webm'], doc: ['pdf', 'png', 'jpg', 'jpeg'] };
+const MEDIA_MB = { photo: 10, plain: 5, video: 20, doc: 10 };  // what the portal and the app check before uploading; team videos 60 MB
+const BUSY = 'Gerade kommen sehr viele Fotos an. Bitte versuch es in einer Stunde noch einmal.';
+
+// admin (main password or a staff login), partner (cooperation login), staff (Bosnia team), visitor, or null = not allowed here
+async function mediaWho(body, rules) {
+  const pw = String(body.adminPassword || ''), tok = String(body.staffToken || '');
+  if (rules.admin && pw) {
+    try { if ((await rpc('check_admin', { p_password: pw })) === true) return 'admin'; }
+    catch (e) { if (!/Passwort/.test(e.message)) throw e; }
+  }
+  if (rules.partner && body.partnerSlug && body.partnerPassword) {
+    try { await rpc('partner_login', { p_slug: String(body.partnerSlug), p_password: String(body.partnerPassword) }); return 'partner'; }
+    catch (e) { if (!/Passwort/.test(e.message)) throw e; }
+  }
+  if (rules.staff && tok) {
+    try { await rpc('field_me', { p_token: tok }); return 'staff'; }
+    catch (e) { if (!/Sitzung/.test(e.message)) throw e; }
+  }
+  return rules.visitor ? 'visitor' : null;
+}
+
+export async function mediaUpload(req, res) {
+  const body = req.body || {};
+  const bucket = String(body.bucket || ''), kind = String(body.kind || '');
+  const rules = Object.prototype.hasOwnProperty.call(MEDIA, bucket) ? MEDIA[bucket] : null;
+  if (!rules || !rules.kinds.includes(kind)) return res.status(400).json({ error: 'Unbekannter Speicherort' });
+  const ext = kind === 'photo' ? 'jpg' : String(body.ext || '').toLowerCase().replace(/^\./, '');
+  if ((kind !== 'photo' && !MEDIA_EXT[kind].includes(ext)) || (bucket === 'team-media' && ext === 'webm'))
+    return res.status(400).json({ error: 'Dateityp nicht erlaubt' });
+  const maxMb = bucket === 'team-media' && kind === 'video' ? 60 : MEDIA_MB[kind];
+  if (Number(body.size) > maxMb * 1024 * 1024) return res.status(400).json({ error: `Datei zu groß (max. ${maxMb} MB)` });
+  try {
+    const who = await mediaWho(body, rules);
+    if (!who) {
+      const staffOnly = rules.staff && body.staffToken && !body.adminPassword;
+      return res.status(401).json({ error: staffOnly ? 'Sitzung abgelaufen, bitte neu anmelden' : 'Falsches Passwort' });
+    }
+    if (who === 'visitor') {
+      if (!(await brake(req, 'upload', 40, 3600))) return res.status(429).json({ error: BUSY, code: 'busy' });
+      let all = true;   // hourly cap for all visitors together; like brake(), it stays off until SQL 69 is run
+      try { all = (await rpc('server_rate_hit', { p_bucket: 'upload-all', p_key: 'all', p_max: 400, p_window_seconds: 3600 })) !== false; } catch (_) {}
+      if (!all) return res.status(429).json({ error: BUSY, code: 'busy' });
+    }
+    const id = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}`;
+    const paths = kind === 'photo' ? [`opt/${id}.jpg`, `opt/${id}-t.jpg`]
+      : kind === 'video' && bucket === 'team-media' ? [`v/${id}.${ext}`]
+      : [`${id}.${ext}`];
+    const uploads = await Promise.all(paths.map(async p => {
+      const r = await storage(`/object/upload/sign/${bucket}/${p}`, 'POST', {});
+      const token = new URLSearchParams(String(r.url || '').split('?')[1] || '').get('token');
+      if (!token) throw new Error('Kein Upload-Token');
+      return { path: p, token };
+    }));
+    return res.status(200).json({ bucket, uploads, url: `${URL_}/storage/v1/object/public/${bucket}/${paths[0]}` });
+  } catch (e) {
+    console.error('media-upload-url', bucket, e.message);
+    return res.status(500).json({ error: 'Hochladen geht gerade nicht. Bitte versuch es gleich noch einmal.' });
   }
 }

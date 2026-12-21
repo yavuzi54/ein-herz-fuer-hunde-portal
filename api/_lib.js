@@ -1,4 +1,5 @@
 // Shared helpers for the server functions. Files starting with "_" are not public endpoints on Vercel.
+import crypto from 'node:crypto';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SECRET = process.env.SUPABASE_SECRET_KEY; // secret/service_role key, NEVER in index.html
@@ -24,6 +25,24 @@ export async function rpc(fn, args) {
     throw err;
   }
   return data;
+}
+
+// ---------- Brake per visitor (SQL 69, security review 20 Dec 2026) ----------
+// Counts requests per visitor and form in Supabase (rate_hits), so it holds across all server instances.
+// The visitor is an HMAC of the IP made with a server secret: the IP itself is never stored.
+// Vercel sets x-real-ip / x-forwarded-for itself (a browser can't fake them).
+// Returns true = go ahead. Fails open: before SQL 69 is run, or if Supabase hiccups, nobody is blocked.
+export function visitorKey(req) {
+  const h = (req && req.headers) || {};
+  const ip = String(h['x-real-ip'] || String(h['x-forwarded-for'] || '').split(',')[0] || '').trim();
+  if (!ip) return '';
+  return crypto.createHmac('sha256', String(process.env.RATE_SALT || SUPABASE_SECRET || 'ehfh')).update(ip).digest('hex');
+}
+export async function brake(req, bucket, max, windowSeconds) {
+  const key = visitorKey(req);
+  if (!key) return true;
+  try { return (await rpc('server_rate_hit', { p_bucket: bucket, p_key: key, p_max: max, p_window_seconds: windowSeconds })) !== false; }
+  catch (e) { console.warn('brake', bucket, e.message); return true; }
 }
 
 const esc = s => String(s == null ? '' : s)
@@ -133,6 +152,23 @@ export const templates = {
       ${credBox(email, password)}
       <p>Falls du diese Anfrage nicht gestellt hast, melde dich bitte bei uns.</p>`)
   }),
+  // SQL 70 (security review 20 Dec 2026): a one-time link instead of a new password, the old password keeps working
+  resetLink: ({ name, link, lang }) => lang === 'en' ? {
+    subject: 'Set a new password',
+    html: wrap('Forgot your password?', `
+      <p>Hello ${esc(name)},</p>
+      <p>someone asked for a new password for your account at Ein Herz für Hunde. Choose your new password here:</p>
+      <p>${mailBtn(link, 'Set a new password')}</p>
+      <p style="font-size:0.85rem;">The link works once and for 2 hours. If you did not ask for it, simply ignore this email: your current password stays as it is.</p>`,
+      'Questions? Just reply to this email.')
+  } : {
+    subject: 'Neues Passwort festlegen',
+    html: wrap('Passwort vergessen?', `
+      <p>Hallo ${esc(name)},</p>
+      <p>für dein Konto bei Ein Herz für Hunde wurde ein neues Passwort angefordert. Hier kannst du es festlegen:</p>
+      <p>${mailBtn(link, 'Neues Passwort festlegen')}</p>
+      <p style="font-size:0.85rem;">Der Link funktioniert einmal und 2 Stunden lang. Falls du das nicht angefordert hast, ignoriere diese E-Mail einfach: dein bisheriges Passwort bleibt, wie es ist.</p>`)
+  },
   contractSigned: ({ name, contract }, forShelter) => {
     const c = contract, d = c.dog || {}, h = c.holder || {};
     const ref = `Anzahlung ${d.name || ''}, ${[h.firstName, h.lastName].filter(Boolean).join(' ')}`;
@@ -230,7 +266,8 @@ export async function sendEmail(to, { subject, html, replyTo, from }) {
 // The store app runs the portal from inside the phone (origin capacitor://localhost on iOS,
 // https://localhost on Android) and calls these functions with absolute URLs.
 // Only these origins get CORS headers; the website itself is same-origin and needs none.
-const APP_ORIGINS = ['capacitor://localhost', 'https://localhost', 'http://localhost'];
+// (http://localhost is not here on purpose: any web page running on a visitor's own computer has that origin. Security review 20 Dec 2026.)
+const APP_ORIGINS = ['capacitor://localhost', 'https://localhost'];
 // The public website (Stripe donation form on Spenden + Helfen, SQL 28) and its Vercel previews
 const SITE_ORIGIN = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app|website-[a-z0-9-]+-yavuz16\.vercel\.app)$/;
 
@@ -268,6 +305,9 @@ export const API_ORIGIN = () => process.env.PUBLIC_API_ORIGIN || 'https://ein-he
 export const PORTAL_PAGE = 'https://einherzfuerhunde.com/vermittlung/';
 
 export const isEmail = e => typeof e === 'string' && e.length <= 200 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+// A name or title that is mailed to an address someone typed in must not carry a link or an email address
+// (spammers put "Hallo www.cheap-pills.example" into sign-up forms). Security review 20 Dec 2026.
+export const hasLink = v => /(https?:\/\/|www\.|@|\b[a-z0-9-]{2,}\.(com|net|org|info|biz|ru|cn|xyz|top|io|co|me|link|click|shop|site|online|app|de|at|ch|ba)\b)/i.test(String(v || ''));
 export const lang2 = l => (l === 'en' ? 'en' : 'de');
 const btn = (href, text) => `<p>${mailBtn(href, text)}</p>`;
 
@@ -365,7 +405,9 @@ export async function sendBatch(items) {
 }
 
 // A small branded page for links opened from emails (confirm, unsubscribe)
-export function page(res, status, { title, text, form, lang }) {
+// form: { action, fields (hidden), button, inputs?: [{ name, label, type, autocomplete, minlength }], error? }
+// link: { href, label } replaces the "Zum Portal" button under a page without a form.
+export function page(res, status, { title, text, form, lang, link }) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
@@ -376,10 +418,12 @@ export function page(res, status, { title, text, form, lang }) {
 .h img{width:44px;height:42px;vertical-align:middle;margin-right:12px;}
 .c{max-width:520px;margin:0 auto 60px;background:#fff;border-radius:0 0 22px 22px;padding:30px 26px;}
 h1{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 12px;}p{color:${brand.soft};line-height:1.6;}
-button,a.b{display:inline-block;background:${brand.clay};color:#fff;border:0;border-radius:999px;padding:13px 24px;font:700 1rem ${MAIL.font};text-decoration:none;cursor:pointer;}</style></head>
+button,a.b{display:inline-block;background:${brand.clay};color:#fff;border:0;border-radius:999px;padding:13px 24px;font:700 1rem ${MAIL.font};text-decoration:none;cursor:pointer;}
+label{display:block;font-weight:700;margin:0 0 6px;}input.i{display:block;box-sizing:border-box;width:100%;padding:12px 14px;margin:0 0 16px;border:1px solid #cfc7b8;border-radius:12px;font:1rem ${MAIL.font};}
+p.e{color:#b3261e;font-weight:700;}</style></head>
 <body><div class="h"><img src="${MAIL.logo()}" alt="">Ein Herz für Hunde</div><div class="c"><h1>${esc(title)}</h1><p>${esc(text)}</p>
-${form ? `<form method="post" action="${esc(form.action)}">${Object.entries(form.fields).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('')}<button type="submit">${esc(form.button)}</button></form>`
-       : `<p><a class="b" href="${PORTAL_PAGE}">${lang === 'en' ? 'To the portal' : 'Zum Portal'}</a></p>`}
+${form ? `<form method="post" action="${esc(form.action)}">${form.error ? `<p class="e" role="alert">${esc(form.error)}</p>` : ''}${Object.entries(form.fields).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('')}${(form.inputs || []).map(f => `<label for="f-${esc(f.name)}">${esc(f.label)}</label><input class="i" id="f-${esc(f.name)}" name="${esc(f.name)}" type="${esc(f.type || 'text')}"${f.autocomplete ? ` autocomplete="${esc(f.autocomplete)}"` : ''}${f.minlength ? ` minlength="${Number(f.minlength)}"` : ''} required>`).join('')}<button type="submit">${esc(form.button)}</button></form>`
+       : `<p><a class="b" href="${esc(link ? link.href : PORTAL_PAGE)}">${esc(link ? link.label : (lang === 'en' ? 'To the portal' : 'Zum Portal'))}</a></p>`}
 </div></body></html>`);
 }
 
