@@ -83,7 +83,7 @@ export default async function handler(req, res) {
       try {
         for (let k = 0; k < people.length; k += 100) {   // Resend: at most 100 per batch
           const part = people.slice(k, k + 100);
-          await sendBatch(part.map(p => ({ to: p.email, from: GIVING_FROM(), replyTo: TEAM_EMAIL(), ...givingTemplates.kastRoundDone({ ...m, lang: lang2(p.lang) }) })));
+          await sendBatch(part.map(p => ({ to: p.email, from: GIVING_FROM(), replyTo: TEAM_EMAIL(), ...givingTemplates.kastRoundDone({ ...m, lang: lang2(p.lang), token: p.token }) })));
           sent += part.length;
           if (k + 100 < people.length) await new Promise(r => setTimeout(r, 600));
         }

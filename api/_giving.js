@@ -365,12 +365,20 @@ export const givingTemplates = {
       `Gemeinsam haben wir ${many} eine kostenlose Kastration ermöglicht.`,
       'Heute möchten wir dir die Tiere zeigen, denen du mit deiner Unterstützung geholfen hast.'
     ];
+    // "Zeig, was du möglich gemacht hast!" (Michael via Yavuz, 22 Dec 2026, CLIENT WORDING, EN = translation)
+    const share = `<div style="background-color:#FFF0F3;border-radius:22px;padding:22px 22px 8px;margin:0 0 20px;">
+        <div style="font-family:${MAIL.font};font-weight:700;font-size:20px;line-height:1.25;color:${MAIL.ink};margin:0 0 12px;text-align:left;">${en ? 'Show what you made possible! ❤️' : 'Zeig, was du möglich gemacht hast! ❤️'}</div>
+        ${(en ? ['With your support you helped to prevent animal suffering. You can be proud of that! Feel free to take a screenshot of this email, share it in your story and tag us.',
+          'Maybe you will inspire your friends to join Jerry’s Promise too. Because the more people hear about this project, the more animals we can have neutered together.']
+          : ['Du hast mit deiner Unterstützung dazu beigetragen, Tierleid zu verhindern. Darauf darfst du stolz sein! Mach gerne einen Screenshot dieser E-Mail, teile ihn in deiner Story und markiere uns dabei.',
+          'Vielleicht inspirierst du damit auch deine Freunde, bei Jerry’s Promise mitzumachen. Denn je mehr Menschen von diesem Projekt erfahren, desto mehr Tiere können wir gemeinsam kastrieren lassen.']).map(para).join('')}${m.token ? `<p style="text-align:center;margin:6px 0 14px;">${btn(thanksLink(m.token), en ? 'See your certificate' : 'Deine Urkunde ansehen')}</p>` : ''}</div>`;   // m.token: SQL 77, each donor's own link
     const page = KAST_PAGE() + '#versprechen-' + (Number(m.no) || 0);
     return {
       subject: en ? 'Look what we achieved together! ❤️' : 'Schau, was wir gemeinsam geschafft haben! ❤️',
       html: wrap('', `${hero(WELPE(), en ? 'Look what we achieved together! ❤️' : 'Schau, was wir gemeinsam geschafft haben! ❤️', '', '50% 50%')}${top.map(para).join('')}${grid}
         ${para(en ? 'On our website you will find their photos, the vet invoices and the complete documentation.' : 'Auf unserer Website findest du ihre Fotos, die Tierarztrechnungen und die vollständige Dokumentation.')}
         <p style="text-align:center;margin:6px 0 20px;">${btn(page, en ? 'Follow what we achieve together' : 'Gemeinsam verfolgen, was wir bewirken')}</p>
+        ${share}
         ${para(en ? 'Thank you for not waiting to help until animals are already suffering.' : 'Danke, dass du nicht erst dann hilfst, wenn Tiere bereits leiden.')}
         ${para(en ? 'Your team at Jerry’s Promise ❤️' : 'Dein Team von Jerry’s Promise ❤️')}`, m.lang,
         en ? 'Questions? Simply reply to this email. No more emails about Jerry’s Promise? A short reply is enough.'
