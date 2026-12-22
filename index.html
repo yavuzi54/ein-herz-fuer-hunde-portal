@@ -871,7 +871,7 @@
   .kast-funds{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line,#ddd);font-size:.85rem;} .kast-funds span{display:grid;gap:2px;} .kast-funds b{font-size:1.05rem;} .kast-funds small{color:var(--muted,#666);}
   .kast-cost{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;} .kast-cost select,.kast-cost input{width:auto;flex:1;min-width:110px;} .kast-cost input[name=animals]{max-width:90px;}
   .kast-lines{list-style:none;padding:0;margin:0 0 6px;} .kast-lines li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line,#ddd);font-size:.9rem;}
-  .kast-split{margin:4px 0 0;font-size:.85rem;} .kast-split.off{color:#B3261E;font-weight:600;} .kast-split.ok{color:#1d6b35;}
+  .kast-split{margin:4px 0 0;font-size:.85rem;} .kast-split.off{color:#B3261E;font-weight:600;} .kast-split.ok{color:#1d6b35;} .kast-unsaved{color:#B3261E;font-size:.85rem;font-weight:700;white-space:nowrap;} .kast-unsaved[hidden]{display:none;} .kast-eur{font-size:.85rem;white-space:nowrap;} .kast-eur:empty{display:none;}
   .kast-got{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 12px;} .kast-got label{display:flex;gap:6px;align-items:center;font-size:.9rem;}
   .kast-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;} .kast-tags i{font-style:normal;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:99px;background:#f1ede8;} .kast-ftag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#FFF1DB;color:#9a5a00;margin-left:6px;}
   .give-filter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;} .give-filter button{border:1px solid var(--line,#ddd);background:#fff;color:inherit;border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;} .give-filter button.on{background:var(--ink,#24322B);color:#fff;border-color:transparent;} .give-filter small{opacity:.7;margin-left:5px;}
@@ -7874,6 +7874,7 @@ function renderInner(){
   });
   dropKeptForms.clear();
   attachViewHandlers();
+  if(session.admin && adminTab === 'kastration'){ app.querySelectorAll('form[data-kast-round]').forEach(kastLive); app.querySelectorAll('form[data-kast-cost]').forEach(kastLineEur); }
   notifyParentRoute();
   updateChatPolling();
 }
@@ -13194,7 +13195,7 @@ Object.assign(I18N.de, {
   kast_pool:'Im Topf für Promise {no}', kast_of:'von {goal}', kast_total:'Gesamt gesammelt', kast_spent:'Ausgegeben', kast_avail:'Verfügbar', kast_dogs:'Hunde', kast_cats:'Katzen',
   kast_open_round:'Offenes Promise {no}', kast_goal:'Ziel (€)', kast_slots:'Kastrationen', kast_note:'Text auf der Website (öffentlich)', kast_note_ph:'z. B. Termine ab 15. Jänner, bitte direkt beim Tierarzt anrufen',
   kast_rounds:'Promises', kast_round:'Promise {no}', kast_st_collecting:'Sammelt', kast_st_funded:'Finanziert', kast_st_in_progress:'Läuft', kast_st_completed:'Abgeschlossen',
-  kast_funded_on:'finanziert am {d}', kast_vet:'Tierarzt / Klinik', kast_start:'Beginn', kast_end:'Ende', kast_spent_round:'Davon Kastrationen (€)', kast_n_hint:'Leer lassen = Zahl aus der Galerie.',
+  kast_funded_on:'finanziert am {d}', kast_vet:'Tierarzt / Klinik', kast_start:'Beginn', kast_end:'Ende', kast_spent_round:'Davon Kastrationen', kast_unsaved:'noch nicht gespeichert', kast_n_hint:'Leer lassen = Zahl aus der Galerie.',
   kast_save:'Speichern', kast_no_rounds:'Noch kein Promise finanziert. Sobald 800 € im Topf sind, erscheint Promise 1 hier.',
   kast_docs:'Rechnung und Zahlungsbeleg', kast_doc_invoice:'Tierarzt-Rechnung', kast_doc_payment:'Zahlungsbeleg', kast_doc_other:'Sonstiges', kast_doc_label:'Beschreibung (freiwillig)',
   kast_doc_blacked:'Namen und Adressen der Besitzer:innen sind geschwärzt', kast_doc_need_black:'Bitte zuerst bestätigen, dass Namen und Adressen geschwärzt sind.', kast_doc_upload:'Datei hochladen (PDF, JPG, PNG)', kast_doc_del:'Datei wirklich löschen? Sie verschwindet auch von der Website.',
@@ -13219,7 +13220,7 @@ Object.assign(I18N.de, {
   kast_invoice:'Alle Rechnungen zusammen (freiwillig)', kast_extras:'Weitere Posten auf dieser Rechnung',
   kast_cur:'Beträge in', kast_cur_hint:'Rechnung in KM? Einfach KM wählen und die Zahlen von der Rechnung eintippen, wir rechnen in Euro um (1 € = 1,94 KM, Kurs der Bank).', kast_invoice_warn:'Gespeichert. Hinweis: Die Posten ergeben {sum}, die Rechnungen {inv}.',
   kast_bulk_title:'Fotos hochladen', kast_bulk_hint:'Alle Fotos auf einmal auswählen. Pro Foto nur Hund oder Katze antippen, fertig. Mit „Abdecken“ legst du ein Herz oder eine Unschärfe über die Wunde.', kast_bulk_pick:'📷 Fotos auswählen', kast_bulk_more:'+ weitere Fotos',
-  kast_bulk_all:'Alle sind', kast_bulk_cover:'Abdecken', kast_bulk_remove:'Entfernen', kast_bulk_save:'{n} Fotos speichern', kast_bulk_progress:'Foto {i} von {n} wird hochgeladen …', kast_bulk_done:'✓ {n} Fotos gespeichert', kast_bulk_err:'Foto {i} ging nicht: {m}',
+  kast_bulk_all:'Alle sind', kast_bulk_cover:'Abdecken', kast_bulk_remove:'Entfernen', kast_bulk_save:'{n} Fotos speichern', kast_bulk_save_to:'{n} Fotos bei Promise {no} speichern', kast_bulk_save_to1:'1 Foto bei Promise {no} speichern', kast_bulk_progress:'Foto {i} von {n} wird hochgeladen …', kast_bulk_done:'✓ {n} Fotos gespeichert', kast_bulk_err:'Foto {i} ging nicht: {m}',
   kast_ed_hint:'Tippe auf die Stelle, die du abdecken willst. Antippen und ziehen zum Verschieben. Größe: mit zwei Fingern ziehen oder mit dem Regler.', kast_ed_blur:'Unscharf', kast_ed_logo:'Logo', kast_ed_size:'Größe', kast_ed_edge:'Oben & unten unscharf', kast_ed_band:'Streifen', kast_ed_zoom:'Zoom', kast_ed_move:'Bild verschieben', kast_ed_edge_all:'Für alle Fotos übernehmen', kast_ed_edge_done:'Für alle {n} Fotos übernommen.', kast_ed_smaller:'Kleiner', kast_ed_bigger:'Größer', kast_ed_del:'Löschen', kast_ed_done:'Fertig', kast_more:'Ein Tier mit allen Angaben eintragen (Name, Chip …)',
   kast_extras_hint:'Hat der Tierarzt auf derselben Rechnung auch Chip, Impfung & Registrierung oder Einfangen abgerechnet? Hier eintragen. Jeder Posten wird aus seinem eigenen Topf bezahlt, nie aus dem Kastrationstopf.',
   kast_cost_animals:'Tiere', kast_cost_animal1:'Tier', kast_cost_add:'Posten eintragen', kast_cost_del:'Diesen Posten löschen? Das Geld geht zurück in seinen Topf, Belege dazu verschwinden von der Website.',
@@ -13235,7 +13236,7 @@ Object.assign(I18N.en, {
   kast_pool:'In the pool for promise {no}', kast_of:'of {goal}', kast_total:'Raised in total', kast_spent:'Spent', kast_avail:'Available', kast_dogs:'Dogs', kast_cats:'Cats',
   kast_open_round:'Open promise {no}', kast_goal:'Goal (€)', kast_slots:'Neuterings', kast_note:'Text on the website (public)', kast_note_ph:'e.g. appointments from 15 January, please call the vet directly',
   kast_rounds:'Promises', kast_round:'Promise {no}', kast_st_collecting:'Collecting', kast_st_funded:'Funded', kast_st_in_progress:'In progress', kast_st_completed:'Completed',
-  kast_funded_on:'funded on {d}', kast_vet:'Vet / clinic', kast_start:'Start', kast_end:'End', kast_spent_round:'Of which neutering (€)', kast_n_hint:'Empty = number from the gallery.',
+  kast_funded_on:'funded on {d}', kast_vet:'Vet / clinic', kast_start:'Start', kast_end:'End', kast_spent_round:'Of which neutering', kast_unsaved:'not saved yet', kast_n_hint:'Empty = number from the gallery.',
   kast_save:'Save', kast_no_rounds:'No promise funded yet. As soon as 800 € are in the pool, promise 1 appears here.',
   kast_docs:'Invoice and proof of payment', kast_doc_invoice:'Vet invoice', kast_doc_payment:'Proof of payment', kast_doc_other:'Other', kast_doc_label:'Description (optional)',
   kast_doc_blacked:'Names and addresses of the owners are blacked out', kast_doc_need_black:'Please confirm first that names and addresses are blacked out.', kast_doc_upload:'Upload file (PDF, JPG, PNG)', kast_doc_del:'Really delete this file? It also disappears from the website.',
@@ -13260,7 +13261,7 @@ Object.assign(I18N.en, {
   kast_invoice:'All invoices together (optional)', kast_extras:'More lines on this invoice',
   kast_cur:'Amounts in', kast_cur_hint:'Invoice in KM? Pick KM and type the numbers from the invoice, we convert to euro (1 € = 1.94 KM, bank rate).', kast_invoice_warn:'Saved. Note: the lines add up to {sum}, the invoices to {inv}.',
   kast_bulk_title:'Upload photos', kast_bulk_hint:'Pick all photos at once. Tap dog or cat on each photo, done. With “Cover” you put a heart or a blur over the wound.', kast_bulk_pick:'📷 Pick photos', kast_bulk_more:'+ more photos',
-  kast_bulk_all:'All are', kast_bulk_cover:'Cover', kast_bulk_remove:'Remove', kast_bulk_save:'Save {n} photos', kast_bulk_progress:'Uploading photo {i} of {n} …', kast_bulk_done:'✓ {n} photos saved', kast_bulk_err:'Photo {i} failed: {m}',
+  kast_bulk_all:'All are', kast_bulk_cover:'Cover', kast_bulk_remove:'Remove', kast_bulk_save:'Save {n} photos', kast_bulk_save_to:'Save {n} photos to Promise {no}', kast_bulk_save_to1:'Save 1 photo to Promise {no}', kast_bulk_progress:'Uploading photo {i} of {n} …', kast_bulk_done:'✓ {n} photos saved', kast_bulk_err:'Photo {i} failed: {m}',
   kast_ed_hint:'Tap the spot you want to cover. Tap and drag to move. Size: pinch with two fingers or use the slider.', kast_ed_blur:'Blur', kast_ed_logo:'Logo', kast_ed_size:'Size', kast_ed_edge:'Blur top & bottom', kast_ed_band:'Band', kast_ed_zoom:'Zoom', kast_ed_move:'Move photo', kast_ed_edge_all:'Use for all photos', kast_ed_edge_done:'Used for all {n} photos.', kast_ed_smaller:'Smaller', kast_ed_bigger:'Bigger', kast_ed_del:'Delete', kast_ed_done:'Done', kast_more:'Add one animal with all details (name, chip …)',
   kast_extras_hint:'Did the vet also bill chip, vaccination & registration or catching on the same invoice? Enter it here. Every line is paid from its own pool, never from the neutering pool.',
   kast_cost_animals:'animals', kast_cost_animal1:'animal', kast_cost_add:'Add line', kast_cost_del:'Delete this line? The money goes back into its pool, its receipts disappear from the website.',
@@ -13299,7 +13300,7 @@ function kastCostFormHTML(roundId){
     <select name="fund" aria-label="${t('kast_income_fund')}">${KAST_FX.map(f => `<option value="${f}">${t('kast_fund_' + f)}</option>`).join('')}</select>
     <input type="number" name="animals" min="0" max="500" placeholder="${t('kast_cost_animals')}" aria-label="${t('kast_cost_animals')}">
     <input type="number" name="amount" min="0.01" step="0.01" required placeholder="${t('kast_amount').replace(' (€)', '')}" aria-label="${t('kast_amount')}">
-    ${kastCurHTML()}
+    ${kastCurHTML(kastCurLast())}<b class="kast-eur" data-kast-eur aria-live="polite"></b>
     ${roundId ? '' : `<input name="vet" maxlength="160" list="kastVets" placeholder="${t('kast_vet')}" aria-label="${t('kast_vet')}"><datalist id="kastVets"><option value="Ortho Vet"><option value="Pet Vet"></datalist><input type="date" name="paid_on" value="${kastToday()}" aria-label="${t('kast_date')}">`}
     <button class="btn-secondary btn-small" type="submit">${t('kast_cost_add')}</button></form>`;
 }
@@ -13311,12 +13312,54 @@ function kastSplit(r, spentCents){
   const ex = r.extras || [], sum = (spentCents == null ? (Number(r.spent_cents) || 0) : spentCents) + ex.reduce((s, x) => s + (Number(x.amount_cents) || 0), 0);
   return { sum, ok: r.invoice_cents == null || r.invoice_cents === '' || Number(r.invoice_cents) === sum };
 }
-function kastSplitHTML(r){
+function kastSplitHTML(r, typed){
   const ex = r.extras || [];
   if(!ex.length && r.invoice_cents == null) return '';
   const sp = kastSplit(r), parts = [`${t('kast_fund_kastration')} ${fmtEuro(r.spent_cents || 0)}`].concat(ex.map(x => `${t('kast_fund_' + x.fund)} ${fmtEuro(x.amount_cents)}`)).join(' + ');
-  return `<p class="kast-split ${r.invoice_cents == null ? '' : sp.ok ? 'ok' : 'off'}">${parts} = <b>${fmtEuro(sp.sum)}</b>${r.invoice_cents == null ? '' : ' · ' + (sp.ok ? t('kast_split_ok') : t('kast_split_off', { sum: fmtEuro(sp.sum), inv: fmtEuro(r.invoice_cents) }))}</p>`;
+  return `<p class="kast-split ${r.invoice_cents == null ? '' : sp.ok ? 'ok' : 'off'}">${parts} = <b>${fmtEuro(sp.sum)}</b>${r.invoice_cents == null ? '' : ' · ' + (sp.ok ? t('kast_split_ok') : t('kast_split_off', { sum: fmtEuro(sp.sum), inv: fmtEuro(r.invoice_cents) }))}${typed ? ` <b class="kast-unsaved">● ${t('kast_unsaved')}</b>` : ''}</p>`;
 }
+// Yavuz 22 Dec 2026: typed 1500 / 2200 KM at the top, pressed "Add line", and the top stayed unsaved with only a red note.
+// Now the note follows what is typed, says "not saved yet", and a new line or file saves the typed top fields too.
+function kastDirty(f){ const n = v => String(v == null ? '' : v).replace(/\r\n?/g, '\n').trim(); return [...f.elements].some(el => el.name && el.name !== 'cur' && n(el.value) !== n(el.defaultValue)); }
+function kastLive(f){
+  const id = f.getAttribute('data-kast-round'), r = adminKast && (adminKast.rounds || []).find(x => x.id === id), E = f.elements, km = !!(E.cur && E.cur.value === 'km'), typed = kastDirty(f) || km;
+  f.querySelectorAll('[data-kast-unsaved]').forEach(x => { x.hidden = !typed; });
+  const box = document.querySelector(`[data-kast-split="${CSS.escape(id)}"]`); if(!r || !box || !E.spent) return;
+  const c = n => E[n].value.trim() === '' ? null : kastCents(E[n].value, km);
+  box.innerHTML = kastSplitHTML(typed ? { ...r, spent_cents: c('spent') || 0, invoice_cents: c('invoice') } : r, typed);
+}
+async function kastSaveRound(f, auto){   // auto = saved along with a line or file: an untouched € amount is not read as KM
+  const id = f.getAttribute('data-kast-round'), v = n => f.elements[n] ? f.elements[n].value.trim() : undefined, row = {}; let warn = '';
+  ['vet', 'note', 'started_on', 'completed_on', 'dogs', 'cats'].forEach(n => { if(v(n) !== undefined) row[n] = v(n); });
+  const km = !!(f.elements.cur && f.elements.cur.value === 'km');   // amounts typed in KM (1 € = 1.94 KM, bank rate)
+  const skip = n => auto && km && v(n) !== undefined && v(n) === f.elements[n].defaultValue;
+  if(v('spent') !== undefined && !skip('spent')) row.spent_cents = v('spent') === '' ? '' : String(kastCents(v('spent'), km));
+  if(v('goal') !== undefined) row.goal_cents = String(Math.round(Number(v('goal')) * 100));
+  if(v('slots') !== undefined) row.slots = v('slots');
+  if(v('invoice') !== undefined && !skip('invoice')){   // SQL 55: invoice total; the neutering part + the chip/catching lines must add up to it
+    row.invoice_cents = v('invoice') === '' ? '' : String(kastCents(v('invoice'), km));
+    const rd = adminKast && (adminKast.rounds || []).find(x => x.id === id);
+    if(rd && row.invoice_cents !== ''){
+      const sp = kastSplit({ ...rd, invoice_cents: Number(row.invoice_cents) }, row.spent_cents === '' ? 0 : Number(row.spent_cents != null ? row.spent_cents : rd.spent_cents));
+      if(!sp.ok) warn = t('kast_invoice_warn', { sum: fmtEuro(sp.sum), inv: fmtEuro(Number(row.invoice_cents)) });   // 22 Dec 2026: only a hint, never blocks saving
+    }
+  }
+  const { data, error } = await sb.rpc('admin_kast_save_round', { p_password: adminPassword, p_id: id, p_row: row });
+  if(error){ toast('Fehler: ' + error.message); return false; }
+  dropKeptForms.add(f.id); if(auto) return true;
+  await refreshAdminKast(); render(); toast(warn || t('toast_saved')); kastFundedToast(data); return true;
+}
+async function kastSaveTyped(id){ const f = id && document.getElementById('kastRound-' + id); return !f || !kastDirty(f) || kastSaveRound(f, true); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  const f = e.target && e.target.form; if(!f || !f.matches) return;
+  if(ev === 'change' && e.target.matches('[data-kast-cur]')){
+    try{ localStorage.setItem('ehfh_kast_cur', e.target.value === 'km' ? 'km' : 'eur'); }catch(_){}
+    if(f.matches('form[data-kast-round]')) document.querySelectorAll('form[data-kast-cost]').forEach(x => { if(!x.elements.amount.value) x.elements.cur.value = e.target.value; });   // KM at the top = KM for the empty line below
+  }
+  if(f.matches('form[data-kast-round]')) kastLive(f);
+  if(f.matches('form[data-kast-cost]')) kastLineEur(f);
+}));
+function kastLineEur(f){ const b = f.querySelector('[data-kast-eur]'), c = f.elements.cur.value === 'km' ? kastCents(f.elements.amount.value, true) : 0; if(b) b.textContent = c > 0 ? '= ' + fmtEuro(c) : ''; }   // 700 KM -> "= € 360,82" before it is saved
 function kastDay(v){ return v ? new Date(v).toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-AT', { day:'2-digit', month:'2-digit', year:'numeric' }) : ''; }
 function kastRoundHTML(r){
   const docs = r.docs || [];
@@ -13332,20 +13375,20 @@ function kastRoundHTML(r){
         <div class="field"><label>${t('kast_end')}</label><input type="date" name="completed_on" value="${esc(r.completed_on || '')}"></div>
         <div class="field"><label>${t('kast_dogs')}</label><input type="number" min="0" max="500" name="dogs" value="${r.dogs || ''}" placeholder="${r.animal_dogs || 0}"></div>
         <div class="field"><label>${t('kast_cats')}</label><input type="number" min="0" max="500" name="cats" value="${r.cats || ''}" placeholder="${r.animal_cats || 0}"></div>
+        <div class="field"><label>${t('kast_cur')}</label>${kastCurHTML()}</div>
         <div class="field"><label>${t('kast_spent_round')}</label><input type="number" min="0" step="0.01" name="spent" value="${r.spent_cents ? r.spent_cents / 100 : ''}"></div>
         <div class="field"><label>${t('kast_invoice')}</label><input type="number" min="0" step="0.01" name="invoice" value="${r.invoice_cents != null ? r.invoice_cents / 100 : ''}"></div>
-        <div class="field"><label>${t('kast_cur')}</label>${kastCurHTML()}</div>
       </div>
       <p class="hint" style="margin:-4px 0 4px;">${t('kast_cur_hint')}</p>
       <p class="hint" style="margin:-4px 0 8px;">${t('kast_n_hint')}</p>
       <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(r.note || '')}</textarea></div>
-      <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button>
+      <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button> <b class="kast-unsaved" data-kast-unsaved hidden>● ${t('kast_unsaved')}</b>
     </form>
     <h4 class="kast-h4">${t('kast_extras')}</h4>
     <p class="hint" style="margin:0 0 6px;">${t('kast_extras_hint')}</p>
     ${(r.extras || []).length ? `<ul class="kast-lines">${r.extras.map(kastLineHTML).join('')}</ul>` : ''}
     ${kastCostFormHTML(r.id)}
-    ${kastSplitHTML(r)}
+    <div data-kast-split="${esc(r.id)}">${kastSplitHTML(r)}</div>
     <h4 class="kast-h4">${t('kast_docs')}</h4>
     ${kastDocsHTML(docs)}
     ${kastUpHTML(r.id, false)}
@@ -13371,7 +13414,8 @@ async function kastSendMail(id, no, btn){
 // ---------- Jerry's Promise: all photos in one go + cover stickers (Michael 22 Dec 2026: "too complicated", Yavuz: emojis over the wounds) ----------
 const KAST_KM = 1.94;   // Bosnian mark: the rate their bank actually charges (Yavuz 22 Dec 2026), not the official 1.95583
 function kastCents(v, km){ const n = Number(String(v == null ? '' : v).replace(',', '.')) || 0; return Math.round((km ? n / KAST_KM : n) * 100); }
-function kastCurHTML(){ return `<select name="cur" aria-label="${t('kast_cur')}"><option value="eur">€</option><option value="km">KM</option></select>`; }
+function kastCurLast(){ try{ return localStorage.getItem('ehfh_kast_cur') === 'km' ? 'km' : 'eur'; }catch(_){ return 'eur'; } }   // the vets bill in KM: an empty line starts with the currency used last
+function kastCurHTML(sel){ return `<select name="cur" data-kast-cur aria-label="${t('kast_cur')}"><option value="eur">€</option><option value="km"${sel === 'km' ? ' selected' : ''}>KM</option></select>`; }
 const KAST_STK = ['❤️', '🐾', '🩹', '⭐', '🌼', 'logo', 'blur'];
 const KAST_LOGO_R = 981 / 1186;   // logo-promise.webp, width / height
 let kastBulk = null, kastMoreOpen = false;   // { items:[{ id, file, url, r, species, stk:[{ k, x, y, s }] }], round, edit, sel, tool, busy }; x/y = centre 0..1, s = size as share of the width
@@ -13402,9 +13446,16 @@ function kastEdHTML(it){
       <button type="button" data-action="kast-ed-del" ${has ? '' : 'disabled'}>🗑 ${t('kast_ed_del')}</button><button type="button" class="kast-ed-done" data-action="kast-ed-done">${t('kast_ed_done')}</button></div>
   </div>`;
 }
+// which promise new photos belong to: the one finished last that still misses photos (fewer photos than animals), else the oldest one at the vet
+function kastBulkRound(done){
+  const N = v => Number(v) || 0, miss = r => N(r.animal_dogs) + N(r.animal_cats) < Math.max(1, N(r.dogs) + N(r.cats)), up = [...done].sort((a, b) => a.no - b.no);
+  const last = up.filter(r => r.status === 'completed' && miss(r)).sort((a, b) => String(a.completed_on || '').localeCompare(String(b.completed_on || '')) || a.no - b.no).pop();
+  return (last || up.find(r => r.status === 'in_progress' && miss(r)) || up.find(r => r.status === 'in_progress') || up.find(r => r.status === 'funded') || {}).id || '';
+}
 function kastBulkHTML(done){
   const B = kastBulk, n = B ? B.items.length : 0;
-  if(B && B.round === undefined) B.round = (done.find(r => r.status === 'in_progress') || done.find(r => r.status === 'funded') || {}).id || '';
+  if(B && B.round === undefined) B.round = kastBulkRound(done);
+  const to = B && done.find(r => r.id === B.round);
   const sp = (on, attrs) => `<span class="kast-sp"><button type="button" class="${on === 'cat' ? 'on' : ''}" ${attrs} data-sp="cat">🐱 ${t('kast_cat')}</button><button type="button" class="${on === 'dog' ? 'on' : ''}" ${attrs} data-sp="dog">🐶 ${t('kast_dog')}</button></span>`;
   return `<div class="card kast-bulk" id="kastBulk">
     <h4>${t('kast_bulk_title')}</h4><p class="hint" style="margin:0;">${t('kast_bulk_hint')}</p>
@@ -13417,7 +13468,7 @@ function kastBulkHTML(done){
       <div class="kast-bulk-btns">${sp(it.species, `data-action="kast-bulk-sp" data-i="${i}"`)}
         <button type="button" class="btn-secondary btn-small" data-action="kast-bulk-edit" data-i="${i}">${t('kast_bulk_cover')}${it.stk.length ? ' ✓' : ''}</button>
         <button type="button" class="btn-ghost btn-small" data-action="kast-bulk-del" data-i="${i}">${t('kast_bulk_remove')}</button></div></div>`).join('')}</div>
-    <button type="button" class="btn-primary" data-action="kast-bulk-save" ${B.busy ? 'disabled' : ''}>${B.busy ? t('working') : t('kast_bulk_save', { n })}</button>` : ''}
+    <button type="button" class="btn-primary" data-action="kast-bulk-save" ${B.busy ? 'disabled' : ''}>${B.busy ? t('working') : to ? t(n === 1 ? 'kast_bulk_save_to1' : 'kast_bulk_save_to', { n, no: to.no }) : t('kast_bulk_save', { n })}</button>` : ''}
     ${B && B.edit != null && B.items[B.edit] ? kastEdHTML(B.items[B.edit]) : ''}
   </div>`;
 }
@@ -13498,7 +13549,7 @@ async function kastBulkSave(){
 }
 document.addEventListener('change', async (e) => {
   const el = e.target; if(!el || !el.matches || !session.admin) return;
-  if(el.matches('[data-kast-bulk-round]')){ if(kastBulk) kastBulk.round = el.value; return; }
+  if(el.matches('[data-kast-bulk-round]')){ if(kastBulk){ kastBulk.round = el.value; render(); } return; }
   if(!el.matches('[data-kast-bulk-pick]') || !el.files || !el.files.length) return;
   const files = [...el.files].slice(0, 40); el.value = '';
   if(!kastBulk) kastBulk = { items: [], edit: null, sel: null, tool: KAST_STK[0] };
@@ -13749,18 +13800,31 @@ function kastFit(g, text, font, size, min, max, rows){
 }
 function kastRound(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 // the numbers, worked out like the website (jerry-hilft.js): funded = places of every filled promise + filled places of the open one; the vets add 1 per 10
+// what is only ordered (planned animals and typed amounts of Promises still at the vet), same rule as tally() in jerry-hilft.js: completed, with an invoice, or in the gallery = done / paid
+function kastOrdered(d){
+  const o = { animals: 0, kastration: 0, chip: 0, einfangen: 0 }, seen = {};
+  (d.animals || []).forEach(a => { if(a.neutered !== false){ const k = a.round + (a.species === 'cat' ? 'c' : 'd'); seen[k] = (seen[k] || 0) + 1; } });
+  (d.rounds || []).forEach(r => {
+    if(r.status === 'completed') return;
+    o.animals += Math.max((Number(r.dogs) || 0) - (seen[r.no + 'd'] || 0), 0) + Math.max((Number(r.cats) || 0) - (seen[r.no + 'c'] || 0), 0);
+    if((r.docs || []).length) return;
+    o.kastration += Number(r.spent_cents) || 0; (r.extras || []).forEach(x => { if(x.fund === 'chip' || x.fund === 'einfangen') o[x.fund] += Number(x.cents) || 0; });
+  });
+  return o;
+}
 function kastSlideData(d){
   const c = d.current || {}, goal = Number(c.goal_cents) || 80000, slots = Number(c.slots) || 10, per = goal / slots, raised = Math.min(Number(c.raised_cents) || 0, goal);
   const rs = d.rounds || [], funded = rs.reduce((a, r) => a + (Number(r.slots) || 10), 0) + Math.floor(raised / per);
   const feed = (Array.isArray(d.feed) ? d.feed : []).filter(e => ['gift', 'round', 'done', 'doc'].includes(e.t)).slice(0, 5);
-  return { no: c.no || 1, goal, slots, per, raised, rounds: rs.length, funded, free: Math.floor(funded / 10), done: (Number(d.dogs) || 0) + (Number(d.cats) || 0),
+  return { no: c.no || 1, goal, slots, per, raised, rounds: rs.length, funded, free: Math.floor(funded / 10), done: (Number(d.dogs) || 0) + (Number(d.cats) || 0) - kastOrdered(d).animals,
     kept: rs.filter(r => r.status === 'completed').length, total: kastSlidesAll ? kastAll(d) : Number(d.total_cents) || 0, funds: kastSlidesAll ? kastFundRows(d) : null, gifts: Number(d.gifts) || 0, monthly: Number(d.monthly) || 0, feed };
 }
 // all three funds, like "Unser Topf" on the website (Michael, 17 Dec 2026): "Das ganze Promise" is already split into them, so nothing counts twice
 function kastFundRows(d){
   const F = d.funds || {}; if(!F.chip) return null;
-  return [['Kastration', Number(d.total_cents) || 0, Number(d.spent_cents) || 0], ['Chip, Impfung & Registrierung', Number(F.chip.raised_cents) || 0, Number(F.chip.spent_cents) || 0],
-    ['Einfangen mit Sedierung', Number((F.einfangen || {}).raised_cents) || 0, Number((F.einfangen || {}).spent_cents) || 0]];
+  const o = kastOrdered(d);   // [name, came in, paid or ordered, of it only ordered]
+  return [['Kastration', Number(d.total_cents) || 0, Number(d.spent_cents) || 0, o.kastration], ['Chip, Impfung & Registrierung', Number(F.chip.raised_cents) || 0, Number(F.chip.spent_cents) || 0, o.chip],
+    ['Einfangen mit Sedierung', Number((F.einfangen || {}).raised_cents) || 0, Number((F.einfangen || {}).spent_cents) || 0, o.einfangen]];
 }
 function kastAll(d){ const r = kastFundRows(d); return r ? r.reduce((a, x) => a + x[1], 0) : Number(d.total_cents) || 0; }
 const KAST_FUNDS_DE = { chip: 'Chip & Registrierung', einfangen: 'Einfangen', komplett: 'Das ganze Promise' };
@@ -13807,22 +13871,22 @@ async function kastMakeSlides(d){
     g.font = '600 42px ' + FONT; g.globalAlpha = .92; center(g, 'Update vom ' + day, y); g.globalAlpha = 1; y += tight ? 74 : 104;
     const big = kastFit(g, kastEur(X.total), '800 {s}px ' + FONT, tight ? 160 : 175, 110, 940, 1); g.font = '800 ' + big.size + 'px ' + FONT; center(g, big.lines[0], y); y += big.size * 1.08 + (tight ? 18 : 28);
     g.font = '600 52px ' + FONT; center(g, 'gemeinsam gespendet', y); y += tight ? 84 : 100;
-    if(FR){   // three small bars: white = paid to the vet, see-through white = still in the pot (Yavuz: no black)
+    if(FR){   // three small bars: white = paid to the vet, half white = ordered, see-through white = still in the pot (Yavuz: no black)
       const x0 = 90, rw = W - 180, rh = 92;
       FR.forEach(r => {
         g.fillStyle = 'rgba(255,255,255,.14)'; kastRound(g, x0, y, rw, rh, 26); g.fill();
         g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '600 32px ' + FONT; g.fillText(r[0], x0 + 28, y + 14);
         g.textAlign = 'right'; g.font = '800 40px ' + FONT; g.fillText(kastEur(r[1]), x0 + rw - 28, y + 10);
-        const bx = x0 + 28, bw = rw - 56, by = y + 60, paid = r[1] ? Math.min(Math.max(r[2], 0), r[1]) / r[1] : 0;
+        const bx = x0 + 28, bw = rw - 56, by = y + 60, used = r[1] ? Math.min(Math.max(r[2], 0), r[1]) / r[1] : 0, paid = r[1] ? Math.max(used - (r[3] || 0) / r[1], 0) : 0;
         g.fillStyle = 'rgba(255,255,255,.32)'; kastRound(g, bx, by, bw, 14, 7); g.fill();
+        if(used > paid){ g.fillStyle = 'rgba(255,255,255,.45)'; kastRound(g, bx, by, Math.max(14, bw * used), 14, 7); g.fill(); }
         if(paid > 0){ g.fillStyle = '#fff'; kastRound(g, bx, by, Math.max(14, bw * paid), 14, 7); g.fill(); }
         y += rh + 12;
       });
       g.font = '500 30px ' + FONT; g.textAlign = 'left';
-      const l1 = 'beim Tierarzt bezahlt', l2 = 'noch im Topf', w1 = g.measureText(l1).width, w2 = g.measureText(l2).width, tw = 30 + w1 + 44 + 30 + w2;
-      let lx = (W - tw) / 2; y += 4;
-      g.fillStyle = '#fff'; kastRound(g, lx, y + 6, 20, 20, 5); g.fill(); g.fillText(l1, lx + 30, y); lx += 30 + w1 + 44;
-      g.fillStyle = 'rgba(255,255,255,.32)'; kastRound(g, lx, y + 6, 20, 20, 5); g.fill(); g.fillStyle = '#fff'; g.fillText(l2, lx + 30, y);
+      const lg = [['beim Tierarzt bezahlt', '#fff'], ['beauftragt', 'rgba(255,255,255,.63)'], ['noch im Topf', 'rgba(255,255,255,.32)']].filter((l, i) => i !== 1 || FR.some(r => r[3] > 0)).map(l => [...l, 30 + g.measureText(l[0]).width]);
+      let lx = (W - lg.reduce((a, l) => a + l[2], 0) - 44 * (lg.length - 1)) / 2; y += 4;
+      lg.forEach(l => { g.fillStyle = l[1]; kastRound(g, lx, y + 6, 20, 20, 5); g.fill(); g.fillStyle = '#fff'; g.fillText(l[0], lx + 30, y); lx += l[2] + 44; });
       footer(g, '#fff'); out.push(c);
     } else {
     const sm = kastFit(g, 'Kostenlose Kastrationen für Hunde und Katzen in Bosnien.', '500 {s}px ' + FONT, 44, 34, 860, 2);
@@ -14291,31 +14355,13 @@ document.addEventListener('change', async (e) => {
     ? await sb.rpc('admin_kast_add_cost_doc', { p_password: adminPassword, p_cost: rid, p_kind: kind, p_label: label, p_url: r.data.url })
     : await sb.rpc('admin_kast_add_doc', { p_password: adminPassword, p_round: rid, p_kind: kind, p_label: label, p_url: r.data.url });
   if(error){ toast('Fehler: ' + error.message); return; }
-  await refreshAdminKast(); render(); toast(t('toast_saved'));
+  const top = await kastSaveTyped(rid);
+  await refreshAdminKast(); render(); if(top) toast(t('toast_saved'));
 });
 document.addEventListener('submit', async (e) => {
   const f = e.target;
   if(!f.matches || !session.admin) return;
-  if(f.matches('form[data-kast-round]')){
-    e.preventDefault();
-    const v = n => f.elements[n] ? f.elements[n].value.trim() : undefined, row = {}; let warn = '';
-    ['vet', 'note', 'started_on', 'completed_on', 'dogs', 'cats'].forEach(n => { if(v(n) !== undefined) row[n] = v(n); });
-    const km = !!(f.elements.cur && f.elements.cur.value === 'km');   // amounts typed in KM (1 € = 1.94 KM, bank rate)
-    if(v('spent') !== undefined) row.spent_cents = v('spent') === '' ? '' : String(kastCents(v('spent'), km));
-    if(v('goal') !== undefined) row.goal_cents = String(Math.round(Number(v('goal')) * 100));
-    if(v('slots') !== undefined) row.slots = v('slots');
-    if(v('invoice') !== undefined){   // SQL 55: invoice total; the neutering part + the chip/catching lines must add up to it
-      row.invoice_cents = v('invoice') === '' ? '' : String(kastCents(v('invoice'), km));
-      const rd = adminKast && (adminKast.rounds || []).find(x => x.id === f.getAttribute('data-kast-round'));
-      if(rd && row.invoice_cents !== ''){
-        const sp = kastSplit({ ...rd, invoice_cents: Number(row.invoice_cents) }, row.spent_cents === '' ? 0 : Number(row.spent_cents != null ? row.spent_cents : rd.spent_cents));
-        if(!sp.ok) warn = t('kast_invoice_warn', { sum: fmtEuro(sp.sum), inv: fmtEuro(Number(row.invoice_cents)) });   // 22 Dec 2026: only a hint, never blocks saving
-      }
-    }
-    const { data, error } = await sb.rpc('admin_kast_save_round', { p_password: adminPassword, p_id: f.getAttribute('data-kast-round'), p_row: row });
-    if(error){ toast('Fehler: ' + error.message); return; }
-    dropKeptForms.add(f.id); await refreshAdminKast(); render(); toast(warn || t('toast_saved')); kastFundedToast(data); return;
-  }
+  if(f.matches('form[data-kast-round]')){ e.preventDefault(); await kastSaveRound(f); return; }
   if(f.matches('form[data-kast-cost]')){   // SQL 55: chip / catching line, on a promise's invoice or on its own
     e.preventDefault();
     const c = kastCents(f.elements.amount.value, !!(f.elements.cur && f.elements.cur.value === 'km'));
@@ -14325,7 +14371,8 @@ document.addEventListener('submit', async (e) => {
     if(f.elements.paid_on) row.paid_on = f.elements.paid_on.value;
     const { error } = await sb.rpc('admin_kast_save_cost', { p_password: adminPassword, p_id: null, p_row: row });
     if(error){ toast('Fehler: ' + error.message); return; }
-    dropKeptForms.add(f.id); await refreshAdminKast(); render(); toast(t('toast_saved')); return;
+    const top = await kastSaveTyped(row.round_id);
+    dropKeptForms.add(f.id); await refreshAdminKast(); render(); if(top) toast(t('toast_saved')); return;
   }
   if(f.id === 'kastAnimalForm'){
     e.preventDefault();
