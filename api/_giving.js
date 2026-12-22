@@ -30,11 +30,11 @@ const JERRY = () => MAIL.logo().replace('logo-mail.png', 'spende-jerry.jpg');
 export const JERRY_SLUG = 'jerrys-rescue-center';
 export const GIVING_FROM = () => process.env.GIVING_FROM || 'Ein Herz für Hunde <spende@einherzfuerhunde.com>';
 export const KAST_FUND = 'kastration';     // "Jerry’s Promise" (was "Jerry hilft!") Kastrationsfonds (SQL 44)
-export const KAST_FUNDS = [KAST_FUND, 'chip', 'einfangen', 'komplett'];   // + Chip, Heimtierausweis, Tollwut-Impfung & Registrierung 30 € / Einfangen mit Sedierung 40 € (SQL 55)
-// / Das ganze Promise 150 € (SQL 56: split 80 : 30 : 40 over the three funds)
-// the parts of a 'komplett' amount, exactly as SQL 56 kast_share() splits it (80 : 30 : 40, rest to Einfangen)
+export const KAST_FUNDS = [KAST_FUND, 'chip', 'einfangen', 'komplett'];   // + Chip, Heimtierausweis, Tollwut-Impfung & Registrierung 40 € (30 € before SQL 76) / Einfangen mit Sedierung 40 € (SQL 55)
+// / Das ganze Promise 160 € (SQL 76: split 80 : 40 : 40; SQL 56 had 150 € = 80 : 30 : 40, still used for money given before 76 ran)
+// the parts of a 'komplett' amount, as SQL 76 kast_share() splits new money (80 : 40 : 40, rest to Einfangen)
 export function kastShares(cents) {
-  const c = Math.round(Number(cents) || 0), k = Math.round(c * 80 / 150), ch = Math.round(c * 30 / 150);
+  const c = Math.round(Number(cents) || 0), k = Math.round(c * 80 / 160), ch = Math.round(c * 40 / 160);
   return { kastration: k, chip: ch, einfangen: c - k - ch };
 }
 const kastSplit = c => { const s = kastShares(c); return `${eur(s.kastration, 'de')} Kastration · ${eur(s.chip, 'de')} Chip, Impfung & Registrierung · ${eur(s.einfangen, 'de')} Einfangen`; };
@@ -121,11 +121,11 @@ export const givingTemplates = {
     if (i.kind === 'donation' && i.kast) {
       // chip / einfangen (SQL 55): the same letter, only the fund sentences differ (MY wording, not Michael's: flagged to Yavuz 15 Dec 2026)
       const fx = i.fund === 'chip' ? (en ? [
-        'Your donation goes straight into our fund for chip, vaccination and registration. With every 30 euros, a dog or cat in Bihać gets a microchip, a pet passport, a rabies vaccination and is officially registered.',
+        'Your donation goes straight into our fund for chip, vaccination and registration. With every 40 euros, a dog or cat in Bihać gets a microchip, a pet passport, a rabies vaccination and is officially registered.',
         'The best part? You can follow what we achieve together at any time. We document every animal and publish the vet invoices and proofs of payment that go with them.',
         'And we carry on. Because our help has no final fundraising goal.'
       ] : [
-        'Deine Spende fließt direkt in unseren Fonds für Chip, Impfung und Registrierung. Mit jeweils 30 Euro bekommt ein Hund oder eine Katze in Bihać einen Chip, einen Heimtierausweis, eine Tollwut-Impfung und wird offiziell registriert.',
+        'Deine Spende fließt direkt in unseren Fonds für Chip, Impfung und Registrierung. Mit jeweils 40 Euro bekommt ein Hund oder eine Katze in Bihać einen Chip, einen Heimtierausweis, eine Tollwut-Impfung und wird offiziell registriert.',
         'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren jedes Tier und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
         'Und es geht weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
       ]) : i.fund === 'einfangen' ? (en ? [
@@ -137,11 +137,11 @@ export const givingTemplates = {
         'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren jedes Tier und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
         'Und es geht weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
       ]) : i.fund === 'komplett' ? (en ? [
-        'Your donation is our whole promise for a street dog in Bihać: safe catching with sedation, neutering, a microchip, a pet passport, a rabies vaccination and official registration. We split it over our three funds: 80 euros for neutering, 30 euros for chip, vaccination and registration and 40 euros for catching, for every 150 euros.',
+        'Your donation is our whole promise for a street dog in Bihać: safe catching with sedation, neutering, a microchip, a pet passport, a rabies vaccination and official registration. We split it over our three funds: 80 euros for neutering, 40 euros for chip, vaccination and registration and 40 euros for catching, for every 160 euros.',
         'The best part? You can follow what we achieve together at any time. We document every animal and publish the vet invoices and proofs of payment that go with them.',
         'And we carry on. Because our help has no final fundraising goal.'
       ] : [
-        'Deine Spende ist unser ganzes Promise für einen Straßenhund in Bihać: sicheres Einfangen mit Sedierung, Kastration, Chip, Heimtierausweis, Tollwut-Impfung und offizielle Registrierung. Wir teilen sie auf unsere drei Fonds auf: von je 150 Euro gehen 80 Euro in die Kastration, 30 Euro in Chip, Impfung und Registrierung und 40 Euro in das Einfangen.',
+        'Deine Spende ist unser ganzes Promise für einen Straßenhund in Bihać: sicheres Einfangen mit Sedierung, Kastration, Chip, Heimtierausweis, Tollwut-Impfung und offizielle Registrierung. Wir teilen sie auf unsere drei Fonds auf: von je 160 Euro gehen 80 Euro in die Kastration, 40 Euro in Chip, Impfung und Registrierung und 40 Euro in das Einfangen.',
         'Das Besondere daran? Du kannst jederzeit nachvollziehen, was wir gemeinsam bewirken. Wir dokumentieren jedes Tier und veröffentlichen die dazugehörigen Tierarztrechnungen und Zahlungsnachweise.',
         'Und es geht weiter. Denn unsere Hilfe hat kein endgültiges Spendenziel.'
       ]) : null;
