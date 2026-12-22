@@ -20,6 +20,37 @@
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/fraunces-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Karla';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/karla-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Karla';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/karla-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  .error-text.pay-stuck{color:var(--ink);background:#fff7e6;border:1px solid #e8c77a;border-radius:10px;padding:12px 14px;}
+  .pay-stuck-txt{display:block;margin-bottom:10px;font-weight:600;}
+  .pay-stuck-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;width:100%;justify-content:center;}
+  .pay-stuck-btn svg{width:16px;height:16px;}
+  /* Jerry's Promise: photos in one go + cover stickers (22 Dec 2026) */
+  .kast-bulk h4{margin:0 0 4px;} .kast-bulk-pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:10px 0 4px;}
+  .kast-bulk-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px;} .kast-bulk-bar select{max-width:200px;margin-left:6px;}
+  .kast-bulk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin:10px 0 14px;align-items:start;}
+  .kast-bulk-item{background:#fff;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.08);}
+  .kast-bulk-btns{display:flex;flex-wrap:wrap;gap:6px;padding:8px;justify-content:center;}
+  .kast-sp{display:inline-flex;border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,.18);vertical-align:middle;} .kast-sp button{border:0;background:#fff;color:#24322B;padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer;}
+  .kast-sp button.on{background:#24322B;color:#fff;}
+  .kast-ed-pic{position:relative;overflow:hidden;container-type:inline-size;background:#f4f1ee;line-height:0;width:100%;}
+  .kast-ed-pic img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;}
+  .kast-stk{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;line-height:1;pointer-events:none;user-select:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;}
+  .kast-stk.blur{border-radius:50%;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:rgba(240,235,230,.12);-webkit-mask-image:radial-gradient(circle closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 58%,transparent 100%);}
+  .kast-stk.logo{background:#fff;border-radius:9%;box-shadow:0 2px 10px rgba(0,0,0,.25);overflow:hidden;} .kast-stk.logo img{width:88%;height:88%;object-fit:contain;display:block;pointer-events:none;}
+  .kast-ed-pic img.kast-zimg{position:absolute;max-width:none;width:100%;height:100%;}
+  .kast-edge{position:absolute;left:0;right:0;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:rgba(240,235,230,.08);}
+  .kast-edge.t{top:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);} .kast-edge.b{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%);}
+  .kast-ed-edge{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;width:min(92vw,520px);margin:0 auto;color:#fff;font-size:.9rem;} .kast-ed-edge label{display:flex;align-items:center;gap:8px;flex:1 1 200px;} .kast-ed-edge input{flex:1;accent-color:#D2223E;}
+  .kast-ed-edge button{border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#24322B;font:inherit;cursor:pointer;} .kast-ed-edge button.on{background:#F2C94C;}
+  .kast-ed-tools button img{height:1.4em;width:auto;vertical-align:middle;margin-right:4px;} .kast-ed-range{display:flex;align-items:center;gap:10px;width:min(92vw,520px);margin:0 auto;color:#fff;font-size:.9rem;} .kast-ed-range input{flex:1;accent-color:#D2223E;}
+  .kast-ed{position:fixed;inset:0;z-index:300;background:rgba(15,15,15,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px;}
+  .kast-ed-box{touch-action:none;cursor:crosshair;border-radius:8px;max-width:92vw;}
+  .kast-ed-box .kast-stk{pointer-events:auto;cursor:grab;} .kast-ed-box .kast-stk.sel{outline:2px dashed #fff;outline-offset:3px;border-radius:50%;} .kast-ed-box .kast-stk.logo.sel{border-radius:9%;}
+  .kast-ed-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px;}
+  .kast-ed-tools button{background:#fff;color:#24322B;border:0;border-radius:999px;padding:8px 13px;font:inherit;font-size:1rem;cursor:pointer;} .kast-ed-tools button.on{background:#f2c14e;} .kast-ed-tools button:disabled{opacity:.4;cursor:default;}
+  .kast-ed-tools .kast-ed-done{background:#D2223E;color:#fff;font-weight:700;}
+  .kast-ed-hint{color:#fff;font-size:.88rem;text-align:center;max-width:520px;margin:0;line-height:1.4;}
+  details.kast-more{margin-top:10px;} details.kast-more>summary{cursor:pointer;font-weight:600;padding:8px 0;}
 </style>
 <style>
   :root{
@@ -10952,7 +10983,7 @@ Object.assign(I18N.de, {
   give_err_missing:'Bitte Name, E-Mail und Zustimmung angeben.', give_err_receipt:'Bitte Vor- und Nachname für die Bestätigung angeben.',
   give_err_funded:'Dieser Wunsch von {name} wurde gerade erfüllt. Danke trotzdem!', give_err_setup:'Die Online-Zahlung ist noch nicht eingerichtet. Bitte versuche es bald wieder.',
   give_err_busy:'Gerade geht es nicht. Bitte in ein paar Minuten noch einmal.', give_err_dog:'Dieser Hund ist leider nicht mehr verfügbar.',
-  give_open_link:'Zur Zahlung bei Stripe',
+  give_open_link:'Zur Zahlung bei Stripe', pay_stuck:'Dein Browser hat die Weiterleitung blockiert. Tippe hier, um die sichere Zahlung bei Stripe zu öffnen:',
   thanks_loading:'Einen Moment, wir holen dein Dankeschön …', thanks_pending:'Deine Zahlung wird gerade bestätigt …',
   thanks_pending_late:'Alles ist eingerichtet! Bei einer Lastschrift wird deine Zahlung in den nächsten Werktagen von deinem Konto abgebucht. Sobald sie bestätigt ist, bekommst du eine E-Mail von uns.',
   thanks_notfound:'Diesen Dankeschön-Link finden wir nicht.', thanks_failed:'Die Zahlung wurde nicht abgeschlossen. Es wurde nichts abgebucht.',
@@ -11043,7 +11074,7 @@ Object.assign(I18N.en, {
   give_err_missing:'Please enter name, email and agree.', give_err_receipt:'Please enter first and last name for the confirmation.',
   give_err_funded:'This wish of {name} was just fulfilled. Thank you anyway!', give_err_setup:'Online payment is not set up yet. Please try again soon.',
   give_err_busy:'Not possible right now. Please try again in a few minutes.', give_err_dog:'Sorry, this dog is no longer available.',
-  give_open_link:'Go to the Stripe payment',
+  give_open_link:'Go to the Stripe payment', pay_stuck:'Your browser blocked the redirect. Tap here to open the secure payment at Stripe:',
   thanks_loading:'One moment, getting your thank-you …', thanks_pending:'Your payment is being confirmed …',
   thanks_pending_late:'All set! With a direct debit, your payment will be collected from your bank account within the next few business days. As soon as it is confirmed, you will get an email from us.',
   thanks_notfound:'We cannot find this thank-you link.', thanks_failed:'The payment was not completed. Nothing was charged.',
@@ -11757,6 +11788,7 @@ document.addEventListener('submit', async (e) => {
     public_name: f.elements.public_name.checked, cover_fee: !!(f.elements.cover_fee && f.elements.cover_fee.checked), name: v('name'), email: v('email'), message: v('message'), consent: true, lang, website: v('website') });
   if(!r.ok || !r.data || !r.data.url){ const c = r.data && r.data.code; return show(t(c === 'amount' ? 'ca_err_amount' : c === 'campaign' ? 'ca_err_campaign' : c === 'busy' ? 'ca_err_busy' : 'ca_err')); }
   if(!goToCheckout(r.data.url)) show(t('ca_err'));
+  else { checkoutStuck(r.data.url, err, null); setTimeout(() => { btn.disabled = false; }, 2500); }
 });
 
 // "I cover the payment fees" (Michael, 6 Dec 2026): same formula as api/pay.js feeFor (Stripe 1,5 % + 0,25 €)
@@ -11816,6 +11848,18 @@ function giveOverlayHTML(){
   </div>`;
 }
 // Stripe Checkout cannot run inside the website's iframe: open it in the whole window.
+// Safety net (22 Dec 2026, a donor was "thrown back" on the Wunschzettel): some phone browsers (iPhone Safari, Facebook/Instagram
+// in-app browsers) silently block the framed portal from moving the whole page to Stripe. If we are still here after 2.5 s,
+// show a button that opens Stripe directly; a tap is a real user action, which every browser allows.
+function checkoutStuck(url, box, btn){
+  if(!box) return;
+  setTimeout(() => {
+    if(document.hidden || !box.isConnected) return;
+    if(btn){ btn.disabled = false; if(btn.lastElementChild) btn.lastElementChild.textContent = t('give_pay_btn'); }
+    box.innerHTML = `<span class="pay-stuck-txt">${t('pay_stuck')}</span><a class="btn-primary pay-stuck-btn" href="${esc(url)}" target="_blank" rel="noopener">${ic.lock}<span>${t('give_open_link')}</span></a>`;
+    box.classList.add('pay-stuck'); box.style.display = 'block';
+  }, 2500);
+}
 function goToCheckout(url){
   if(!/^https:\/\/checkout\.stripe\.com\//.test(String(url))) return false;
   try{ if(window.top !== window.self){ window.top.location.href = url; return true; } }catch(_){}
@@ -12143,7 +12187,9 @@ function giveCat(x){ return KAST_ALL.includes(x.fund) ? x.fund : x.campaign ? 'c
 function giveIn(x, f){ return f === 'all' || (f === 'jp' ? KAST_ALL.includes(x.fund) : giveCat(x) === f); }
 function givePaidCents(x){ return ['paid', 'fallback', 'cancelled'].includes(x.status) && x.paid_at ? (Number(x.amount_cents) || 0) * Math.max(Number(x.months_paid) || 0, 1) : 0; }
 // the parts of a 'komplett' amount, exactly as SQL 56 kast_share() and api/_giving.js kastShares() split it
-function giveShares(cents){ const c = Math.round(Number(cents) || 0), k = Math.round(c * 80 / 150), ch = Math.round(c * 30 / 150); return { kastration: k, chip: ch, einfangen: c - k - ch }; }
+// SQL 76 (22 Dec 2026): money given from then on is split 80 : 40 : 40 (160 €), older money keeps 80 : 30 : 40 (150 €)
+const KAST_NEW_SPLIT = '2026-12-22T15:00:00Z';
+function giveShares(cents, at){ const old = at && String(at) < KAST_NEW_SPLIT, c = Math.round(Number(cents) || 0), k = Math.round(c * 80 / (old ? 150 : 160)), ch = Math.round(c * (old ? 30 : 40) / (old ? 150 : 160)); return { kastration: k, chip: ch, einfangen: c - k - ch }; }
 function giveShown(dons){ return dons.filter(x => giveIn(x, giveFilter)); }
 function giveFilterHTML(dons){
   const real = dons.filter(x => x.status !== 'pending');
@@ -12156,7 +12202,7 @@ function giveFilterHTML(dons){
 }
 function giveWhatHTML(x, typeOf, dogName){
   if(KAST_ALL.includes(x.fund)){
-    const sp = x.fund === 'komplett' ? giveShares(x.amount_cents) : null;
+    const sp = x.fund === 'komplett' ? giveShares(x.amount_cents, x.created_at) : null;
     return `<b>Jerry’s Promise</b><span class="kast-ftag">${esc(t('kast_fund_' + x.fund))}</span>${sp ? `<div class="hint">${t('give_admin_split', { k: fmtEuro(sp.kastration), c: fmtEuro(sp.chip), e: fmtEuro(sp.einfangen) })}</div>` : ''}`;
   }
   return `${esc(typeOf(x.gift_key).emoji || '')} ${esc(giftLabel(typeOf(x.gift_key)))}<div class="hint">${x.campaign ? esc(x.campaign) : dogName(x.dog_id, x.dog_name)}</div>`;
@@ -12213,7 +12259,7 @@ function giveXlsxData(rows){
     'Quelle', 'Spendenbestätigung', 'Vorname (Bestätigung)', 'Nachname (Bestätigung)', 'Name öffentlich', 'Nachricht'];
   const sums = {};
   const body = rows.map(x => {
-    const paid = givePaidCents(x), sp = x.fund === 'komplett' ? giveShares(paid) : KAST_ALL.includes(x.fund) ? { kastration: 0, chip: 0, einfangen: 0, [x.fund]: paid } : null;
+    const paid = givePaidCents(x), sp = x.fund === 'komplett' ? giveShares(paid, x.created_at) : KAST_ALL.includes(x.fund) ? { kastration: 0, chip: 0, einfangen: 0, [x.fund]: paid } : null;
     const key = KAST_ALL.includes(x.fund) ? 'Jerry’s Promise · ' + fundName(x.fund) : catName(x);
     const s = sums[key] = sums[key] || { n: 0, paid: 0, monthly: 0, k: 0, c: 0, e: 0 };
     s.n++; s.paid += paid; if(x.recurring && x.status === 'paid') s.monthly++; if(sp){ s.k += sp.kastration; s.c += sp.chip; s.e += sp.einfangen; }
@@ -12527,7 +12573,7 @@ document.addEventListener('submit', async (e) => {
       if(!goToCheckout(r.data.url)){
         btn.disabled = false; btn.lastElementChild.textContent = t('give_pay_btn');
         err.innerHTML = `<a href="${esc(r.data.url)}" target="_blank" rel="noopener">${t('give_open_link')} ↗</a>`; err.style.display = 'block';
-      }
+      } else checkoutStuck(r.data.url, err, btn);
       return;
     }
     btn.disabled = false; btn.lastElementChild.textContent = t('give_pay_btn');
@@ -13169,15 +13215,19 @@ Object.assign(I18N.de, {
   kast_off:'Keine Promise-Mails an (nur Hauptzugang)', kast_off_hint:'Wer auf die Mail antwortet oder an spende@ schreibt, dass er oder sie diese Mails nicht mehr möchte: Adresse hier eintragen. Sie bekommt dann keine Promise-Mail mehr. Das Dankeschön direkt nach einer Spende kommt weiterhin.',
   kast_off_email:'E-Mail-Adresse', kast_off_add:'Eintragen', kast_off_del:'Entfernen',
   kast_fund_kastration:'Kastration', kast_fund_chip:'Chip, Impfung & Registrierung', kast_fund_einfangen:'Einfangen mit Sedierung',
-  kast_funds_lead:'Eigene Töpfe (nur bei Pet Vet):', kast_fund_line:'{in} eingegangen · {out} bezahlt · reicht noch für {n}',
-  kast_invoice:'Rechnung gesamt (€, freiwillig)', kast_extras:'Weitere Posten auf dieser Rechnung',
-  kast_extras_hint:'Hat Pet Vet auf derselben Rechnung auch Chip, Impfung & Registrierung oder Einfangen abgerechnet? Hier eintragen. Jeder Posten wird aus seinem eigenen Topf bezahlt, nie aus dem Kastrationstopf.',
+  kast_funds_lead:'Eigene Töpfe:', kast_fund_line:'{in} eingegangen · {out} bezahlt · reicht noch für {n}',
+  kast_invoice:'Alle Rechnungen zusammen (freiwillig)', kast_extras:'Weitere Posten auf dieser Rechnung',
+  kast_cur:'Beträge in', kast_cur_hint:'Rechnung in KM? Einfach KM wählen und die Zahlen von der Rechnung eintippen, wir rechnen in Euro um (1 € = 1,94 KM, Kurs der Bank).', kast_invoice_warn:'Gespeichert. Hinweis: Die Posten ergeben {sum}, die Rechnungen {inv}.',
+  kast_bulk_title:'Fotos hochladen', kast_bulk_hint:'Alle Fotos auf einmal auswählen. Pro Foto nur Hund oder Katze antippen, fertig. Mit „Abdecken“ legst du ein Herz oder eine Unschärfe über die Wunde.', kast_bulk_pick:'📷 Fotos auswählen', kast_bulk_more:'+ weitere Fotos',
+  kast_bulk_all:'Alle sind', kast_bulk_cover:'Abdecken', kast_bulk_remove:'Entfernen', kast_bulk_save:'{n} Fotos speichern', kast_bulk_progress:'Foto {i} von {n} wird hochgeladen …', kast_bulk_done:'✓ {n} Fotos gespeichert', kast_bulk_err:'Foto {i} ging nicht: {m}',
+  kast_ed_hint:'Tippe auf die Stelle, die du abdecken willst. Antippen und ziehen zum Verschieben. Größe: mit zwei Fingern ziehen oder mit dem Regler.', kast_ed_blur:'Unscharf', kast_ed_logo:'Logo', kast_ed_size:'Größe', kast_ed_edge:'Oben & unten unscharf', kast_ed_band:'Streifen', kast_ed_zoom:'Zoom', kast_ed_move:'Bild verschieben', kast_ed_edge_all:'Für alle Fotos übernehmen', kast_ed_edge_done:'Für alle {n} Fotos übernommen.', kast_ed_smaller:'Kleiner', kast_ed_bigger:'Größer', kast_ed_del:'Löschen', kast_ed_done:'Fertig', kast_more:'Ein Tier mit allen Angaben eintragen (Name, Chip …)',
+  kast_extras_hint:'Hat der Tierarzt auf derselben Rechnung auch Chip, Impfung & Registrierung oder Einfangen abgerechnet? Hier eintragen. Jeder Posten wird aus seinem eigenen Topf bezahlt, nie aus dem Kastrationstopf.',
   kast_cost_animals:'Tiere', kast_cost_animal1:'Tier', kast_cost_add:'Posten eintragen', kast_cost_del:'Diesen Posten löschen? Das Geld geht zurück in seinen Topf, Belege dazu verschwinden von der Website.',
   kast_split_ok:'passt zur Rechnung ✓', kast_split_off:'Die Posten ergeben {sum}, die Rechnung sagt {inv}. Bitte prüfen.', kast_invoice_block:'Nicht gespeichert: Die Posten ergeben {sum}, die Rechnung sagt {inv}.',
-  kast_costs:'Chip und Einfangen ohne Promise', kast_costs_hint:'Rechnungen von Pet Vet nur für Chip, Impfung & Registrierung oder nur fürs Einfangen. Rechnung und Zahlungsbeleg direkt beim Posten hochladen.',
+  kast_costs:'Chip und Einfangen ohne Promise', kast_costs_hint:'Rechnungen (Ortho Vet oder Pet Vet) nur für Chip, Impfung & Registrierung oder nur fürs Einfangen. Rechnung und Zahlungsbeleg direkt beim Posten hochladen.',
   kast_got:'Was hat das Tier bekommen?', kast_got_neutered:'kastriert', kast_got_chipped:'gechippt, geimpft & registriert', kast_got_caught:'eingefangen (nur Hunde)',
   kast_got_none:'Bitte ankreuzen, was das Tier bekommen hat.', kast_got_cat:'Einfangen gibt es nur für Hunde.', kast_income_fund:'Topf',
-  kast_fund_komplett:'Das ganze Promise', kast_komplett_line:'eingegangen, aufgeteilt 80 : 30 : 40 auf die drei Töpfe · {n} ganze Promise'
+  kast_fund_komplett:'Das ganze Promise', kast_komplett_line:'eingegangen, aufgeteilt 80 : 40 : 40 auf die drei Töpfe (vor dem 22.12.2026: 80 : 30 : 40) · {n} ganze Promise'
 });
 Object.assign(I18N.en, {
   admin_tab_kast:'✂️ Jerry’s Promise', kast_title:'Jerry’s Promise: Neutering', kast_needs_sql:'This area needs the database update (SQL 44) first. Please run it in Supabase.',
@@ -13206,15 +13256,19 @@ Object.assign(I18N.en, {
   kast_off:'No promise emails to (main login only)', kast_off_hint:'If someone replies to the email or writes to spende@ that they no longer want these emails, enter the address here. It then gets no more promise emails. The thank-you right after a donation still arrives.',
   kast_off_email:'Email address', kast_off_add:'Add', kast_off_del:'Remove',
   kast_fund_kastration:'Neutering', kast_fund_chip:'Chip, vaccination & registration', kast_fund_einfangen:'Catching with sedation',
-  kast_funds_lead:'Own pools (Pet Vet only):', kast_fund_line:'{in} in · {out} paid · enough for {n} more',
-  kast_invoice:'Invoice total (€, optional)', kast_extras:'More lines on this invoice',
-  kast_extras_hint:'Did Pet Vet also bill chip, vaccination & registration or catching on the same invoice? Enter it here. Every line is paid from its own pool, never from the neutering pool.',
+  kast_funds_lead:'Own pools:', kast_fund_line:'{in} in · {out} paid · enough for {n} more',
+  kast_invoice:'All invoices together (optional)', kast_extras:'More lines on this invoice',
+  kast_cur:'Amounts in', kast_cur_hint:'Invoice in KM? Pick KM and type the numbers from the invoice, we convert to euro (1 € = 1.94 KM, bank rate).', kast_invoice_warn:'Saved. Note: the lines add up to {sum}, the invoices to {inv}.',
+  kast_bulk_title:'Upload photos', kast_bulk_hint:'Pick all photos at once. Tap dog or cat on each photo, done. With “Cover” you put a heart or a blur over the wound.', kast_bulk_pick:'📷 Pick photos', kast_bulk_more:'+ more photos',
+  kast_bulk_all:'All are', kast_bulk_cover:'Cover', kast_bulk_remove:'Remove', kast_bulk_save:'Save {n} photos', kast_bulk_progress:'Uploading photo {i} of {n} …', kast_bulk_done:'✓ {n} photos saved', kast_bulk_err:'Photo {i} failed: {m}',
+  kast_ed_hint:'Tap the spot you want to cover. Tap and drag to move. Size: pinch with two fingers or use the slider.', kast_ed_blur:'Blur', kast_ed_logo:'Logo', kast_ed_size:'Size', kast_ed_edge:'Blur top & bottom', kast_ed_band:'Band', kast_ed_zoom:'Zoom', kast_ed_move:'Move photo', kast_ed_edge_all:'Use for all photos', kast_ed_edge_done:'Used for all {n} photos.', kast_ed_smaller:'Smaller', kast_ed_bigger:'Bigger', kast_ed_del:'Delete', kast_ed_done:'Done', kast_more:'Add one animal with all details (name, chip …)',
+  kast_extras_hint:'Did the vet also bill chip, vaccination & registration or catching on the same invoice? Enter it here. Every line is paid from its own pool, never from the neutering pool.',
   kast_cost_animals:'animals', kast_cost_animal1:'animal', kast_cost_add:'Add line', kast_cost_del:'Delete this line? The money goes back into its pool, its receipts disappear from the website.',
   kast_split_ok:'matches the invoice ✓', kast_split_off:'The lines add up to {sum}, the invoice says {inv}. Please check.', kast_invoice_block:'Not saved: the lines add up to {sum}, the invoice says {inv}.',
-  kast_costs:'Chip and catching without a promise', kast_costs_hint:'Pet Vet invoices only for chip, vaccination & registration or only for catching. Upload the invoice and proof of payment right with the line.',
+  kast_costs:'Chip and catching without a promise', kast_costs_hint:'Invoices (Ortho Vet or Pet Vet) only for chip, vaccination & registration or only for catching. Upload the invoice and proof of payment right with the line.',
   kast_got:'What did the animal get?', kast_got_neutered:'neutered', kast_got_chipped:'chipped, vaccinated & registered', kast_got_caught:'caught (dogs only)',
   kast_got_none:'Please tick what the animal got.', kast_got_cat:'Catching is for dogs only.', kast_income_fund:'Pool',
-  kast_fund_komplett:'The whole promise', kast_komplett_line:'in, split 80 : 30 : 40 over the three pools · {n} whole promises'
+  kast_fund_komplett:'The whole promise', kast_komplett_line:'in, split 80 : 40 : 40 over the three pools (before 22 Dec 2026: 80 : 30 : 40) · {n} whole promises'
 });
 const KAST_SITE = 'https://einherzfuerhunde.com/jerrys-promise/';
 async function refreshAdminKast(){
@@ -13244,8 +13298,9 @@ function kastCostFormHTML(roundId){
   return `<form class="kast-cost" data-kast-cost="${roundId || ''}" id="kastCost-${roundId || 'free'}" novalidate>
     <select name="fund" aria-label="${t('kast_income_fund')}">${KAST_FX.map(f => `<option value="${f}">${t('kast_fund_' + f)}</option>`).join('')}</select>
     <input type="number" name="animals" min="0" max="500" placeholder="${t('kast_cost_animals')}" aria-label="${t('kast_cost_animals')}">
-    <input type="number" name="amount" min="0.01" step="0.01" required placeholder="${t('kast_amount')}" aria-label="${t('kast_amount')}">
-    ${roundId ? '' : `<input name="vet" maxlength="160" value="Pet Vet" aria-label="${t('kast_vet')}"><input type="date" name="paid_on" value="${kastToday()}" aria-label="${t('kast_date')}">`}
+    <input type="number" name="amount" min="0.01" step="0.01" required placeholder="${t('kast_amount').replace(' (€)', '')}" aria-label="${t('kast_amount')}">
+    ${kastCurHTML()}
+    ${roundId ? '' : `<input name="vet" maxlength="160" list="kastVets" placeholder="${t('kast_vet')}" aria-label="${t('kast_vet')}"><datalist id="kastVets"><option value="Ortho Vet"><option value="Pet Vet"></datalist><input type="date" name="paid_on" value="${kastToday()}" aria-label="${t('kast_date')}">`}
     <button class="btn-secondary btn-small" type="submit">${t('kast_cost_add')}</button></form>`;
 }
 function kastLineHTML(x){
@@ -13279,7 +13334,9 @@ function kastRoundHTML(r){
         <div class="field"><label>${t('kast_cats')}</label><input type="number" min="0" max="500" name="cats" value="${r.cats || ''}" placeholder="${r.animal_cats || 0}"></div>
         <div class="field"><label>${t('kast_spent_round')}</label><input type="number" min="0" step="0.01" name="spent" value="${r.spent_cents ? r.spent_cents / 100 : ''}"></div>
         <div class="field"><label>${t('kast_invoice')}</label><input type="number" min="0" step="0.01" name="invoice" value="${r.invoice_cents != null ? r.invoice_cents / 100 : ''}"></div>
+        <div class="field"><label>${t('kast_cur')}</label>${kastCurHTML()}</div>
       </div>
+      <p class="hint" style="margin:-4px 0 4px;">${t('kast_cur_hint')}</p>
       <p class="hint" style="margin:-4px 0 8px;">${t('kast_n_hint')}</p>
       <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(r.note || '')}</textarea></div>
       <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button>
@@ -13311,6 +13368,213 @@ async function kastSendMail(id, no, btn){
   if(!r.ok){ toast('Fehler: ' + ((r.data && r.data.error) || r.status)); return; }
   toast(t('kast_mail_ok', { n: r.data.sent }));
 }
+// ---------- Jerry's Promise: all photos in one go + cover stickers (Michael 22 Dec 2026: "too complicated", Yavuz: emojis over the wounds) ----------
+const KAST_KM = 1.94;   // Bosnian mark: the rate their bank actually charges (Yavuz 22 Dec 2026), not the official 1.95583
+function kastCents(v, km){ const n = Number(String(v == null ? '' : v).replace(',', '.')) || 0; return Math.round((km ? n / KAST_KM : n) * 100); }
+function kastCurHTML(){ return `<select name="cur" aria-label="${t('kast_cur')}"><option value="eur">€</option><option value="km">KM</option></select>`; }
+const KAST_STK = ['❤️', '🐾', '🩹', '⭐', '🌼', 'logo', 'blur'];
+const KAST_LOGO_R = 981 / 1186;   // logo-promise.webp, width / height
+let kastBulk = null, kastMoreOpen = false;   // { items:[{ id, file, url, r, species, stk:[{ k, x, y, s }] }], round, edit, sel, tool, busy }; x/y = centre 0..1, s = size as share of the width
+const KAST_ED0 = { on: false, h: 0.22, z: 1, cx: 0.5, cy: 0.5 };   // edges blurred (top + bottom band, h = share of the height), photo zoom z with centre cx/cy
+function kastEd(it){ if(!it.ed) it.ed = { ...KAST_ED0 }; const e = it.ed, lo = 0.5 / e.z; e.cx = Math.min(1 - lo, Math.max(lo, e.cx)); e.cy = Math.min(1 - lo, Math.max(lo, e.cy)); return e; }
+function kastImgCSS(e){ return `width:${(e.z * 100).toFixed(2)}%;height:${(e.z * 100).toFixed(2)}%;left:${((0.5 - e.cx * e.z) * 100).toFixed(2)}%;top:${((0.5 - e.cy * e.z) * 100).toFixed(2)}%;`; }
+function kastPicInner(it, sel){
+  const e = kastEd(it);
+  return `<img class="kast-zimg" src="${it.url}" alt="" draggable="false" style="${kastImgCSS(e)}">${e.on ? `<span class="kast-edge t" style="height:${(e.h * 100).toFixed(1)}%"></span><span class="kast-edge b" style="height:${(e.h * 100).toFixed(1)}%"></span>` : ''}${kastStkHTML(it.stk, sel)}`;
+}
+function kastStkHTML(st, sel){
+  return st.map((k, i) => { const lg = k.k === 'logo';
+    return `<span class="kast-stk${k.k === 'blur' ? ' blur' : ''}${lg ? ' logo' : ''}${i === sel ? ' sel' : ''}" data-stk="${i}" style="left:${(k.x * 100).toFixed(2)}%;top:${(k.y * 100).toFixed(2)}%;width:${(k.s * 100).toFixed(2)}cqw;height:${(k.s * 100 / (lg ? KAST_LOGO_R : 1)).toFixed(2)}cqw;font-size:${(k.s * 80).toFixed(2)}cqw;">${k.k === 'blur' ? '' : lg ? `<img src="${KAST_ASSETS}logo-promise.webp" alt="" draggable="false">` : k.k}</span>`; }).join('');
+}
+function kastEdHTML(it){
+  const B = kastBulk, has = B.sel != null && !!it.stk[B.sel];
+  return `<div class="kast-ed" data-kast-ed>
+    <p class="kast-ed-hint">${t('kast_ed_hint')}</p>
+    <div class="kast-ed-pic kast-ed-box" id="kastEdBox" style="width:min(92vw,520px,calc(64vh * ${it.r}));aspect-ratio:${it.r};">${kastPicInner(it, B.sel)}</div>
+    <div class="kast-ed-tools">${KAST_STK.map(k => `<button type="button" class="${B.tool === k ? 'on' : ''}" data-action="kast-ed-tool" data-k="${k}">${k === 'blur' ? '◌ ' + t('kast_ed_blur') : k === 'logo' ? `<img src="${KAST_ASSETS}logo-promise.webp" alt="">${t('kast_ed_logo')}` : k}</button>`).join('')}</div>
+    <div class="kast-ed-edge"><button type="button" class="${kastEd(it).on ? 'on' : ''}" data-action="kast-ed-edge">▤ ${t('kast_ed_edge')}</button>
+      <label>${t('kast_ed_band')}<input type="range" min="6" max="45" step="1" data-kast-ed-band value="${Math.round(it.ed.h * 100)}" ${it.ed.on ? '' : 'disabled'}></label>
+      <label>${t('kast_ed_zoom')}<input type="range" min="100" max="250" step="1" data-kast-ed-zoom value="${Math.round(it.ed.z * 100)}"></label>
+      <button type="button" class="${B.tool === 'move' ? 'on' : ''}" data-action="kast-ed-tool" data-k="move">✋ ${t('kast_ed_move')}</button>
+      ${B.items.length > 1 ? `<button type="button" data-action="kast-ed-edge-all">${t('kast_ed_edge_all')}</button>` : ''}</div>
+    <label class="kast-ed-range">${t('kast_ed_size')}<input type="range" min="8" max="90" step="1" data-kast-ed-range value="${has ? Math.round(it.stk[B.sel].s * 100) : 26}" ${has ? '' : 'disabled'}></label>
+    <div class="kast-ed-tools"><button type="button" data-action="kast-ed-size" data-d="-1" ${has ? '' : 'disabled'}>➖ ${t('kast_ed_smaller')}</button><button type="button" data-action="kast-ed-size" data-d="1" ${has ? '' : 'disabled'}>➕ ${t('kast_ed_bigger')}</button>
+      <button type="button" data-action="kast-ed-del" ${has ? '' : 'disabled'}>🗑 ${t('kast_ed_del')}</button><button type="button" class="kast-ed-done" data-action="kast-ed-done">${t('kast_ed_done')}</button></div>
+  </div>`;
+}
+function kastBulkHTML(done){
+  const B = kastBulk, n = B ? B.items.length : 0;
+  if(B && B.round === undefined) B.round = (done.find(r => r.status === 'in_progress') || done.find(r => r.status === 'funded') || {}).id || '';
+  const sp = (on, attrs) => `<span class="kast-sp"><button type="button" class="${on === 'cat' ? 'on' : ''}" ${attrs} data-sp="cat">🐱 ${t('kast_cat')}</button><button type="button" class="${on === 'dog' ? 'on' : ''}" ${attrs} data-sp="dog">🐶 ${t('kast_dog')}</button></span>`;
+  return `<div class="card kast-bulk" id="kastBulk">
+    <h4>${t('kast_bulk_title')}</h4><p class="hint" style="margin:0;">${t('kast_bulk_hint')}</p>
+    <label class="${n ? 'btn-secondary btn-small' : 'btn-primary'} kast-bulk-pick">${n ? t('kast_bulk_more') : t('kast_bulk_pick')}<input type="file" accept="image/*" multiple data-kast-bulk-pick hidden></label>
+    ${n ? `<div class="kast-bulk-bar">
+      <label class="hint" style="margin:0;">${t('kast_round_pick')}<select data-kast-bulk-round><option value="">${t('kast_no_round')}</option>${done.map(r => `<option value="${r.id}" ${B.round === r.id ? 'selected' : ''}>${t('kast_round', { no: r.no })}</option>`).join('')}</select></label>
+      <span class="hint" style="margin:0;">${t('kast_bulk_all')}</span>${sp('', 'data-action="kast-bulk-all"')}
+    </div>
+    <div class="kast-bulk-grid">${B.items.map((it, i) => `<div class="kast-bulk-item"><div class="kast-ed-pic" style="aspect-ratio:${it.r};">${kastPicInner(it, -1)}</div>
+      <div class="kast-bulk-btns">${sp(it.species, `data-action="kast-bulk-sp" data-i="${i}"`)}
+        <button type="button" class="btn-secondary btn-small" data-action="kast-bulk-edit" data-i="${i}">${t('kast_bulk_cover')}${it.stk.length ? ' ✓' : ''}</button>
+        <button type="button" class="btn-ghost btn-small" data-action="kast-bulk-del" data-i="${i}">${t('kast_bulk_remove')}</button></div></div>`).join('')}</div>
+    <button type="button" class="btn-primary" data-action="kast-bulk-save" ${B.busy ? 'disabled' : ''}>${B.busy ? t('working') : t('kast_bulk_save', { n })}</button>` : ''}
+    ${B && B.edit != null && B.items[B.edit] ? kastEdHTML(B.items[B.edit]) : ''}
+  </div>`;
+}
+// the photo with its stickers baked in (blur = the photo shrunk to 1/28 and stretched back, works in every browser)
+async function kastCompose(it){
+  const e = kastEd(it);
+  if(!it.stk.length && !e.on && e.z <= 1.001) return it.file;
+  let bmp; try{ bmp = await createImageBitmap(it.file, { imageOrientation: 'from-image' }); }catch(_){ bmp = await createImageBitmap(it.file); }
+  // the part of the photo the editor shows (zoom + move), then the edges and stickers on top
+  const sw = bmp.width / e.z, sh = bmp.height / e.z, sx = (e.cx - 0.5 / e.z) * bmp.width, sy = (e.cy - 0.5 / e.z) * bmp.height;
+  const sc = Math.min(1, 2000 / Math.max(sw, sh)), w = Math.round(sw * sc), h = Math.round(sh * sc);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.imageSmoothingQuality = 'high'; g.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, h);
+  let small = null;
+  if(e.on || it.stk.some(k => k.k === 'blur')){ small = document.createElement('canvas'); small.width = Math.max(1, Math.round(w / 28)); small.height = Math.max(1, Math.round(h / 28)); const sg = small.getContext('2d'); sg.imageSmoothingQuality = 'high'; sg.drawImage(c, 0, 0, small.width, small.height); }
+  if(e.on){
+    const hb = Math.max(2, Math.round(e.h * h));
+    [0, h - hb].forEach((y0, bi) => {
+      const pc = document.createElement('canvas'); pc.width = w; pc.height = hb; const pg = pc.getContext('2d');
+      pg.imageSmoothingEnabled = true; pg.imageSmoothingQuality = 'high';
+      if('filter' in pg) pg.filter = `blur(${Math.max(1, Math.round(w / 220))}px)`;
+      pg.drawImage(small, 0, y0 / h * small.height, small.width, hb / h * small.height, 0, 0, w, hb);
+      pg.filter = 'none'; pg.globalCompositeOperation = 'destination-in';
+      const gr = pg.createLinearGradient(0, 0, 0, hb);
+      if(bi === 0){ gr.addColorStop(0, '#000'); gr.addColorStop(0.55, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); }
+      else { gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.45, '#000'); gr.addColorStop(1, '#000'); }
+      pg.fillStyle = gr; pg.fillRect(0, 0, w, hb);
+      g.drawImage(pc, 0, y0);
+    });
+  }
+  const logo = it.stk.some(k => k.k === 'logo') ? await kastPic('logo-promise.webp') : null;
+  it.stk.forEach(k => {
+    const cx = k.x * w, cy = k.y * h, d = k.s * w;
+    g.save();
+    if(k.k === 'blur'){
+      // soft edge: blurred patch in its own canvas, faded out towards the rim with a round gradient
+      const D = Math.max(2, Math.round(d)), pc = document.createElement('canvas'); pc.width = D; pc.height = D; const pg = pc.getContext('2d');
+      pg.imageSmoothingEnabled = true; pg.imageSmoothingQuality = 'high';
+      if('filter' in pg) pg.filter = `blur(${Math.max(1, Math.round(w / 220))}px)`;
+      pg.drawImage(small, (cx - D / 2) / w * small.width, (cy - D / 2) / h * small.height, D / w * small.width, D / h * small.height, 0, 0, D, D);
+      pg.filter = 'none'; pg.globalCompositeOperation = 'destination-in';
+      const gr = pg.createRadialGradient(D / 2, D / 2, 0, D / 2, D / 2, D / 2); gr.addColorStop(0, '#000'); gr.addColorStop(0.58, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      pg.fillStyle = gr; pg.fillRect(0, 0, D, D);
+      g.drawImage(pc, cx - D / 2, cy - D / 2);
+    }
+    else if(k.k === 'logo'){
+      const lw = d, lh = d / KAST_LOGO_R, x0 = cx - lw / 2, y0 = cy - lh / 2, rr = lw * 0.09;
+      g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = lw * 0.04; g.fillStyle = '#fff';
+      g.beginPath(); if(g.roundRect) g.roundRect(x0, y0, lw, lh, rr); else g.rect(x0, y0, lw, lh); g.fill(); g.shadowColor = 'transparent';
+      if(logo) g.drawImage(logo, x0 + lw * 0.06, y0 + lh * 0.06, lw * 0.88, lh * 0.88);
+      else { g.font = `${Math.round(lw * 0.6)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('❤️', cx, cy); }
+    }
+    else { g.font = `${Math.round(d * 0.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k.k, cx, cy + d * 0.04); }
+    g.restore();
+  });
+  const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
+  return new File([blob], 'promise.jpg', { type: 'image/jpeg' });
+}
+async function kastBulkSave(){
+  const B = kastBulk; if(!B || B.busy || !B.items.length) return;
+  B.busy = true; render();
+  const funds = !!(adminKast && adminKast.funds), left = []; let ok = 0;
+  for(let i = 0; i < B.items.length; i++){
+    const it = B.items[i];
+    toast(t('kast_bulk_progress', { i: i + 1, n: B.items.length }));
+    try{
+      const photo = await uploadPhoto('dog-photos', await kastCompose(it));
+      const row = { species: it.species, sex: '', origin: '', name: '', chip: '', done_on: kastToday(), round_id: B.round || '', photo };
+      if(funds){ row.neutered = true; row.chipped = false; row.caught = false; }
+      const { error } = await sb.rpc('admin_kast_save_animal', { p_password: adminPassword, p_id: null, p_row: row });
+      if(error) throw error;
+      ok++; URL.revokeObjectURL(it.url);
+    }catch(err){ left.push(it); console.warn('kast bulk', err); toast(t('kast_bulk_err', { i: i + 1, m: (err && err.message) || err })); }
+  }
+  kastBulk = left.length ? { ...B, items: left, busy: false, edit: null, sel: null } : null;
+  await refreshAdminKast(); render();
+  if(ok && !left.length) toast(t('kast_bulk_done', { n: ok }));
+}
+document.addEventListener('change', async (e) => {
+  const el = e.target; if(!el || !el.matches || !session.admin) return;
+  if(el.matches('[data-kast-bulk-round]')){ if(kastBulk) kastBulk.round = el.value; return; }
+  if(!el.matches('[data-kast-bulk-pick]') || !el.files || !el.files.length) return;
+  const files = [...el.files].slice(0, 40); el.value = '';
+  if(!kastBulk) kastBulk = { items: [], edit: null, sel: null, tool: KAST_STK[0] };
+  for(const file of files){
+    const url = URL.createObjectURL(file);
+    const r = await new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 0.75); im.onerror = () => res(0.75); im.src = url; });
+    const last = kastBulk.items[kastBulk.items.length - 1];
+    kastBulk.items.push({ id: Math.random().toString(36).slice(2), file, url, r: Math.round(r * 1000) / 1000, species: last ? last.species : 'cat', stk: [], ed: last && last.ed ? { ...last.ed } : { ...KAST_ED0 } });
+  }
+  render();
+  const g = document.querySelector('.kast-bulk-grid'); if(g) g.scrollIntoView({ block: 'start', behavior: 'smooth' });
+});
+document.addEventListener('toggle', e => { if(e.target && e.target.matches && e.target.matches('[data-kast-more]')) kastMoreOpen = e.target.open; }, true);
+document.addEventListener('input', e => {
+  const el = e.target; if(!el || !el.matches || !kastBulk) return;
+  if(el.matches('[data-kast-ed-band],[data-kast-ed-zoom]')){ const it = kastBulk.items[kastBulk.edit]; if(!it) return; const ed = kastEd(it);
+    if(el.matches('[data-kast-ed-band]')) ed.h = Math.min(0.45, Math.max(0.06, (+el.value || 22) / 100)); else kastZoom(it, (+el.value || 100) / 100);
+    kastEdPaint(); return; }
+  if(!el.matches('[data-kast-ed-range]')) return;
+  const it = kastBulk.items[kastBulk.edit], k = it && it.stk[kastBulk.sel]; if(!k) return;
+  k.s = Math.min(0.9, Math.max(0.08, (+el.value || 26) / 100)); kastEdPaint();
+});
+function kastEdPaint(){
+  const box = document.getElementById('kastEdBox'), it = kastBulk && kastBulk.items[kastBulk.edit]; if(!box || !it) return;
+  const e = kastEd(it), im = box.querySelector('img.kast-zimg'); if(im) im.style.cssText = kastImgCSS(e);
+  box.querySelectorAll('.kast-edge').forEach(n => n.remove());
+  if(e.on) box.insertAdjacentHTML('beforeend', `<span class="kast-edge t" style="height:${(e.h * 100).toFixed(1)}%"></span><span class="kast-edge b" style="height:${(e.h * 100).toFixed(1)}%"></span>`);
+  box.querySelectorAll('[data-stk]').forEach(n => n.remove()); box.insertAdjacentHTML('beforeend', kastStkHTML(it.stk, kastBulk.sel));
+  const has = kastBulk.sel != null && !!it.stk[kastBulk.sel]; document.querySelectorAll('[data-action="kast-ed-size"],[data-action="kast-ed-del"],[data-kast-ed-range]').forEach(b => { b.disabled = !has; });
+  const rg = document.querySelector('[data-kast-ed-range]'); if(rg && has) rg.value = Math.round(it.stk[kastBulk.sel].s * 100);
+}
+// tap = new sticker there, tap on a sticker = pick it, drag = move it, two fingers (or ctrl + wheel / trackpad pinch) = size
+let kastPtrs = new Map(), kastStkDrag = null, kastPinch = null;
+const kastCl = v => Math.min(1, Math.max(0, v)), kastSz = v => Math.min(0.9, Math.max(0.08, v));
+function kastZoom(it, z){ const e = kastEd(it); e.z = Math.min(2.5, Math.max(1, z)); kastEd(it); const zr = document.querySelector('[data-kast-ed-zoom]'); if(zr) zr.value = Math.round(e.z * 100); }
+function kastPinchStart(it){
+  const k = kastBulk.tool === 'move' ? null : it.stk[kastBulk.sel], [a, b] = [...kastPtrs.values()], d0 = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+  kastStkDrag = null; kastPinch = k ? { k, d0, s0: k.s } : { it, d0, z0: kastEd(it).z };
+}
+document.addEventListener('pointerdown', e => {
+  const box = e.target && e.target.closest && e.target.closest('#kastEdBox'); if(!box || !kastBulk || kastBulk.edit == null) return;
+  const it = kastBulk.items[kastBulk.edit]; if(!it) return;
+  e.preventDefault();
+  kastPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if(kastPtrs.size === 2){ kastPinchStart(it); return; }
+  if(kastPtrs.size > 2) return;
+  const rc = box.getBoundingClientRect(), x = kastCl((e.clientX - rc.left) / rc.width), y = kastCl((e.clientY - rc.top) / rc.height);
+  if(kastBulk.tool === 'move'){ const ed = kastEd(it); kastStkDrag = { box, it, pan: true, x0: x, y0: y, cx: ed.cx, cy: ed.cy }; return; }
+  const hit = e.target.closest('[data-stk]'); let i = hit ? +hit.getAttribute('data-stk') : -1, dx = 0, dy = 0;
+  if(i < 0){ it.stk.push({ k: kastBulk.tool || KAST_STK[0], x, y, s: 0.26 }); i = it.stk.length - 1; }
+  else { dx = it.stk[i].x - x; dy = it.stk[i].y - y; }
+  kastBulk.sel = i; kastStkDrag = { box, it, i, dx, dy }; kastEdPaint();
+});
+document.addEventListener('pointermove', e => {
+  if(!kastPtrs.has(e.pointerId)) return;
+  kastPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if(kastPinch && kastPtrs.size >= 2){
+    const [a, b] = [...kastPtrs.values()], f = Math.hypot(a.x - b.x, a.y - b.y) / kastPinch.d0;
+    if(kastPinch.k) kastPinch.k.s = kastSz(kastPinch.s0 * f); else kastZoom(kastPinch.it, kastPinch.z0 * f);
+    kastEdPaint(); return;
+  }
+  const D = kastStkDrag; if(!D) return;
+  const rc = D.box.getBoundingClientRect();
+  if(D.pan){ const ed = kastEd(D.it); ed.cx = D.cx - ((e.clientX - rc.left) / rc.width - D.x0) / ed.z; ed.cy = D.cy - ((e.clientY - rc.top) / rc.height - D.y0) / ed.z; kastEdPaint(); return; }
+  const k = D.it.stk[D.i]; if(!k) return;
+  k.x = kastCl((e.clientX - rc.left) / rc.width + D.dx); k.y = kastCl((e.clientY - rc.top) / rc.height + D.dy);
+  const n = D.box.querySelector(`[data-stk="${D.i}"]`); if(n){ n.style.left = (k.x * 100) + '%'; n.style.top = (k.y * 100) + '%'; }
+});
+const kastPtrUp = e => { if(!kastPtrs.delete(e.pointerId)) return; if(kastPtrs.size < 2) kastPinch = null; if(kastPtrs.size < 2) kastStkDrag = null; };
+document.addEventListener('pointerup', kastPtrUp); document.addEventListener('pointercancel', kastPtrUp);
+document.addEventListener('wheel', e => {
+  const box = e.target && e.target.closest && e.target.closest('#kastEdBox'); if(!box || !kastBulk || kastBulk.edit == null) return;
+  const it = kastBulk.items[kastBulk.edit]; if(!it) return; const k = kastBulk.tool === 'move' ? null : it.stk[kastBulk.sel], f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002));
+  e.preventDefault(); if(k) k.s = kastSz(k.s * f); else kastZoom(it, kastEd(it).z * f); kastEdPaint();
+}, { passive: false });
+
 function adminKastTab(){
   const head = `<div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('kast_title')}</h1><a class="btn-ghost btn-small" href="${KAST_SITE}" target="_blank" rel="noopener">${t('kast_open_page')}</a></div>`;
   if(adminKast === null){ refreshAdminKast().then(render); return head + `<p class="hint">${t('working')}</p>`; }
@@ -13350,6 +13614,8 @@ function adminKastTab(){
 
   <h3 class="admin-sub">${t('kast_animals')} <span class="chip-n">${animals.length}</span></h3>
   <p class="hint">${t('kast_privacy')}</p>
+  ${kastBulkHTML(done)}
+  <details class="kast-more"${kastMoreOpen ? ' open' : ''} data-kast-more><summary>${t('kast_more')}</summary>
   <form class="card kast-form" id="kastAnimalForm" novalidate>
     <div class="kast-grid">
       <div class="field"><label>${t('kast_species')}</label><select name="species" required><option value="dog">${t('kast_dog')}</option><option value="cat">${t('kast_cat')}</option></select></div>
@@ -13367,7 +13633,7 @@ function adminKastTab(){
       <label><input type="checkbox" name="chipped"> ${t('kast_got_chipped')}</label>
       <label><input type="checkbox" name="caught"> ${t('kast_got_caught')}</label></div></div>` : ''}
     <button class="btn-primary btn-small" type="submit">${t('kast_animal_add')}</button>
-  </form>
+  </form></details>
   ${(() => { const ca = kastCropOpen && animals.find(x => x.id === kastCropOpen && x.photo); return ca ? kastCropHTML(ca.id, thumbUrl(ca.photo), ca.photo_focus || '') : ''; })()}
   ${animals.length ? `<div class="kast-animals">${animals.map(a => `<figure>${a.photo ? `<div class="kast-thumb"><img src="${esc(thumbUrl(a.photo))}" alt="" loading="lazy" style="${kastImgStyle(a.photo_focus)}"></div>` : `<div class="kast-nopic">${a.species === 'cat' ? '🐱' : '🐶'}</div>`}
     <figcaption><b>${esc(a.name || (a.species === 'cat' ? t('kast_cat') : t('kast_dog')))}</b>${a.round ? ` · ${t('kast_round', { no: a.round })}` : ''}
@@ -13983,6 +14249,18 @@ document.addEventListener('click', async (e) => {
     if(error){ toast('Fehler: ' + error.message); return; }
     await refreshAdminKast(); render(); return;
   }
+  if(a === 'kast-bulk-all'){ if(kastBulk){ kastBulk.items.forEach(x => { x.species = el.getAttribute('data-sp'); }); render(); } return; }
+  if(a === 'kast-bulk-sp'){ const it = kastBulk && kastBulk.items[+el.getAttribute('data-i')]; if(it){ it.species = el.getAttribute('data-sp'); render(); } return; }
+  if(a === 'kast-bulk-del'){ if(kastBulk){ const [it] = kastBulk.items.splice(+el.getAttribute('data-i'), 1); if(it) URL.revokeObjectURL(it.url); if(!kastBulk.items.length) kastBulk = null; render(); } return; }
+  if(a === 'kast-bulk-edit'){ if(kastBulk){ kastBulk.edit = +el.getAttribute('data-i'); kastBulk.sel = null; kastBulk.tool = kastBulk.tool || KAST_STK[0]; render(); } return; }
+  if(a === 'kast-ed-tool'){ if(kastBulk){ const k = el.getAttribute('data-k'); if(k === 'move' && kastBulk.tool === 'move'){ kastBulk.tool = kastBulk.lastTool || KAST_STK[0]; render(); return; }
+    if(k === 'move') kastBulk.lastTool = kastBulk.tool; kastBulk.tool = k; const it = kastBulk.items[kastBulk.edit]; if(k !== 'move' && it && kastBulk.sel != null && it.stk[kastBulk.sel]) it.stk[kastBulk.sel].k = k; render(); } return; }
+  if(a === 'kast-ed-edge'){ const it = kastBulk && kastBulk.items[kastBulk.edit]; if(it){ const ed = kastEd(it); ed.on = !ed.on; render(); } return; }
+  if(a === 'kast-ed-edge-all'){ const it = kastBulk && kastBulk.items[kastBulk.edit]; if(it){ const ed = kastEd(it); kastBulk.items.forEach(x => { x.ed = { ...ed }; }); toast(t('kast_ed_edge_done', { n: kastBulk.items.length })); render(); } return; }
+  if(a === 'kast-ed-size'){ const it = kastBulk && kastBulk.items[kastBulk.edit], k = it && it.stk[kastBulk.sel]; if(k){ k.s = Math.min(0.9, Math.max(0.08, k.s * (el.getAttribute('data-d') === '1' ? 1.25 : 0.8))); render(); } return; }
+  if(a === 'kast-ed-del'){ const it = kastBulk && kastBulk.items[kastBulk.edit]; if(it && kastBulk.sel != null){ it.stk.splice(kastBulk.sel, 1); kastBulk.sel = null; render(); } return; }
+  if(a === 'kast-ed-done'){ if(kastBulk){ kastBulk.edit = null; kastBulk.sel = null; render(); } return; }
+  if(a === 'kast-bulk-save'){ await kastBulkSave(); return; }
   if(a === 'kast-off-del'){
     const { data, error } = await sb.rpc('admin_kast_mail_off', { p_password: adminPassword, p_email: el.getAttribute('data-email'), p_off: false });
     if(error){ toast('Fehler: ' + error.message); return; }
@@ -14020,26 +14298,27 @@ document.addEventListener('submit', async (e) => {
   if(!f.matches || !session.admin) return;
   if(f.matches('form[data-kast-round]')){
     e.preventDefault();
-    const v = n => f.elements[n] ? f.elements[n].value.trim() : undefined, row = {};
+    const v = n => f.elements[n] ? f.elements[n].value.trim() : undefined, row = {}; let warn = '';
     ['vet', 'note', 'started_on', 'completed_on', 'dogs', 'cats'].forEach(n => { if(v(n) !== undefined) row[n] = v(n); });
-    if(v('spent') !== undefined) row.spent_cents = v('spent') === '' ? '' : String(Math.round(Number(v('spent').replace(',', '.')) * 100));
+    const km = !!(f.elements.cur && f.elements.cur.value === 'km');   // amounts typed in KM (1 € = 1.94 KM, bank rate)
+    if(v('spent') !== undefined) row.spent_cents = v('spent') === '' ? '' : String(kastCents(v('spent'), km));
     if(v('goal') !== undefined) row.goal_cents = String(Math.round(Number(v('goal')) * 100));
     if(v('slots') !== undefined) row.slots = v('slots');
     if(v('invoice') !== undefined){   // SQL 55: invoice total; the neutering part + the chip/catching lines must add up to it
-      row.invoice_cents = v('invoice') === '' ? '' : String(Math.round(Number(v('invoice').replace(',', '.')) * 100));
+      row.invoice_cents = v('invoice') === '' ? '' : String(kastCents(v('invoice'), km));
       const rd = adminKast && (adminKast.rounds || []).find(x => x.id === f.getAttribute('data-kast-round'));
       if(rd && row.invoice_cents !== ''){
         const sp = kastSplit({ ...rd, invoice_cents: Number(row.invoice_cents) }, row.spent_cents === '' ? 0 : Number(row.spent_cents != null ? row.spent_cents : rd.spent_cents));
-        if(!sp.ok){ toast(t('kast_invoice_block', { sum: fmtEuro(sp.sum), inv: fmtEuro(Number(row.invoice_cents)) })); return; }
+        if(!sp.ok) warn = t('kast_invoice_warn', { sum: fmtEuro(sp.sum), inv: fmtEuro(Number(row.invoice_cents)) });   // 22 Dec 2026: only a hint, never blocks saving
       }
     }
     const { data, error } = await sb.rpc('admin_kast_save_round', { p_password: adminPassword, p_id: f.getAttribute('data-kast-round'), p_row: row });
     if(error){ toast('Fehler: ' + error.message); return; }
-    dropKeptForms.add(f.id); await refreshAdminKast(); render(); toast(t('toast_saved')); kastFundedToast(data); return;
+    dropKeptForms.add(f.id); await refreshAdminKast(); render(); toast(warn || t('toast_saved')); kastFundedToast(data); return;
   }
   if(f.matches('form[data-kast-cost]')){   // SQL 55: chip / catching line, on a promise's invoice or on its own
     e.preventDefault();
-    const c = Math.round(Number(String(f.elements.amount.value).replace(',', '.')) * 100);
+    const c = kastCents(f.elements.amount.value, !!(f.elements.cur && f.elements.cur.value === 'km'));
     if(!(c > 0)) return toast(t('kast_err_amount'));
     const row = { fund: f.elements.fund.value, round_id: f.getAttribute('data-kast-cost'), animals: f.elements.animals.value, amount_cents: String(c) };
     if(f.elements.vet) row.vet = f.elements.vet.value.trim();
