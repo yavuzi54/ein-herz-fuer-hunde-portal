@@ -1664,7 +1664,7 @@
   .give-block,.give-card,.give-stats div,.give-list li,.give-table-wrap,.thanks-bubble{border:2px solid #111111;border-radius:16px;box-shadow:none;}
   .give-block,.give-stats div,.give-list li,.give-table-wrap{background:#FFFFFF;}
   .give-card{background:#FFFFFF;min-width:0;overflow-wrap:anywhere;hyphens:auto;}
-  /* Wunschzettel page (?view=wunschzettel) */
+  /* shared with the Spendenaktion start page: hero, drawings, name tag */
   .wl-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1000px;margin:0 auto 44px;}
   .wl-hero-pic{justify-self:center;width:100%;max-width:380px;}
   .wl-hero-pic img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:14px;display:block;transform:rotate(2deg);box-shadow:0 30px 50px -34px rgba(0,0,0,.6);}
@@ -1673,33 +1673,80 @@
   .wl-ill-mid{width:clamp(140px,20vw,190px);height:auto;margin:36px auto 0;}
   .wl-empty .wl-ill-mid{margin:0 auto 6px;}
   @media (max-width:820px){ .wl-hero{grid-template-columns:1fr;gap:22px;text-align:center;} .wl-hero .give-eyebrow{justify-content:center;} .wl-hero-pic{order:-1;max-width:300px;} .wl-ill-gift{margin:0 auto 2px;width:120px;} .wl-hero .page-lede{margin-left:auto;margin-right:auto;} }
-  .wl-stats{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:16px;}
-  .wl-stat{background:#FBEFF1;color:#A3162D;border-radius:999px;padding:7px 16px;font-weight:700;font-size:.9rem;}
-  .wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px;max-width:1080px;margin:0 auto;}
-  .wl-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 22px 40px -34px rgba(33,31,27,.55);}
-  .wl-photo{position:relative;aspect-ratio:4/3;background:#F4F1EC;cursor:pointer;overflow:hidden;}
-  .wl-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
-  .wl-photo:hover img{transform:scale(1.04);}
-  .wl-photo svg{width:60%;height:100%;margin:0 auto;display:block;}
   .wl-tag{position:absolute;left:14px;bottom:14px;background:#D2223E;color:#fff;font-family:var(--serif);font-size:1.35rem;padding:4px 14px 5px;border-radius:4px;transform:rotate(-2deg);box-shadow:0 8px 18px -10px rgba(0,0,0,.6);}
-  .wl-count{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:700;}
-  .wl-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1;}
-  .wl-wish{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper2,#FAF8F5);font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s;}
-  .wl-wish:hover,.wl-wish:focus-visible{border-color:#D2223E;transform:translateX(3px);outline:none;}
-  .wl-wish .give-emoji{font-size:1.6rem;}
-  .wl-wish-label{flex:1;font-weight:700;line-height:1.3;min-width:0;}
-  .wl-wish-price{font-family:var(--serif);font-size:1.15rem;color:#A3162D;white-space:nowrap;}
-  .wl-wish-go{background:#D2223E;color:#fff;border-radius:999px;font-size:.78rem;font-weight:700;padding:5px 10px;white-space:nowrap;}
-  .wl-profile{margin-top:auto;align-self:flex-start;background:none;border:0;padding:4px 0 0;font:inherit;font-size:.88rem;color:var(--ink-soft);text-decoration:underline;cursor:pointer;}
   .wl-done-h{text-align:center;font-family:var(--serif);font-size:1.6rem;margin:10px 0 6px;}
-  .wl-done-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:14px;max-width:1080px;margin:16px auto 0;}
-  .wl-done{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;}
-  .wl-done img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in;}
-  .wl-done-txt{padding:10px 8px 12px;font-size:.86rem;line-height:1.35;}
-  .wl-done-txt b{display:block;color:#A3162D;}
   .wl-empty{text-align:center;max-width:560px;margin:10px auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 22px;}
   .wl-empty .hero-actions{justify-content:center;}
-  @media (max-width:820px){ .wl-stats{justify-content:center;} }
+  /* Wunschzettel page (?view=wunschzettel), round 2, 23 Dec 2026: photos first, drawn filter, wishes in a sheet */
+  .wl-page > .wrap{max-width:1160px;}
+  .wl-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;background:#FBE8EC;border-radius:28px;padding:36px 48px;margin-bottom:26px;}
+  .wl-intro .page-title{margin:0;} .wl-intro .page-lede{margin:14px 0 0;max-width:46ch;color:#3D3035;}
+  .wl-intro-ill{width:clamp(220px,28vw,330px);height:auto;margin:-14px -10px -20px 0;}
+  .wl-stats{margin:16px 0 0;font-weight:700;color:#A3162D;}
+  /* filter: drawing on top, name below. While scrolling only the names stay on screen (negative top) */
+  .wl-filters{position:sticky;top:-92px;z-index:20;background:#fff;margin:0 calc(50% - 50vw) 18px;padding:8px max(18px,calc(50vw - 562px)) 10px;overflow:hidden;}
+  .topbar:not(.is-hidden) ~ main .wl-filters{top:-40px;}
+  .wl-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px;}
+  .wl-chips::-webkit-scrollbar{display:none;}
+  .wl-chip{flex:0 0 auto;min-width:104px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;color:#111;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .wl-chip-art{width:80px;height:80px;border-radius:50%;background:#FBE8EC;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 0 #D2223E;transition:box-shadow .15s;}
+  .wl-chip-art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transform:scale(1.12);}
+  .wl-chip.on .wl-chip-art{box-shadow:inset 0 0 0 3px #D2223E;}
+  .wl-chip-txt{padding:7px 13px;border-radius:999px;font-weight:700;font-size:.92rem;line-height:1.2;white-space:nowrap;}
+  .wl-chip-txt small{font-size:.8rem;font-weight:600;color:#666;margin-left:2px;}
+  .wl-chip:hover .wl-chip-txt{background:#F2F2F2;} .wl-chip.on .wl-chip-txt{background:#D2223E;color:#fff;} .wl-chip.on small{color:#fff;}
+  /* dog tiles */
+  .wl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px;grid-auto-flow:dense;}
+  .wl-card{display:flex;flex-direction:column;min-width:0;}
+  .wl-photo{display:block;width:100%;padding:0;border:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#F2F2F2;cursor:pointer;}
+  .wl-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);transition:transform .5s;}
+  @media (hover:hover){ .wl-photo:hover img{transform:scale(1.08);} }
+  .wl-name{margin:12px 0 0;font-size:1.3rem;line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere;}
+  .wl-sub{margin:3px 0 11px;font-size:.92rem;line-height:1.35;color:#555;}
+  .wl-cta{margin-top:auto;min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:#D2223E;color:#fff;font:inherit;font-weight:700;font-size:.95rem;line-height:1.2;cursor:pointer;transition:background .15s;}
+  .wl-cta:hover{background:#A81A31;} .wl-cta:active{transform:scale(.98);}
+  .wl-grid button[data-action="wl-sheet"].wl-cta{background:#FBE8EC;color:#A3162D;} .wl-grid button[data-action="wl-sheet"].wl-cta:hover{background:#F6D3DA;}
+  .wl-wide{grid-column:1/-1;position:relative;border-radius:24px;overflow:hidden;min-height:340px;justify-content:flex-end;background:#111;}
+  .wl-wide > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;}
+  .wl-wide-txt{position:relative;padding:90px 32px 28px;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));}
+  .wl-wide .wl-name{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem);margin:0;} .wl-wide .wl-sub{color:#fff;font-size:1rem;margin:4px 0 14px;}
+  .wl-ghost .wl-photo{animation:wlPulse 1.2s ease-in-out infinite alternate;cursor:default;} @keyframes wlPulse{to{opacity:.5}}
+  .wl-list-foot{margin:34px auto 0;max-width:560px;display:grid;gap:16px;justify-items:center;text-align:center;}
+  /* the dog's wishes: sheet from below on phones, two halves on bigger screens */
+  body:has(.wl-sheet-bg){overflow:hidden;}
+  .wl-sheet-bg{position:fixed;inset:0;z-index:100;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:24px;animation:wlFade .18s ease both;}
+  .wl-sheet{position:relative;width:100%;max-width:860px;max-height:calc(100dvh - 48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);background:#fff;border-radius:26px;overflow:auto;overscroll-behavior:contain;animation:wlUp .26s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes wlFade{from{opacity:0}} @keyframes wlUp{from{transform:translateY(40px);opacity:0}}
+  .wl-sheet-pic{min-height:460px;position:relative;background:#F2F2F2;} .wl-sheet-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .wl-sheet-body{padding:40px 30px 26px;display:flex;flex-direction:column;} .wl-sheet-body h2{margin:0 0 10px;padding-right:34px;font-size:1.75rem;line-height:1.08;}
+  .wl-sheet-x{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:1.05rem;cursor:pointer;}
+  .wl-rows{list-style:none;margin:0;padding:0;} .wl-rows li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(17,17,17,.12);} .wl-rows li:last-child{border-bottom:0;}
+  .wl-row-art{flex:0 0 60px;height:60px;border-radius:50%;background:#FBE8EC;overflow:hidden;display:grid;place-items:center;} .wl-row-art img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply;}
+  .wl-row-txt{flex:1;min-width:0;display:grid;gap:1px;line-height:1.25;} .wl-row-txt > span{color:#A3162D;font-weight:700;} .wl-rows .wl-cta{margin:0;flex:0 0 auto;}
+  .wl-profile{align-self:center;margin-top:10px;min-height:44px;background:none;border:0;padding:8px;font:inherit;font-size:.95rem;color:#555;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+  /* fulfilled wishes: one row to swipe through */
+  .wl-done-wrap{margin-top:64px;} .wl-page .wl-done-h{text-align:left;font-size:1.75rem;margin:0 0 16px;}
+  .wl-done-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;} .wl-done-grid::-webkit-scrollbar{display:none;}
+  .wl-done{flex:0 0 220px;margin:0;scroll-snap-align:start;} .wl-done img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:20px;cursor:zoom-in;}
+  .wl-done figcaption{margin-top:9px;font-size:.92rem;line-height:1.35;color:#555;} .wl-done b{display:block;color:#111;}
+  .wl-page .wl-empty{border:0;background:#F2F2F2;border-radius:24px;}
+  .wl-top{position:fixed;right:16px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#111;color:#fff;font-size:1.3rem;font-weight:700;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;}
+  .wl-top.show{opacity:1;transform:none;pointer-events:auto;visibility:visible;}
+  @media (max-width:900px){ .wl-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  @media (max-width:640px){
+    .wl-page{padding-top:0;}
+    .wl-intro{display:block;position:relative;margin:0 calc(50% - 50vw) 20px;padding:26px 20px 0;border-radius:0 0 28px 28px;overflow:hidden;}
+    .wl-intro .page-title{font-size:2.1rem;padding-right:64px;} .wl-intro .page-lede{font-size:1rem;line-height:1.45;margin-top:10px;}
+    .wl-stats{margin:0;min-height:128px;max-width:46%;display:flex;align-items:center;font-size:1.05rem;line-height:1.35;}
+    .wl-intro-ill{position:absolute;right:2px;bottom:-12px;width:200px;margin:0;}
+    .wl-chip{min-width:92px;} .wl-chip-txt{padding:7px 11px;font-size:.9rem;}
+    .wl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;} .wl-photo{border-radius:18px;} .wl-name{font-size:1.2rem;margin-top:10px;} .wl-sub{font-size:.88rem;}
+    .wl-wide{min-height:300px;} .wl-wide-txt{padding:80px 20px 20px;} .wl-wide .wl-cta{width:100%;}
+    .wl-sheet-bg{padding:0;place-items:end stretch;} .wl-sheet{grid-template-columns:minmax(0,1fr);max-height:92dvh;border-radius:26px 26px 0 0;}
+    .wl-sheet-pic{min-height:0;height:min(34dvh,280px);} .wl-sheet-body{padding:20px 18px calc(14px + env(safe-area-inset-bottom));} .wl-sheet-body h2{font-size:1.5rem;padding:0;margin-bottom:4px;} .wl-rows li{padding:10px 0;}
+    .wl-done{flex-basis:160px;}
+  }
+  @media (prefers-reduced-motion:reduce){ .wl-sheet,.wl-sheet-bg,.wl-ghost .wl-photo{animation:none;} }
   /* Spendenaktionen (SQL 29) */
   .ca-how{margin:16px 0 0;padding-left:1.3em;line-height:1.7;color:var(--ink-soft);} .ca-how li::marker{color:#D2223E;font-weight:700;}
   .ca-form{max-width:720px;margin:0 auto;display:grid;gap:4px;}
@@ -1830,7 +1877,7 @@
   .ca-extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0 4px;} .ca-extra label{font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;} .ca-extra-in{position:relative;} .ca-extra-in input{width:120px;padding:8px 28px 8px 10px;} .ca-extra-in i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--ink-soft);} .ca-extra .hint{width:100%;margin:0;}
   @media (max-width:820px){ .ca-main{grid-template-columns:1fr;} .ca-how{text-align:left;display:inline-block;} }
 
-  @media (max-width:560px){ .wl-tag{font-size:1.15rem;} .wl-wish-go{display:none;} }
+  @media (max-width:560px){ .wl-tag{font-size:1.15rem;} }
 
   button.give-card:hover,button.give-card:focus-visible{border-color:#D2223E;box-shadow:none;transform:translateY(-3px) rotate(-0.4deg);}
   .give-card.is-done{background:#F2F2F2;}
@@ -7786,10 +7833,10 @@ function adminDogFormOverlay(){
 --------------------------------------------------------- */
 function render(){
   // keep the scroll position of inner scroll panels (social media preview) across re-renders
-  const keepScroll = ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div'].map(q => [...document.querySelectorAll(q)].map(el => [el.scrollTop, el.scrollLeft]));
+  const keepScroll = ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid'].map(q => [...document.querySelectorAll(q)].map(el => [el.scrollTop, el.scrollLeft]));
   renderInner();
   illWake(); dogPickPics();
-  ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div'].forEach((q, k) => document.querySelectorAll(q).forEach((el, i) => { const v = keepScroll[k][i]; if(v){ el.scrollTop = v[0]; el.scrollLeft = v[1]; } }));
+  ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid'].forEach((q, k) => document.querySelectorAll(q).forEach((el, i) => { const v = keepScroll[k][i]; if(v){ el.scrollTop = v[0]; el.scrollLeft = v[1]; } }));
 }
 function renderInner(){
   renderNav();
@@ -7913,7 +7960,7 @@ document.addEventListener('click', async (e) => {
   if(action === 'close-mobile-nav'){ mobileNavOpen = false; render(); }
   if(action === 'logout-applicant'){ appLogoutHook(); mobileNavOpen = false; session.applicantId = null; session.token = null; applicantChat = { messages: null, unread: 0 }; supporter.me = null; feed = { posts: [], loading: false, done: false, mine: false, loaded: false }; navigate('home'); }
   if(action === 'toggle-lang'){ mobileNavOpen = false; lang = lang === 'de' ? 'en' : 'de'; applyLang(); render(); }
-  if(action === 'open-profile'){ navigate('profil', { dogId: actionEl.getAttribute('data-id'), cameFrom: actionEl.getAttribute('data-from') || (session.applicantId ? 'portal' : 'home') }); }
+  if(action === 'open-profile'){ wishlist.sheet = null; navigate('profil', { dogId: actionEl.getAttribute('data-id'), cameFrom: actionEl.getAttribute('data-from') || (session.applicantId ? 'portal' : 'home') }); }
   if(action === 'profile-back'){ navigate(route.cameFrom === 'admin' ? 'admin' : (route.cameFrom || 'home')); }
   if(action === 'gallery-prev' || action === 'gallery-next' || action === 'gallery-goto'){
     const d = state.dogs.find(x => x.id === route.dogId);
@@ -10970,6 +11017,7 @@ Object.assign(I18N.de, {
   ca_st_pending:'wartet auf Freigabe', ca_st_live:'läuft', ca_st_ended:'beendet', ca_st_rejected:'abgelehnt',
   wl_hero_alt:'Welpen beim Fressen vor ihren Hundehütten in Bihać', wl_eyebrow:'Wunschzettel', wl_title:'Wünsche unserer Hunde', wl_lede:'Ein Bett für kalte Nächte, ein Spielzeug, ein voller Napf: Hier stehen die Wünsche unserer Hunde in Bihać. Jeder Wunsch wird nur einmal erfüllt.',
   wl_stat_dogs:'{n} Hunde warten', wl_stat_wishes:'{n} offene Wünsche', wl_open_one:'1 Wunsch offen', wl_open_n:'{n} Wünsche offen', wl_fulfil:'Erfüllen', wl_to_profile:'{name} kennenlernen',
+  wl_more:'Mehr Hunde zeigen ({n} weitere)', wl_filter_all:'Alle', wl_filter_label:'Wünsche filtern', wl_top:'Nach oben', wl_see:'Wünsche ansehen', wl_from:'{n} Wünsche ab {amount}', wl_give:'Schenken', wl_give_for:'Für {amount} schenken', wl_sheet_title:'Das wünscht sich {name}', wl_close:'Schließen',
   wl_done_title:'Schon erfüllt', wl_done_text:'{gift} für {name}', wl_empty:'Gerade sind alle Wünsche erfüllt. Danke! Schau bald wieder vorbei oder werde Pate eines Hundes.', wl_empty_btn:'Hunde ansehen',
   give_wish_note:'Jeder Wunsch kann nur einmal erfüllt werden. Ist er schon bezahlt, steht hier „Erfüllt“.',
   give_for_monthly:'für {name} · {amount} im Monat', give_for_once:'für {name} · einmalig {amount}',
@@ -11061,6 +11109,7 @@ Object.assign(I18N.en, {
   ca_st_pending:'waiting for approval', ca_st_live:'running', ca_st_ended:'ended', ca_st_rejected:'rejected',
   wl_hero_alt:'Puppies eating in front of their dog houses in Bihać', wl_eyebrow:'Wish list', wl_title:'Our dogs\' wishes', wl_lede:'A bed for cold nights, a toy, a full bowl: these are the wishes of our dogs in Bihać. Each wish is fulfilled only once.',
   wl_stat_dogs:'{n} dogs waiting', wl_stat_wishes:'{n} open wishes', wl_open_one:'1 open wish', wl_open_n:'{n} open wishes', wl_fulfil:'Fulfil', wl_to_profile:'Meet {name}',
+  wl_more:'Show more dogs ({n} more)', wl_filter_all:'All', wl_filter_label:'Filter wishes', wl_top:'Back to top', wl_see:'See wishes', wl_from:'{n} wishes from {amount}', wl_give:'Give', wl_give_for:'Give for {amount}', wl_sheet_title:'What {name} is wishing for', wl_close:'Close',
   wl_done_title:'Already fulfilled', wl_done_text:'{gift} for {name}', wl_empty:'Right now every wish is fulfilled. Thank you! Check back soon or become a sponsor of a dog.', wl_empty_btn:'See the dogs',
   give_wish_note:'Each wish can only be fulfilled once. Once it is paid, it says "Fulfilled".',
   give_for_monthly:'for {name} · {amount} per month', give_for_once:'for {name} · {amount} once',
@@ -11223,14 +11272,17 @@ function givingBoxHTML(d){
 }
 
 /* ---------- Wunschzettel page: every dog with an open wish ---------- */
-const wishlist = { loaded: false, loading: false, ids: [] };
+const wishlist = { loaded: false, loading: false, ids: [], shown: 12, filter: '', sheet: null };
+const WL_STEP = 12;
 async function loadWishlist(){
   if(wishlist.loading) return;
   wishlist.loading = true;
   try{
     const { data, error } = await sb.rpc('public_wish_dogs');
-    const ids = (!error && Array.isArray(data) ? data : []).filter(id => { const d = dogById(id); return d && d.status !== 'vermittelt'; }).slice(0, 40);
-    await Promise.all(ids.concat(FREE_DOG).filter(id => giving.byDog[id] === undefined).map(id => loadDogGiving(id)));
+    const ids = (!error && Array.isArray(data) ? data : []).filter(id => { const d = dogById(id); return d && d.status !== 'vermittelt'; }).slice(0, 150);
+    // small JSON per dog, 8 at a time (photos only load for the cards on screen)
+    const todo = ids.concat(FREE_DOG).filter(id => giving.byDog[id] === undefined);
+    for(let i = 0; i < todo.length; i += 8) await Promise.all(todo.slice(i, i + 8).map(id => loadDogGiving(id)));
     wishlist.ids = ids;
   }catch(_){ wishlist.ids = []; }
   wishlist.loading = false; wishlist.loaded = true;
@@ -11239,73 +11291,122 @@ async function loadWishlist(){
 function wlIll(name, cls){
   return `<video class="wl-ill ${cls}" muted loop playsinline autoplay preload="none" disablepictureinpicture poster="${FILM_BASE}/assets/ill/${name}.webp" src="${FILM_BASE}/assets/ill/${name}.mp4" aria-hidden="true"></video>`;
 }
+/* the look (round 2, 23 Dec 2026): dog photos first. Tiles with a big photo, one button; a tap opens the dog's wishes in a
+   sheet; the filter shows the website's drawings, and with a filter on the button goes straight to the checkout. */
+const WL_ART = { spielzeug: 'i-freude', bett: 'pate-bett', tierarzt: 'impf-pflaster', futter_monat: 'napf-voll', futter_woche: 'napf-voll', festmahl: 'napf-voll', deponie_tag: 'futtersaecke', notfall: 'kastration' };
+const wlArt = key => `<img src="${FILM_BASE}/assets/ill/${WL_ART[key] || 'aktion'}.webp" alt="" loading="lazy" decoding="async">`;
+// "Ein neues Hundebett" -> "Hundebett": short name for the filter, always taken from the label the team typed
+function wlShort(w){
+  const s = giftLabel(w).replace(/^(eine?|meine?|a|an|my|1 (tag|day of))\s+/i, '').replace(/^(neue[sr]?|kleine|besonderes|new|little|special)\s+/i, '')
+    .replace(/^(spende für|donation for)\s+/i, '').replace(/\s+(für einen Monat|for a month)$/i, '').replace(/\s+(für eine|for a) (Woche|week)$/i, ' ($2)');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+const wlImg = d => { const p = mainPhoto(d); return p ? `<img src="${esc(thumbUrl(p))}" alt="${esc(d.name)}" loading="lazy" decoding="async" style="object-position:${focusPos(d)}">` : dogAvatarSVG(d.coat || 'tan'); };
+const wlGive = (dogId, w, cls, text) => `<button type="button" class="wl-wish ${cls}" data-action="give-open" data-id="${dogId}" data-kind="gift" data-wish="${esc(w.id)}" aria-label="${esc(giftLabel(w) + ', ' + fmtEuro(w.amount_cents) + ', ' + t('wl_give'))}">${text}</button>`;
+function wlSheetHTML(c){
+  const d = c.d, name = esc(d.name), kinds = [];
+  c.open.forEach(w => { const g = kinds.find(x => x.w.gift_key === w.gift_key && x.w.amount_cents === w.amount_cents); if(g) g.n++; else kinds.push({ w, n: 1 }); });
+  return `
+  <div class="wl-sheet-bg" data-action="wl-sheet-bg">
+    <div class="wl-sheet" role="dialog" aria-modal="true" aria-labelledby="wlSheetTitle">
+      <button type="button" class="wl-sheet-x" data-action="wl-sheet-close" aria-label="${esc(t('wl_close'))}">✕</button>
+      <div class="wl-sheet-pic">${wlImg(d)}</div>
+      <div class="wl-sheet-body">
+        <h2 id="wlSheetTitle">${t('wl_sheet_title', { name })}</h2>
+        <ul class="wl-rows">${kinds.map(({ w, n }) => `
+          <li><span class="wl-row-art">${wlArt(w.gift_key)}</span>
+            <span class="wl-row-txt"><b>${esc(giftLabel(w))}${n > 1 ? ` (${n}×)` : ''}</b><span>${fmtEuro(w.amount_cents)}</span></span>
+            ${wlGive(d.id, w, 'wl-cta', t('wl_give'))}</li>`).join('')}</ul>
+        <button type="button" class="wl-profile" data-action="open-profile" data-id="${d.id}" data-from="wunschzettel">${t('wl_to_profile', { name })}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function wlCloseSheet(){
+  const id = wishlist.sheet; wishlist.sheet = null; render();
+  const b = document.querySelector(`.wl-photo[data-id="${id}"]`); if(b) b.focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => {
+  const sheet = document.querySelector('.wl-sheet'); if(!sheet) return;
+  if(e.key === 'Escape'){ wlCloseSheet(); return; }
+  if(e.key !== 'Tab') return;
+  const b = [...sheet.querySelectorAll('button')], last = b[b.length - 1];   // Tab stays inside the sheet
+  if(e.shiftKey && document.activeElement === b[0]){ e.preventDefault(); last.focus(); } else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); b[0].focus(); }
+});
+function wlScrollWatch(){
+  if(wlScrollWatch.on) return; wlScrollWatch.on = true;
+  window.addEventListener('scroll', () => { const b = document.querySelector('.wl-top'); if(b) b.classList.toggle('show', scrollY > 900); }, { passive: true });
+}
 function viewWishlist(){
   if(!wishlist.loaded && !wishlist.loading) loadWishlist().then(() => { if(route.view === 'wunschzettel') render(); });
-  const cards = wishlist.ids.map(id => ({ d: dogById(id), g: giving.byDog[id] })).filter(x => x.d && x.g && !x.g.error)
+  wlScrollWatch();
+  const all = wishlist.ids.map(id => ({ d: dogById(id), g: giving.byDog[id] })).filter(x => x.d && x.g && !x.g.error)
     .map(x => ({ d: x.d, open: (x.g.wishes || []).filter(w => w.status === 'open'), done: (x.g.wishes || []).filter(w => w.status !== 'open' && w.done_photo) }))
     .filter(x => x.open.length).sort((a, b) => b.open.length - a.open.length);
-  const nWishes = cards.reduce((n, c) => n + c.open.length, 0);
   const done = [];
-  cards.forEach(c => c.done.forEach(w => done.push({ d: c.d, w })));
-  const free = ((giving.byDog[FREE_DOG] || {}).wishes || []).filter(w => w.status === 'open');
-  const overlayDog = giveForm && (giveForm.dogId === FREE_DOG || cards.some(c => c.d.id === giveForm.dogId));
-  const freeCards = free.map(w => `
+  all.forEach(c => c.done.forEach(w => done.push({ d: c.d, w })));
+  const freeAll = ((giving.byDog[FREE_DOG] || {}).wishes || []).filter(w => w.status === 'open');
+  const nWishes = freeAll.length + all.reduce((n, c) => n + c.open.length, 0);
+  const kinds = {};
+  freeAll.concat(...all.map(c => c.open)).forEach(w => { const k = w.gift_key || ''; if(!kinds[k]) kinds[k] = { key: k, w, n: 0 }; kinds[k].n++; });
+  const kindList = Object.values(kinds).sort((a, b) => b.n - a.n);
+  if(wishlist.filter && !kinds[wishlist.filter]) wishlist.filter = '';
+  const f = wishlist.filter, match = w => !f || w.gift_key === f;
+  const cards = all.map(c => ({ d: c.d, open: c.open, hit: c.open.filter(match) })).filter(c => c.hit.length);
+  const free = freeAll.filter(match), shown = cards.slice(0, wishlist.shown), rest = cards.length - shown.length;
+  const overlayDog = giveForm && (giveForm.dogId === FREE_DOG || all.some(c => c.d.id === giveForm.dogId));
+  const sheet = !overlayDog && wishlist.sheet ? all.find(c => c.d.id === wishlist.sheet) : null;
+  const chip = (key, art, label, n) => `<button type="button" class="wl-chip${f === key ? ' on' : ''}" data-action="wl-filter" data-key="${esc(key)}" aria-pressed="${f === key}">
+            <span class="wl-chip-art">${art}</span><span class="wl-chip-txt">${esc(label)} <small>${n}</small></span></button>`;
+  const tiles = shown.map(({ d, open, hit }) => { const name = esc(d.name), one = f || open.length === 1 ? hit[0] : null, min = Math.min(...open.map(w => w.amount_cents)); return `
         <article class="wl-card">
-          <div class="wl-photo"><img src="${esc(FREE_PIC())}" alt="${esc(t('wl_free_alt'))}" loading="lazy"><span class="wl-tag">${esc(w.for_text || t('wl_free_default'))}</span></div>
-          <div class="wl-body">
-            <button type="button" class="wl-wish" data-action="give-open" data-id="${FREE_DOG}" data-kind="gift" data-wish="${esc(w.id)}">
-              <span class="give-emoji" aria-hidden="true">${esc(w.emoji || '🎁')}</span>
-              <span class="wl-wish-label">${esc(giftLabel(w))}</span>
-              <span class="wl-wish-price">${fmtEuro(w.amount_cents)}</span>
-              <span class="wl-wish-go">${t('wl_fulfil')}</span>
-            </button>
-          </div>
-        </article>`).join('');
+          <button type="button" class="wl-photo" data-action="wl-sheet" data-id="${d.id}" aria-label="${esc(t('wl_sheet_title', { name: d.name }))}">${wlImg(d)}</button>
+          <h3 class="wl-name">${name}</h3>
+          <p class="wl-sub">${one ? esc(giftLabel(one)) : t('wl_from', { n: open.length, amount: fmtEuro(min) })}</p>
+          ${one ? wlGive(d.id, one, 'wl-cta', t('wl_give_for', { amount: fmtEuro(one.amount_cents) })) : `<button type="button" class="wl-cta" data-action="wl-sheet" data-id="${d.id}">${t('wl_see')}</button>`}
+        </article>`; });
+  // the wish without a dog (feeding at the dump): a wide picture after the first four dogs
+  const wide = free.map(w => `
+        <article class="wl-card wl-wide">
+          <img src="${esc(FREE_PIC())}" alt="${esc(t('wl_free_alt'))}" loading="lazy">
+          <div class="wl-wide-txt"><h3 class="wl-name">${esc(giftLabel(w))}</h3>
+            <p class="wl-sub">${esc(w.for_text || t('wl_free_default'))}</p>
+            ${wlGive(FREE_DOG, w, 'wl-cta', t('wl_give_for', { amount: fmtEuro(w.amount_cents) }))}</div>
+        </article>`);
+  tiles.splice(4, 0, ...wide);
   return `
-  <section class="section">
+  <section class="section wl-page">
     <div class="wrap">
-      <div class="wl-hero">
-        <div class="wl-hero-txt">
-          ${wlIll('aktion', 'wl-ill-gift')}
-          <div class="give-eyebrow"><span aria-hidden="true">🎁</span><span>${t('wl_eyebrow')}</span></div>
+      <div class="wl-intro">
+        <div class="wl-intro-txt">
           <h1 class="page-title">${accentLast(t('wl_title'))}</h1>
           <p class="page-lede">${t('wl_lede')}</p>
-          ${cards.length ? `<div class="wl-stats"><span class="wl-stat">${t('wl_stat_dogs', { n: cards.length })}</span><span class="wl-stat">${t('wl_stat_wishes', { n: nWishes })}</span></div>` : ''}
+          ${all.length ? `<p class="wl-stats">${t('wl_stat_dogs', { n: all.length })}, ${t('wl_stat_wishes', { n: nWishes })}</p>` : ''}
         </div>
-        <div class="wl-hero-pic">
-          <img src="${FILM_BASE}/assets/g/b23.webp" alt="${esc(t('wl_hero_alt'))}" width="480" height="640">
-        </div>
+        ${wlIll('aktion', 'wl-intro-ill')}
       </div>
-      ${!wishlist.loaded ? `<p class="hint" style="text-align:center;">${t('working')}</p>` : !cards.length && !free.length ? `
+      ${!wishlist.loaded ? `<div class="wl-grid" aria-hidden="true">${'<div class="wl-card wl-ghost"><span class="wl-photo"></span></div>'.repeat(4)}</div><p class="hint" role="status" style="text-align:center;">${t('working')}</p>` : !all.length && !freeAll.length ? `
       <div class="wl-empty">${wlIll('napf-voll', 'wl-ill-mid')}<p>${t('wl_empty')}</p><div class="hero-actions"><button class="btn-primary" data-nav="alle-hunde">${t('wl_empty_btn')}</button></div></div>` : `
-      <div class="wl-grid">${freeCards}${cards.map(({ d, open }) => { const photo = mainPhoto(d), name = esc(d.name); return `
-        <article class="wl-card">
-          <div class="wl-photo" data-action="open-profile" data-id="${d.id}" data-from="wunschzettel">
-            ${photo ? `<img src="${esc(thumbUrl(photo))}" alt="${name}" loading="lazy" style="object-position:${focusPos(d)}">` : dogAvatarSVG(d.coat || 'tan')}
-            <span class="wl-tag">${name}</span>
-            <span class="wl-count">🎁 ${open.length === 1 ? t('wl_open_one') : t('wl_open_n', { n: open.length })}</span>
-          </div>
-          <div class="wl-body">
-            ${open.map(w => `
-            <button type="button" class="wl-wish" data-action="give-open" data-id="${d.id}" data-kind="gift" data-wish="${esc(w.id)}">
-              <span class="give-emoji" aria-hidden="true">${esc(w.emoji || '🎁')}</span>
-              <span class="wl-wish-label">${esc(giftLabel(w))}</span>
-              <span class="wl-wish-price">${fmtEuro(w.amount_cents)}</span>
-              <span class="wl-wish-go">${t('wl_fulfil')}</span>
-            </button>`).join('')}
-            <button type="button" class="wl-profile" data-action="open-profile" data-id="${d.id}" data-from="wunschzettel">${t('wl_to_profile', { name })}</button>
-          </div>
-        </article>`; }).join('')}</div>
-      <p class="give-note" style="text-align:center;margin-top:18px;">${t('give_wish_note')}</p>`}
+      ${kindList.length > 1 ? `
+      <div class="wl-filters" role="group" aria-label="${esc(t('wl_filter_label'))}">
+        <div class="wl-chips">${chip('', wlArt(''), t('wl_filter_all'), nWishes)}${kindList.map(k => chip(k.key, wlArt(k.key), wlShort(k.w), k.n)).join('')}</div>
+      </div>` : ''}
+      <div class="wl-grid" id="wlList">${tiles.join('')}</div>
+      <div class="wl-list-foot">
+        ${rest > 0 ? `<button type="button" class="btn-secondary wl-more" data-action="wl-more">${t('wl_more', { n: rest })}</button>` : ''}
+        <p class="give-note">${t('give_wish_note')}</p>
+      </div>`}
       ${done.length ? `
-      ${wlIll('pate-bett', 'wl-ill-mid')}
-      <h2 class="wl-done-h">${t('wl_done_title')}</h2>
-      <div class="wl-done-grid">${done.slice(0, 12).map(({ d, w }) => `
-        <div class="wl-done"><img src="${esc(thumbUrl(w.done_photo))}" alt="${esc(giftLabel(w))}" loading="lazy" data-action="give-photo" data-src="${esc(w.done_photo)}">
-          <div class="wl-done-txt">${t('wl_done_text', { gift: `<b>${esc(w.emoji || '')} ${esc(giftLabel(w))}</b>`, name: esc(d.name) })}</div></div>`).join('')}</div>` : ''}
+      <div class="wl-done-wrap">
+        <h2 class="wl-done-h">${t('wl_done_title')}</h2>
+        <div class="wl-done-grid">${done.slice(0, 12).map(({ d, w }) => `
+          <figure class="wl-done"><img src="${esc(thumbUrl(w.done_photo))}" alt="${esc(giftLabel(w))}" loading="lazy" data-action="give-photo" data-src="${esc(w.done_photo)}">
+            <figcaption>${t('wl_done_text', { gift: `<b>${esc(giftLabel(w))}</b>`, name: esc(d.name) })}</figcaption></figure>`).join('')}</div>
+      </div>` : ''}
     </div>
+    <button type="button" class="wl-top" data-action="wl-top" aria-label="${esc(t('wl_top'))}"><span aria-hidden="true">↑</span></button>
   </section>
-  ${overlayDog ? giveOverlayHTML() : ''}`;
+  ${overlayDog ? giveOverlayHTML() : sheet ? wlSheetHTML(sheet) : ''}`;
 }
 
 /* ---------- Spendenaktionen (SQL 29): start form, campaign page with progress bar, admin ---------- */
@@ -12532,9 +12633,21 @@ document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-action]');
   if(!el) return;
   const a = el.getAttribute('data-action'), id = el.getAttribute('data-id');
+  if(a === 'wl-filter'){
+    wishlist.filter = el.getAttribute('data-key') || ''; wishlist.shown = WL_STEP; render();
+    const row = document.querySelector('.wl-chips'), on = document.querySelector('.wl-chip.on');
+    if(row && on){ const l = on.offsetLeft - row.offsetLeft; if(l < row.scrollLeft || l + on.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollTo({ left: Math.max(0, l - 16), behavior: 'smooth' }); }
+    const bar = document.querySelector('.wl-filters'), list = document.getElementById('wlList');
+    if(bar && list){ const y = list.getBoundingClientRect().top + scrollY - 64; if(scrollY > y) scrollTo({ top: y, behavior: 'smooth' }); }
+    return;
+  }
+  if(a === 'wl-sheet'){ wishlist.sheet = id; render(); const x = document.querySelector('.wl-sheet-x'); if(x) x.focus({ preventScroll: true }); return; }
+  if(a === 'wl-sheet-close' || (a === 'wl-sheet-bg' && e.target === el)){ wlCloseSheet(); return; }
+  if(a === 'wl-more'){ wishlist.shown += WL_STEP; render(); return; }
+  if(a === 'wl-top'){ scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if(a === 'give-open'){
     e.preventDefault();
-    giving.notice = null;
+    giving.notice = null; wishlist.sheet = null;
     giveForm = { dogId: id, kind: el.getAttribute('data-kind'), key: el.getAttribute('data-key'), wishId: el.getAttribute('data-wish') };
     dropKeptForms.add('giveForm'); render();
     setTimeout(() => { const n = document.getElementById('giveName'); if(n && !n.value) n.focus(); }, 30);
