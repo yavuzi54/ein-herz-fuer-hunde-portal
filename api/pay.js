@@ -80,7 +80,8 @@ export default async function handler(req, res) {
 
 // ---------- 1. Checkout ----------
 async function checkout(req, res, b) {
-  if (String(b.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
+  // no hidden-field check on payments (25 Dec 2026): browser autofill / password managers filled it and real donors were sent back
+  // without a word. Payments are guarded by the brake below and the limits in SQL.
   const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
   if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'not_configured', code: 'not_configured' });
@@ -127,7 +128,8 @@ async function checkout(req, res, b) {
 // ---------- 1b. General donation from the website (no dog) ----------
 const SITE_BACK = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app|website-[a-z0-9-]+-yavuz16\.vercel\.app)\/[a-z0-9\-\/]*$/;
 async function donate(req, res, b) {
-  if (String(b.website || '').trim()) return res.status(200).json({ ok: true });     // bot filled the hidden field
+  // no hidden-field check on payments (25 Dec 2026): browser autofill / password managers filled it and real donors were sent back
+  // without a word. Payments are guarded by the brake below and the limits in SQL.
   const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
   if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'not_configured', code: 'not_configured' });
