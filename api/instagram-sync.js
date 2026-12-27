@@ -558,6 +558,7 @@ export default async function handler(req, res) {
   if (cors(req, res)) return;
   const auth = (req.headers && req.headers.authorization) || '';
   const secret = process.env.CRON_SECRET;
+  let allowed = false;   // only a sync that was allowed to start may write its error into the admin box
   try {
     const op = (req.query && req.query.op) || (req.body && req.body.op);
     if (op === 'revise') {
@@ -576,12 +577,13 @@ export default async function handler(req, res) {
       if (req.method !== 'POST') return res.status(401).json({ error: 'unauthorized' });
       await requireAdmin((req.body || {}).adminPassword);
     }
+    allowed = true;
     const result = await runSync();
     return res.status(200).json({ ok: true, ...result });
   } catch (e) {
     console.error('instagram-sync', e.message);
     if (e.status === 401) return res.status(401).json({ error: 'Falsches Passwort' });
-    try { await rpc('server_integration_set', { p_key: 'instagram', p_value: { last_error: e.message.slice(0, 300), last_sync: new Date().toISOString() } }); } catch (_) {}
+    if (allowed) try { await rpc('server_integration_set', { p_key: 'instagram', p_value: { last_error: e.message.slice(0, 300), last_sync: new Date().toISOString() } }); } catch (_) {}
     return res.status(502).json({ error: e.message });
   }
 }

@@ -153,7 +153,8 @@ async function sendFcm(sa, token, title, body, view) {
   const access = await fcmAccess(sa);
   const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
     method: 'POST', headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: { token, notification: { title, body }, data: { view }, android: { priority: 'high' } } })
+    body: JSON.stringify({ message: { token, notification: { title, body }, data: { view }, android: { priority: 'high' } } }),
+    signal: AbortSignal.timeout(PUSH_WAIT_MS)
   });
   if (r.ok) return 'ok';
   const j = await r.json().catch(() => ({}));
@@ -189,14 +190,20 @@ function sendApns(env, session, token, title, body, view) {
       if (r !== 'ok') { let why = ''; try { why = JSON.parse(data).reason || ''; } catch (_) { why = String(data).slice(0, 80); } apnsLastError = `${status} ${why}`.trim(); }
       resolve(r);
     });
+    req.setTimeout(PUSH_WAIT_MS, () => { apnsLastError = 'timeout'; resolve('fail'); req.close(); });
     req.on('error', e => { apnsLastError = 'connect ' + String(e && e.code || e && e.message || e).slice(0, 80); resolve('fail'); });
     req.end(JSON.stringify({ aps: { alert: { title, body }, sound: 'default' }, view }));
   });
 }
 
+const PUSH_AT_ONCE = 20;          // phones at the same time (both services allow many more)
+const PUSH_BUDGET_MS = 40000;      // counted from the start of the round
+const PUSH_WAIT_MS = 6000;         // one phone may take this long
+
 export async function pushHandler(req, res) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: 'unauthorized' });
+  const started = Date.now();
   const staff = await staffJobs();
   const extra = await extraJobs();
   const env = process.env;
@@ -211,27 +218,39 @@ export async function pushHandler(req, res) {
   // at night the held rows stay at the front of the queue: look at more rows, so a chat message behind them still goes out
   const rows = await rpc('server_push_pending', { p_limit: quiet ? 200 : 50 });
   const sent = [], failed = [], bad = [], stats = { ok: 0, bad: 0, fail: 0, waiting: 0, double: 0, night: 0 };
+  // Vercel stops the function at 60 s. Then nothing would be written down and every phone would get the same push again
+  // 5 minutes later, so sending stops before that (review 22 Dec 2026).
+  const until = Math.max(started + PUSH_BUDGET_MS, Date.now() + 10000);
   const seen = new Set();   // one post can come as several rows (dog topic + 'paten'): one push per phone (SQL 46 gives post_id)
   let session = null;
   apnsLastError = '';
   try {
     for (const row of rows || []) {
       if (quiet && canWait(row)) { stats.night++; continue; }   // neither sent nor failed: waits for the morning
+      if (Date.now() > until) { stats.later = (stats.later || 0) + 1; continue; }   // next round (5 min) goes on here
       let rowFail = false, rowOk = false;   // a row that reached at least one phone counts as sent (no repeats on the others every 5 min)
-      for (const t of row.tokens || []) {
-        if (row.post_id) { const k = row.post_id + '|' + t.token; if (seen.has(k)) { stats.double++; continue; } seen.add(k); }
+      const one = async t => {
+        if (row.post_id) { const k = row.post_id + '|' + t.token; if (seen.has(k)) { stats.double++; return; } seen.add(k); }
         const [title, body] = textFor(row, t.lang);
         let r;
-        if (t.platform === 'android') { if (!sa) { stats.waiting++; continue; } r = await sendFcm(sa, t.token, title, body, row.view).catch(() => 'fail'); }
+        if (t.platform === 'android') { if (!sa) { stats.waiting++; return; } r = await sendFcm(sa, t.token, title, body, row.view).catch(() => 'fail'); }
         else {
-          if (!apnsOn) { stats.waiting++; continue; }
-          if (!session) session = http2.connect(env.APNS_SANDBOX === '1' ? 'https://api.sandbox.push.apple.com' : 'https://api.push.apple.com');
-          r = await sendApns(env, session, t.token, title, body, row.view);
+          if (!apnsOn) { stats.waiting++; return; }
+          if (!session || session.destroyed || session.closed) {   // Apple may hang up in the middle of a round
+            session = http2.connect(env.APNS_SANDBOX === '1' ? 'https://api.sandbox.push.apple.com' : 'https://api.push.apple.com');
+            session.on('error', e => { apnsLastError = String((e && e.message) || e).slice(0, 100); });   // without this a lost connection ends the whole function
+          }
+          r = await sendApns(env, session, t.token, title, body, row.view).catch(() => 'fail');   // must never end the round, or every phone gets the same push again
         }
         stats[r]++;
         if (r === 'ok') rowOk = true;
         if (r === 'bad') bad.push(t.token);
         if (r === 'fail') rowFail = true;
+      };
+      const tokens = row.tokens || [];
+      for (let k = 0; k < tokens.length; k += PUSH_AT_ONCE) {
+        if (Date.now() > until) { stats.cut = (stats.cut || 0) + tokens.length - k; if (!rowOk) rowFail = true; break; }
+        await Promise.all(tokens.slice(k, k + PUSH_AT_ONCE).map(one));
       }
       (rowFail && !rowOk ? failed : sent).push(row.id);
     }

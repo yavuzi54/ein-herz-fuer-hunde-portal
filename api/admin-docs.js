@@ -1,4 +1,4 @@
-import { rpc, onlyPost, sendBatch, lang2, brake } from './_lib.js';
+import { rpc, onlyPost, sendBatch, lang2, brake, visitorKey } from './_lib.js';
 import crypto from 'node:crypto';
 import { givingTemplates, GIVING_FROM, TEAM_EMAIL } from './_giving.js';
 
@@ -27,9 +27,31 @@ const safeName = n => String(n || 'datei')
   .replace(/ä/gi, 'ae').replace(/ö/gi, 'oe').replace(/ü/gi, 'ue').replace(/ß/g, 'ss')
   .replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(-80) || 'datei';
 
+// Office login (SQL 79): the password is checked once here, with a lockout per visitor, and becomes a session token that
+// the portal and the app send instead of the password. 503 'no-sessions' = SQL 79 is not there yet, the caller then goes
+// on with the plain password as before.
+async function adminLogin(req, res) {
+  const { password, device } = req.body || {};
+  if (typeof password !== 'string' || !password || password.length > 200) return res.status(400).json({ error: 'Falsches Passwort', code: 'wrong' });
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const r = await rpc('server_admin_login', { p_password: password, p_device: device === 'app' ? 'app' : 'web', p_ip_hash: visitorKey(req) });
+    if (r && r.token) return res.status(200).json(r);
+    const code = r && r.error;
+    if (code === 'locked' || code === 'busy') return res.status(429).json({ error: 'Zu viele Versuche', code });
+    if (code === 'wrong') return res.status(401).json({ error: 'Falsches Passwort', code });
+    throw new Error('Unerwartete Antwort');
+  } catch (e) {
+    if (e.status === 404) return res.status(503).json({ error: 'Noch nicht verfügbar', code: 'no-sessions' });
+    console.error('admin-login', e.message);
+    return res.status(500).json({ error: 'Serverfehler', code: 'server' });
+  }
+}
+
 export default async function handler(req, res) {
   if (!onlyPost(req, res)) return;
   const { adminPassword, staffToken, action, fileName, size, id } = req.body || {};
+  if (action === 'admin-login') return adminLogin(req, res);
   if (action === 'media-upload-url') return mediaUpload(req, res);
   if (staffToken && action) return staffDocs(req, res);
   if (!adminPassword || !action) return res.status(400).json({ error: 'Missing fields' });
@@ -131,7 +153,13 @@ export async function staffDocs(req, res) {
           p_type: String(docType || 'health'), p_size: Number(size) || null });
         return res.status(200).json({ id: newId });
       } catch (e) {
-        if (/^docs\/[A-Za-z0-9._-]+$/.test(p)) { try { await storage(`/object/${BUCKET}`, 'DELETE', { prefixes: [p] }); } catch (_) {} }
+        // Remove the uploaded file again, but only a stray one: never for a caller without access, and never a file that
+        // belongs to a document. (Before, anybody who knew a file's path could delete it with a wrong token. Review 22 Dec 2026.)
+        try {
+          await rpc('server_field_doc_access', { p_token: tok, p_dog: dogId });
+          if (/^docs\/[A-Za-z0-9._-]+$/.test(p) && (await rpc('server_document_path_free', { p_path: p })) === true)
+            await storage(`/object/${BUCKET}`, 'DELETE', { prefixes: [p] });
+        } catch (_) {}   // no access, or SQL 78 not run yet: the file stays (private bucket)
         throw e;
       }
     }

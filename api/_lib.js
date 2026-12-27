@@ -318,7 +318,7 @@ export const thumbOf = u => (/\/opt\/[^/?]+\.jpg$/.test(String(u || '')) ? Strin
 const wrapSupporter = (title, bodyHtml, lang, unsubscribeUrl) => wrap(title, bodyHtml,
   lang === 'en'
     ? `You get this email because you signed up at Ein Herz für Hunde.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Unsubscribe from the Herzensbrief</a>.` : ''}`
-    : `Du erhältst diese E-Mail, weil du dich bei Ein Herz für Hunde angemeldet haben.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Herzensbrief abbestellen</a>.` : ''}`);
+    : `Du erhältst diese E-Mail, weil du dich bei Ein Herz für Hunde angemeldet hast.${unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${brand.soft};">Herzensbrief abbestellen</a>.` : ''}`);
 
 export const supporterTemplates = {
   signupConfirm: ({ name, lang, link, newsletter }) => lang === 'en' ? {

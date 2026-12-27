@@ -87,7 +87,7 @@ const STREET = lang => lang === 'en'
   : 'Wir haben uns unser Leben auf der Straße nicht ausgesucht. Umso schöner ist es, dass du dich heute entschieden hast, uns zu helfen.';
 
 export const givingTemplates = {
-  // SEPA Lastschrift (Michael, 11 Dec 2026): 'pending' right after checkout, 'failed' if the bank refuses. No thanks/certificate before the money is really there.
+  // SEPA-Lastschrift (Michael, 11 Dec 2026): 'pending' right after checkout, 'failed' if the bank refuses. No thanks/certificate before the money is really there.
   sepaDonor(i) {
     const en = i.lang === 'en', first = esc(String(i.name || '').split(' ')[0]), what = esc(i.what);
     const sum = i.amount ? eur(i.amount, i.lang) : '';
@@ -106,10 +106,10 @@ export const givingTemplates = {
   },
   sepaTeam(i) {
     if (i.kind === 'dispute') return { subject: `⚠️ Lastschrift zurückgebucht (${eur(i.amount, 'de')})`,
-      html: wrap('', `<p>Eine Zahlung wurde von der Bank zurückgeholt (Rückbuchung / Dispute).</p><p>Betrag: <b>${eur(i.amount, 'de')}</b><br>Grund: ${esc(i.reason || '?')}<br>Stripe Zahlung: ${esc(i.id || '')}</p><p>Bitte im Stripe Dashboard unter Zahlungen → Disputes ansehen.</p>`, 'de') };
+      html: wrap('', `<p>Eine Zahlung wurde von der Bank zurückgeholt (Rückbuchung / Dispute).</p><p>Betrag: <b>${eur(i.amount, 'de')}</b><br>Grund: ${esc(i.reason || '?')}<br>Stripe-Zahlung: ${esc(i.id || '')}</p><p>Bitte im Stripe-Dashboard unter Zahlungen → Disputes ansehen.</p>`, 'de') };
     const failed = i.state === 'failed';
     return { subject: failed ? `❌ Lastschrift fehlgeschlagen: ${i.what || ''}` : `⏳ Lastschrift unterwegs: ${i.what || ''}`,
-      html: wrap('', `<p>${failed ? 'Die Bank hat die Lastschrift abgelehnt. Nichts verbucht, Spender:in hat eine E-Mail bekommen.' : 'Neue Zahlung per SEPA Lastschrift. Sie zählt erst, wenn die Bank bestätigt (dann kommt die normale Spenden E-Mail).'}</p>
+      html: wrap('', `<p>${failed ? 'Die Bank hat die Lastschrift abgelehnt. Nichts verbucht, Spender:in hat eine E-Mail bekommen.' : 'Neue Zahlung per SEPA-Lastschrift. Sie zählt erst, wenn die Bank bestätigt (dann kommt die normale Spenden-E-Mail).'}</p>
         <p>${esc(i.name)} (${esc(i.email)})<br>${esc(i.what)}${i.amount ? ' · ' + eur(i.amount, 'de') : ''}</p>`, 'de') };
   },
   // To the donor right after the payment
@@ -117,6 +117,13 @@ export const givingTemplates = {
     const en = i.lang === 'en', dog = i.dog_name || '', label = L(i, 'label', i.lang), amount = eur(i.amount_cents, i.lang);
     const first = String(i.donor_name || '').split(' ')[0];
     const photo = archImg(thumbOf(i.dog_photo), dog);
+    // for a Spendenaktion "Im Gedenken": quiet words, no picture
+    if (i.kind === 'donation' && i.memorial) return {
+      subject: en ? 'Thank you for your donation in memory' : 'Danke für deine Spende im Gedenken',
+      html: wrap(en ? 'Thank you for your donation' : 'Danke für deine Spende', `${en
+        ? `<p>Dear ${esc(first)},</p><p>your donation of <b>${amount}</b> for <b>${esc(i.memorial)}</b> has arrived. It helps our dogs in Bihać / Bosnia.</p><p>Thank you.</p><p>Your team of Ein Herz für Hunde</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>deine Spende von <b>${amount}</b> für <b>${esc(i.memorial)}</b> ist angekommen. Sie hilft unseren Hunden in Bihać / Bosnien.</p><p>Danke.</p><p>Dein Team von Ein Herz für Hunde</p>`}${receiptBlock(i)}`, i.lang)
+    };
     // Jerry’s Promise (SQL 44): Michael's own text (14 Dec 2026, via Yavuz) as a letter; the page is the main button. EN = translation.
     if (i.kind === 'donation' && i.kast) {
       // chip / einfangen (SQL 55): the same letter, only the fund sentences differ (MY wording, not Michael's: flagged to Yavuz 15 Dec 2026)
@@ -230,6 +237,50 @@ export const givingTemplates = {
   },
 
   // To the donor when a monthly Patenschaft / monthly donation ends in Stripe (3 Dec 2026)
+  // A monthly payment did not go through (SQL 90). Friendly, no pressure: usually just an expired card.
+  donorPaymentFailed(i, origin) {
+    const en = i.lang === 'en', dog = i.dog_name || '', pate = i.kind === 'sponsor' && !!dog, first = String(i.donor_name || '').split(' ')[0];
+    const amount = `<b>${eur(i.amount_due || i.amount_cents, i.lang)}</b>`;
+    const what = pate ? (en ? `your sponsorship for ${esc(dog)}` : `deine Patenschaft für ${esc(dog)}`) : (en ? 'your monthly donation' : 'deine monatliche Spende');
+    const retry = i.retry_at ? (en ? ` The next try is planned around ${fmtDay(i.retry_at * 1000, 'en')}, so it is best to take a look before then.` : ` Der nächste Versuch ist rund um den ${fmtDay(i.retry_at * 1000, 'de')} geplant, am besten schaust du vorher kurz nach.`) : '';
+    const text = en
+      ? `<p style="text-align:center;">Dear ${esc(first)}, this month's payment of ${amount} for ${what} did not go through. That happens, for example when a card has expired.</p>
+         <p style="text-align:center;">You can check or change your payment method with the button below.${retry}</p>
+         <p style="text-align:center;">If you would like to stop, that is fine too: the second link is for that. Thank you for being there for our dogs!</p>`
+      : `<p style="text-align:center;">Liebe:r ${esc(first)}, die Abbuchung von ${amount} für ${what} hat diesen Monat leider nicht geklappt. Das kommt vor, zum Beispiel wenn eine Karte abgelaufen ist.</p>
+         <p style="text-align:center;">Mit dem Knopf unten kannst du deine Zahlungsart prüfen oder ändern.${retry}</p>
+         <p style="text-align:center;">Wenn du aufhören möchtest, ist das auch in Ordnung: Dafür ist der zweite Link da. Danke, dass du für unsere Hunde da bist!</p>`;
+    return {
+      subject: en ? `Your monthly payment did not go through${pate ? ` (${dog})` : ''}` : `Deine monatliche Abbuchung hat nicht geklappt${pate ? ` (${dog})` : ''}`,
+      html: wrap('', `${hero(pate ? i.dog_photo : WELPE(), en ? 'A quick look, please' : 'Kurz nachschauen, bitte', pate ? dog : '', pate ? i.cert_focus : '50% 50%')}${text}
+        <p style="text-align:center;">${btn(`${manageLink(origin, i.token)}&lang=${en ? 'en' : 'de'}`, en ? 'Check payment method' : 'Zahlungsart prüfen')}${ghost(`${manageLink(origin, i.token)}&end=1&lang=${en ? 'en' : 'de'}`, pate ? (en ? 'End sponsorship' : 'Patenschaft beenden') : (en ? 'End monthly donation' : 'Monatliche Spende beenden'))}</p>`, i.lang)
+    };
+  },
+  teamPaymentFailed(i) {
+    const pate = i.kind === 'sponsor' && !!i.dog_name, label = i.label_de || i.gift_key || '';
+    return {
+      subject: `Monatliche Abbuchung nicht geklappt: ${i.donor_name}${pate ? ` / ${i.dog_name}` : ''}`,
+      html: wrap('Eine monatliche Abbuchung hat nicht geklappt', `<p><b>${esc(i.donor_name)}</b> (${esc(i.email)})</p>
+        <p>${esc(label)}${pate ? ` für <b>${esc(i.dog_name)}</b>` : ''}: <b>${eur(i.amount_due || i.amount_cents, 'de')}</b> konnten diesen Monat nicht abgebucht werden.</p>
+        <p>${i.retry_at ? `Der nächste Versuch ist rund um den ${fmtDay(i.retry_at * 1000, 'de')} geplant. Manchmal klappt er erst, wenn die Person ihre Zahlungsart erneuert hat.` : 'Stripe hat uns keinen Termin für einen weiteren Versuch genannt.'}</p>
+        <p>${i.donor_mailed ? 'Die Person hat schon eine freundliche E-Mail mit dem Link zum Ändern der Zahlungsart bekommen.' : 'Die E-Mail an die Person ging <b>nicht</b> raus. Bitte schreibt ihr kurz.'}</p>`, 'de')
+    };
+  },
+  // Asked for on the website ("Monatliche Spende verwalten"): one button per running Patenschaft / monthly donation
+  manageLinks({ list, lang }, origin) {
+    const en = lang === 'en', first = String(list[0].donor_name || '').split(' ')[0];
+    const rows = list.map(i => {
+      const pate = i.kind === 'sponsor' && i.dog_name, label = L(i, 'label', lang) || (en ? 'Monthly donation' : 'Monatliche Spende');
+      const name = pate ? (en ? `${label} for ${i.dog_name}` : `${label} für ${i.dog_name}`) : label;
+      return `<div style="margin:0 0 18px;padding:18px;background:#F2F2F2;border-radius:16px;text-align:center;"><p style="margin:0 0 12px;"><b>${esc(name)}</b></p>
+        ${btn(`${manageLink(origin, i.token)}&lang=${en ? 'en' : 'de'}`, en ? 'Change payment method' : 'Zahlungsart ändern')}${ghost(`${manageLink(origin, i.token)}&end=1&lang=${en ? 'en' : 'de'}`, en ? 'End it' : 'Beenden')}</div>`;
+    }).join('');
+    return {
+      subject: en ? 'Your link to manage your monthly donation' : 'Dein Link zum Verwalten deiner monatlichen Spende',
+      html: wrap(en ? 'Your monthly donation' : 'Deine monatliche Spende', `<p>${en ? `Dear ${esc(first)}, here you can change your payment method or end your monthly donation.` : `Liebe:r ${esc(first)}, hier kannst du deine Zahlungsart ändern oder deine monatliche Spende beenden.`}</p>
+        ${rows}<p style="font-size:0.85rem;">${en ? 'Please do not pass these links on. If you did not ask for this email, simply ignore it: nothing changes.' : 'Bitte gib diese Links nicht weiter. Falls du diese E-Mail nicht angefordert hast, ignoriere sie einfach: Es ändert sich nichts.'}</p>`, lang)
+    };
+  },
   donorGoodbye(i) {
     const en = i.lang === 'en', dog = i.dog_name || '', first = String(i.donor_name || '').split(' ')[0];
     const n = Number(i.months_paid) || 0;
@@ -265,6 +316,12 @@ export const givingTemplates = {
   // organizer started a campaign: we check it first
   campaignReceived(c) {
     const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
+    if (c.occasion === 'gedenken') return {   // in memory of someone: quiet words, no picture, no "thank you, how wonderful"
+      subject: en ? `Your memorial fundraiser "${c.title}" has arrived` : `Deine Gedenkaktion „${c.title}“ ist angekommen`,
+      html: wrap(en ? 'Your memorial fundraiser' : 'Deine Gedenkaktion', en
+        ? `<p>Dear ${esc(first)},</p><p>thank you for thinking of our dogs with <b>${esc(c.title)}</b>. We will have a short look and switch the page on, usually within a day. Then you get your own link to pass on.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>danke, dass du mit <b>${esc(c.title)}</b> an unsere Hunde denkst. Wir schauen kurz drüber und schalten die Seite frei, meistens innerhalb eines Tages. Dann bekommst du deinen eigenen Link zum Weitergeben.</p>`, c.lang)
+    };
     return {
       subject: en ? `Your fundraiser "${c.title}" has arrived` : `Deine Spendenaktion „${c.title}“ ist angekommen`,
       html: wrap(en ? 'Thank you for your fundraiser!' : 'Danke für deine Spendenaktion!', hero(WELPE(), '', '', '50% 50%') + (en
@@ -286,6 +343,15 @@ export const givingTemplates = {
     const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
     const link = `${PORTAL_URL()}?aktion=${encodeURIComponent(c.slug)}`;
     const cover = c.cover || c.photo;
+    if (c.occasion === 'gedenken') return {
+      subject: en ? `Your memorial fundraiser is online: ${c.title}` : `Deine Gedenkaktion ist online: ${c.title}`,
+      html: wrap(en ? 'Your memorial fundraiser is online' : 'Deine Gedenkaktion ist online', `${en
+        ? `<p>Dear ${esc(first)},</p><p>the page <b>${esc(c.title)}</b> is now online. You can pass on the link to family and friends. When someone donates, we will let you know.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>die Seite <b>${esc(c.title)}</b> ist jetzt online. Du kannst den Link an Familie und Freunde weitergeben. Wenn jemand spendet, geben wir dir Bescheid.</p>`}
+        <p style="text-align:center;">${btn(link, en ? 'Open the page' : 'Zur Seite')}</p>
+        <p style="text-align:center;font-size:13px;color:#555555;word-break:break-all;">${esc(link)}</p>
+        <p>${en ? 'Your team of Ein Herz für Hunde' : 'Dein Team von Ein Herz für Hunde'}</p>`, c.lang)
+    };
     return {
       subject: en ? `Your fundraiser is live: ${c.title}` : `Deine Spendenaktion ist online: ${c.title}`,
       html: wrap(en ? 'Your fundraiser is live! ❤️' : 'Deine Spendenaktion ist online! ❤️', `${cover ? `<div style="margin:0 0 18px;"><div role="img" aria-label="${esc(c.title)}" style="width:100%;height:0;padding-top:52%;border-radius:22px;background-color:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? '#FFF' : '#EEE'};background-image:url('${esc(cover)}');background-repeat:no-repeat;background-size:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'contain' : (Number(c.cover_zoom) > 0 && Number(c.cover_zoom) !== 100 ? `${Math.min(300, Number(c.cover_zoom))}% auto` : 'cover')};background-position:${c.cover_fit === 'contain' || Number(c.cover_zoom) < 100 ? 'center' : (/^\d{1,3}% \d{1,3}%$/.test(c.cover_pos || '') ? c.cover_pos : '50% 35%')};"></div></div>` : hero(WELPE(), '', '', '50% 50%')}${en
@@ -306,6 +372,15 @@ export const givingTemplates = {
     const link = `${PORTAL_URL()}?aktion=${encodeURIComponent(c.slug)}`;
     const who = c.donor ? esc(c.donor) : (en ? 'Someone' : 'Jemand');
     const pct = Math.round((Number(c.raised_cents) || 0) * 100 / Math.max(1, Number(c.goal_cents) || 1));
+    if (c.occasion === 'gedenken') return {   // 'occasion' comes with SQL 92; without it the normal mail goes out
+      subject: en ? `A donation in memory: ${c.title}` : `Eine Spende im Gedenken: ${c.title}`,
+      html: wrap(en ? 'A donation in memory' : 'Eine Spende im Gedenken', `${en
+        ? `<p>Dear ${esc(first)},</p><p>${who} donated <b>${eur(c.amount_cents, 'en')}</b> for <b>${esc(c.title)}</b>.</p>`
+        : `<p>Liebe:r ${esc(first)},</p><p>${who} hat <b>${eur(c.amount_cents, 'de')}</b> für <b>${esc(c.title)}</b> gespendet.</p>`}
+        ${c.message ? quote(c.message, c.donor || '') : ''}
+        <p>${en ? `So far <b>${eur(c.raised_cents, 'en')}</b> have been donated.` : `Bisher wurden <b>${eur(c.raised_cents, 'de')}</b> gespendet.`}</p>
+        <p style="text-align:center;">${btn(link, en ? 'Open the page' : 'Zur Seite')}</p>`, c.lang)
+    };
     return {
       subject: en ? `New donation for "${c.title}": ${eur(c.amount_cents, 'en')}` : `Neue Spende für „${c.title}“: ${eur(c.amount_cents, 'de')}`,
       html: wrap(en ? 'A new donation!' : 'Eine neue Spende!', `${hero(WELPE(), '', '', '50% 50%')}${en
@@ -380,7 +455,7 @@ export const givingTemplates = {
         <p style="text-align:center;margin:6px 0 20px;">${btn(page, en ? 'Follow what we achieve together' : 'Gemeinsam verfolgen, was wir bewirken')}</p>
         ${share}
         ${para(en ? 'Thank you for not waiting to help until animals are already suffering.' : 'Danke, dass du nicht erst dann hilfst, wenn Tiere bereits leiden.')}
-        ${para(en ? 'Your team at Jerry’s Promise ❤️' : 'Dein Team von Jerry’s Promise ❤️')}`, m.lang,
+        ${para(en ? 'Michael and Amra Midzan ❤️' : 'Michael und Amra Midzan ❤️')}`, m.lang,
         en ? 'Questions? Simply reply to this email. No more emails about Jerry’s Promise? A short reply is enough.'
           : 'Fragen? Einfach auf diese E-Mail antworten. Du möchtest keine Mails mehr zu Jerry’s Promise? Eine kurze Antwort genügt.')
     };
@@ -392,7 +467,7 @@ export const givingTemplates = {
     return { subject: `🎉 Jerry’s Promise: Promise ${round.no} ist voll finanziert (${eur(round.goal_cents, 'de')})`,
       html: wrap(`Promise ${round.no} ist voll finanziert!`, `${hero(WELPE(), '', '', '50% 50%')}
         <p>Im Kastrationstopf sind jetzt <b>${eur(round.goal_cents, 'de')}</b> für die nächsten <b>${Number(round.slots) || 10} Kastrationen</b> zusammen.</p>
-        <p><b>Nächste Schritte:</b><br>1. Promise ${round.no} beim Tierarzt beauftragen und in der Bihać Facebook Gruppe ankündigen.<br>2. Im Portal: Interner Zugang → Jerry’s Promise → Promise ${round.no} auf „Läuft“ stellen.<br>3. Rechnung und Zahlungsbeleg hochladen (Namen der Besitzer:innen schwärzen), Tiere mit Foto und Chipnummer eintragen.<br>4. Wenn alles drin ist: Runde ${round.no} auf „Abgeschlossen“ stellen und „Mail jetzt senden“ drücken. Dann bekommen alle, die zu dieser Runde beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.</p>
+        <p><b>Nächste Schritte:</b><br>1. Promise ${round.no} beim Tierarzt beauftragen und in der Bihać-Facebook-Gruppe ankündigen.<br>2. Im Portal: Interner Zugang → Jerry’s Promise → Promise ${round.no} auf „Läuft“ stellen.<br>3. Rechnung und Zahlungsbeleg hochladen (Namen der Besitzer:innen schwärzen), Tiere mit Foto und Chipnummer eintragen.<br>4. Wenn alles drin ist: Runde ${round.no} auf „Abgeschlossen“ stellen und „Mail jetzt senden“ drücken. Dann bekommen alle, die zu dieser Runde beigetragen haben, die Mail „Schau, was wir gemeinsam geschafft haben!“.</p>
         <p>Schon für das nächste Promise im Topf: <b>${pool}</b>.</p>
         <p>${btn(KAST_PAGE(), 'Seite ansehen')}</p>`, 'de') };
   },
@@ -413,13 +488,13 @@ export const givingTemplates = {
       html: wrap('Eine Patenschaft wurde beendet', `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${esc(label)} für <b>${esc(dog)}</b> (${amount} im Monat) wurde in Stripe beendet, nach ${Number(i.months_paid) || 0} bezahlten Monat(en).</p>`, 'de')
     };
     if (i.kind === 'sponsor') return {
-      subject: `Neue Patenschaft: ${dog} (${label}, ${amount} im Monat)`,
-      html: wrap(`Tolle Nachricht! ${esc(dog)} hat eine neue Patenschaft!`, `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${esc(label)}: <b>${amount} im Monat</b> per Stripe.${i.linked_account ? ' Die Person hat ein Konto, der Hund steht jetzt unter „Mein Patenhund“.' : ''}</p>${tax}
+      subject: `${i.double ? 'Doppelt: ' : ''}Neue Patenschaft: ${dog} (${label}, ${amount} im Monat)`,
+      html: wrap(`Tolle Nachricht! ${esc(dog)} hat eine neue Patenschaft!`, `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${esc(label)}: <b>${amount} im Monat</b> per Stripe.${i.linked_account ? ' Die Person hat ein Konto, der Hund steht jetzt unter „Mein Patenhund“.' : ''}</p>${i.double ? `<p style="background:#FBE9EC;padding:14px 16px;border-radius:14px;"><b>Achtung, doppelt:</b> Diese Patenschaft für ${esc(dog)} wurde fast gleichzeitig von zwei Personen abgeschlossen. Beide sind bezahlt. Bitte eine davon einem anderen Hund zuordnen: Hund bearbeiten → Paten → „Anderem Hund zuordnen“.</p>` : ''}${tax}
         <p>Alles im Überblick: Interner Zugang → Spenden &amp; Wünsche.</p>`, 'de')
     };
     if (i.status === 'fallback') return {
       subject: `Spende für ${dog}: Wunsch war schon erfüllt (${amount})`,
-      html: wrap('Spende für einen schon erfüllten Wunsch', `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${amount} für „${esc(label)}“ (${esc(dog)}). Der Wunsch war kurz vorher schon bezahlt. Die Person hat erfahren, dass das Geld in die Futterkasse geht, und kann eine Erstattung verlangen (Stripe → Zahlung → Erstatten).</p>${tax}`, 'de')
+      html: wrap('Spende für einen schon erfüllten Wunsch', `${hero(i.jerry ? JERRY() : i.dog_photo, '', i.dog_name || '', i.cert_focus)}${who}<p>${amount} für „${esc(label)}“ (${esc(dog)}). Der Wunsch war kurz vorher schon bezahlt. Die Person wurde gefragt, ob das Geld für den nächsten offenen Wunsch verwendet werden darf. Möchte sie das nicht, bitte erstatten (Stripe → Zahlung → Erstatten).</p>${tax}`, 'de')
     };
     return {
       subject: `Tolle Nachricht! ${dog} hat eine Spende für „${label}“ bekommen!`,
@@ -432,10 +507,10 @@ export const givingTemplates = {
   photo({ dog_name, label_de, label_en, photo, note }, donor) {
     const en = donor.lang === 'en', label = en ? label_en : label_de, first = String(donor.name || '').split(' ')[0];
     return {
-      subject: en ? `Look! ${dog_name} got the gift you gave` : `Schau mal: ${dog_name} hat dein Geschenk bekommen!`,
-      html: wrap('', `<div style="text-align:center;margin:0 0 18px;"><img src="${esc(photo)}" alt="${esc(dog_name)}" width="560" style="width:100%;max-width:560px;border-radius:140px 140px 10px 10px;display:block;"></div>
+      subject: en ? (dog_name ? `Look! ${dog_name} got the gift you gave` : 'Look! Your gift has arrived') : (dog_name ? `Schau mal: ${dog_name} hat dein Geschenk bekommen!` : 'Schau mal: Dein Geschenk ist angekommen!'),
+      html: wrap('', `<div style="text-align:center;margin:0 0 18px;"><img src="${esc(photo)}" alt="${esc(dog_name || label)}" width="560" style="width:100%;max-width:560px;border-radius:140px 140px 10px 10px;display:block;"></div>
         <p>${en ? `Dear ${esc(first)},` : `Liebe:r ${esc(first)},`}</p>
-        <p>${en ? `here it is: <b>${esc(label)}</b> for ${esc(dog_name)}, made possible by you.` : `hier ist es: <b>${esc(label)}</b> für ${esc(dog_name)}, möglich gemacht von dir.`}</p>
+        <p>${en ? `here it is: <b>${esc(label)}</b>${dog_name ? ` for ${esc(dog_name)}` : ''}, made possible by you.` : `hier ist es: <b>${esc(label)}</b>${dog_name ? ` für ${esc(dog_name)}` : ''}, möglich gemacht von dir.`}</p>
         ${note ? `<p style="white-space:pre-line;font-style:italic;">${esc(note)}</p>` : ''}
         <p>${en ? 'Thank you from all of us in Bihać / Bosnia!' : 'Danke von uns allen aus Bihać / Bosnien!'}</p>
         <p>${btn(thanksLink(donor.token), en ? 'Open your thank-you page' : 'Zu deiner Dankeschön-Seite')}</p>`, donor.lang)
@@ -458,7 +533,7 @@ export async function stripe(path, params, idempotencyKey, method = 'POST') {
   if (!key) { const e = new Error('STRIPE_SECRET_KEY missing'); e.status = 503; throw e; }
   const headers = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/x-www-form-urlencoded' };
   if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
-  const r = await fetch('https://api.stripe.com/v1/' + path, { method, headers, body: method === 'DELETE' ? undefined : formEncode(params || {}) });
+  const r = await fetch('https://api.stripe.com/v1/' + path, { method, headers, body: method === 'DELETE' || method === 'GET' ? undefined : formEncode(params || {}) });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error('Stripe: ' + ((data.error && data.error.message) || r.status)); e.status = 502; throw e; }
   return data;

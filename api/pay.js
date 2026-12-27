@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto, brake, hasLink } from './_lib.js';
 import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND, KAST_FUNDS, KAST_POOL_FUNDS } from './_giving.js';
 // All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
@@ -18,7 +19,8 @@ const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ei
 //   POST ?action=checkout   JSON from the portal           -> { url } of the Stripe Checkout page
 //   POST ?action=donate     JSON from the website (SQL 28) -> { url }: general donation, no dog (any amount once/monthly, Kastration, Impfung)
 //   POST ?action=webhook    from Stripe (signed)           -> records the payment, emails donor + team
-//   GET  ?action=manage&t=  link in the Paten email        -> Stripe customer portal (change card / end)
+//   GET  ?action=manage&t=  link in the Paten email        -> Stripe customer portal (change card / end); &end=1 -> its cancel page (SQL 90)
+//   POST ?action=manage-link  email from the website (SQL 90) -> mails the manage link(s) to that address, the answer never says if it is known
 //   POST ?action=wish-done  admin: real photo uploaded     -> emails the photo to the donors
 //   POST ?action=message    admin writes to a sponsor (SQL 25) -> stored + emailed (link to answer on the thank-you page)
 //   POST ?action=reply      sponsor answers on the thank-you page -> stored + team email
@@ -29,7 +31,7 @@ const sendEmail = (to, m) => sendMail(to, { from: process.env.GIVING_FROM || 'Ei
 //   POST ?action=move-sponsor   admin moves a running Patenschaft to another dog (SQL 61) -> Stripe subscription renamed
 //   POST ?action=end-sponsor    admin ends a real online Patenschaft (SQL 61) -> subscription cancelled in Stripe, goodbye mail
 //   "Jerry hilft!" (SQL 44): ?action=donate with fund 'kastration' -> one-off or monthly into the shared Kastrationsfonds;
-//   since SQL 56 also 'komplett' (Das ganze Promise, 150 €, split 80 : 30 : 40 in the database);
+//   since SQL 56 also 'komplett' (Das ganze Promise, 160 € since SQL 76, split 80 : 40 : 40 in the database);
 //   since SQL 55 also fund 'chip' (Chip, Impfung & Registrierung) or 'einfangen' (Einfangen mit Sedierung): own money, no rounds;
 //   the webhook moves full 800 € rounds on (kast_sync) and emails the team for every round that is fully funded.
 // Env (Vercel only, never in the repo): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
@@ -48,7 +50,9 @@ const parseJson = s => { try { return s ? JSON.parse(s) : {}; } catch (_) { retu
 const slugOk = s => (/^[a-z0-9-]{1,80}$/.test(String(s || '')) ? s : '');
 // Per visitor (SQL 69): before, the only brake was global (60 open checkouts in 10 minutes), so one script could stop
 // every donor. Now one visitor may start 12 checkouts in 10 minutes and 3 Spendenaktionen an hour (security review 20 Dec 2026).
-const PAY_BRAKE = [12, 600], CAMPAIGN_BRAKE = [3, 3600];
+const PAY_BRAKE = [12, 600], CAMPAIGN_BRAKE = [3, 3600], LINK_BRAKE = [5, 3600], LINK_MAILS = [3, 86400];
+// a database function that does not exist yet (API uploaded before its SQL file)
+const missingFn = e => /could not find the function|PGRST202/i.test(String(e && e.message));
 const busy = res => res.status(429).json({ error: 'busy', code: 'busy' });
 
 export default async function handler(req, res) {
@@ -62,6 +66,7 @@ export default async function handler(req, res) {
     const body = parseJson(await rawBody(req));
     if (action === 'checkout') return await checkout(req, res, body);
     if (action === 'donate') return await donate(req, res, body);
+    if (action === 'manage-link') return await manageLinkMail(req, res, body);
     if (action === 'wish-done') return await wishDone(req, res, body);
     if (action === 'message') return await teamMessage(req, res, body);
     if (action === 'reply') return await sponsorReply(req, res, body);
@@ -126,7 +131,8 @@ async function checkout(req, res, b) {
 }
 
 // ---------- 1b. General donation from the website (no dog) ----------
-const SITE_BACK = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app|website-[a-z0-9-]+-yavuz16\.vercel\.app)\/[a-z0-9\-\/]*$/;
+// exact hosts only: a name like website-xy-yavuz16.vercel.app could be registered by somebody else
+const SITE_BACK = /^https:\/\/((www\.)?einherzfuerhunde\.com|website-yavuz16\.vercel\.app)\/[a-z0-9\-\/]*$/;
 async function donate(req, res, b) {
   // no hidden-field check on payments (25 Dec 2026): browser autofill / password managers filled it and real donors were sent back
   // without a word. Payments are guarded by the brake below and the limits in SQL.
@@ -227,6 +233,11 @@ async function webhook(req, res) {
         }
         break;
       }
+      case 'invoice.payment_failed': {                    // a later month did not go through (the first one belongs to the checkout, see above)
+        const sub = o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription);
+        if (sub && o.id && o.billing_reason === 'subscription_cycle') await paymentFailed(String(sub), o);
+        break;
+      }
       case 'customer.subscription.deleted': {
         const i = await rpc('server_giving_subscription', { p_subscription: o.id, p_event: 'cancelled' });
         if (i) await sendEmail(TEAM_EMAIL(), { ...givingTemplates.team(i), replyTo: i.email });
@@ -242,10 +253,34 @@ async function webhook(req, res) {
     // A database "raise" (wrong amount, unknown donation) will not get better by retrying: log and say OK.
     // Anything else (network, Supabase down): 500, so Stripe tries again later.
     console.error('pay webhook', ev.type, e.message);
+    if (missingFn(e)) return res.status(500).json({ error: 'retry' });   // the SQL file was not run yet: Stripe tries again later
     if (e.status && e.status < 500) return res.status(200).json({ received: true, ignored: e.message });
     return res.status(500).json({ error: 'retry' });
   }
   return res.status(200).json({ received: true });
+}
+
+// One friendly mail per missed month (SQL 90 knows which invoice was already written about), and a note to the team.
+async function paymentFailed(sub, inv) {
+  const f = await rpc('server_giving_failed_invoice', { p_subscription: sub, p_invoice: String(inv.id) });
+  if (!f) return;
+  // no further try planned: Stripe may have ended the subscription already, then the goodbye mail says it all
+  if (!inv.next_payment_attempt) {
+    try { if ((await stripe('subscriptions/' + sub, null, null, 'GET')).status === 'canceled') return; } catch (e) { console.error('payment failed, status', e.message); }
+  }
+  const i = { ...(await withCertPhoto(f)), amount_due: Number(inv.amount_due) || f.amount_cents, retry_at: Number(inv.next_payment_attempt) || 0 };
+  if (isEmail(i.email)) {
+    try { await sendEmail(i.email, givingTemplates.donorPaymentFailed(i, API_ORIGIN())); i.donor_mailed = true; }
+    catch (e) { console.error('payment failed mail', e.message); }
+  }
+  try { await sendEmail(TEAM_EMAIL(), { ...givingTemplates.teamPaymentFailed(i), replyTo: isEmail(i.email) ? i.email : undefined }); }
+  catch (e) {
+    console.error('payment failed team mail', e.message);
+    if (!i.donor_mailed) {                                             // nobody heard about it: forget it and let Stripe send the event again
+      await rpc('server_giving_failed_reset', { p_subscription: sub, p_invoice: String(inv.id) });
+      const err = new Error('no mail went out'); err.status = 502; throw err;
+    }
+  }
 }
 
 // SEPA: donor gets "set up, debit on its way" (never a thank-you/certificate) and later "did not work" if the bank refuses.
@@ -272,6 +307,7 @@ async function paid(s) {
     try { camp = await rpc('server_campaign_for_donation', { p_id: i.id }); } catch (e) { console.error('campaign lookup', e.message); }
   }
   if (camp && camp.slug === JERRY_SLUG) i.jerry = true; // Jerry's page: own picture + text
+  if (camp && camp.occasion === 'gedenken') i.memorial = camp.title; // SQL 92: quiet thank-you mail
   if (!camp && i.kind === 'donation') {                  // Jerry hilft! Kastrationsfonds (SQL 44)
     try { const f = await rpc('server_fund_for_donation', { p_id: i.id }); if (KAST_FUNDS.includes(f)) { i.kast = true; i.fund = f; } } catch (e) { console.error('fund lookup', e.message); }
   }
@@ -306,10 +342,41 @@ async function manage(req, res, q) {
   if (!customer) return page(res, 404, { lang: q.lang, title: en ? 'Link not valid' : 'Link nicht gültig',
     text: en ? 'We could not find this sponsorship. Please reply to your thank-you email and we will help.'
              : 'Wir finden diese Patenschaft nicht. Bitte antworte auf deine Dankes-E-Mail, dann helfen wir weiter.' });
-  const s = await stripe('billing_portal/sessions', { customer, return_url: thanksLink(token) });
+  let s = null;
+  if (q.end === '1') {                                   // "Beenden": straight to Stripe's cancel page (SQL 90). A failed payment does not block this one.
+    try {
+      const m = await rpc('server_giving_manage', { p_token: token });
+      if (m && m.subscription && m.status === 'paid') s = await stripe('billing_portal/sessions', { customer, return_url: thanksLink(token),
+        flow_data: { type: 'subscription_cancel', subscription_cancel: { subscription: m.subscription } } });
+    } catch (e) { console.error('manage end', e.message); }        // already ended or set to end: the normal page explains it
+  }
+  if (!s) s = await stripe('billing_portal/sessions', { customer, return_url: thanksLink(token) });
   res.setHeader('Cache-Control', 'no-store');
   res.statusCode = 303; res.setHeader('Location', s.url);
   return res.end ? res.end() : res.send('');
+}
+
+// Website form "Monatliche Spende verwalten" (SQL 90): the link goes to the address only, never into the answer.
+// The answer is the same (and takes about the same time) whether the address is known or not.
+async function manageLinkMail(req, res, b) {
+  if (b.website) return res.status(200).json({ ok: true });            // hidden field filled in = bot
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!isEmail(email)) return res.status(400).json({ error: 'email', code: 'email' });
+  if (!(await brake(req, 'manage-link', ...LINK_BRAKE))) return busy(res);
+  const wait = new Promise(r => setTimeout(r, process.env.LINK_WAIT_MS === undefined ? 1500 : Number(process.env.LINK_WAIT_MS)));
+  let list;
+  // database not reachable or SQL 90 missing: that is the same for every address, so it may be said openly
+  try { list = await rpc('server_giving_manage_links', { p_email: email }); }
+  catch (e) { console.error('manage-link', e.message); return res.status(500).json({ error: 'server', code: 'server' }); }
+  const work = (async () => {
+    if (!Array.isArray(list) || !list.length) return;
+    // at most 3 of these mails a day per address, whoever asks for them
+    const key = crypto.createHmac('sha256', String(process.env.RATE_SALT || process.env.SUPABASE_SECRET_KEY || 'ehfh')).update('mail:' + email).digest('hex');
+    if ((await rpc('server_rate_hit', { p_bucket: 'manage-mail', p_key: key, p_max: LINK_MAILS[0], p_window_seconds: LINK_MAILS[1] })) === false) return;
+    await sendEmail(list[0].email, givingTemplates.manageLinks({ list, lang: lang2(b.lang) }, API_ORIGIN()));
+  })().catch(e => console.error('manage-link', e.message));            // logged only: an error here would tell that the address is known
+  await Promise.all([wait, work]);
+  return res.status(200).json({ ok: true });
 }
 
 // ---------- 4. Team uploaded the real photo ----------
@@ -413,7 +480,7 @@ async function campaignNew(req, res, b) {
   const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().toLowerCase();
   if (name.length < 2 || !isEmail(email) || !b.consent) return res.status(400).json({ error: 'missing', code: 'missing' });
   // name + title go into a mail to the typed address: no links in them (spam guard, security review 20 Dec 2026)
-  if (hasLink(name) || /(https?:\/\/|www\.|@)/i.test(String(b.title || ''))) return res.status(400).json({ error: 'invalid', code: 'invalid' });
+  if (hasLink(name) || hasLink(b.title)) return res.status(400).json({ error: 'invalid', code: 'invalid' });
   if (!(await brake(req, 'campaign', ...CAMPAIGN_BRAKE))) return busy(res);
   let c;
   try {

@@ -20,13 +20,13 @@ export default async function handler(req, res) {
     return res.status(wrongPw ? 401 : 400).json({ error: e.message });
   }
 
-  let emailed = false;
+  let emailed = false, emailFailed = false;   // emailFailed: the mail was due but did not go out (not the 15-minute limit)
   if (r.notify) {
     try {
       if (r.sender === 'team') await sendEmail(r.email, templates.messageToApplicant(r));
       else await sendEmail(process.env.CONTRACT_COPY_TO || 'vermittlung@einherzfuerhunde.com', { ...templates.messageToTeam(r), replyTo: r.email });
       emailed = true;
-    } catch (e) { console.error('message email', e.message); }
+    } catch (e) { emailFailed = true; console.error('message email', e.message); }
   }
-  return res.status(200).json({ ok: true, message: r.message, emailed });
+  return res.status(200).json({ ok: true, message: r.message, emailed, ...(emailFailed ? { emailFailed } : {}) });
 }
