@@ -2041,6 +2041,58 @@
     .admin-main .give-table td:nth-child(2){order:3;grid-column:1 / -1;} .admin-main .give-table td:nth-child(5){order:5;text-align:right;} .admin-main .give-table td:nth-child(6){order:6;grid-column:1 / -1;}
     .post-row > div:not(.post-row-thumb){flex:1 1 180px !important;min-width:0;} .post-row .who{white-space:normal;}
   }
+  /* admin menu in groups + help line + jump links (26 Dec 2026) */
+  .adm-grp{margin:0 0 14px;} .adm-grp:last-of-type{margin-bottom:6px;}
+  .adm-grp-h{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin:0 12px 4px;}
+  .adm-nav .admin-tab{padding:8px 12px;font-size:0.93rem;gap:8px;}
+  .adm-tl{display:inline-flex;align-items:center;gap:9px;min-width:0;} .adm-tl > span{overflow:hidden;text-overflow:ellipsis;}
+  .adm-ic{width:18px;height:18px;flex:none;opacity:0.85;}
+  .admin-tab .count{background:#D2223E;color:#FFFFFF;font-weight:700;min-width:22px;text-align:center;}
+  .admin-tab[data-tab="hunde"] .count,.admin-tab[data-tab="transporte"] .count,.admin-tab[data-tab="social"] .count,.admin-tab[data-tab="weihnachten"] .count{background:rgba(255,255,255,0.15);font-weight:400;}
+  .admin-tab.active .count{background:rgba(255,255,255,0.25);}
+  .adm-help{margin:-6px 0 16px !important;max-width:70ch;}
+  .adm-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 22px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#FAFAF8;}
+  .adm-jump > span{font-size:0.78rem;font-weight:700;color:var(--ink-soft);margin-right:2px;}
+  .adm-jump a{font-size:0.85rem;color:var(--ink);text-decoration:none;border:1px solid rgba(17,17,17,0.18);border-radius:999px;padding:4px 11px;background:#FFFFFF;}
+  .adm-jump a:hover,.adm-jump a:focus-visible{border-color:#111111;}
+  .adm-flash{animation:adm-flash 1.4s ease-out;} @keyframes adm-flash{0%,40%{background:rgba(210,34,62,0.12);}100%{background:transparent;}}
+  .adm-menu-jump{display:none;}
+  .adm-sticky-save{position:sticky;bottom:-30px;z-index:5;gap:10px;margin:18px -28px -30px;padding:12px 28px 16px;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 20px -16px rgba(0,0,0,.35);}
+  .admin-main .dog-card:hover{transform:none;} .adm-dog-del{display:block;margin:10px 0 0;}
+  .adm-hid[hidden]{display:none !important;}
+  .admin-shell ~ .detail-overlay .field label.btn-primary{color:#FFFFFF;}
+  .adm-what{font-size:1.05rem;margin:22px 0 10px;}
+  .adm-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:0 0 26px;}
+  .adm-tile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:#FFFFFF;border:1px solid rgba(17,17,17,0.18);border-radius:16px;padding:15px 16px;cursor:pointer;min-height:76px;}
+  .adm-tile:hover,.adm-tile:focus-visible{border-color:#111111;box-shadow:0 6px 18px -12px rgba(0,0,0,.4);}
+  .adm-tile > span{flex:1;min-width:0;} .adm-tile b{display:block;font-size:1rem;line-height:1.25;} .adm-tile small{display:block;color:var(--ink-soft);font-size:.84rem;line-height:1.35;margin-top:3px;}
+  .adm-tile i{font-style:normal;font-weight:700;font-size:.85rem;min-width:26px;text-align:center;padding:3px 8px;border-radius:99px;background:rgba(17,17,17,.08);flex:none;} .adm-tile i.hot{background:#D2223E;color:#FFFFFF;}
+  .adm-tile.rare{background:transparent;border-style:dashed;}
+  .adm-back{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;color:var(--ink);background:#FFFFFF;border:1px solid rgba(17,17,17,0.25);border-radius:99px;padding:9px 16px;margin:0 0 6px;cursor:pointer;}
+  .adm-back:hover,.adm-back:focus-visible{border-color:#111111;}
+  .adm-sec > .admin-sub:first-of-type,.adm-sec > .my-h2:first-of-type{margin-top:18px;}
+  .adm-more{border:1px solid var(--line);border-radius:14px;background:#FFFFFF;margin:12px 0;}
+  .adm-more-b{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;color:var(--ink);background:none;border:0;padding:13px 16px;cursor:pointer;}
+  .adm-more-b > span{flex:1;min-width:0;font-weight:700;} .adm-more-b small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem;margin-top:2px;}
+  .adm-more-b::after{content:"+";font-size:1.25rem;line-height:1;color:var(--ink-soft);flex:none;} .adm-more-b[aria-expanded=true]::after{content:"–";}
+  .adm-more > .adm-hid{padding:2px 16px 16px;}
+  .adm-num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.88rem;background:rgba(17,17,17,.08);}
+  .adm-more.is-done .adm-num{background:#E3F3E6;color:#1E5A34;} .adm-more.is-next{border-color:#D2223E;} .adm-more.is-next .adm-num{background:#D2223E;color:#FFFFFF;}
+  .kast-round.adm-more{padding:0;margin-bottom:14px;} .kast-round > .adm-more-b > span{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;} .kast-round .kast-rh-n{font-weight:400;font-size:.86rem;color:var(--ink-soft);}
+  .kast-next{display:grid;gap:10px;margin:0 0 8px;} .kast-next button{border-color:#D2223E;}
+  .kast-up.simple{display:block;} .kast-up.simple .check-row{margin:0 0 10px;font-size:.95rem;} .kast-up-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;}
+  @media (max-width:760px){
+    .admin-side{padding:14px 14px 10px;}
+    .admin-side > h3{margin-bottom:22px;}   /* room for the EN button above the search field */
+    .admin-main h3,.admin-main [data-jump],.adm-more{scroll-margin-top:58px;}   /* jump links stop below the "Menü" bar */
+    .adm-grp{margin-bottom:6px;} .adm-grp-h{margin:0 10px 2px;font-size:0.66rem;}
+    .adm-grp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;}
+    .adm-nav .admin-tab{padding:6px 10px;font-size:0.86rem;min-height:42px;margin:0;line-height:1.15;}
+    .admin-side > .hint{margin:6px 0 0 !important;}
+    .admin-side > .admin-tab[data-action="admin-logout"]{margin-top:2px !important;min-height:40px;}
+    .adm-menu-jump{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;margin:-24px -18px 18px;padding:10px 18px;width:calc(100% + 36px);border:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,0.96);backdrop-filter:blur(6px);font:inherit;font-size:0.88rem;color:var(--ink);text-align:left;}
+    .adm-menu-jump .adm-ic{width:20px;height:20px;} .adm-menu-jump b{margin-left:auto;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  }
 </style>
 <script>/* Deep link (e.g. ?view=hunde from the website menu): hide the built-in start page until the right page is drawn, so the start page never flashes first. */
 /* 9 Dec 2026: hide on EVERY load (also the start page), the built-in HTML has drawn placeholder dogs that flashed before the real ones. Safety: show after 6 s anyway. */
@@ -2572,6 +2624,25 @@ Object.assign(I18N.de, {
   login_locked:'Zu viele falsche Versuche. Bitte in 15 Minuten noch einmal probieren.', login_busy:'Gerade gibt es sehr viele Anmeldeversuche. Bitte später noch einmal probieren.', login_server:'Der Server antwortet gerade nicht. Bitte gleich noch einmal probieren.',
   admin_session_expired:'Bitte neu anmelden', admin_session_expired_hint:'Deine Anmeldung ist abgelaufen. Passwort eingeben, dann geht es genau hier weiter. Danach bitte noch einmal auf den letzten Knopf drücken.', admin_session_back:'Wieder angemeldet',
   admin_tab_staff:'🔑 Zugänge', staff_logged_in_as:'Angemeldet als {name}', staff_hint:'Jede Person bekommt ihr eigenes Passwort. „Team“ sieht alles außer Spenden, Wünschen, Paten und Jerry-Fragen. „Admin“ sieht alles. Dein Hauptpasswort bleibt, wie es ist.', staff_none:'Noch keine eigenen Zugänge.', staff_add:'Neuer Zugang', staff_add_btn:'Zugang anlegen', staff_name:'Name', staff_pw:'Passwort', staff_new_pw_ph:'Neues Passwort (leer = bleibt)', staff_role_team:'Team', staff_role_admin:'Admin (alles)', staff_pw_hint:'Das Passwort ist schon ausgefüllt. Nach dem Speichern kannst du es kopieren und der Person schicken. Mindestens 10 Zeichen.', staff_pw_copy:'Passwort für {name} (jetzt kopieren und weitergeben):', staff_delete:'Löschen', staff_delete_confirm:'Zugang von {name} löschen? Die Person kann sich dann nicht mehr anmelden.', staff_deleted:'Zugang gelöscht', staff_needs_sql:'Zugänge sind noch nicht eingerichtet (SQL 36 fehlt).', admin_login_title:'Interner Zugang', admin_login_lede:'Nur für Vereinsmitarbeitende.', admin_login_error:'Falsches Passwort.', admin_login_submit:'Anmelden', admin_login_note:'',
+  adm_grp_daily:'Jeden Tag', adm_grp_site:'Website & News', adm_grp_money:'Spenden & Paten', adm_grp_pics:'Bilder & Karten', adm_grp_admin:'Verwaltung', adm_menu_all:'Menü', adm_cancel:'Abbrechen', adm_pw_moved:'Dein Passwort änderst du jetzt unter', adm_jump:'Auf dieser Seite:',
+  adm_help_applicants:'Alle Bewerbungen. Tippe auf eine Person: dort gibst du sie frei, startest den Schutzvertrag oder schreibst ihr.',
+  adm_help_dogs:'Hier legst du Hunde an und änderst sie. Was du speicherst, steht sofort auf der Website.',
+  adm_help_happytails:'Geschichten von Familien. Sie erscheinen erst auf der Website, wenn du sie freigibst.',
+  adm_help_news:'Beiträge für „News aus Bosnien“. Entwürfe sieht nur das Team, veröffentlichte Beiträge stehen sofort auf der Website.',
+  adm_what:'Was möchtest du tun?', adm_back:'Zurück zu {tab}', adm_optional:'freiwillig', adm_done:'erledigt', adm_step_of:'{n} von {m} erledigt', adm_todo:'Als Nächstes', adm_go_on:'Weiter', adm_rare:'selten gebraucht',
+  kt_promises:'Promises weiterführen', kt_promises_s:'Tierarzt, Rechnung, Belege, Fotos und Mail, Schritt für Schritt', kt_photos:'Fotos der Tiere hochladen', kt_photos_s:'Alle auf einmal, nur Hund oder Katze antippen', kt_costs:'Rechnung nur für Chip oder Einfangen', kt_costs_s:'Wenn sie zu keinem Promise gehört',
+  kt_slides:'Bilder für Instagram & Facebook', kt_slides_s:'4 fertige Bilder mit dem Stand von heute', kt_open:'Offenes Promise: Text & Ziel', kt_open_s:'Was auf der Website dazu steht', kt_income:'Überweisung oder Bargeld eintragen', kt_income_s:'Geld, das nicht online kam', kt_donors:'Spender:innen ansehen', kt_donors_s:'Wer wie viel gegeben hat', kt_off:'Wer keine Mails mehr möchte', kt_off_s:'E-Mail-Adresse abmelden',
+  ks_what:'1 Promise = {slots} Kastrationen = {goal}. Ist der Topf voll, erscheint das Promise hier und du gehst die Schritte von oben nach unten durch.', ks_all_numbers:'Alle Zahlen ansehen',
+  ks_vet:'Termin beim Tierarzt', ks_vet_s:'Praxis und Beginn eintragen, dann auf „Läuft“ stellen', ks_vet_run:'Promise läuft jetzt', ks_vet_run_h:'Die Website zeigt dann „Läuft“.', ks_bill:'Rechnung eintragen', ks_bill_s:'Beträge von der Rechnung abtippen, in Euro oder KM', ks_extra:'Chip oder Einfangen auf derselben Rechnung?', ks_extra_s:'nur wenn der Tierarzt das mitverrechnet hat',
+  ks_docs:'Rechnung und Zahlungsbeleg hochladen', ks_docs_s:'als PDF oder Foto', ks_docs_miss_invoice:'es fehlt noch: Rechnung', ks_docs_miss_payment:'es fehlt noch: Zahlungsbeleg', ks_pics:'Fotos der Tiere', ks_pics_n:'{n} von {m} Tieren in der Galerie', ks_pics_btn:'Fotos für Promise {no} hochladen', ks_finish:'Promise abschließen', ks_finish_h:'Wenn alles oben erledigt ist. Die Website zeigt dann „Abgeschlossen“.', ks_finish_miss:'Noch offen: {l}. Du kannst trotzdem abschließen und das später nachtragen.', ks_finish_btn:'Promise {no} abschließen', ks_mail:'Mail an die Spender:innen', ks_mail_s:'„Schau, was wir gemeinsam geschafft haben!“', ks_status:'Stand selbst ändern',
+  ks_up_invoice:'📄 Rechnung hochladen', ks_up_payment:'🧾 Zahlungsbeleg hochladen', ks_up_other:'Andere Datei', ks_up_first:'Zuerst abhaken, dann Datei wählen (PDF, JPG oder PNG).', ks_for:'Diese Fotos gehören zu Promise {no}.', ks_to_promise:'Zurück zu Promise {no}', ks_nothing:'Alles erledigt, gerade wartet kein Promise auf dich.',
+  gt_todo:'Bezahlte Wünsche besorgen', gt_todo_s:'Foto hochladen, dann bekommt die Person ihr Dankeschön', gt_wish:'Wunsch öffnen oder zurücknehmen', gt_wish_s:'Zum Beispiel ein neues Bett für Bella', gt_list:'Alle Spenden ansehen', gt_list_s:'Nach Art filtern, als Excel laden', gt_camp:'Spendenaktionen', gt_camp_s:'Anlegen, ändern oder beenden', gt_prices_s:'Was eine Patenschaft oder ein Geschenk kostet', gt_settings_s:'Spendenbestätigungen und ihr Text',
+  st_req:'Paten-Anfragen beantworten', st_req_s:'Menschen, die Pate werden möchten', st_add:'Patenschaft von Hand eintragen', st_add_s:'Person, Hund und Art wählen', st_act:'Aktive Patenschaften', st_act_s:'Wer ist Pate von wem, und beenden', st_hb:'Herzensbrief schreiben', st_hb_s:'Der monatliche Brief an alle Leser:innen', st_all:'Alle Unterstützer:innen', st_all_s:'Namen, E-Mail und was sie tun',
+  hb_s1:'1. Monat wählen und Entwurf schreiben lassen', hb_s2:'2. Lesen und ändern', hb_s3:'3. Welche Beiträge kommen hinein?', hb_s4:'4. Erst an dich selbst testen, dann an alle', hb_en:'Englische Fassung',
+  zt_team:'Zugänge fürs Team', zt_team_s:'Eigenes Passwort für Alina, Pascale und andere', zt_bs:'Team in Bosnien', zt_bs_s:'Personen und Stationen', zt_pw:'Mein Passwort ändern', zt_pw_s:'Das Hauptpasswort für den Admin-Bereich',
+  tt_texts:'Texte der Startseite und Hundeprofile', tt_texts_s:'Überschrift, Einleitung, Ablauf, Rechtliches', tt_coop:'Kooperationen', tt_coop_s:'Partner mit eigener Seite in der Hundeliste', tt_docs:'Downloads', tt_docs_s:'PDFs, die Besucher:innen laden können', tt_pick:'Tippe auf den Text, den du ändern möchtest. Unten auf „Speichern“ drücken.', tt_std:'Standardtext',
+  df_photos:'1. Fotos', df_basic:'2. Das Wichtigste', df_text:'3. Beschreibung', df_crop:'Bildausschnitt ändern', df_crop_s:'freiwillig, nur wenn der Kopf abgeschnitten ist', pf_cover:'Titelbild', pf_cover_s:'freiwillig, sonst das erste Foto', pf_more:'Hunde verknüpfen, wer es sehen darf', pf_more_s:'freiwillig, sonst für alle sichtbar', pf_ai:'Text von Claude ändern lassen',
+  adm_help_supporters:'Paten-Anfragen, Patenschaften, alle Unterstützer:innen und der monatliche Herzensbrief.',
   admin_heading:'Admin-Bereich', admin_tab_applicants:'Interessenten', admin_tab_dogs:'Hunde', admin_tab_texts:'Texte', admin_logout:'Abmelden',
   admin_texts_title:'Website-Texte bearbeiten', admin_texts_hint:'Diese Texte erscheinen auf der Startseite und auf jedem Hundeprofil. Leer lassen, um den Standardtext zu verwenden.',
   field_de:'Deutsch', field_en:'Englisch',
@@ -2720,6 +2791,25 @@ Object.assign(I18N.en, {
   login_locked:'Too many wrong tries. Please try again in 15 minutes.', login_busy:'There are a lot of login attempts right now. Please try again later.', login_server:'The server is not answering right now. Please try again in a moment.',
   admin_session_expired:'Please log in again', admin_session_expired_hint:'Your login has run out. Enter the password and carry on right here. Then press the last button once more.', admin_session_back:'Logged in again',
   admin_tab_staff:'🔑 Logins', staff_logged_in_as:'Logged in as {name}', staff_hint:'Each person gets their own password. “Team” sees everything except donations, wishes, sponsors and Jerry questions. “Admin” sees everything. Your main password stays as it is.', staff_none:'No personal logins yet.', staff_add:'New login', staff_add_btn:'Create login', staff_name:'Name', staff_pw:'Password', staff_new_pw_ph:'New password (empty = keep)', staff_role_team:'Team', staff_role_admin:'Admin (everything)', staff_pw_hint:'The password is already filled in. After saving you can copy it and send it to the person. At least 10 characters.', staff_pw_copy:'Password for {name} (copy it now and pass it on):', staff_delete:'Delete', staff_delete_confirm:'Delete the login of {name}? They can no longer log in.', staff_deleted:'Login deleted', staff_needs_sql:'Logins are not set up yet (SQL 36 missing).', admin_login_title:'Staff access', admin_login_lede:'For shelter staff only.', admin_login_error:'Incorrect password.', admin_login_submit:'Log in', admin_login_note:'',
+  adm_grp_daily:'Every day', adm_grp_site:'Website & news', adm_grp_money:'Donations & sponsors', adm_grp_pics:'Pictures & cards', adm_grp_admin:'Settings', adm_menu_all:'Menu', adm_cancel:'Cancel', adm_pw_moved:'You now change your password under', adm_jump:'On this page:',
+  adm_help_applicants:'All applications. Tap a person to approve them, start the contract or write to them.',
+  adm_help_dogs:'Add and edit dogs here. What you save is on the website right away.',
+  adm_help_happytails:'Stories from families. They only appear on the website once you approve them.',
+  adm_help_news:'Posts for “News from Bosnia”. Only the team sees drafts, published posts are on the website right away.',
+  adm_what:'What would you like to do?', adm_back:'Back to {tab}', adm_optional:'optional', adm_done:'done', adm_step_of:'{n} of {m} done', adm_todo:'Up next', adm_go_on:'Continue', adm_rare:'rarely needed',
+  kt_promises:'Continue a promise', kt_promises_s:'Vet, invoice, receipts, photos and email, step by step', kt_photos:'Upload animal photos', kt_photos_s:'All at once, just tap dog or cat', kt_costs:'Invoice only for chip or catching', kt_costs_s:'If it belongs to no promise',
+  kt_slides:'Pictures for Instagram & Facebook', kt_slides_s:'4 finished pictures with today’s numbers', kt_open:'Open promise: text & goal', kt_open_s:'What the website says about it', kt_income:'Enter a bank transfer or cash', kt_income_s:'Money that did not come in online', kt_donors:'See the donors', kt_donors_s:'Who gave how much', kt_off:'People who want no more emails', kt_off_s:'Take an email address off',
+  ks_what:'1 promise = {slots} neuterings = {goal}. Once the pool is full, the promise appears here and you go through the steps from top to bottom.', ks_all_numbers:'See all numbers',
+  ks_vet:'Vet appointment', ks_vet_s:'Enter the clinic and start date, then set it to “In progress”', ks_vet_run:'Promise is running now', ks_vet_run_h:'The website then shows “In progress”.', ks_bill:'Enter the invoice', ks_bill_s:'Type the amounts from the invoice, in euro or KM', ks_extra:'Chip or catching on the same invoice?', ks_extra_s:'only if the vet billed it as well',
+  ks_docs:'Upload invoice and proof of payment', ks_docs_s:'as a PDF or photo', ks_docs_miss_invoice:'still missing: invoice', ks_docs_miss_payment:'still missing: proof of payment', ks_pics:'Photos of the animals', ks_pics_n:'{n} of {m} animals in the gallery', ks_pics_btn:'Upload photos for promise {no}', ks_finish:'Complete the promise', ks_finish_h:'When everything above is done. The website then shows “Completed”.', ks_finish_miss:'Still open: {l}. You can complete it anyway and add this later.', ks_finish_btn:'Complete promise {no}', ks_mail:'Email to the donors', ks_mail_s:'“Look what we achieved together!”', ks_status:'Change the status yourself',
+  ks_up_invoice:'📄 Upload invoice', ks_up_payment:'🧾 Upload proof of payment', ks_up_other:'Other file', ks_up_first:'Tick first, then pick the file (PDF, JPG or PNG).', ks_for:'These photos belong to promise {no}.', ks_to_promise:'Back to promise {no}', ks_nothing:'All done, no promise is waiting for you right now.',
+  gt_todo:'Buy paid wishes', gt_todo_s:'Upload a photo, then the person gets their thank-you', gt_wish:'Open or take back a wish', gt_wish_s:'For example a new bed for Bella', gt_list:'See all donations', gt_list_s:'Filter and download as Excel', gt_camp:'Fundraisers', gt_camp_s:'Start, change or end one', gt_prices_s:'What a sponsorship or gift costs', gt_settings_s:'Donation receipts and their text',
+  st_req:'Answer sponsorship requests', st_req_s:'People who want to become a sponsor', st_add:'Enter a sponsorship by hand', st_add_s:'Choose person, dog and type', st_act:'Active sponsorships', st_act_s:'Who sponsors whom, and end one', st_hb:'Write the Herzensbrief', st_hb_s:'The monthly letter to all readers', st_all:'All supporters', st_all_s:'Names, email and what they do',
+  hb_s1:'1. Pick the month and get a draft', hb_s2:'2. Read and change it', hb_s3:'3. Which posts go in?', hb_s4:'4. Test it on yourself first, then send to everyone', hb_en:'English version',
+  zt_team:'Logins for the team', zt_team_s:'Their own password for Alina, Pascale and others', zt_bs:'Team in Bosnia', zt_bs_s:'People and stations', zt_pw:'Change my password', zt_pw_s:'The main password for the admin area',
+  tt_texts:'Texts on the start page and dog profiles', tt_texts_s:'Headline, intro, process, legal', tt_coop:'Partners', tt_coop_s:'Partners with their own page in the dog list', tt_docs:'Downloads', tt_docs_s:'PDFs visitors can download', tt_pick:'Tap the text you want to change. Press “Save” at the bottom.', tt_std:'standard text',
+  df_photos:'1. Photos', df_basic:'2. The basics', df_text:'3. Description', df_crop:'Change the crop', df_crop_s:'optional, only if the head is cut off', pf_cover:'Cover picture', pf_cover_s:'optional, otherwise the first photo', pf_more:'Link dogs, choose who can see it', pf_more_s:'optional, otherwise visible to everyone', pf_ai:'Let Claude change the text',
+  adm_help_supporters:'Sponsorship requests, sponsorships, all supporters and the monthly Herzensbrief.',
   admin_heading:'Admin area', admin_tab_applicants:'Applicants', admin_tab_dogs:'Dogs', admin_tab_texts:'Content', admin_logout:'Log out',
   admin_texts_title:'Edit website content', admin_texts_hint:'This text appears on the homepage and on every dog profile. Leave blank to use the built-in default text.',
   field_de:'German', field_en:'English',
@@ -5504,7 +5594,7 @@ function socCaption(d){
 function socOpts(d, scale, format){
   return { format: format || soc.format, layout: soc.layout, theme: soc.theme, pattern: soc.pattern, scale: scale || 1,
     tag: socTag(d), badge: socTagCustom() || (d.status === 'reserviert' ? t('soc_tag_reserved') : ''), cta: '', url: socUrl(), qr: !!SOC_FORMATS[format || soc.format].mm, fee: '', note: socNote(d),
-    crop: soc.crop[d.id] || null, photos: socPhotoList(d) };
+    crop: soc.crop[d.id] || null, photos: socPhotoList(d), cssFocus: socPub() };
 }
 
 function adminSocialTab(pub){
@@ -5756,7 +5846,20 @@ function socDrawPhoto(P, i, x, y, w, h, clip){
   if(img){
     let fx = 0.5, fy = 0.4;
     const cr = socSlotCrop(o.crop, i);
-    if(i === 0 && o.photos[0] === mainPhoto(d)) [fx, fy] = focusPos(d).split(' ').map(v => parseFloat(v) / 100);
+    if(i === 0 && o.photos[0] === mainPhoto(d)){
+      [fx, fy] = focusPos(d).split(' ').map(v => parseFloat(v) / 100);
+      // public maker: read the saved focus like the website's dog cards do (CSS object-position), so a tall story
+      // shows the part of the photo people know from the profile (a point far from the middle cut faces off, e.g. Mara)
+      if(o.cssFocus){
+        // the website crops photos to 4:3 cards and 3:4 arches: a side it never crops was never checked by the team, so keep it centred
+        const ar = img.width / img.height;
+        if(ar <= 0.76) fx = 0.5;
+        if(ar >= 1.32) fy = 0.4;
+        const s0 = Math.max(w / img.width, h / img.height), dw0 = img.width * s0, dh0 = img.height * s0;
+        if(dw0 > w + 0.5) fx = (w / 2 - fx * (w - dw0)) / dw0;
+        if(dh0 > h + 0.5) fy = (h / 2 - fy * (h - dh0)) / dh0;
+      }
+    }
     if(cr && isFinite(cr.fx) && isFinite(cr.fy)){ fx = cr.fx; fy = cr.fy; }
     const z = cr ? cr.z || 1 : 1;
     const free = !!cr && isFinite(cr.fx);
@@ -6968,56 +7071,105 @@ function adoptedDogHTML(d){
     ${similar.length ? `<div class="wrap adopted-similar"><h2>${t('adopted_similar')}</h2><div class="dog-grid">${similar.map(dogCard).join('')}</div></div>` : ''}</section>`;
 }
 
+// Admin menu (26 Dec 2026, "easier for Michael"): the tabs in five groups with one icon each, empty counts hidden.
+// Every tab keeps its button (data-action="admin-tab" data-tab=...), so links, search and tests find it as before.
+const ADM_SVG = d => `<svg class="adm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ADM_IC = {
+  heute: ADM_SVG('<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>'),
+  interessenten: ADM_SVG('<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M16 5.3a3 3 0 0 1 0 5.4M18 14.4c1.6.8 2.6 2.4 3 4.6"/>'),
+  hunde: ADM_SVG('<circle cx="6.5" cy="10" r="1.7"/><circle cx="10" cy="6.3" r="1.7"/><circle cx="14.5" cy="6.3" r="1.7"/><circle cx="18" cy="10" r="1.7"/><path d="M8 17.2c0-3 2-5.7 4.3-5.7s4.3 2.7 4.3 5.7c0 1.8-1.5 2.4-4.3 2.4S8 19 8 17.2z"/>'),
+  happytails: ADM_SVG('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+  transporte: ADM_SVG('<path d="M2.5 6.5h11.5v10H2.5zM14 9.5h4l3.5 3.5v3.5H14"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/>'),
+  texte: ADM_SVG('<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>'),
+  news: ADM_SVG('<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4"/>'),
+  kastration: ADM_SVG('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M12 15.5s-3-1.8-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.2-3 4-3 4z"/>'),
+  jerry: ADM_SVG('<path d="M4 5h16v11H9.5L4 20V5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/>'),
+  spenden: ADM_SVG('<circle cx="12" cy="12" r="8.5"/><path d="M15 9a3.5 3.5 0 1 0 0 6M7.5 11h5.5M7.5 13.5h5.5"/>'),
+  unterstuetzer: ADM_SVG('<path d="M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.5L12 16l-5 2.9 1.2-5.5L4 9.6 9.6 9z"/>'),
+  social: ADM_SVG('<path d="M4 10v4h3l7 4V6l-7 4H4zM17.5 9a4 4 0 0 1 0 6"/>'),
+  weihnachten: ADM_SVG('<path d="M4.5 10h15v10h-15zM3.5 7h17v3h-17zM12 7v13M12 7C10.5 4 7 4 7 5.8S10 7 12 7c2 0 5 .6 5-1.2S13.5 4 12 7"/>'),
+  spiel: ADM_SVG('<path d="M7 8h10a4.5 4.5 0 0 1 4.5 4.5v.5a3 3 0 0 1-5.4 1.8L14.8 13H9.2l-1.3 1.8A3 3 0 0 1 2.5 13v-.5A4.5 4.5 0 0 1 7 8zM7.5 10.5v3M6 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/>'),
+  zahlen: ADM_SVG('<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>'),
+  zugaenge: ADM_SVG('<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M13.5 9.5l2 2"/>'),
+  menu: ADM_SVG('<path d="M4 7h16M4 12h16M4 17h16"/>')
+};
+const ADM_TAB_KEY = { heute:'admin_tab_today', interessenten:'admin_tab_applicants', hunde:'admin_tab_dogs', texte:'admin_tab_texts', happytails:'admin_tab_happytails', transporte:'admin_tab_transports', social:'admin_tab_social', weihnachten:'admin_tab_xmas', news:'admin_tab_feed', kastration:'admin_tab_kast', zahlen:'admin_tab_numbers', unterstuetzer:'admin_tab_supporters', spenden:'admin_tab_giving', jerry:'admin_tab_jerry', zugaenge:'admin_tab_staff', spiel:'admin_tab_gameart' };
+function admTabLabel(tab){ return t(ADM_TAB_KEY[tab] || 'admin_tab_applicants').replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, ''); }
+function adminNavHTML(){
+  const open = todayOpen();
+  const full = isFullAdmin(), n = x => x ? `<span class="count">${x}</span>` : '';
+  const counts = {
+    heute: open, interessenten: state.applicants.filter(a => a.status === 'pending').length, hunde: state.dogs.length,
+    happytails: (state.happyTailsAdmin || []).filter(s => s.status === 'pending').length, transporte: adminTransports ? adminTransports.length : 0,
+    social: soc.selected.length ? socSelectedDogs().length : 0, weihnachten: xmas.selected.length ? xmasSelectedDogs().length : 0,
+    news: Array.isArray(adminPosts) ? adminPosts.filter(p => !p.published_at).length : 0,
+    kastration: adminKast && Array.isArray(adminKast.rounds) ? adminKast.rounds.filter(r => r.status === 'funded').length : 0,
+    unterstuetzer: adminSupporters ? (adminSupporters.requests || []).length : 0, spenden: givingFundedCount(),
+    jerry: Array.isArray(adminJerry) ? jerryOpenCount() : 0
+  };
+  const groups = [
+    ['adm_grp_daily', ['heute', 'interessenten', 'hunde', 'happytails', 'transporte']],
+    ['adm_grp_site', ['texte', 'news', 'kastration', full && 'jerry']],
+    ['adm_grp_money', [full && 'spenden', full && 'unterstuetzer']],
+    ['adm_grp_pics', ['social', 'weihnachten']],
+    ['adm_grp_admin', [full && 'zugaenge']]
+  ];
+  return `<nav class="adm-nav" aria-label="${t('admin_heading')}">${groups.map(([g, tabs]) => { tabs = tabs.filter(Boolean); return tabs.length ? `
+      <div class="adm-grp"><div class="adm-grp-h">${t(g)}</div><div class="adm-grp-tabs">${tabs.map(tb => `<button class="admin-tab ${adminTab === tb ? 'active' : ''}" data-action="admin-tab" data-tab="${tb}"${adminTab === tb ? ' aria-current="page"' : ''}><span class="adm-tl">${ADM_IC[tb] || ''}<span>${esc(admTabLabel(tb))}</span></span>${n(counts[tb])}</button>`).join('')}</div></div>` : ''; }).join('')}
+    </nav>`;
+}
+// Hard tabs start with "Was möchtest du tun?": one tile per job, a tile opens only that part of the page (27 Dec 2026, Yavuz: Jerry's Promise
+// & co. too confusing). All parts stay in the page (hidden), so typed text and links keep working. The menu tab leads back to the tiles.
+const admSecOpen = {};   // tab -> open part
+function admSecs(tab, home, list){
+  list = list.filter(Boolean);
+  const cur = list.find(x => x.k === admSecOpen[tab]);
+  return `<div class="adm-hid adm-home" ${cur ? 'hidden' : ''}>${home}<h2 class="adm-what">${t('adm_what')}</h2>
+    <div class="adm-tiles">${list.map(x => `<button type="button" class="adm-tile ${x.rare ? 'rare' : ''}" data-action="adm-sec" data-tab="${tab}" data-sec="${x.k}"><span><b>${x.title}</b><small>${x.sub}</small></span>${x.n ? `<i class="${x.hot ? 'hot' : ''}">${x.n}</i>` : ''}</button>`).join('')}</div></div>
+    ${list.map(x => `<section class="adm-hid adm-sec" data-sec-of="${tab}" data-sec="${x.k}" ${cur === x ? '' : 'hidden'}><button type="button" class="adm-back" data-action="adm-sec" data-tab="${tab}" data-sec="">‹ ${t('adm_back', { tab: esc(admTabLabel(tab)) })}</button>${x.html}</section>`).join('')}`;
+}
+function admGo(tab, sec, keepY){
+  admSecOpen[tab] = sec || ''; render(); if(keepY) return;
+  const m = document.querySelector('.admin-main'), b = document.querySelector(sec ? '.adm-sec:not([hidden]) .adm-back' : '.adm-home .adm-tile');
+  if(b) b.focus({ preventScroll: true }); if(window.innerWidth <= 760 && m) m.scrollIntoView(); else window.scrollTo(0, 0);
+}
+// A part that opens on a tap and stays open across redraws. o: { n: step number, state: 'done' | 'next', open: open until the person closes it }
+const admMoreOpen = {};
+function admMore(id, title, note, html, o){
+  o = o || {}; const open = id in admMoreOpen ? admMoreOpen[id] : !!o.open;
+  return `<div class="adm-more ${o.state ? 'is-' + o.state : ''} ${o.cls || ''}" id="${o.id || 'more-' + id}"><button type="button" class="adm-more-b" data-action="adm-more" data-id="${id}" aria-expanded="${open}">${o.n ? `<i class="adm-num" style="font-style:normal;">${o.state === 'done' ? '✓' : o.n}</i>` : ''}<span>${title}${note ? `<small>${note}</small>` : ''}</span></button><div class="adm-hid" ${open ? '' : 'hidden'}>${html}</div></div>`;
+}
+// One line under the page title: what a tab is for (only tabs that have no own intro).
+const ADM_HELP = { interessenten:'adm_help_applicants', hunde:'adm_help_dogs', happytails:'adm_help_happytails', news:'adm_help_news' };
+// After each admin render: the help line and, on long pages, a row of jump links to the page's parts.
+function admWishFor(){ const f = document.getElementById('wishOpenForm'), x = f && f.querySelector('[data-wish-for]'); if(x) x.hidden = f.elements.dog.value !== '__free'; }   // "für wen" only without a dog
+document.addEventListener('change', e => { if(e.target.form && e.target.form.id === 'wishOpenForm') admWishFor(); });
+function adminAfterRender(){
+  admWishFor();
+  const main = document.querySelector('.admin-main'); if(!main) return;
+  const head = main.querySelector('.admin-header, h2');
+  if(head && ADM_HELP[adminTab] && !main.querySelector('.adm-help')) head.insertAdjacentHTML('afterend', `<p class="hint adm-help">${t(ADM_HELP[adminTab])}</p>`);
+  if(adminTab === 'social' || adminTab === 'weihnachten') return;   // the card makers stay as they are
+  const parts = [...main.querySelectorAll('h3.admin-sub, h3.my-h2, [data-jump]')].filter(h => !h.closest('.detail-panel, details:not([open]) > :not(summary)') && h.offsetParent !== null);
+  if(parts.length < 4 || main.querySelector('.adm-jump')) return;
+  const after = main.querySelector('.adm-help') || main.querySelector('.page-lede, .admin-header + .hint, h2 + .hint, h2 + p') || head;
+  if(!after) return;
+  parts.forEach((h, i) => { if(!h.id) h.id = 'adm-' + adminTab + '-' + i; });
+  after.insertAdjacentHTML('afterend', `<nav class="adm-jump" aria-label="${t('adm_jump')}"><span>${t('adm_jump')}</span>${parts.map(h => `<a href="#${h.id}" data-action="adm-jump" data-id="${h.id}">${esc((h.getAttribute('data-jump') || h.textContent).replace(/\s+\d+\s*$|\s*\(\d+\)\s*$/, '').trim())}</a>`).join('')}</nav>`);
+}
+
 function viewAdmin(){
   if(!session.admin) return viewAdminLogin();
   return `
   <div class="admin-shell">
     <div class="admin-side">
       <h3>${t('admin_heading')}</h3>
-      <button class="admin-tab ${adminTab==='heute'?'active':''}" data-action="admin-tab" data-tab="heute">
-        <span>${t('admin_tab_today')}</span>${todayOpen() ? `<span class="count">${todayOpen()}</span>` : ''}
-      </button>
-      <button class="admin-tab ${adminTab==='interessenten'?'active':''}" data-action="admin-tab" data-tab="interessenten">
-        <span>${t('admin_tab_applicants')}</span><span class="count">${state.applicants.filter(a=>a.status==='pending').length}</span>
-      </button>
-      <button class="admin-tab ${adminTab==='hunde'?'active':''}" data-action="admin-tab" data-tab="hunde">
-        <span>${t('admin_tab_dogs')}</span><span class="count">${state.dogs.length}</span>
-      </button>
-      <button class="admin-tab ${adminTab==='texte'?'active':''}" data-action="admin-tab" data-tab="texte">
-        <span>${t('admin_tab_texts')}</span>
-      </button>
-      <button class="admin-tab ${adminTab==='happytails'?'active':''}" data-action="admin-tab" data-tab="happytails">
-        <span>${t('admin_tab_happytails')}</span><span class="count">${(state.happyTailsAdmin||[]).filter(s=>s.status==='pending').length}</span>
-      </button>
-      <button class="admin-tab ${adminTab==='transporte'?'active':''}" data-action="admin-tab" data-tab="transporte">
-        <span>${t('admin_tab_transports')}</span>${adminTransports ? `<span class="count">${adminTransports.length}</span>` : ''}
-      </button>
-      <button class="admin-tab ${adminTab==='social'?'active':''}" data-action="admin-tab" data-tab="social">
-        <span>${t('admin_tab_social')}</span>${soc.selected.length ? `<span class="count">${socSelectedDogs().length}</span>` : ''}
-      </button>
-      <button class="admin-tab ${adminTab==='weihnachten'?'active':''}" data-action="admin-tab" data-tab="weihnachten">
-        <span>${t('admin_tab_xmas')}</span>${xmas.selected.length ? `<span class="count">${xmasSelectedDogs().length}</span>` : ''}
-      </button>
-      <button class="admin-tab ${adminTab==='news'?'active':''}" data-action="admin-tab" data-tab="news">
-        <span>${t('admin_tab_feed')}</span>${Array.isArray(adminPosts) && adminPosts.some(p => !p.published_at) ? `<span class="count">${adminPosts.filter(p => !p.published_at).length}</span>` : ''}
-      </button>
-      <button class="admin-tab ${adminTab==='kastration'?'active':''}" data-action="admin-tab" data-tab="kastration">
-        <span>${t('admin_tab_kast')}</span>${adminKast && Array.isArray(adminKast.rounds) && adminKast.rounds.some(r => r.status === 'funded') ? `<span class="count">${adminKast.rounds.filter(r => r.status === 'funded').length}</span>` : ''}
-      </button>
-      ${isFullAdmin() ? `      <button class="admin-tab ${adminTab==='unterstuetzer'?'active':''}" data-action="admin-tab" data-tab="unterstuetzer">
-        <span>${t('admin_tab_supporters')}</span>${adminSupporters && (adminSupporters.requests || []).length ? `<span class="count">${adminSupporters.requests.length}</span>` : ''}
-      </button>` : ''}
-      ${isFullAdmin() ? `      <button class="admin-tab ${adminTab==='spenden'?'active':''}" data-action="admin-tab" data-tab="spenden">
-        <span>${t('admin_tab_giving')}</span>${givingFundedCount() ? `<span class="count">${givingFundedCount()}</span>` : ''}
-      </button>` : ''}
-      ${isFullAdmin() ? `      <button class="admin-tab ${adminTab==='jerry'?'active':''}" data-action="admin-tab" data-tab="jerry">
-        <span>${t('admin_tab_jerry')}</span>${Array.isArray(adminJerry) && jerryOpenCount() ? `<span class="count">${jerryOpenCount()}</span>` : ''}
-      </button>` : ''}
-      ${isFullAdmin() ? `<button class="admin-tab ${adminTab==='zugaenge'?'active':''}" data-action="admin-tab" data-tab="zugaenge"><span>${t('admin_tab_staff')}</span></button>` : ''}
+      ${adminNavHTML()}
       ${adminMe.name ? `<p class="hint" style="margin:18px 0 0;">${t('staff_logged_in_as', { name: esc(adminMe.name) })}</p>` : ''}
       <button class="admin-tab" data-action="admin-logout" style="margin-top:24px;opacity:0.75;">${t('admin_logout')}</button>
     </div>
     <div class="admin-main">
+      <button type="button" class="adm-menu-jump" data-action="adm-menu-jump" aria-label="${t('adm_menu_all')}">${ADM_IC.menu}<span>${t('adm_menu_all')}</span><b>${esc(admTabLabel(adminTab))}</b></button>
       ${adminTab==='heute' ? adminTodayTab() : adminTab==='interessenten' ? adminInteressentenTab() : adminTab==='hunde' ? adminHundeTab() : adminTab==='texte' ? adminTexteTab() : adminTab==='transporte' ? adminTransportsTab() : adminTab==='weihnachten' ? adminXmasTab() : adminTab==='social' ? adminSocialTab() : adminTab==='news' ? adminFeedTab() : adminTab==='kastration' ? adminKastTab() : adminTab==='unterstuetzer' && isFullAdmin() ? adminSupportersTab() : adminTab==='jerry' && isFullAdmin() ? adminJerryTab() : adminTab==='spenden' && isFullAdmin() ? adminGivingTab() : adminTab==='zugaenge' && isFullAdmin() ? adminStaffTab() : adminHappyTailsTab()}
     </div>
   </div>
@@ -7554,10 +7706,10 @@ function adminHundeTab(){
         ${adminDogGaps ? dogGapsHTML(d) : ''}
         <button type="button" class="link-btn copy-link" data-action="copy-dog-link" data-id="${d.id}">${ic.share} ${t('copy_dog_link')}</button>
         <div class="action-row">
-          <button class="btn-secondary btn-small" data-action="edit-dog" data-id="${d.id}">${t('admin_edit')}</button>${sponsorUnreadFor(d.id) ? `<span class="badge badge-sponsor">${sponsorUnreadFor(d.id)} ${t('sp_unread_msgs')}</span>` : ''}
+          <button class="btn-primary btn-small" data-action="edit-dog" data-id="${d.id}">${t('admin_edit')}</button>${sponsorUnreadFor(d.id) ? `<span class="badge badge-sponsor">${sponsorUnreadFor(d.id)} ${t('sp_unread_msgs')}</span>` : ''}
           <button class="btn-secondary btn-small" data-action="open-dog-file" data-id="${d.id}">${t('dogfile_btn')}</button>
-          <button class="btn-danger-outline" data-action="delete-dog" data-id="${d.id}">${t('admin_delete')}</button>
         </div>
+        <button type="button" class="link-danger adm-dog-del" data-action="delete-dog" data-id="${d.id}">${t('admin_delete')}</button>
       </div>
       <button class="profile-link" data-action="open-profile" data-id="${d.id}" data-from="admin">${t('view_profile')}</button>
     </div>`).join('')}</div>` : emptyBlock(adminDogGaps && !adminDogSearch ? t('gaps_none') : state.dogs.length ? t('admin_dogs_none_in_group') : t('admin_dogs_empty'))}
@@ -7572,18 +7724,19 @@ function adminTexteTab(){
                                  : `<input type="text" name="${fieldBase}_de" value="${esc(s[fieldBase+'_de']||'')}">`;
     const openTagEn = isTextarea ? `<textarea name="${fieldBase}_en" style="min-height:80px;">${esc(s[fieldBase+'_en']||'')}</textarea>`
                                  : `<input type="text" name="${fieldBase}_en" value="${esc(s[fieldBase+'_en']||'')}">`;
-    return `
-      <div class="form-section-label">${t(labelKey)}</div>
+    const now = String(s[fieldBase + '_de'] || '').trim();
+    return admMore('txt-' + fieldBase, t(labelKey), now ? esc(now.length > 90 ? now.slice(0, 90) + ' …' : now) : t('tt_std'), `
       <div class="form-grid">
         <div class="field"><label>${t('field_de')}</label>${openTag}</div>
         <div class="field"><label>${t('field_en')}</label>${openTagEn}</div>
       </div>
-    `;
+    `);
   };
   return `
   <div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('admin_texts_title')}</h1></div>
-  <p class="page-lede" style="margin-bottom:20px;">${t('admin_texts_hint')}</p>
-  <form id="siteTextForm" class="card">
+  ${admSecs('texte', '', [
+    { k: 'texts', title: t('tt_texts'), sub: t('tt_texts_s'), html: `<h3 class="admin-sub">${t('tt_texts')}</h3><p class="hint">${t('tt_pick')} ${t('admin_texts_hint')}</p>
+  <form id="siteTextForm">
     ${pairField('section_hero_title', 'hero_title', false)}
     ${pairField('section_hero_lede', 'hero_lede', true)}
     ${pairField('section_about_text', 'about_adoption_text', true)}
@@ -7592,11 +7745,9 @@ function adminTexteTab(){
     ${pairField('section_legal_text', 'legal_note', true)}
     ${pairField('section_datenschutz', 'datenschutz_body', true)}
     <div class="form-actions"><button type="submit" class="btn-primary">${t('save')}</button></div>
-  </form>
-
-  ${adminCoopsCardHTML()}
-
-  <div class="card" style="margin-top:28px;">
+  </form>` },
+    { k: 'coop', title: t('tt_coop'), sub: t('tt_coop_s'), html: adminCoopsCardHTML() },
+    { k: 'docs', title: t('tt_docs'), sub: t('tt_docs_s'), html: `<div class="card" style="margin-top:18px;">
     <div class="form-section-label" style="margin-top:0;">${t('admin_site_docs_title')}</div>
     <p class="hint" style="margin:0 0 16px;">${t('admin_site_docs_hint')}</p>
 
@@ -7618,17 +7769,9 @@ function adminTexteTab(){
       </label>
     </div>
     ${siteDocUploading ? `<div class="upload-progress-banner" style="margin-top:14px;"><span class="spinner"></span><span>${t('document_uploading')}</span></div>` : ''}
-  </div>
-
-  <div class="card" style="margin-top:28px;max-width:420px;">
-    <div class="form-section-label" style="margin-top:0;">${t('change_password_title')}</div>
-    <form id="changePasswordForm">
-      <div class="field"><label>${t('current_password_label')}</label><input type="password" name="currentPassword" required></div>
-      <div class="field"><label>${t('new_password_label')}</label><input type="password" name="newPassword" required minlength="10"></div>
-      <div class="field"><label>${t('confirm_password_label')}</label><input type="password" name="confirmPassword" required minlength="10"></div>
-      <div class="form-actions"><button type="submit" class="btn-primary">${t('change_password_btn')}</button></div>
-    </form>
-  </div>
+  </div>` }
+  ])}
+  ${isFullAdmin() ? `<p class="hint" style="margin-top:22px;">${t('adm_pw_moved')} <button type="button" class="link-btn" data-action="adm-goto" data-tab="zugaenge">${admTabLabel('zugaenge')}</button></p>` : ''}
   `;
 }
 
@@ -7783,7 +7926,7 @@ function adminStoryFormOverlay(){
           <div class="he-preview" id="hePreview">${happyTailCardHTML(storyPreviewData(), true)}</div>
         </div>
 
-        <div class="form-actions"><button type="submit" class="btn-primary">${editStory ? t('save') : t('create_story_btn')}</button></div>
+        <div class="form-actions adm-sticky-save"><button type="button" class="btn-ghost" data-action="close-story-form">${t('adm_cancel')}</button><button type="submit" class="btn-primary">${editStory ? t('save') : t('create_story_btn')}</button></div>
       </form>
     </div>
   </div>`;
@@ -8057,6 +8200,7 @@ function adminDogFormOverlay(){
       <button class="detail-close" data-action="close-dog-form">${t('close')}</button>
       <h2>${editing ? t('edit_dog_title') : t('new_dog_title')}</h2>
       <form id="dogForm" style="margin-top:18px;">
+        <div class="form-section-label" style="margin-top:0;">${t('df_photos')}</div>
         <div class="field">
           <label>${t('photos_label')}</label>
           ${adminDogFormPhotos.filter(Boolean).length > 1 ? `<p class="hint" style="margin:-4px 0 8px;">${t('drag_to_reorder')}</p>` : ''}
@@ -8085,7 +8229,7 @@ function adminDogFormOverlay(){
           <p class="hint" style="margin:10px 0 4px;">${t('photo_types_hint')}</p>
           <input type="hidden" name="coat" value="${esc(adminDogFormCoat)}">
         </div>
-        ${mainFormPhoto ? `
+        ${mainFormPhoto ? admMore('dog-crop', t('df_crop'), t('df_crop_s'), `
         <div class="field focus-editor">
           <label>${t('focus_title')}</label>
           <p class="hint" style="margin:0 0 10px;">${t('focus_hint')}</p>
@@ -8115,7 +8259,8 @@ function adminDogFormOverlay(){
             <button type="button" class="btn-ghost btn-small" data-action="cert-zoom" data-dir="1" aria-label="${t('zoom_in')}">+</button>
             <button type="button" class="btn-ghost btn-small" data-action="reset-cert-focus">${t('focus_reset')}</button>
           </div>
-        </div>` : ''}
+        </div>`) : ''}
+        <div class="form-section-label">${t('df_basic')}</div>
         <div class="field"><label>${t('field_name')}</label><input type="text" name="name" value="${esc(d.name)}" required></div>
         <div class="field"><label>${t('field_breed')}</label><input type="text" name="breed" value="${esc(d.breed)}"></div>
         <div class="form-grid">
@@ -8190,8 +8335,9 @@ function adminDogFormOverlay(){
         <div class="checkbox-row" style="margin-bottom:14px;"><input type="checkbox" name="adoptable" id="adoptableChk" ${d.adoptable!==false?'checked':''}><label for="adoptableChk">${t('adoptable_chk')}</label></div>
         ${coopSelectHTML(d)}
         ${isPartnerMode() ? '' : dogStationFieldHTML(d)}
+        <div class="form-section-label">${t('df_text')}</div>
         <div class="field full"><label>${t('field_desc')}</label><textarea name="desc" style="min-height:160px;">${esc(d.desc)}</textarea></div>
-        <div class="form-actions"><button type="submit" class="btn-primary">${editing?t('save'):t('create_dog')}</button></div>
+        <div class="form-actions adm-sticky-save"><button type="button" class="btn-ghost" data-action="close-dog-form">${t('adm_cancel')}</button><button type="submit" class="btn-primary">${editing?t('save'):t('create_dog')}</button></div>
       </form>
       ${editing && !isPartnerMode() && isFullAdmin() ? adminSponsorsHTML(d) : ''}
     </div>
@@ -8431,6 +8577,7 @@ function renderInner(){
   dropKeptForms.clear();
   const caForm = document.getElementById('caStartForm'); if(caForm) caStartQuiet(caForm);
   attachViewHandlers();
+  if(session.admin && route.view === 'admin') adminAfterRender();
   if(session.admin && adminTab === 'kastration'){ app.querySelectorAll('form[data-kast-round]').forEach(kastLive); app.querySelectorAll('form[data-kast-cost]').forEach(kastLineEur); }
   notifyParentRoute();
   updateChatPolling();
@@ -8633,9 +8780,14 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if(action === 'xmas-crop-reset'){ delete xmas.crop[actionEl.getAttribute('data-id')]; xmasSave(); render(); xmasRefreshPreviewSoon(0); return; }
+  if(action === 'adm-sec'){ admGo(actionEl.getAttribute('data-tab'), actionEl.getAttribute('data-sec')); return; }
+  if(action === 'adm-more'){ const on = actionEl.getAttribute('aria-expanded') !== 'true'; admMoreOpen[actionEl.getAttribute('data-id')] = on; actionEl.setAttribute('aria-expanded', on); actionEl.nextElementSibling.hidden = !on; return; }
+  if(action === 'adm-goto'){ const b = document.querySelector(`.adm-nav [data-action=admin-tab][data-tab="${actionEl.getAttribute('data-tab')}"]`); if(b) b.click(); return; }
+  if(action === 'adm-menu-jump'){ const m = document.querySelector('.admin-side'); if(m) m.scrollIntoView({ behavior:'smooth' }); const a = document.querySelector('.admin-tab.active'); if(a) setTimeout(() => a.focus({ preventScroll:true }), 300); return; }
+  if(action === 'adm-jump'){ e.preventDefault(); const el = document.getElementById(actionEl.getAttribute('data-id')); if(el){ el.scrollIntoView({ behavior:'smooth', block:'start' }); el.classList.add('adm-flash'); setTimeout(() => el.classList.remove('adm-flash'), 1400); } return; }
   if(action === 'admin-tab'){
     if(actionEl.getAttribute('data-tab') !== adminTab && !adminMayLeave()) return;
-    adminTab = actionEl.getAttribute('data-tab'); adminDetailId=null;
+    adminTab = actionEl.getAttribute('data-tab'); adminDetailId=null; delete admSecOpen[adminTab];   // the menu always leads to the start of a page
     render();
     if(adminTab === 'heute') loadToday().then(render);
     if(window.innerWidth <= 760){ const m = document.querySelector('.admin-main'); if(m) m.scrollIntoView(); }   // phone: the 13 tabs stand above the page, go straight to what was opened
@@ -10958,16 +11110,16 @@ function adminPostOverlay(){
   return `
   <div class="detail-overlay" data-action="close-post-overlay-bg">
     <div class="detail-panel">
-      <button class="detail-close" data-action="close-post-overlay">✕ ${t('back')}</button>
+      <button class="detail-close" data-action="close-post-overlay">${t('back')}</button>
       <h2 style="margin-bottom:6px;">${e.id ? esc(e.title || t('feed_admin_new')) : t('feed_admin_new')}</h2>
       <p class="hint">${postSourceLabel(e)}${e.published ? ' · ' + t('feed_admin_published') : ' · ' + t('feed_admin_drafts')}</p>
       <form id="postForm" novalidate>
         <div class="field"><label>${t('post_title')}</label><input type="text" name="title" maxlength="200" value="${esc(e.title)}"></div>
         <div class="field"><label>${e.source === 'instagram' ? t('post_body_news') : t('post_body')}</label><textarea name="body" rows="8" maxlength="8000">${esc(e.body)}</textarea></div>
-        <div class="field post-revise"><label>${t('post_revise_label')}</label>
+        ${admMore('post-ai', t('pf_ai'), t('adm_optional'), `<div class="field post-revise"><label>${t('post_revise_label')}</label>
           <div class="post-revise-row"><input type="text" name="revise" maxlength="1000" placeholder="${t('post_revise_ph')}" value="">
           <button type="button" class="btn-secondary btn-small" data-action="post-revise">${t('post_revise_btn')}</button></div>
-          <p class="hint">${t('post_revise_hint')}</p></div>
+          <p class="hint">${t('post_revise_hint')}</p></div>`)}
         <div class="field"><label>${t('post_photos')}</label>
           <div class="post-slots">${e.photos.map((u, i) => `
             <div class="post-slot">
@@ -10976,11 +11128,11 @@ function adminPostOverlay(){
             </div>`).join('')}</div>
           ${photoErrors.post ? `<div class="photo-error" role="alert">${esc(photoErrors.post)}</div>` : ''}
         </div>
-        <div class="field"><label>${t('post_cover')}</label>
+        ${admMore('post-cover', t('pf_cover'), t('pf_cover_s'), `<div class="field"><label>${t('post_cover')}</label>
           <div class="post-cover-row"><div class="post-slot post-cover-slot">${e.coverLoading ? `<span class="hint">…</span>` : e.cover ? `<img src="${esc(thumbUrl(e.cover))}" alt=""><button type="button" class="slot-x" data-action="post-cover-remove" aria-label="${t('post_cover_remove')}" title="${t('post_cover_remove')}">✕</button>`
             : `<label class="slot-add">+<input type="file" accept="image/*" data-post-cover hidden></label>`}</div>
           <p class="hint">${t(e.cover ? 'post_cover_set' : 'post_cover_hint')}</p></div>
-          ${(() => { const c = e.coverLoading ? null : postCover({ cover: e.cover, photos: e.photos.filter(Boolean), videos: e.videos, video_url: e.videos[0] || null, source: e.source }); return c ? newsCropHTML(thumbUrl(c), e.coverFocus) : ''; })()}</div>
+          ${(() => { const c = e.coverLoading ? null : postCover({ cover: e.cover, photos: e.photos.filter(Boolean), videos: e.videos, video_url: e.videos[0] || null, source: e.source }); return c ? newsCropHTML(thumbUrl(c), e.coverFocus) : ''; })()}</div>`)}
         ${e.mergeIds.length ? `<p class="hint combine-note">🔗 ${t('post_combine_note', { n: e.mergeIds.length + 1, m: e.mergeIds.length })}</p>` : ''}
         ${e.videos.length === 1 ? `<div class="field"><label>${t('post_video')}</label><div class="story-video"><video controls playsinline preload="none" src="${esc(e.videos[0])}"></video></div></div>` : ''}
         ${e.videos.length > 1 ? `<div class="field"><label>${t('post_videos', { n: e.videos.length })}</label><div class="post-videos">${e.videos.map((v, i) => `
@@ -10993,16 +11145,16 @@ function adminPostOverlay(){
           ${e.igText !== null ? `<details class="post-source" open><summary>${ic2.insta} ${t('post_src_ig')}</summary><div class="post-source-text">${esc(e.igText) || t('post_src_empty')}</div></details>` : ''}
           ${e.transcript !== null ? `<details class="post-source" open><summary>🎙️ ${t('post_src_tr')}</summary><div class="post-source-text">${esc(e.transcript) || t('post_src_empty')}</div></details>` : ''}
         </div>` : ''}
-        <div class="field post-preview-box"><label>👀 ${t('post_preview')}</label><p class="hint">${t('post_preview_hint')}</p><div id="postPreview">${postPreviewHTML()}</div></div>
-        <div class="field"><label>${t('post_dogs')}</label>
+        ${admMore('post-more', t('pf_more'), t('pf_more_s'), `<div class="field"><label>${t('post_dogs')}</label>
           <input type="search" id="postDogSearch" class="filter-search" placeholder="${t('post_dog_search')}" value="${esc(e.dogQ)}">
           <div class="dog-pick">${dogs.map(d => `<label class="dog-pick-item ${e.dogIds.includes(d.id) ? 'on' : ''}"><input type="checkbox" data-post-dog="${d.id}" ${e.dogIds.includes(d.id) ? 'checked' : ''}> ${esc(d.name)}</label>`).join('')}</div>
         </div>
         <div class="field"><label>${t('post_audience')}</label>
           <select name="audience">${['public','supporters','paten'].map(a => `<option value="${a}" ${e.audience === a ? 'selected' : ''}>${t('aud_' + a)}</option>`).join('')}</select></div>
         <div class="checkbox-row" style="margin:-4px 0 14px;"><input type="checkbox" name="jerry" id="postJerryChk" ${e.jerry ? 'checked' : ''}><label for="postJerryChk">${t('post_jerry')}</label></div>
-        ${teamNameFieldHTML()}
-        <div class="action-row">
+        ${teamNameFieldHTML()}`)}
+        <div class="field post-preview-box"><label>👀 ${t('post_preview')}</label><p class="hint">${t('post_preview_hint')}</p><div id="postPreview">${postPreviewHTML()}</div></div>
+        <div class="action-row adm-sticky-save">
           <button type="submit" class="btn-primary" data-publish="1">${t('post_publish')}</button>
           <button type="submit" class="btn-secondary" data-publish="0">${e.published ? t('post_unpublish') : t('post_save_draft')}</button>
           ${e.id ? `<button type="button" class="btn-danger-outline" data-action="delete-post" style="margin-left:auto;">${t('post_delete')}</button>` : ''}
@@ -11046,7 +11198,28 @@ function staffPassword(){
   const a = 'abcdefghjkmnpqrstuvwxyz23456789', r = new Uint32Array(12); crypto.getRandomValues(r);
   return Array.from(r, n => a[n % a.length]).join('').replace(/(.{4})(?!$)/g, '$1-');
 }
+// main password: full admins only (the server checks check_admin_full), so it lives here and not under Texte (26 Dec 2026)
+function adminPasswordCardHTML(){
+  return `
+  <div class="card" style="margin-top:28px;max-width:420px;">
+    <div class="form-section-label" style="margin-top:0;">${t('change_password_title')}</div>
+    <form id="changePasswordForm">
+      <div class="field"><label>${t('current_password_label')}</label><input type="password" name="currentPassword" required></div>
+      <div class="field"><label>${t('new_password_label')}</label><input type="password" name="newPassword" required minlength="10"></div>
+      <div class="field"><label>${t('confirm_password_label')}</label><input type="password" name="confirmPassword" required minlength="10"></div>
+      <div class="form-actions"><button type="submit" class="btn-primary">${t('change_password_btn')}</button></div>
+    </form>
+  </div>
+  `;
+}
 function adminStaffTab(){
+  return `<div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${admTabLabel('zugaenge')}</h1></div>` + admSecs('zugaenge', '', [
+    { k: 'team', title: t('zt_team'), sub: t('zt_team_s'), html: adminStaffInner() },
+    { k: 'bs', title: t('zt_bs'), sub: t('zt_bs_s'), html: teamBsAdminHTML() },
+    { k: 'pw', title: t('zt_pw'), sub: t('zt_pw_s'), html: adminPasswordCardHTML() }
+  ]);
+}
+function adminStaffInner(){
   if(adminStaff === null){ refreshAdminStaff().then(render); return `<p class="hint">${t('working')}</p>`; }
   if(adminStaff.error) return `<p class="error-text">${/admin_list_staff|function/.test(adminStaff.error) ? t('staff_needs_sql') : esc(adminStaff.error)}</p>`;
   const roleSel = (v) => `<select name="role"><option value="team" ${v === 'team' ? 'selected' : ''}>${t('staff_role_team')}</option><option value="admin" ${v === 'admin' ? 'selected' : ''}>${t('staff_role_admin')}</option></select>`;
@@ -11058,7 +11231,7 @@ function adminStaffTab(){
       <button type="button" class="btn-ghost btn-small" data-action="staff-delete" data-id="${x.id}">${t('staff_delete')}</button>
     </form>`).join('');
   return `<div class="admin-panel">
-    <h2>${t('admin_tab_staff')}</h2>
+    <h2>${t('zt_team')}</h2>
     <p class="hint">${t('staff_hint')}</p>
     ${rows || `<p class="hint">${t('staff_none')}</p>`}
     <div class="form-section-label" style="margin-top:22px;">${t('staff_add')}</div>
@@ -11069,8 +11242,7 @@ function adminStaffTab(){
       <button type="submit" class="btn-primary btn-small">${t('staff_add_btn')}</button>
     </form>
     <p class="hint" style="margin-top:10px;">${t('staff_pw_hint')}</p>
-  </div>
-  ${teamBsAdminHTML()}`;
+  </div>`;
 }
 // SQL 41 + 63: logins for the team in Bosnia (name + password, own panel at ?view=team and in the app)
 let adminTeamBs = null;
@@ -11197,8 +11369,8 @@ function adminSupportersTab(){
   const nlSet = new Set(S.newsletter || []);
   return `
   <div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('sup_admin_title')}</h1></div>
-  <p class="hint">${t('sup_admin_counts', { s: confirmed.length, t: S.teamer || 0, n: S.newsletter_confirmed || 0 })}</p>
-
+  ${admSecs('unterstuetzer', `<p class="hint">${t('sup_admin_counts', { s: confirmed.length, t: S.teamer || 0, n: S.newsletter_confirmed || 0 })}</p>`, [
+    { k: 'req', title: t('st_req'), sub: t('st_req_s'), n: (S.requests || []).length, hot: true, html: `
   <h3 class="admin-sub">${t('sup_requests')} <span class="chip-n">${(S.requests || []).length}</span></h3>
   ${(S.requests || []).length ? S.requests.map(r => `
     <div class="list-row" style="cursor:default;">
@@ -11211,8 +11383,8 @@ function adminSupportersTab(){
         <button class="btn-primary btn-small" data-action="sponsor-from-request" data-id="${r.id}">${t('sup_req_accept')}</button>
         <button class="btn-ghost btn-small" data-action="sponsor-request-done" data-id="${r.id}">${t('sup_req_done')}</button>
       </div>
-    </div>`).join('') : `<p class="hint">${t('sup_requests_empty')}</p>`}
-
+    </div>`).join('') : `<p class="hint">${t('sup_requests_empty')}</p>`}` },
+    { k: 'add', title: t('st_add'), sub: t('st_add_s'), html: `
   <h3 class="admin-sub">${t('sup_add')}</h3>
   <form id="sponsorAddForm" class="card sponsor-add" novalidate>
     <div class="field"><label>${t('sup_add_person')}</label><select name="applicant" required><option value="">${t('sup_choose')}</option>${people.map(a => `<option value="${a.id}" ${sponsorPick && sponsorPick.applicant_id === a.id ? 'selected' : ''}>${esc(a.name)} (${esc(a.email)})</option>`).join('')}</select></div>
@@ -11221,17 +11393,16 @@ function adminSupportersTab(){
     <div class="field"><label>${t('sup_add_since')}</label><input type="date" name="since" value="${new Date().toISOString().slice(0, 10)}"></div>
     <p class="hint" style="grid-column:1/-1;">${t('sup_add_hint')}</p>
     <div class="form-actions" style="grid-column:1/-1;"><button type="submit" class="btn-primary">${t('sup_add_btn')}</button></div>
-  </form>
-
+  </form>` },
+    { k: 'act', title: t('st_act'), sub: t('st_act_s'), n: (S.sponsorships || []).length, html: `
   <h3 class="admin-sub">${t('sup_active')} <span class="chip-n">${(S.sponsorships || []).length}</span></h3>
   ${(S.sponsorships || []).length ? S.sponsorships.map(s => `
     <div class="list-row" style="cursor:default;">
       <div style="flex:1;"><div class="who">${name(s.applicant_id)} ♥ ${dogName(s.dog_id)}</div><div class="meta">${t('sponsor_tier_' + s.tier)} · ${t('my_paten_since', { date: fmtLongDate(s.since) })}</div></div>
       <button class="btn-ghost btn-small" data-action="sponsor-end" data-person="${s.applicant_id}" data-dog="${s.dog_id}">${t('sup_end')}</button>
-    </div>`).join('') : `<p class="hint">${t('sup_active_empty')}</p>`}
-
-  ${adminHerzensbriefHTML()}
-
+    </div>`).join('') : `<p class="hint">${t('sup_active_empty')}</p>`}` },
+    { k: 'hb', title: t('st_hb'), sub: t('st_hb_s'), html: adminHerzensbriefHTML() },
+    { k: 'all', title: t('st_all'), sub: t('st_all_s'), n: sups.length, html: `
   <h3 class="admin-sub">${t('sup_list')} <span class="chip-n">${sups.length}</span></h3>
   ${sups.length ? sups.slice().sort((a, b) => b.createdAt - a.createdAt).map(a => `
     <div class="list-row" style="cursor:default;">
@@ -11243,7 +11414,8 @@ function adminSupportersTab(){
         ${nlSet.has(a.id) ? `<span class="sup-badge">${ic2.mail}<span>${t('badge_newsletter')}</span></span>` : ''}
         ${(S.follows || {})[a.id] ? `<span class="sup-badge">${ic2.heartFull}<span>${S.follows[a.id]}</span></span>` : ''}
       </div>
-    </div>`).join('') : `<p class="hint">${t('sup_list_empty')}</p>`}`;
+    </div>`).join('') : `<p class="hint">${t('sup_list_empty')}</p>`}` }
+  ])}`;
 }
 function hbMonthPosts(){
   const m = hb.month;
@@ -11258,19 +11430,23 @@ function adminHerzensbriefHTML(){
   return `
   <h3 class="admin-sub">${ic2.mail} ${t('hb_admin_title')}</h3>
   <form id="hbForm" class="card hb-admin" novalidate>
+    <h4 class="kast-h4" style="margin-top:0;">${t('hb_s1')}</h4>
     <div class="hb-top">
       <div class="field"><label>${t('hb_month')}</label><input type="month" name="month" value="${esc(hb.month)}"></div>
       <button type="button" class="btn-secondary" data-action="hb-draft" ${hb.busy ? 'disabled' : ''}>✨ ${hb.busy === 'draft' ? t('hb_drafting') : t('hb_draft_btn')}</button>
     </div>
     <p class="hint">${t('hb_draft_hint')}</p>
     ${letter && letter.sent_at ? `<p class="applied-note">${ic.check}<span>${t('hb_sent_before', { date: fmtLongDate(letter.sent_at) })}</span></p>` : ''}
+    <h4 class="kast-h4">${t('hb_s2')}</h4>
     <div class="field"><label>${t('hb_subject_de')}</label><input type="text" name="subject_de" maxlength="200" value="${esc(hb.subject_de)}"></div>
     <div class="field"><label>${t('hb_intro_de')}</label><textarea name="intro_de" rows="5" maxlength="4000">${esc(hb.intro_de)}</textarea></div>
-    <div class="field"><label>${t('hb_subject_en')}</label><input type="text" name="subject_en" maxlength="200" value="${esc(hb.subject_en)}"></div>
-    <div class="field"><label>${t('hb_intro_en')}</label><textarea name="intro_en" rows="5" maxlength="4000">${esc(hb.intro_en)}</textarea></div>
+    ${admMore('hb-en', t('hb_en'), '', `<div class="field"><label>${t('hb_subject_en')}</label><input type="text" name="subject_en" maxlength="200" value="${esc(hb.subject_en)}"></div>
+    <div class="field"><label>${t('hb_intro_en')}</label><textarea name="intro_en" rows="5" maxlength="4000">${esc(hb.intro_en)}</textarea></div>`)}
+    <h4 class="kast-h4">${t('hb_s3')}</h4>
     <div class="field"><label>${t('hb_posts')}</label>
       ${posts.length ? `<div class="dog-pick">${posts.map(p => `<label class="dog-pick-item ${chosen.includes(p.id) ? 'on' : ''}"><input type="checkbox" data-hb-post="${p.id}" ${chosen.includes(p.id) ? 'checked' : ''}> ${esc(p.title || String(p.body || '').slice(0, 50))}</label>`).join('')}</div>` : `<p class="hint">${t('hb_no_posts')}</p>`}
     </div>
+    <h4 class="kast-h4">${t('hb_s4')}</h4>
     <div class="hb-send">
       <div class="field" style="margin:0;"><label>${t('hb_test_to')}</label><input type="email" name="testTo" value="${esc(hb.testTo)}" placeholder="name@einherzfuerhunde.com"></div>
       <button type="button" class="btn-secondary" data-action="hb-test" ${hb.busy ? 'disabled' : ''}>${t('hb_test_btn')}</button>
@@ -11467,7 +11643,7 @@ document.addEventListener('click', async (e) => {
   }
   if(a === 'sponsor-from-request'){
     const r = (adminSupporters.requests || []).find(x => x.id === id); if(!r) return;
-    sponsorPick = r; dropKeptForms.add('sponsorAddForm'); render();
+    sponsorPick = r; dropKeptForms.add('sponsorAddForm'); admGo('unterstuetzer', 'add');
     const f = document.getElementById('sponsorAddForm'); if(f) f.scrollIntoView({ block:'center', behavior:'smooth' });
     return;
   }
@@ -12924,14 +13100,13 @@ function adminGivingTab(){
   return `
   <div class="give-admin">
     <h2 style="margin-bottom:6px;">${t('give_admin_title')}</h2>
-    <p class="hint" style="max-width:720px;">${t('give_admin_intro')}</p>
+    ${admSecs('spenden', `<p class="hint" style="max-width:720px;">${t('give_admin_intro')}</p>
     <div class="give-stats">
       <div><b>${activeSp.length}</b><span>${t('give_admin_stats_paten')}</span></div>
       <div><b>${fmtEuro(monthSum)}</b><span>${t('give_admin_stats_month')}</span></div>
       <div><b>${fmtEuro(gifts30Sum)}</b><span>${t('give_admin_stats_gifts')} (${gifts30.length})</span></div>
-    </div>
-
-    ${adminCampaignsHTML()}
+    </div>`, [
+    { k: 'todo', title: t('gt_todo'), sub: t('gt_todo_s'), n: funded.length, hot: true, html: `
     <h3 class="my-h2">${t('give_admin_todo')} (${funded.length})</h3>
     ${funded.length ? `<p class="hint">${t('give_admin_todo_hint')}</p>` + funded.map(w => `
       <div class="card give-todo">
@@ -12941,19 +13116,19 @@ function adminGivingTab(){
           <div class="field"><label>${t('give_admin_note')}</label><input type="text" name="note" maxlength="500"></div>
           <button type="submit" class="btn-primary btn-small">${t('give_admin_send')}</button>
         </form>
-      </div>`).join('') : `<p class="hint">${t('give_admin_none')}</p>`}
-
+      </div>`).join('') : `<p class="hint">${t('give_admin_none')}</p>`}` },
+    { k: 'wish', title: t('gt_wish'), sub: t('gt_wish_s'), n: open.length, html: `
     <h3 class="my-h2">${t('give_admin_open_title')}</h3>
     <form id="wishOpenForm" class="give-open-form" novalidate>
       <div class="field"><label>${t('give_admin_dog')}</label><span class="dog-pick"><img class="dog-pick-pic" alt="" hidden><select data-dog-pick name="dog" required><option value=""></option><option value="__all">⭐ ${t('give_admin_all_dogs')}</option><option value="__free">🐾 ${t('give_admin_free')}</option>${dogs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></span></div>
       <div class="field"><label>${t('give_admin_gift')}</label><select name="gift" required><option value=""></option>${gifts.map(x => `<option value="${esc(x.key)}" ${x.amount_cents == null ? 'disabled' : ''}>${esc(x.emoji || '')} ${esc(giftLabel(x))} · ${x.amount_cents == null ? '[' + t('give_admin_no_price') + ']' : fmtEuro(x.amount_cents)}</option>`).join('')}</select></div>
-      <div class="field"><label>${t('give_admin_for')}</label><input type="text" name="for_text" maxlength="60" placeholder="${esc(t('wl_free_default'))}"><p class="hint">${t('give_admin_for_hint')}</p></div>
+      <div class="field adm-hid" data-wish-for hidden><label>${t('give_admin_for')}</label><input type="text" name="for_text" maxlength="60" placeholder="${esc(t('wl_free_default'))}"><p class="hint">${t('give_admin_for_hint')}</p></div>
       <button type="submit" class="btn-primary btn-small">${t('give_admin_open_btn')}</button>
     </form>
     <h4 class="give-h4">${t('give_admin_open_list')} (${open.length})</h4>
     ${open.length ? `<ul class="give-list">${open.map(w => `<li><span>${wishLine(w)}</span><button class="btn-ghost btn-small" data-action="give-cancel-wish" data-id="${esc(w.id)}">${t('give_admin_cancel')}</button></li>`).join('')}</ul>` : `<p class="hint">${t('give_admin_none')}</p>`}
-    ${done.length ? `<h4 class="give-h4">${t('give_admin_done_list')} (${done.length})</h4><ul class="give-list">${done.map(w => `<li>${w.done_photo ? `<img src="${esc(thumbUrl(w.done_photo))}" alt="" loading="lazy">` : ''}<span>${wishLine(w)}${donorsLine(w)}</span></li>`).join('')}</ul>` : ''}
-
+    ${done.length ? `<h4 class="give-h4">${t('give_admin_done_list')} (${done.length})</h4><ul class="give-list">${done.map(w => `<li>${w.done_photo ? `<img src="${esc(thumbUrl(w.done_photo))}" alt="" loading="lazy">` : ''}<span>${wishLine(w)}${donorsLine(w)}</span></li>`).join('')}</ul>` : ''}` },
+    { k: 'list', title: t('gt_list'), sub: t('gt_list_s'), html: `
     <h3 class="my-h2">${t('give_admin_donations')} (${dons.filter(x => x.status !== 'pending').length})</h3>
     ${dons.length ? `<div class="give-actions"><button class="btn-primary btn-small" data-action="give-xlsx">${ic.download} ${t('give_admin_xlsx')}</button><button class="btn-secondary btn-small" data-action="give-csv">${ic.download} ${t('give_admin_csv')}</button></div>
     ${giveFilterHTML(dons)}
@@ -12966,8 +13141,9 @@ function adminGivingTab(){
         <td>${fmtEuro(x.amount_cents)}<div class="hint">${x.recurring ? `${t('give_admin_monthly')} · ${t('give_admin_months', { n: x.months_paid || 0 })}` : t('give_admin_once')}</div></td>
         <td><span class="give-status st-${esc(x.status)}">${t('give_status_' + x.status)}</span></td>
         <td>${giveTxHTML(x)}</td></tr>`).join('')}</tbody>
-    </table></div>` : `<p class="hint">${t('give_admin_no_donations')}</p>`}
-
+    </table></div>` : `<p class="hint">${t('give_admin_no_donations')}</p>`}` },
+    { k: 'camp', title: t('gt_camp'), sub: t('gt_camp_s'), html: adminCampaignsHTML() || `<p class="hint">${adminCampaigns && adminCampaigns.error ? esc(adminCampaigns.error) : t('working')}</p>` },
+    { k: 'prices', title: t('give_admin_prices'), sub: t('gt_prices_s'), rare: true, html: `
     <h3 class="my-h2">${t('give_admin_prices')}</h3>
     <p class="hint">${t('give_admin_prices_hint')}</p>
     <div class="give-types">${types.map(x => `
@@ -12983,8 +13159,8 @@ function adminGivingTab(){
           <div class="field"><label>${t('give_admin_thanks_en')}</label><input type="text" name="thanks_en" maxlength="200" value="${esc(x.thanks_en || '')}"></div>
         </div>
         <button type="submit" class="btn-secondary btn-small">${t('give_admin_save')}</button>
-      </form>`).join('')}</div>
-
+      </form>`).join('')}</div>` },
+    { k: 'settings', title: t('give_admin_settings'), sub: t('gt_settings_s'), rare: true, html: `
     <h3 class="my-h2">${t('give_admin_settings')}</h3>
     <form id="givingConfigForm" class="card" novalidate>
       <label class="check-row"><input type="checkbox" name="receipts" ${G.config && G.config.receipts ? 'checked' : ''}> <span>${t('give_admin_receipts_on')}</span></label>
@@ -12994,7 +13170,8 @@ function adminGivingTab(){
         <div class="field"><label>${t('give_admin_receipt_note')} (EN)</label><textarea name="receipt_note_en" rows="2" maxlength="1000">${esc((G.config && G.config.receipt_note_en) || '')}</textarea></div>
       </div>
       <button type="submit" class="btn-secondary btn-small">${t('give_admin_save')}</button>
-    </form>
+    </form>` }
+    ])}
   </div>`;
 }
 /* ---------- donation list (SQL 56): which donation went where, Stripe ids, Excel download ---------- */
@@ -14036,7 +14213,7 @@ Object.assign(I18N.de, {
   kast_pool:'Im Topf für Promise {no}', kast_of:'von {goal}', kast_total:'Gesamt gesammelt', kast_spent:'Ausgegeben', kast_avail:'Verfügbar', kast_dogs:'Hunde', kast_cats:'Katzen',
   kast_open_round:'Offenes Promise {no}', kast_goal:'Ziel (€)', kast_slots:'Kastrationen', kast_note:'Text auf der Website (öffentlich)', kast_note_ph:'z. B. Termine ab 15. Jänner, bitte direkt beim Tierarzt anrufen',
   kast_rounds:'Promises', kast_round:'Promise {no}', kast_st_collecting:'Sammelt', kast_st_funded:'Finanziert', kast_st_in_progress:'Läuft', kast_st_completed:'Abgeschlossen',
-  kast_funded_on:'finanziert am {d}', kast_vet:'Tierarzt / Klinik', kast_start:'Beginn', kast_end:'Ende', kast_spent_round:'Davon Kastrationen', kast_unsaved:'noch nicht gespeichert', kast_n_hint:'Leer lassen = Zahl aus der Galerie.',
+  kast_funded_on:'finanziert am {d}', kast_vet:'Tierarzt / Klinik', kast_start:'Beginn', kast_end:'Ende', kast_spent_round:'Betrag für die Kastrationen', kast_unsaved:'noch nicht gespeichert', kast_n_hint:'Hunde und Katzen kannst du leer lassen, dann zählt die Galerie.',
   kast_save:'Speichern', kast_no_rounds:'Noch kein Promise finanziert. Sobald 800 € im Topf sind, erscheint Promise 1 hier.',
   kast_docs:'Rechnung und Zahlungsbeleg', kast_doc_invoice:'Tierarzt-Rechnung', kast_doc_payment:'Zahlungsbeleg', kast_doc_other:'Sonstiges', kast_doc_label:'Beschreibung (freiwillig)',
   kast_doc_blacked:'Namen und Adressen der Besitzer:innen sind geschwärzt', kast_doc_need_black:'Bitte zuerst bestätigen, dass Namen und Adressen geschwärzt sind.', kast_doc_upload:'Datei hochladen (PDF, JPG, PNG)', kast_doc_del:'Datei wirklich löschen? Sie verschwindet auch von der Website.',
@@ -14058,8 +14235,8 @@ Object.assign(I18N.de, {
   kast_off_email:'E-Mail-Adresse', kast_off_add:'Eintragen', kast_off_del:'Entfernen',
   kast_fund_kastration:'Kastration', kast_fund_chip:'Chip, Impfung & Registrierung', kast_fund_einfangen:'Einfangen mit Sedierung',
   kast_funds_lead:'Eigene Töpfe:', kast_fund_line:'{in} eingegangen · {out} bezahlt · reicht noch für {n}',
-  kast_invoice:'Alle Rechnungen zusammen (freiwillig)', kast_extras:'Weitere Posten auf dieser Rechnung',
-  kast_cur:'Beträge in', kast_cur_hint:'Rechnung in KM? Einfach KM wählen und die Zahlen von der Rechnung eintippen, wir rechnen in Euro um (1 € = 1,94 KM, Kurs der Bank).', kast_invoice_warn:'Gespeichert. Hinweis: Die Posten ergeben {sum}, die Rechnungen {inv}.',
+  kast_invoice:'Ganze Rechnung (freiwillig)', kast_extras:'Weitere Posten auf dieser Rechnung',
+  kast_cur:'Rechnung ist in', kast_cur_hint:'Rechnung in KM? Einfach KM wählen und die Zahlen von der Rechnung eintippen, wir rechnen in Euro um (1 € = 1,94 KM, Kurs der Bank).', kast_invoice_warn:'Gespeichert. Hinweis: Die Posten ergeben {sum}, die Rechnungen {inv}.',
   kast_bulk_title:'Fotos hochladen', kast_bulk_hint:'Alle Fotos auf einmal auswählen. Pro Foto nur Hund oder Katze antippen, fertig. Mit „Abdecken“ legst du ein Herz oder eine Unschärfe über die Wunde.', kast_bulk_pick:'📷 Fotos auswählen', kast_bulk_more:'+ weitere Fotos',
   kast_bulk_all:'Alle sind', kast_bulk_cover:'Abdecken', kast_bulk_remove:'Entfernen', kast_bulk_save:'{n} Fotos speichern', kast_bulk_save_to:'{n} Fotos bei Promise {no} speichern', kast_bulk_save_to1:'1 Foto bei Promise {no} speichern', kast_bulk_progress:'Foto {i} von {n} wird hochgeladen …', kast_bulk_done:'✓ {n} Fotos gespeichert', kast_bulk_err:'Foto {i} ging nicht: {m}',
   kast_ed_hint:'Tippe auf die Stelle, die du abdecken willst. Antippen und ziehen zum Verschieben. Größe: mit zwei Fingern ziehen oder mit dem Regler.', kast_ed_blur:'Unscharf', kast_ed_logo:'Logo', kast_ed_size:'Größe', kast_ed_edge:'Oben & unten unscharf', kast_ed_band:'Streifen', kast_ed_zoom:'Zoom', kast_ed_move:'Bild verschieben', kast_ed_edge_all:'Für alle Fotos übernehmen', kast_ed_edge_done:'Für alle {n} Fotos übernommen.', kast_ed_smaller:'Kleiner', kast_ed_bigger:'Größer', kast_ed_del:'Löschen', kast_ed_done:'Fertig', kast_more:'Ein Tier mit allen Angaben eintragen (Name, Chip …)',
@@ -14077,7 +14254,7 @@ Object.assign(I18N.en, {
   kast_pool:'In the pool for promise {no}', kast_of:'of {goal}', kast_total:'Raised in total', kast_spent:'Spent', kast_avail:'Available', kast_dogs:'Dogs', kast_cats:'Cats',
   kast_open_round:'Open promise {no}', kast_goal:'Goal (€)', kast_slots:'Neuterings', kast_note:'Text on the website (public)', kast_note_ph:'e.g. appointments from 15 January, please call the vet directly',
   kast_rounds:'Promises', kast_round:'Promise {no}', kast_st_collecting:'Collecting', kast_st_funded:'Funded', kast_st_in_progress:'In progress', kast_st_completed:'Completed',
-  kast_funded_on:'funded on {d}', kast_vet:'Vet / clinic', kast_start:'Start', kast_end:'End', kast_spent_round:'Of which neutering', kast_unsaved:'not saved yet', kast_n_hint:'Empty = number from the gallery.',
+  kast_funded_on:'funded on {d}', kast_vet:'Vet / clinic', kast_start:'Start', kast_end:'End', kast_spent_round:'Amount for the neuterings', kast_unsaved:'not saved yet', kast_n_hint:'You can leave dogs and cats empty, then the gallery counts.',
   kast_save:'Save', kast_no_rounds:'No promise funded yet. As soon as 800 € are in the pool, promise 1 appears here.',
   kast_docs:'Invoice and proof of payment', kast_doc_invoice:'Vet invoice', kast_doc_payment:'Proof of payment', kast_doc_other:'Other', kast_doc_label:'Description (optional)',
   kast_doc_blacked:'Names and addresses of the owners are blacked out', kast_doc_need_black:'Please confirm first that names and addresses are blacked out.', kast_doc_upload:'Upload file (PDF, JPG, PNG)', kast_doc_del:'Really delete this file? It also disappears from the website.',
@@ -14099,8 +14276,8 @@ Object.assign(I18N.en, {
   kast_off_email:'Email address', kast_off_add:'Add', kast_off_del:'Remove',
   kast_fund_kastration:'Neutering', kast_fund_chip:'Chip, vaccination & registration', kast_fund_einfangen:'Catching with sedation',
   kast_funds_lead:'Own pools:', kast_fund_line:'{in} in · {out} paid · enough for {n} more',
-  kast_invoice:'All invoices together (optional)', kast_extras:'More lines on this invoice',
-  kast_cur:'Amounts in', kast_cur_hint:'Invoice in KM? Pick KM and type the numbers from the invoice, we convert to euro (1 € = 1.94 KM, bank rate).', kast_invoice_warn:'Saved. Note: the lines add up to {sum}, the invoices to {inv}.',
+  kast_invoice:'Whole invoice (optional)', kast_extras:'More lines on this invoice',
+  kast_cur:'Invoice is in', kast_cur_hint:'Invoice in KM? Pick KM and type the numbers from the invoice, we convert to euro (1 € = 1.94 KM, bank rate).', kast_invoice_warn:'Saved. Note: the lines add up to {sum}, the invoices to {inv}.',
   kast_bulk_title:'Upload photos', kast_bulk_hint:'Pick all photos at once. Tap dog or cat on each photo, done. With “Cover” you put a heart or a blur over the wound.', kast_bulk_pick:'📷 Pick photos', kast_bulk_more:'+ more photos',
   kast_bulk_all:'All are', kast_bulk_cover:'Cover', kast_bulk_remove:'Remove', kast_bulk_save:'Save {n} photos', kast_bulk_save_to:'Save {n} photos to Promise {no}', kast_bulk_save_to1:'Save 1 photo to Promise {no}', kast_bulk_progress:'Uploading photo {i} of {n} …', kast_bulk_done:'✓ {n} photos saved', kast_bulk_err:'Photo {i} failed: {m}',
   kast_ed_hint:'Tap the spot you want to cover. Tap and drag to move. Size: pinch with two fingers or use the slider.', kast_ed_blur:'Blur', kast_ed_logo:'Logo', kast_ed_size:'Size', kast_ed_edge:'Blur top & bottom', kast_ed_band:'Band', kast_ed_zoom:'Zoom', kast_ed_move:'Move photo', kast_ed_edge_all:'Use for all photos', kast_ed_edge_done:'Used for all {n} photos.', kast_ed_smaller:'Smaller', kast_ed_bigger:'Bigger', kast_ed_del:'Delete', kast_ed_done:'Done', kast_more:'Add one animal with all details (name, chip …)',
@@ -14126,11 +14303,12 @@ async function refreshAdminKast(){
 const KAST_FX = ['chip', 'einfangen'];
 function kastToday(){ return new Date().toISOString().slice(0, 10); }
 function kastUpHTML(id, cost){
-  return `<div class="kast-up">
-      <select data-kast-doc-kind="${id}" aria-label="${t('kast_docs')}"><option value="invoice">${t('kast_doc_invoice')}</option><option value="payment">${t('kast_doc_payment')}</option><option value="other">${t('kast_doc_other')}</option></select>
-      <input type="text" maxlength="120" data-kast-doc-label="${id}" placeholder="${t('kast_doc_label')}" aria-label="${t('kast_doc_label')}">
+  const btn = (kind, cls) => `<label class="${cls} btn-small kast-file">${t('ks_up_' + kind)}<input type="file" accept="application/pdf,image/jpeg,image/png" data-kast-doc-file="${id}" data-kind="${kind}"${cost ? ' data-kast-doc-cost="1"' : ''} hidden></label>`;
+  return `<div class="kast-up simple">
+      <p class="hint" style="margin:0 0 8px;">${t('ks_up_first')}</p>
       <label class="check-row"><input type="checkbox" data-kast-doc-black="${id}"> ${t('kast_doc_blacked')}</label>
-      <label class="btn-secondary btn-small kast-file">${t('kast_doc_upload')}<input type="file" accept="application/pdf,image/jpeg,image/png" data-kast-doc-file="${id}"${cost ? ' data-kast-doc-cost="1"' : ''} hidden></label>
+      <div class="kast-up-btns">${btn('invoice', 'btn-primary')}${btn('payment', 'btn-primary')}${btn('other', 'btn-secondary')}</div>
+      <input type="text" maxlength="120" data-kast-doc-label="${id}" placeholder="${t('kast_doc_label')}" aria-label="${t('kast_doc_label')}">
     </div>`;
 }
 function kastDocsHTML(docs){
@@ -14202,42 +14380,60 @@ async function kastSaveTyped(id){ const f = id && document.getElementById('kastR
 }));
 function kastLineEur(f){ const b = f.querySelector('[data-kast-eur]'), c = f.elements.cur.value === 'km' ? kastCents(f.elements.amount.value, true) : 0; if(b) b.textContent = c > 0 ? '= ' + fmtEuro(c) : ''; }   // 700 KM -> "= € 360,82" before it is saved
 function kastDay(v){ return v ? new Date(v).toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-AT', { day:'2-digit', month:'2-digit', year:'numeric' }) : ''; }
-function kastRoundHTML(r){
-  const docs = r.docs || [];
-  return `
-  <div class="card kast-round st-${esc(r.status)}" id="kast-r-${r.no}">
-    <div class="kast-rh"><b>${t('kast_round', { no: r.no })}</b><span class="kast-badge ${esc(r.status)}">${t('kast_st_' + r.status)}</span>
-      <span class="hint" style="margin:0;">${fmtEuro(r.goal_cents)} · ${r.slots} ${t('kast_slots')}${r.funded_at ? ' · ' + t('kast_funded_on', { d: kastDay(r.funded_at) }) : ''}</span></div>
-    <div class="kast-st">${KAST_ST.map(s => `<button type="button" class="chip ${r.status === s ? 'on' : ''}" data-action="kast-status" data-id="${r.id}" data-status="${s}">${t('kast_st_' + s)}</button>`).join('')}</div>
+// The steps of one promise, in order. Only what is really stored counts as done.
+function kastSteps(r){
+  const N = v => Number(v) || 0, has = k => (r.docs || []).some(d => d.kind === k), end = r.status === 'completed';
+  const pics = N(r.animal_dogs) + N(r.animal_cats), want = N(r.dogs) + N(r.cats) || N(r.slots);
+  const S = [
+    { k: 'vet', done: end || (!!r.vet && r.status === 'in_progress'), sub: r.vet ? esc(r.vet) + (r.started_on ? ' · ' + kastDay(r.started_on) : '') : t('ks_vet_s') },
+    { k: 'bill', done: N(r.spent_cents) > 0, sub: N(r.spent_cents) > 0 ? fmtEuro(r.spent_cents) : t('ks_bill_s') },
+    { k: 'extra', opt: true, done: (r.extras || []).length > 0, sub: (r.extras || []).length ? r.extras.map(x => `${t('kast_fund_' + x.fund)} ${fmtEuro(x.amount_cents)}`).join(' · ') : t('ks_extra_s') },
+    { k: 'docs', done: has('invoice') && has('payment'), sub: has('invoice') && has('payment') ? t('adm_done') : has('invoice') ? t('ks_docs_miss_payment') : has('payment') ? t('ks_docs_miss_invoice') : t('ks_docs_s') },
+    { k: 'pics', done: pics > 0, sub: t('ks_pics_n', { n: pics, m: Math.max(want, pics) }) },
+    { k: 'finish', done: end, sub: end ? (r.completed_on ? kastDay(r.completed_on) : t('kast_st_completed')) : '' },
+    { k: 'mail', done: !!r.mail_sent_at, sub: r.mail_sent_at ? t('kast_mail_sent', { d: kastDay(r.mail_sent_at), n: r.mail_count || 0 }) : t('ks_mail_s') }
+  ];
+  S.need = S.filter(x => !x.opt); S.next = r.mail_sent_at ? null : S.need.find(x => !x.done) || null;
+  return S;
+}
+function kastRoundHTML(r, first){
+  const S = kastSteps(r), docs = r.docs || [], miss = S.need.filter(x => !x.done && !['finish', 'mail'].includes(x.k)).map(x => t('ks_' + x.k));
+  const box = (k, html) => { const i = S.findIndex(x => x.k === k), x = S[i], nx = S.next && S.next.k === k;
+    return admMore(`k${r.no}-${k}`, t('ks_' + k), x.sub, html, { n: i + 1, state: x.done ? 'done' : nx ? 'next' : '', open: nx, id: `kast-${r.no}-${k}` }); };
+  const save = `<button class="btn-primary btn-small" type="submit">${t('kast_save')}</button> <b class="kast-unsaved" data-kast-unsaved hidden>● ${t('kast_unsaved')}</b>`;
+  return admMore(`k${r.no}`, `<b>${t('kast_round', { no: r.no })}</b><span class="kast-badge ${esc(r.status)}">${t('kast_st_' + r.status)}</span><span class="kast-rh-n">${t('adm_step_of', { n: S.need.filter(x => x.done).length, m: S.need.length })}${r.funded_at ? ' · ' + t('kast_funded_on', { d: kastDay(r.funded_at) }) : ''}</span>`, '', `
     <form class="kast-form" data-kast-round="${r.id}" id="kastRound-${r.id}" novalidate>
-      <div class="kast-grid">
+      ${box('vet', `<div class="kast-grid">
         <div class="field"><label>${t('kast_vet')}</label><input name="vet" maxlength="160" value="${esc(r.vet || '')}"></div>
         <div class="field"><label>${t('kast_start')}</label><input type="date" name="started_on" value="${esc(r.started_on || '')}"></div>
         <div class="field"><label>${t('kast_end')}</label><input type="date" name="completed_on" value="${esc(r.completed_on || '')}"></div>
-        <div class="field"><label>${t('kast_dogs')}</label><input type="number" min="0" max="500" name="dogs" value="${r.dogs || ''}" placeholder="${r.animal_dogs || 0}"></div>
-        <div class="field"><label>${t('kast_cats')}</label><input type="number" min="0" max="500" name="cats" value="${r.cats || ''}" placeholder="${r.animal_cats || 0}"></div>
+      </div>
+      <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(r.note || '')}</textarea></div>
+      ${save}${r.status === 'funded' ? `<p class="hint" style="margin:14px 0 6px;">${t('ks_vet_run_h')}</p><button type="button" class="btn-secondary btn-small" data-action="kast-status" data-id="${r.id}" data-status="in_progress">${t('ks_vet_run')}</button>` : ''}`)}
+      ${box('bill', `<div class="kast-grid">
         <div class="field"><label>${t('kast_cur')}</label>${kastCurHTML()}</div>
         <div class="field"><label>${t('kast_spent_round')}</label><input type="number" min="0" step="0.01" name="spent" value="${r.spent_cents ? r.spent_cents / 100 : ''}"></div>
         <div class="field"><label>${t('kast_invoice')}</label><input type="number" min="0" step="0.01" name="invoice" value="${r.invoice_cents != null ? r.invoice_cents / 100 : ''}"></div>
+        <div class="field"><label>${t('kast_dogs')}</label><input type="number" min="0" max="500" name="dogs" value="${r.dogs || ''}" placeholder="${r.animal_dogs || 0}"></div>
+        <div class="field"><label>${t('kast_cats')}</label><input type="number" min="0" max="500" name="cats" value="${r.cats || ''}" placeholder="${r.animal_cats || 0}"></div>
       </div>
       <p class="hint" style="margin:-4px 0 4px;">${t('kast_cur_hint')}</p>
       <p class="hint" style="margin:-4px 0 8px;">${t('kast_n_hint')}</p>
-      <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(r.note || '')}</textarea></div>
-      <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button> <b class="kast-unsaved" data-kast-unsaved hidden>● ${t('kast_unsaved')}</b>
+      ${save}`)}
     </form>
-    <h4 class="kast-h4">${t('kast_extras')}</h4>
-    <p class="hint" style="margin:0 0 6px;">${t('kast_extras_hint')}</p>
+    ${box('extra', `<p class="hint" style="margin:0 0 6px;">${t('kast_extras_hint')}</p>
     ${(r.extras || []).length ? `<ul class="kast-lines">${r.extras.map(kastLineHTML).join('')}</ul>` : ''}
-    ${kastCostFormHTML(r.id)}
+    ${kastCostFormHTML(r.id)}`)}
     <div data-kast-split="${esc(r.id)}">${kastSplitHTML(r)}</div>
-    <h4 class="kast-h4">${t('kast_docs')}</h4>
-    ${kastDocsHTML(docs)}
-    ${kastUpHTML(r.id, false)}
-    <h4 class="kast-h4">${t('kast_mail')}</h4>
-    ${r.mail_sent_at ? `<p class="kast-mail-done">✉️ ${t('kast_mail_sent', { d: kastDay(r.mail_sent_at), n: r.mail_count || 0 })}</p>`
-      : r.status === 'completed' ? `<p class="hint">${t('kast_mail_hint', { no: r.no })}</p><button type="button" class="btn-primary btn-small" data-action="kast-mail" data-id="${r.id}" data-no="${r.no}">${t('kast_mail_btn')}</button>`
-      : `<p class="hint">${t('kast_mail_later')}</p>`}
-  </div>`;
+    ${box('docs', kastDocsHTML(docs) + kastUpHTML(r.id, false))}
+    ${box('pics', `<button type="button" class="btn-primary btn-small" data-action="kast-photos-for" data-id="${r.id}">📷 ${t('ks_pics_btn', { no: r.no })}</button>`)}
+    ${box('finish', r.status === 'completed' ? `<p class="hint" style="margin:0;">✓ ${t('kast_st_completed')}</p>` : `<p class="hint" style="margin:0 0 8px;">${t('ks_finish_h')}</p>${miss.length ? `<p class="hint" style="margin:0 0 10px;">${t('ks_finish_miss', { l: miss.join(', ') })}</p>` : ''}
+      <button type="button" class="btn-primary btn-small" data-action="kast-status" data-id="${r.id}" data-status="completed">${t('ks_finish_btn', { no: r.no })}</button>`)}
+    ${box('mail', r.mail_sent_at ? `<p class="kast-mail-done">✉️ ${t('kast_mail_sent', { d: kastDay(r.mail_sent_at), n: r.mail_count || 0 })}</p>`
+      : r.status === 'completed' ? `<p class="hint" style="margin-top:0;">${t('kast_mail_hint', { no: r.no })}</p><button type="button" class="btn-primary btn-small" data-action="kast-mail" data-id="${r.id}" data-no="${r.no}">${t('kast_mail_btn')}</button>`
+      : `<p class="hint" style="margin:0;">${t('kast_mail_later')}</p>`)}
+    ${admMore(`k${r.no}-status`, t('ks_status'), t('adm_rare'), `<div class="kast-st" style="margin:0;">${KAST_ST.map(s => `<button type="button" class="chip ${r.status === s ? 'on' : ''}" data-action="kast-status" data-id="${r.id}" data-status="${s}">${t('kast_st_' + s)}</button>`).join('')}</div>`)}
+  `, { cls: 'card kast-round st-' + esc(r.status), id: 'kast-r-' + r.no, open: first });
 }
 // Jerry’s Promise round mail (SQL 53): asks how many people get it, confirms, the server sends it once (api/admin-docs kast-round-mail)
 async function kastSendMail(id, no, btn){
@@ -14259,7 +14455,7 @@ function kastCurLast(){ try{ return localStorage.getItem('ehfh_kast_cur') === 'k
 function kastCurHTML(sel){ return `<select name="cur" data-kast-cur aria-label="${t('kast_cur')}"><option value="eur">€</option><option value="km"${sel === 'km' ? ' selected' : ''}>KM</option></select>`; }
 const KAST_STK = ['❤️', '🐾', '🩹', '⭐', '🌼', 'logo', 'blur'];
 const KAST_LOGO_R = 981 / 1186;   // logo-promise.webp, width / height
-let kastBulk = null, kastMoreOpen = false;   // { items:[{ id, file, url, r, species, stk:[{ k, x, y, s }] }], round, edit, sel, tool, busy }; x/y = centre 0..1, s = size as share of the width
+let kastBulk = null, kastFor = null, kastMoreOpen = false;   // { items:[{ id, file, url, r, species, stk:[{ k, x, y, s }] }], round, edit, sel, tool, busy }; x/y = centre 0..1, s = size as share of the width
 const KAST_ED0 = { on: false, h: 0.22, z: 1, cx: 0.5, cy: 0.5 };   // edges blurred (top + bottom band, h = share of the height), photo zoom z with centre cx/cy
 function kastEd(it){ if(!it.ed) it.ed = { ...KAST_ED0 }; const e = it.ed, lo = 0.5 / e.z; e.cx = Math.min(1 - lo, Math.max(lo, e.cx)); e.cy = Math.min(1 - lo, Math.max(lo, e.cy)); return e; }
 function kastImgCSS(e){ return `width:${(e.z * 100).toFixed(2)}%;height:${(e.z * 100).toFixed(2)}%;left:${((0.5 - e.cx * e.z) * 100).toFixed(2)}%;top:${((0.5 - e.cy * e.z) * 100).toFixed(2)}%;`; }
@@ -14295,11 +14491,12 @@ function kastBulkRound(done){
 }
 function kastBulkHTML(done){
   const B = kastBulk, n = B ? B.items.length : 0;
-  if(B && B.round === undefined) B.round = kastBulkRound(done);
+  const mine = done.find(r => r.id === kastFor);   // came here from a promise's step
+  if(B && B.round === undefined) B.round = mine ? mine.id : kastBulkRound(done);
   const to = B && done.find(r => r.id === B.round);
   const sp = (on, attrs) => `<span class="kast-sp"><button type="button" class="${on === 'cat' ? 'on' : ''}" ${attrs} data-sp="cat">🐱 ${t('kast_cat')}</button><button type="button" class="${on === 'dog' ? 'on' : ''}" ${attrs} data-sp="dog">🐶 ${t('kast_dog')}</button></span>`;
   return `<div class="card kast-bulk" id="kastBulk">
-    <h4>${t('kast_bulk_title')}</h4><p class="hint" style="margin:0;">${t('kast_bulk_hint')}</p>
+    <h4>${t('kast_bulk_title')}</h4>${mine ? `<p style="margin:0 0 6px;"><b>${t('ks_for', { no: mine.no })}</b> <button type="button" class="link-btn" data-action="kast-go" data-no="${mine.no}" data-k="pics">${t('ks_to_promise', { no: mine.no })}</button></p>` : ''}<p class="hint" style="margin:0;">${t('kast_bulk_hint')}</p>
     <label class="${n ? 'btn-secondary btn-small' : 'btn-primary'} kast-bulk-pick">${n ? t('kast_bulk_more') : t('kast_bulk_pick')}<input type="file" accept="image/*" multiple data-kast-bulk-pick hidden></label>
     ${n ? `<div class="kast-bulk-bar">
       <label class="hint" style="margin:0;">${t('kast_round_pick')}<select data-kast-bulk-round><option value="">${t('kast_no_round')}</option>${done.map(r => `<option value="${r.id}" ${B.round === r.id ? 'selected' : ''}>${t('kast_round', { no: r.no })}</option>`).join('')}</select></label>
@@ -14474,37 +14671,21 @@ function adminKastTab(){
   const K = adminKast, rounds = K.rounds || [], open = rounds.find(r => r.status === 'collecting'), done = rounds.filter(r => r.status !== 'collecting');
   const dogs = done.reduce((s, r) => s + Math.max(r.dogs || 0, r.animal_dogs || 0), 0), cats = done.reduce((s, r) => s + Math.max(r.cats || 0, r.animal_cats || 0), 0);
   const pool = Math.min(Number(K.pool_cents) || 0, open ? open.goal_cents : 0), pct = open ? Math.round(pool / open.goal_cents * 100) : 0;
-  const animals = K.animals || [];
+  const animals = K.animals || [], todo = done.filter(r => kastSteps(r).next).sort((a, b) => a.no - b.no);
   return head + `
-  <p class="hint">${t('kast_lede', { goal: fmtEuro(open ? open.goal_cents : 80000), slots: open ? open.slots : 10 })}</p>
-  ${kastSlidesHTML()}
+  ${admSecs('kastration', `<p class="hint">${t('ks_what', { goal: fmtEuro(open ? open.goal_cents : 80000), slots: open ? open.slots : 10 })}</p>
   ${open ? `<div class="card kast-sum">
     <div class="kast-pool"><span>${t('kast_pool', { no: open.no })}</span><b>${fmtEuro(pool)}</b> <span>${t('kast_of', { goal: fmtEuro(open.goal_cents) })}</span>
       <div class="kast-bar"><i style="width:${pct}%"></i></div></div>
-    <div class="kast-nums"><span>${t('kast_total')}<b>${fmtEuro(K.total_cents)}</b></span><span>${t('kast_spent')}<b>${fmtEuro(K.spent_cents)}</b></span><span>${t('kast_avail')}<b>${fmtEuro(K.available_cents)}</b></span><span>${t('kast_dogs')}<b>${dogs}</b></span><span>${t('kast_cats')}<b>${cats}</b></span></div>
-    ${K.funds ? `<div class="kast-funds"><span><small>${t('kast_funds_lead')}</small></span>${KAST_FX.map(f => { const x = K.funds[f] || {}; return `<span data-kast-fund="${f}">${t('kast_fund_' + f)}<b>${fmtEuro(x.available_cents || 0)}</b><small>${t('kast_fund_line', { in: fmtEuro(x.raised_cents || 0), out: fmtEuro(x.spent_cents || 0), n: Math.max(0, Math.floor((x.available_cents || 0) / (x.price_cents || 1))) })}</small></span>`; }).join('')}${K.funds.komplett ? `<span data-kast-fund="komplett">${t('kast_fund_komplett')}<b>${fmtEuro(K.funds.komplett.raised_cents || 0)}</b><small>${t('kast_komplett_line', { n: K.funds.komplett.promises || 0 })}</small></span>` : ''}</div>` : ''}
-  </div>
-  <h3 class="admin-sub">${t('kast_open_round', { no: open.no })}</h3>
-  <form class="card kast-form" data-kast-round="${open.id}" data-open="1" id="kastOpen" novalidate>
-    <div class="kast-grid">
-      ${isFullAdmin() ? `<div class="field"><label>${t('kast_goal')}</label><input type="number" min="100" max="10000" name="goal" value="${open.goal_cents / 100}"></div>
-      <div class="field"><label>${t('kast_slots')}</label><input type="number" min="1" max="100" name="slots" value="${open.slots}"></div>` : ''}
-      <div class="field"><label>${t('kast_vet')}</label><input name="vet" maxlength="160" value="${esc(open.vet || '')}"></div>
-    </div>
-    <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(open.note || '')}</textarea></div>
-    <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button>
-  </form>` : ''}
+    ${admMore('kast-nums', t('ks_all_numbers'), '', `<div class="kast-nums"><span>${t('kast_total')}<b>${fmtEuro(K.total_cents)}</b></span><span>${t('kast_spent')}<b>${fmtEuro(K.spent_cents)}</b></span><span>${t('kast_avail')}<b>${fmtEuro(K.available_cents)}</b></span><span>${t('kast_dogs')}<b>${dogs}</b></span><span>${t('kast_cats')}<b>${cats}</b></span></div>
+    ${K.funds ? `<div class="kast-funds"><span><small>${t('kast_funds_lead')}</small></span>${KAST_FX.map(f => { const x = K.funds[f] || {}; return `<span data-kast-fund="${f}">${t('kast_fund_' + f)}<b>${fmtEuro(x.available_cents || 0)}</b><small>${t('kast_fund_line', { in: fmtEuro(x.raised_cents || 0), out: fmtEuro(x.spent_cents || 0), n: Math.max(0, Math.floor((x.available_cents || 0) / (x.price_cents || 1))) })}</small></span>`; }).join('')}${K.funds.komplett ? `<span data-kast-fund="komplett">${t('kast_fund_komplett')}<b>${fmtEuro(K.funds.komplett.raised_cents || 0)}</b><small>${t('kast_komplett_line', { n: K.funds.komplett.promises || 0 })}</small></span>` : ''}</div>` : ''}`)}
+  </div>` : ''}
+  <h2 class="adm-what">${t('adm_todo')}</h2>
+  ${todo.length ? `<div class="kast-next">${todo.slice(0, 4).map(r => { const x = kastSteps(r).next; return `<button type="button" class="adm-tile" data-action="kast-go" data-no="${r.no}" data-k="${x.k}"><span><b>${t('kast_round', { no: r.no })}: ${t('ks_' + x.k)}</b><small>${x.sub || t('ks_finish_h')}</small></span><i class="hot">${t('adm_go_on')} ›</i></button>`; }).join('')}</div>` : `<p class="hint">${done.length ? t('ks_nothing') : t('kast_no_rounds')}</p>`}`, [
+    { k: 'promises', title: t('kt_promises'), sub: t('kt_promises_s'), n: todo.length, hot: true, html: `
   <h3 class="admin-sub">${t('kast_rounds')} <span class="chip-n">${done.length}</span></h3>
-  ${done.length ? done.map(kastRoundHTML).join('') : `<p class="hint">${t('kast_no_rounds')}</p>`}
-
-  ${Array.isArray(K.costs) ? `<h3 class="admin-sub">${t('kast_costs')} <span class="chip-n">${K.costs.length}</span></h3>
-  <p class="hint">${t('kast_costs_hint')}</p>
-  <div class="card kast-form">${kastCostFormHTML('')}</div>
-  ${K.costs.map(c => `<div class="card kast-round" id="kast-c-${c.id}"><ul class="kast-lines">${kastLineHTML(c)}</ul>
-    <p class="hint" style="margin:0 0 8px;">${esc(c.vet || '')}${c.paid_on ? ' · ' + kastDay(c.paid_on) : ''}</p>
-    ${kastDocsHTML(c.docs || [])}${kastUpHTML(c.id, true)}</div>`).join('')}` : ''}
-
-  <h3 class="admin-sub">${t('kast_animals')} <span class="chip-n">${animals.length}</span></h3>
+  ${done.length ? done.map(r => kastRoundHTML(r, r === (todo[0] || done[0]))).join('') : `<p class="hint">${t('kast_no_rounds')}</p>`}` },
+    { k: 'photos', title: t('kt_photos'), sub: t('kt_photos_s'), html: `  <h3 class="admin-sub">${t('kast_animals')} <span class="chip-n">${animals.length}</span></h3>
   <p class="hint">${t('kast_privacy')}</p>
   ${kastBulkHTML(done)}
   <details class="kast-more"${kastMoreOpen ? ' open' : ''} data-kast-more><summary>${t('kast_more')}</summary>
@@ -14530,9 +14711,15 @@ function adminKastTab(){
   ${animals.length ? `<div class="kast-animals">${animals.map(a => `<figure>${a.photo ? `<div class="kast-thumb"><img src="${esc(thumbUrl(a.photo))}" alt="" loading="lazy" style="${kastImgStyle(a.photo_focus)}"></div>` : `<div class="kast-nopic">${a.species === 'cat' ? '🐱' : '🐶'}</div>`}
     <figcaption><b>${esc(a.name || (a.species === 'cat' ? t('kast_cat') : t('kast_dog')))}</b>${a.round ? ` · ${t('kast_round', { no: a.round })}` : ''}
     ${'neutered' in a ? `<span class="kast-tags">${a.neutered ? `<i>${t('kast_got_neutered')}</i>` : ''}${a.chipped ? `<i>${t('kast_fund_chip')}</i>` : ''}${a.caught ? `<i>${t('kast_got_caught').replace(/ \(.*\)$/, '')}</i>` : ''}</span>` : '<br>'}${a.chip ? `Chip ${esc(a.chip)}<br>` : ''}${kastDay(a.done_on)}
-    ${a.photo && 'photo_focus' in a ? `<button type="button" class="btn-ghost btn-small" data-action="kast-crop-open" data-id="${a.id}">${t('kast_crop_btn')}</button>` : ''}<button type="button" class="btn-ghost btn-small" data-action="kast-animal-del" data-id="${a.id}">${t('jerry_delete')}</button></figcaption></figure>`).join('')}</div>` : ''}
-
-  ${isFullAdmin() && Array.isArray(K.income) ? `<h3 class="admin-sub">${t('kast_income')}</h3>
+    ${a.photo && 'photo_focus' in a ? `<button type="button" class="btn-ghost btn-small" data-action="kast-crop-open" data-id="${a.id}">${t('kast_crop_btn')}</button>` : ''}<button type="button" class="btn-ghost btn-small" data-action="kast-animal-del" data-id="${a.id}">${t('jerry_delete')}</button></figcaption></figure>`).join('')}</div>` : ''}` },
+    { k: 'slides', title: t('kt_slides'), sub: t('kt_slides_s'), html: kastSlidesHTML() },
+    Array.isArray(K.costs) && { k: 'costs', title: t('kt_costs'), sub: t('kt_costs_s'), html: `<h3 class="admin-sub">${t('kast_costs')} <span class="chip-n">${K.costs.length}</span></h3>
+  <p class="hint">${t('kast_costs_hint')}</p>
+  <div class="card kast-form">${kastCostFormHTML('')}</div>
+  ${K.costs.map(c => `<div class="card kast-round" id="kast-c-${c.id}"><ul class="kast-lines">${kastLineHTML(c)}</ul>
+    <p class="hint" style="margin:0 0 8px;">${esc(c.vet || '')}${c.paid_on ? ' · ' + kastDay(c.paid_on) : ''}</p>
+    ${kastDocsHTML(c.docs || [])}${kastUpHTML(c.id, true)}</div>`).join('')}` },
+    isFullAdmin() && Array.isArray(K.income) && { k: 'income', title: t('kt_income'), sub: t('kt_income_s'), html: `<h3 class="admin-sub">${t('kast_income')}</h3>
   <p class="hint">${t('kast_income_hint')}</p>
   <form class="card kast-form" id="kastIncomeForm" novalidate><div class="kast-grid">
     <div class="field"><label>${t('kast_amount')}</label><input type="number" step="0.01" name="amount" required></div>
@@ -14540,15 +14727,27 @@ function adminKastTab(){
     <div class="field"><label>${t('kast_date')}</label><input type="date" name="received_on" value="${new Date().toISOString().slice(0, 10)}"></div>
     ${K.funds ? `<div class="field"><label>${t('kast_income_fund')}</label><select name="fund">${['kastration'].concat(KAST_FX, K.funds.komplett ? ['komplett'] : []).map(f => `<option value="${f}">${t('kast_fund_' + f)}</option>`).join('')}</select></div>` : ''}
   </div><button class="btn-primary btn-small" type="submit">${t('kast_income_add')}</button></form>
-  ${K.income.length ? K.income.map(i => `<div class="list-row" style="cursor:default;"><div style="flex:1;"><b>${fmtEuro(i.amount_cents)}</b> · ${esc(i.label)}${i.fund && i.fund !== 'kastration' ? `<span class="kast-ftag">${t('kast_fund_' + i.fund)}</span>` : ''}<div class="meta">${kastDay(i.received_on)}</div></div><button type="button" class="btn-ghost btn-small" data-action="kast-income-del" data-id="${i.id}">${t('jerry_delete')}</button></div>`).join('') : ''}` : ''}
-  ${isFullAdmin() && Array.isArray(K.donors) ? `<h3 class="admin-sub">${t('kast_donors')} <span class="chip-n">${K.donors.length}</span></h3>
-  ${K.donors.length ? K.donors.map(d => `<div class="list-row" style="cursor:default;"><div style="flex:1;"><div class="who">${esc(d.donor_name)}${d.public_name ? ' ❤️' : ''}${d.fund && d.fund !== 'kastration' ? `<span class="kast-ftag">${t('kast_fund_' + d.fund)}</span>` : ''}</div><div class="meta">${esc(d.donor_email)} · ${fmtEuro(d.amount_cents)}${d.recurring ? ' · ' + t('kast_monthly', { n: d.months_paid || 1 }) : ''} · ${kastDay(d.paid_at)}${d.status === 'cancelled' ? ' · ' + t('kast_st_completed') : ''}</div>${d.message ? `<div class="detail-message" style="margin:6px 0 0;">${esc(d.message)}</div>` : ''}</div></div>`).join('') : `<p class="hint">${t('kast_none')}</p>`}` : ''}
-  ${isFullAdmin() && Array.isArray(K.mail_off) ? `<h3 class="admin-sub">${t('kast_off')} <span class="chip-n">${K.mail_off.length}</span></h3>
+  ${K.income.length ? K.income.map(i => `<div class="list-row" style="cursor:default;"><div style="flex:1;"><b>${fmtEuro(i.amount_cents)}</b> · ${esc(i.label)}${i.fund && i.fund !== 'kastration' ? `<span class="kast-ftag">${t('kast_fund_' + i.fund)}</span>` : ''}<div class="meta">${kastDay(i.received_on)}</div></div><button type="button" class="btn-ghost btn-small" data-action="kast-income-del" data-id="${i.id}">${t('jerry_delete')}</button></div>`).join('') : ''}` },
+    isFullAdmin() && Array.isArray(K.donors) && { k: 'donors', title: t('kt_donors'), sub: t('kt_donors_s'), n: K.donors.length, html: `<h3 class="admin-sub">${t('kast_donors')} <span class="chip-n">${K.donors.length}</span></h3>
+  ${K.donors.length ? K.donors.map(d => `<div class="list-row" style="cursor:default;"><div style="flex:1;"><div class="who">${esc(d.donor_name)}${d.public_name ? ' ❤️' : ''}${d.fund && d.fund !== 'kastration' ? `<span class="kast-ftag">${t('kast_fund_' + d.fund)}</span>` : ''}</div><div class="meta">${esc(d.donor_email)} · ${fmtEuro(d.amount_cents)}${d.recurring ? ' · ' + t('kast_monthly', { n: d.months_paid || 1 }) : ''} · ${kastDay(d.paid_at)}${d.status === 'cancelled' ? ' · ' + t('kast_st_completed') : ''}</div>${d.message ? `<div class="detail-message" style="margin:6px 0 0;">${esc(d.message)}</div>` : ''}</div></div>`).join('') : `<p class="hint">${t('kast_none')}</p>`}` },
+    open && { k: 'open', title: t('kt_open'), sub: t('kt_open_s'), rare: true, html: `
+  <h3 class="admin-sub">${t('kast_open_round', { no: open.no })}</h3>
+  <form class="card kast-form" data-kast-round="${open.id}" data-open="1" id="kastOpen" novalidate>
+    <div class="kast-grid">
+      ${isFullAdmin() ? `<div class="field"><label>${t('kast_goal')}</label><input type="number" min="100" max="10000" name="goal" value="${open.goal_cents / 100}"></div>
+      <div class="field"><label>${t('kast_slots')}</label><input type="number" min="1" max="100" name="slots" value="${open.slots}"></div>` : ''}
+      <div class="field"><label>${t('kast_vet')}</label><input name="vet" maxlength="160" value="${esc(open.vet || '')}"></div>
+    </div>
+    <div class="field"><label>${t('kast_note')}</label><textarea name="note" rows="2" maxlength="1500" placeholder="${t('kast_note_ph')}">${esc(open.note || '')}</textarea></div>
+    <button class="btn-primary btn-small" type="submit">${t('kast_save')}</button>
+  </form>` },
+    isFullAdmin() && Array.isArray(K.mail_off) && { k: 'off', title: t('kt_off'), sub: t('kt_off_s'), rare: true, html: `<h3 class="admin-sub">${t('kast_off')} <span class="chip-n">${K.mail_off.length}</span></h3>
   <p class="hint">${t('kast_off_hint')}</p>
   <form class="card kast-form" id="kastOffForm" novalidate><div class="kast-grid">
     <div class="field"><label>${t('kast_off_email')}</label><input type="email" name="email" maxlength="200" autocomplete="off" required></div>
   </div><button class="btn-primary btn-small" type="submit">${t('kast_off_add')}</button></form>
-  ${K.mail_off.map(m => `<div class="list-row" style="cursor:default;"><div style="flex:1;">${esc(m)}</div><button type="button" class="btn-ghost btn-small" data-action="kast-off-del" data-email="${esc(m)}">${t('kast_off_del')}</button></div>`).join('')}` : ''}`;
+  ${K.mail_off.map(m => `<div class="list-row" style="cursor:default;"><div style="flex:1;">${esc(m)}</div><button type="button" class="btn-ghost btn-small" data-action="kast-off-del" data-email="${esc(m)}">${t('kast_off_del')}</button></div>`).join('')}` }
+  ])}`;
 }
 // SQL 62: crop of a gallery photo = "x% y%" or "x% y% zoom" (zoom 1-3), empty = centre; the website carousel uses the same rule
 let kastCropOpen = null; const kastCropVals = {};
@@ -15102,10 +15301,14 @@ document.addEventListener('click', async (e) => {
   const el = e.target.closest && e.target.closest('[data-action^="kast-"]');
   if(!el || !session.admin) return;
   const a = el.getAttribute('data-action'), id = el.getAttribute('data-id');
+  if(a === 'kast-go'){ const no = el.getAttribute('data-no'), k = el.getAttribute('data-k'); admMoreOpen['k' + no] = true; if(k) admMoreOpen[`k${no}-${k}`] = true; admGo('kastration', 'promises'); const x = document.getElementById(k ? `kast-${no}-${k}` : 'kast-r-' + no); if(x) x.scrollIntoView({ block: 'start' }); return; }
+  if(a === 'kast-photos-for'){ kastFor = id; if(kastBulk) kastBulk.round = id; admGo('kastration', 'photos'); return; }
   if(a === 'kast-status'){
     const st = el.getAttribute('data-status');
+    if(!(await kastSaveTyped(id))) return;   // typed but not saved fields go along
     const { error } = await sb.rpc('admin_kast_save_round', { p_password: adminPassword, p_id: id, p_row: { status: st } });
     if(error){ toast(adminErr(error)); return; }
+    const af = document.getElementById('kastAnimalForm'); if(af && !formDirty(af)) dropKeptForms.add('kastAnimalForm');   // untouched: preselect the promise that runs now
     await refreshAdminKast(); render(); toast(t('toast_saved'));
     const rd = st === 'completed' && adminKast && (adminKast.rounds || []).find(x => x.id === id);
     if(rd && !rd.mail_sent_at){
@@ -15185,7 +15388,7 @@ document.addEventListener('change', async (e) => {
   const file = e.target.files[0]; e.target.value = '';
   const black = document.querySelector(`[data-kast-doc-black="${rid}"]`);
   if(!black || !black.checked){ toast(t('kast_doc_need_black')); return; }
-  const kind = (document.querySelector(`[data-kast-doc-kind="${rid}"]`) || {}).value || 'invoice';
+  const kind = e.target.getAttribute('data-kind') || 'invoice';
   const label = ((document.querySelector(`[data-kast-doc-label="${rid}"]`) || {}).value || '').trim();
   toast(t('working'));
   const r = await apiPost('/api/admin-docs', { adminPassword, action: 'kast-upload-url', fileName: file.name, size: file.size });
