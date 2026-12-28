@@ -44,7 +44,8 @@
   .kast-ed-edge button{border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#24322B;font:inherit;cursor:pointer;} .kast-ed-edge button.on{background:#F2C94C;}
   .kast-ed-tools button img{height:1.4em;width:auto;vertical-align:middle;margin-right:4px;} .kast-ed-range{display:flex;align-items:center;gap:10px;width:min(92vw,520px);margin:0 auto;color:#fff;font-size:.9rem;} .kast-ed-range input{flex:1;accent-color:#D2223E;}
   .kast-ed{position:fixed;inset:0;z-index:300;background:rgba(15,15,15,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px;}
-  .kast-ed-box{touch-action:none;cursor:crosshair;border-radius:8px;max-width:92vw;}
+  .kast-ed-box{touch-action:none;cursor:crosshair;border-radius:8px;max-width:92vw;flex:none;}
+  .kast-ed-stage{flex:1 1 0;min-height:140px;max-height:70vh;width:100%;container-type:size;display:grid;place-items:center;}   /* 28 Dec: the photo box keeps the photo's shape in any window, so the editor shows exactly what is saved */
   .kast-ed-box .kast-stk{pointer-events:auto;cursor:grab;} .kast-ed-box .kast-stk.sel{outline:2px dashed #fff;outline-offset:3px;border-radius:50%;} .kast-ed-box .kast-stk.logo.sel{border-radius:9%;}
   .kast-ed-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px;}
   .kast-ed-tools button{background:#fff;color:#24322B;border:0;border-radius:999px;padding:8px 13px;font:inherit;font-size:1rem;cursor:pointer;} .kast-ed-tools button.on{background:#f2c14e;} .kast-ed-tools button:disabled{opacity:.4;cursor:default;}
@@ -881,7 +882,10 @@
   .kast-st{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;} .kast-st .chip.on{background:var(--ink,#111);color:#fff;}
   .kast-h4{font-size:.95rem;margin:16px 0 8px;} .kast-mail-done{margin:0;padding:10px 14px;border-radius:12px;background:#EEF6EF;color:#1E5A34;font-weight:600;} .kast-docs{list-style:none;padding:0;margin:0 0 10px;} .kast-docs li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line,#ddd);}
   .kast-up{display:flex;flex-wrap:wrap;gap:8px;align-items:center;} .kast-up input[type=text]{flex:1;min-width:160px;} .kast-file{cursor:pointer;} .kast-up .check-row{font-size:.82rem;display:flex;gap:6px;align-items:center;}
-  .kast-animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px;} .kast-animals figure{margin:0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ddd);}
+  .kast-animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px;}
+  .kast-gal{margin-top:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;} .kast-gal>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style-position:inside;} .kast-gal[open]>summary{border-bottom:1px solid var(--line,#ddd);}
+  .kast-gal .kast-animals{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0;padding:12px 14px 14px;scroll-padding-left:14px;box-sizing:border-box;width:0;min-width:100%;}   /* width 0 + min-width 100%: the row never widens the admin column */ .kast-gal .kast-animals figure{flex:0 0 190px;scroll-snap-align:start;}
+  @media (max-width:600px){ .kast-gal .kast-animals figure{flex-basis:62%;} } .kast-animals figure{margin:0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ddd);}
   .kast-funds{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line,#ddd);font-size:.85rem;} .kast-funds span{display:grid;gap:2px;} .kast-funds b{font-size:1.05rem;} .kast-funds small{color:var(--muted,#666);}
   .kast-cost{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;} .kast-cost select,.kast-cost input{width:auto;flex:1;min-width:110px;} .kast-cost input[name=animals]{max-width:90px;}
   .kast-lines{list-style:none;padding:0;margin:0 0 6px;} .kast-lines li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line,#ddd);font-size:.9rem;}
@@ -4147,6 +4151,7 @@ function teaserText(desc){
    SHARE LINKS: einherzfuerhunde.com/vermittlung/?hundeprofil=lulu
 --------------------------------------------------------- */
 const PUBLIC_PORTAL_URL = 'https://einherzfuerhunde.com/vermittlung/';
+const PUBLIC_SPENDEN_URL = 'https://einherzfuerhunde.com/spenden/';   // donation screens have their own address (Michael, 28 Dec 2026): /spenden/aktion/<slug>/, /spenden/wunschzettel/ …
 const PRIVACY_URL = 'https://www.einherzfuerhunde.com/datenschutzerklaerung/#portal';   // full privacy policy (website, portal, app)
 function slugify(name){
   return String(name||'').toLowerCase()
@@ -4173,7 +4178,7 @@ let lastParentQuery = null;
 function notifyParentRoute(){
   let inFrame = false; try{ inFrame = window.self !== window.top; }catch(_){ inFrame = true; }
   if(!inFrame) return;
-  const publicViews = { home:'', 'alle-hunde':'?view=hunde', 'happy-tails':'?view=happy-ends', bewerbung:'?view=selbstauskunft', login:'?view=zugang', 'submit-happytail':'?view=happy-end-einreichen', teilen:'?view=teilen', wunschzettel:'?view=wunschzettel', 'aktion-starten':'?view=aktion-starten' };
+  const publicViews = { home:'', 'alle-hunde':'?view=hunde', 'happy-tails':'?view=happy-ends', bewerbung:'?view=selbstauskunft', login:'?view=zugang', 'submit-happytail':'?view=happy-end-einreichen', teilen:'?view=teilen', wunschzettel:'?view=wunschzettel', 'aktion-starten':'?view=aktion-starten', danke:'?view=danke' };   // danke: without the token, the website shows /spenden/danke/
   let q;
   if(route.view === 'profil'){
     const d = state.dogs.find(x => x.id === route.dogId);
@@ -8349,11 +8354,11 @@ function adminDogFormOverlay(){
 --------------------------------------------------------- */
 function render(){
   // keep the scroll position of inner scroll panels (social media preview) across re-renders
-  const keepScroll = ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid'].map(q => [...document.querySelectorAll(q)].map(el => [el.scrollTop, el.scrollLeft]));
+  const keepScroll = ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid', '.kast-gal > .kast-animals'].map(q => [...document.querySelectorAll(q)].map(el => [el.scrollTop, el.scrollLeft]));
   const focusBefore = a11yBefore();
   renderInner();
   illWake(); dogPickPics();
-  ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid'].forEach((q, k) => document.querySelectorAll(q).forEach((el, i) => { const v = keepScroll[k][i]; if(v){ el.scrollTop = v[0]; el.scrollLeft = v[1]; } }));
+  ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid', '.kast-gal > .kast-animals'].forEach((q, k) => document.querySelectorAll(q).forEach((el, i) => { const v = keepScroll[k][i]; if(v){ el.scrollTop = v[0]; el.scrollLeft = v[1]; } }));
   a11yAfter(focusBefore);
 }
 /* ---------------------------------------------------------
@@ -12298,7 +12303,7 @@ async function loadCampaignList(){
   try{ const { data, error } = await sb.rpc('public_campaigns'); camp.list = !error && Array.isArray(data) ? data : []; }catch(_){ camp.list = []; }
   camp.listLoading = false;
 }
-function campaignShareUrl(slug){ return `${PUBLIC_PORTAL_URL}?aktion=${encodeURIComponent(slug)}`; }
+function campaignShareUrl(slug){ return `${PUBLIC_SPENDEN_URL}aktion/${encodeURIComponent(slug)}/`; }
 // a Spendenaktion "Im Gedenken" is quiet: no balloon, no party, no amounts next to the names
 function campaignQuiet(c){ return c.occasion === 'gedenken'; }
 function caT(c, key, v){ return t((campaignQuiet(c) ? 'cm_' : 'ca_') + key, v); }
@@ -14456,6 +14461,9 @@ function kastCurHTML(sel){ return `<select name="cur" data-kast-cur aria-label="
 const KAST_STK = ['❤️', '🐾', '🩹', '⭐', '🌼', 'logo', 'blur'];
 const KAST_LOGO_R = 981 / 1186;   // logo-promise.webp, width / height
 let kastBulk = null, kastFor = null, kastMoreOpen = false;   // { items:[{ id, file, url, r, species, stk:[{ k, x, y, s }] }], round, edit, sel, tool, busy }; x/y = centre 0..1, s = size as share of the width
+let kastGalOpen = {};   // which Promise boxes of the animal photos the team opened or closed (default: newest open)
+function kastGroups(list){ const m = new Map(); list.forEach(a => { const k = a.round ? String(a.round) : 'none'; if(!m.has(k)) m.set(k, []); m.get(k).push(a); });
+  return [...m.entries()].sort((x, y) => (y[0] === 'none' ? -1 : +y[0]) - (x[0] === 'none' ? -1 : +x[0])).map(([k, l], i) => ({ key: k, list: l, open: k in kastGalOpen ? kastGalOpen[k] : i === 0, title: k === 'none' ? t('kast_no_round') : t('kast_round', { no: +k }) })); }
 const KAST_ED0 = { on: false, h: 0.22, z: 1, cx: 0.5, cy: 0.5 };   // edges blurred (top + bottom band, h = share of the height), photo zoom z with centre cx/cy
 function kastEd(it){ if(!it.ed) it.ed = { ...KAST_ED0 }; const e = it.ed, lo = 0.5 / e.z; e.cx = Math.min(1 - lo, Math.max(lo, e.cx)); e.cy = Math.min(1 - lo, Math.max(lo, e.cy)); return e; }
 function kastImgCSS(e){ return `width:${(e.z * 100).toFixed(2)}%;height:${(e.z * 100).toFixed(2)}%;left:${((0.5 - e.cx * e.z) * 100).toFixed(2)}%;top:${((0.5 - e.cy * e.z) * 100).toFixed(2)}%;`; }
@@ -14471,7 +14479,7 @@ function kastEdHTML(it){
   const B = kastBulk, has = B.sel != null && !!it.stk[B.sel];
   return `<div class="kast-ed" data-kast-ed>
     <p class="kast-ed-hint">${t('kast_ed_hint')}</p>
-    <div class="kast-ed-pic kast-ed-box" id="kastEdBox" style="width:min(92vw,520px,calc(64vh * ${it.r}));aspect-ratio:${it.r};">${kastPicInner(it, B.sel)}</div>
+    <div class="kast-ed-stage"><div class="kast-ed-pic kast-ed-box" id="kastEdBox" style="width:min(100cqw,520px,calc(100cqh * ${it.r}));aspect-ratio:${it.r};">${kastPicInner(it, B.sel)}</div></div>
     <div class="kast-ed-tools">${KAST_STK.map(k => `<button type="button" class="${B.tool === k ? 'on' : ''}" data-action="kast-ed-tool" data-k="${k}">${k === 'blur' ? '◌ ' + t('kast_ed_blur') : k === 'logo' ? `<img src="${KAST_ASSETS}logo-promise.webp" alt="">${t('kast_ed_logo')}` : k}</button>`).join('')}</div>
     <div class="kast-ed-edge"><button type="button" class="${kastEd(it).on ? 'on' : ''}" data-action="kast-ed-edge">▤ ${t('kast_ed_edge')}</button>
       <label>${t('kast_ed_band')}<input type="range" min="6" max="45" step="1" data-kast-ed-band value="${Math.round(it.ed.h * 100)}" ${it.ed.on ? '' : 'disabled'}></label>
@@ -14601,6 +14609,7 @@ document.addEventListener('change', async (e) => {
   const g = document.querySelector('.kast-bulk-grid'); if(g) g.scrollIntoView({ block: 'start', behavior: 'smooth' });
 });
 document.addEventListener('toggle', e => { if(e.target && e.target.matches && e.target.matches('[data-kast-more]')) kastMoreOpen = e.target.open; }, true);
+document.addEventListener('toggle', e => { if(e.target && e.target.matches && e.target.matches('[data-kast-gal]')) kastGalOpen[e.target.getAttribute('data-kast-gal')] = e.target.open; }, true);
 document.addEventListener('input', e => {
   const el = e.target; if(!el || !el.matches || !kastBulk) return;
   if(el.matches('[data-kast-ed-band],[data-kast-ed-zoom]')){ const it = kastBulk.items[kastBulk.edit]; if(!it) return; const ed = kastEd(it);
@@ -14708,10 +14717,10 @@ function adminKastTab(){
     <button class="btn-primary btn-small" type="submit">${t('kast_animal_add')}</button>
   </form></details>
   ${(() => { const ca = kastCropOpen && animals.find(x => x.id === kastCropOpen && x.photo); return ca ? kastCropHTML(ca.id, thumbUrl(ca.photo), ca.photo_focus || '') : ''; })()}
-  ${animals.length ? `<div class="kast-animals">${animals.map(a => `<figure>${a.photo ? `<div class="kast-thumb"><img src="${esc(thumbUrl(a.photo))}" alt="" loading="lazy" style="${kastImgStyle(a.photo_focus)}"></div>` : `<div class="kast-nopic">${a.species === 'cat' ? '🐱' : '🐶'}</div>`}
+  ${animals.length ? kastGroups(animals).map(g => `<details class="kast-gal" data-kast-gal="${g.key}"${g.open ? ' open' : ''}><summary>${g.title} <span class="chip-n">${g.list.length}</span></summary><div class="kast-animals" role="list">${g.list.map(a => `<figure role="listitem">${a.photo ? `<div class="kast-thumb"><img src="${esc(thumbUrl(a.photo))}" alt="" loading="lazy" style="${kastImgStyle(a.photo_focus)}"></div>` : `<div class="kast-nopic">${a.species === 'cat' ? '🐱' : '🐶'}</div>`}
     <figcaption><b>${esc(a.name || (a.species === 'cat' ? t('kast_cat') : t('kast_dog')))}</b>${a.round ? ` · ${t('kast_round', { no: a.round })}` : ''}
     ${'neutered' in a ? `<span class="kast-tags">${a.neutered ? `<i>${t('kast_got_neutered')}</i>` : ''}${a.chipped ? `<i>${t('kast_fund_chip')}</i>` : ''}${a.caught ? `<i>${t('kast_got_caught').replace(/ \(.*\)$/, '')}</i>` : ''}</span>` : '<br>'}${a.chip ? `Chip ${esc(a.chip)}<br>` : ''}${kastDay(a.done_on)}
-    ${a.photo && 'photo_focus' in a ? `<button type="button" class="btn-ghost btn-small" data-action="kast-crop-open" data-id="${a.id}">${t('kast_crop_btn')}</button>` : ''}<button type="button" class="btn-ghost btn-small" data-action="kast-animal-del" data-id="${a.id}">${t('jerry_delete')}</button></figcaption></figure>`).join('')}</div>` : ''}` },
+    ${a.photo && 'photo_focus' in a ? `<button type="button" class="btn-ghost btn-small" data-action="kast-crop-open" data-id="${a.id}">${t('kast_crop_btn')}</button>` : ''}<button type="button" class="btn-ghost btn-small" data-action="kast-animal-del" data-id="${a.id}">${t('jerry_delete')}</button></figcaption></figure>`).join('')}</div></details>`).join('') : ''}` },
     { k: 'slides', title: t('kt_slides'), sub: t('kt_slides_s'), html: kastSlidesHTML() },
     Array.isArray(K.costs) && { k: 'costs', title: t('kt_costs'), sub: t('kt_costs_s'), html: `<h3 class="admin-sub">${t('kast_costs')} <span class="chip-n">${K.costs.length}</span></h3>
   <p class="hint">${t('kast_costs_hint')}</p>
