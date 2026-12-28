@@ -303,6 +303,7 @@ export function onlyPost(req, res) {
 // Where the confirm/unsubscribe links point (this Vercel project) and where people log in
 export const API_ORIGIN = () => process.env.PUBLIC_API_ORIGIN || 'https://ein-herz-fuer-hunde-portal.vercel.app';
 export const PORTAL_PAGE = 'https://einherzfuerhunde.com/vermittlung/';
+export const SPENDEN_PAGE = 'https://einherzfuerhunde.com/spenden/';   // donation screens: /spenden/aktion/<slug>/, /spenden/danke/ (Michael, 28 Dec 2026)
 
 export const isEmail = e => typeof e === 'string' && e.length <= 200 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 // A name or title that is mailed to an address someone typed in must not carry a link or an email address

@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { rpc, sendEmail as sendMail, cors, page, isEmail, lang2, API_ORIGIN, withCertPhoto, brake, hasLink } from './_lib.js';
-import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, thanksLink, JERRY_SLUG, KAST_FUND, KAST_FUNDS, KAST_POOL_FUNDS } from './_giving.js';
+import { givingTemplates, stripe, verifyStripeSignature, TEAM_EMAIL, PORTAL_URL, SPENDEN_URL, campaignLink, thanksLink, JERRY_SLUG, KAST_FUND, KAST_FUNDS, KAST_POOL_FUNDS } from './_giving.js';
 // All money emails go out from spende@ and replies come back to spende@ (GIVING_FROM overrides the sender)
 // Voluntary "I cover the fees" (Michael, 6 Dec 2026): Stripe EEA card price 1,5 % + 0,25 €, rounded up so the Verein keeps the full donation.
 // Charged as an extra line item; webhook subtracts it again (metadata fee_cents) so the donation row keeps its own amount.
@@ -172,8 +172,8 @@ async function donate(req, res, b) {
     : `${en ? p.label_en : p.label_de}: Ein Herz für Hunde` };
   // a website page with its own campaign (Jerry's Rescue Center, SQL 38) sends the visitor back to that page
   const back = SITE_BACK.test(String(b.back || '')) && (!camp || b.campaign_page || fund) ? String(b.back)
-    : camp ? `${PORTAL_URL()}?aktion=${encodeURIComponent(camp.slug)}`
-    : PORTAL_URL().replace(/\/vermittlung\/?$/, '/spenden/');
+    : camp ? campaignLink(camp.slug)
+    : SPENDEN_URL();
   const params = {
     mode: p.recurring ? 'subscription' : 'payment',
     locale: en ? 'en' : 'de',

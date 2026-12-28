@@ -1,7 +1,7 @@
 // Emails and Stripe helpers for api/pay.js (Patenschaft + gift wishes, SQL 21).
 // Files starting with "_" are not public endpoints on Vercel.
 import crypto from 'node:crypto';
-import { PORTAL_PAGE, thumbOf } from './_lib.js';
+import { PORTAL_PAGE, SPENDEN_PAGE, thumbOf } from './_lib.js';
 import { mailShell, mailBtn, mailLink, MAIL } from './_mail.js';
 
 const esc = s => String(s == null ? '' : s)
@@ -11,6 +11,8 @@ const brand = { ink: MAIL.ink, clay: MAIL.red, paper: MAIL.paper, soft: MAIL.sof
 export const TEAM_EMAIL = () => process.env.GIVING_TEAM_EMAIL || 'spende@einherzfuerhunde.com';
 // Where Stripe sends people back to: the page that shows the portal (website iframe), overridable for tests
 export const PORTAL_URL = () => process.env.PORTAL_PAGE_URL || PORTAL_PAGE;
+export const SPENDEN_URL = () => process.env.SPENDEN_PAGE_URL || SPENDEN_PAGE;
+export const campaignLink = slug => `${SPENDEN_URL()}aktion/${encodeURIComponent(slug)}/`;
 
 export const eur = (cents, lang) => {
   const n = (Number(cents) || 0) / 100;
@@ -21,7 +23,7 @@ const fmtDay = (v, lang) => {
   return d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-AT', { timeZone: 'Europe/Vienna', day: 'numeric', month: 'long', year: 'numeric' });
 };
 const L = (i, k, lang) => (lang === 'en' ? i[k + '_en'] : i[k + '_de']) || i[k + '_de'] || '';
-export const thanksLink = token => `${PORTAL_URL()}?view=danke&t=${encodeURIComponent(token)}`;
+export const thanksLink = token => `${SPENDEN_URL()}danke/?t=${encodeURIComponent(token)}`;
 export const manageLink = (origin, token) => `${origin}/api/pay?action=manage&t=${encodeURIComponent(token)}`;
 
 const WELPE = () => MAIL.logo().replace('logo-mail.png', 'spende-welpe.jpg');
@@ -341,7 +343,7 @@ export const givingTemplates = {
   // approved: the share link
   campaignLive(c) {
     const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
-    const link = `${PORTAL_URL()}?aktion=${encodeURIComponent(c.slug)}`;
+    const link = campaignLink(c.slug);
     const cover = c.cover || c.photo;
     if (c.occasion === 'gedenken') return {
       subject: en ? `Your memorial fundraiser is online: ${c.title}` : `Deine Gedenkaktion ist online: ${c.title}`,
@@ -369,7 +371,7 @@ export const givingTemplates = {
   // a donation came in
   campaignDonation(c) {
     const en = c.lang === 'en', first = String(c.organizer_name || '').split(' ')[0];
-    const link = `${PORTAL_URL()}?aktion=${encodeURIComponent(c.slug)}`;
+    const link = campaignLink(c.slug);
     const who = c.donor ? esc(c.donor) : (en ? 'Someone' : 'Jemand');
     const pct = Math.round((Number(c.raised_cents) || 0) * 100 / Math.max(1, Number(c.goal_cents) || 1));
     if (c.occasion === 'gedenken') return {   // 'occasion' comes with SQL 92; without it the normal mail goes out

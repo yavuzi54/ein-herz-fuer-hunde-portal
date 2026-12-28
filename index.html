@@ -4150,6 +4150,7 @@ function teaserText(desc){
    SHARE LINKS: einherzfuerhunde.com/vermittlung/?hundeprofil=lulu
 --------------------------------------------------------- */
 const PUBLIC_PORTAL_URL = 'https://einherzfuerhunde.com/vermittlung/';
+const PUBLIC_SPENDEN_URL = 'https://einherzfuerhunde.com/spenden/';   // donation screens have their own address (Michael, 28 Dec 2026): /spenden/aktion/<slug>/, /spenden/wunschzettel/ …
 const PRIVACY_URL = 'https://www.einherzfuerhunde.com/datenschutzerklaerung/#portal';   // full privacy policy (website, portal, app)
 function slugify(name){
   return String(name||'').toLowerCase()
@@ -4176,7 +4177,7 @@ let lastParentQuery = null;
 function notifyParentRoute(){
   let inFrame = false; try{ inFrame = window.self !== window.top; }catch(_){ inFrame = true; }
   if(!inFrame) return;
-  const publicViews = { home:'', 'alle-hunde':'?view=hunde', 'happy-tails':'?view=happy-ends', bewerbung:'?view=selbstauskunft', login:'?view=zugang', 'submit-happytail':'?view=happy-end-einreichen', teilen:'?view=teilen', wunschzettel:'?view=wunschzettel', 'aktion-starten':'?view=aktion-starten' };
+  const publicViews = { home:'', 'alle-hunde':'?view=hunde', 'happy-tails':'?view=happy-ends', bewerbung:'?view=selbstauskunft', login:'?view=zugang', 'submit-happytail':'?view=happy-end-einreichen', teilen:'?view=teilen', wunschzettel:'?view=wunschzettel', 'aktion-starten':'?view=aktion-starten', danke:'?view=danke' };   // danke: without the token, the website shows /spenden/danke/
   let q;
   if(route.view === 'profil'){
     const d = state.dogs.find(x => x.id === route.dogId);
@@ -12301,7 +12302,7 @@ async function loadCampaignList(){
   try{ const { data, error } = await sb.rpc('public_campaigns'); camp.list = !error && Array.isArray(data) ? data : []; }catch(_){ camp.list = []; }
   camp.listLoading = false;
 }
-function campaignShareUrl(slug){ return `${PUBLIC_PORTAL_URL}?aktion=${encodeURIComponent(slug)}`; }
+function campaignShareUrl(slug){ return `${PUBLIC_SPENDEN_URL}aktion/${encodeURIComponent(slug)}/`; }
 // a Spendenaktion "Im Gedenken" is quiet: no balloon, no party, no amounts next to the names
 function campaignQuiet(c){ return c.occasion === 'gedenken'; }
 function caT(c, key, v){ return t((campaignQuiet(c) ? 'cm_' : 'ca_') + key, v); }
