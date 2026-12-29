@@ -1,0 +1,437 @@
+[
+{
+"dog": "7759b2a0-d125-47d3-a23f-60d91c03ae41",
+"v": "s1",
+"name": "Alya"
+},
+{
+"dog": "e1748b20-6327-4f11-966c-0301626a2c7d",
+"v": "s1",
+"name": "Amina"
+},
+{
+"dog": "08f927dc-8ff2-4c76-a9cf-afac8c826224",
+"v": "s1",
+"name": "Amy"
+},
+{
+"dog": "4e79d170-ccf3-4751-9cbd-87d5f5e87f7b",
+"v": "s1",
+"name": "Anton"
+},
+{
+"dog": "231f1310-64fb-4f6a-8e38-b1408dd4b777",
+"v": "s1",
+"name": "Archie"
+},
+{
+"dog": "73894ac3-1804-41b3-b415-695644bab783",
+"v": "s1",
+"name": "Arjan"
+},
+{
+"dog": "40e54227-52e7-41b1-bd7d-175dc78ba6f5",
+"v": "s1",
+"name": "Billi"
+},
+{
+"dog": "be1cd849-0bc3-4e46-b7bb-5a1f3fa2a1a9",
+"v": "s1",
+"name": "Bobby"
+},
+{
+"dog": "c7a2fbfc-d8fe-4424-8140-ed83cfd1caec",
+"v": "s1",
+"name": "Bruna"
+},
+{
+"dog": "3e739afe-1c8b-4717-bf8f-31900ad0d730",
+"v": "s1",
+"name": "Buckley"
+},
+{
+"dog": "ca6c6db9-f155-4e9b-91c5-3a73338fe767",
+"v": "s1",
+"name": "Buddy"
+},
+{
+"dog": "13d7a7ba-48f7-4ee1-b326-8f614bec4a55",
+"v": "s1",
+"name": "Cap"
+},
+{
+"dog": "495bf1d7-ec84-4c22-8307-e33212f85bb0",
+"v": "s1",
+"name": "Coco"
+},
+{
+"dog": "97958f18-718f-4b6e-8302-b6948bc3b8e1",
+"v": "s1",
+"name": "Cora"
+},
+{
+"dog": "781b6432-e38a-4055-9964-6bef9b91d00f",
+"v": "s1",
+"name": "Fina"
+},
+{
+"dog": "0650e7ff-f0aa-43e7-b9d2-e07807485a00",
+"v": "s1",
+"name": "Finja"
+},
+{
+"dog": "2ea2afee-92ad-49d6-9190-9b42ec4ee51e",
+"v": "s1",
+"name": "Honey"
+},
+{
+"dog": "5334b13d-bb24-4c17-a1a6-fc59f3163399",
+"v": "s1",
+"name": "Jacky"
+},
+{
+"dog": "5281d619-ae81-4dbf-b44f-d7000d748e20",
+"v": "s1",
+"name": "Jenny"
+},
+{
+"dog": "48c499b3-19aa-4f7d-943d-a47c4a5e8668",
+"v": "s1",
+"name": "Keanu"
+},
+{
+"dog": "14566441-141c-455e-a026-bad9d1276637",
+"v": "s1",
+"name": "Kiwi"
+},
+{
+"dog": "d54e7346-f7b1-4baf-b053-b4756bd2c3e2",
+"v": "s1",
+"name": "Laria"
+},
+{
+"dog": "d5c464ee-30ad-47b4-882e-ff26c8faba80",
+"v": "s1",
+"name": "Leni"
+},
+{
+"dog": "e51fc146-b4b3-4ec1-b9f2-0e074d9ae74f",
+"v": "s1",
+"name": "Lenny"
+},
+{
+"dog": "6c1f4ccf-71a8-4d4a-b03a-f3afd1f6d857",
+"v": "s1",
+"name": "Leo"
+},
+{
+"dog": "9e6cbc84-7a8a-45db-ad37-5f41aaeb307c",
+"v": "s1",
+"name": "Leopold"
+},
+{
+"dog": "d3c0e2df-acb1-4ba5-98fd-ffe3e2593764",
+"v": "s1",
+"name": "Lilo"
+},
+{
+"dog": "b709353b-5007-4b82-a088-96728f3ef59f",
+"v": "s1",
+"name": "Linea"
+},
+{
+"dog": "38623c06-1833-439d-9c27-7b5b18712d39",
+"v": "s1",
+"name": "Lissy"
+},
+{
+"dog": "ee66bfeb-2d0a-4a0a-9a15-6e6178e53da1",
+"v": "s1",
+"name": "Lucky"
+},
+{
+"dog": "fb0ec9f9-7a3b-4748-b936-7aca9553de40",
+"v": "s1",
+"name": "Luna"
+},
+{
+"dog": "69c6d2e6-b3f6-4323-a727-6a949554779f",
+"v": "s1",
+"name": "Mara"
+},
+{
+"dog": "7b2d9b74-646c-4ad5-9ae5-3e6c91fe39b5",
+"v": "s1",
+"name": "Mariella"
+},
+{
+"dog": "01a51187-9ae9-4054-a199-ed916dac967f",
+"v": "s1",
+"name": "Mario"
+},
+{
+"dog": "f9ab81ea-b8ff-4b7c-a4a1-715ebb1f7e4b",
+"v": "s1",
+"name": "Maroni"
+},
+{
+"dog": "6d5c38be-b1b0-4e41-a3bf-38bf198b7e48",
+"v": "s1",
+"name": "Max"
+},
+{
+"dog": "6d801633-4b6f-4f00-955b-3208eadabc72",
+"v": "s1",
+"name": "Medo"
+},
+{
+"dog": "994cba60-8585-4b84-839d-0a5ea693e1f0",
+"v": "s1",
+"name": "Mia"
+},
+{
+"dog": "9d9abb9a-c07f-45a6-aa58-9597e592fbb1",
+"v": "s1",
+"name": "Mika"
+},
+{
+"dog": "8278f32e-6421-4691-8b6d-d5ad0624dbda",
+"v": "s1",
+"name": "Milow"
+},
+{
+"dog": "d82537e0-605c-4a95-9e22-d0a209a93ab3",
+"v": "s1",
+"name": "Monty"
+},
+{
+"dog": "47372b3c-ea76-4a55-8595-024c54474271",
+"v": "s1",
+"name": "Paul"
+},
+{
+"dog": "ab707230-4ce2-4d85-9697-d1e3976f79aa",
+"v": "s1",
+"name": "Paula"
+},
+{
+"dog": "2d028efa-e8f5-4e10-9a56-6fbe4f546c21",
+"v": "s1",
+"name": "Pearl"
+},
+{
+"dog": "a2a591e4-63e3-4162-aa2c-98164514bf1e",
+"v": "s1",
+"name": "Pelle"
+},
+{
+"dog": "042c608b-e014-4597-9b85-4c0da6ebe286",
+"v": "s1",
+"name": "Rudi"
+},
+{
+"dog": "61d4b557-5d6d-4160-a594-c856fd9597ce",
+"v": "s1",
+"name": "Stella"
+},
+{
+"dog": "34ea961c-37a4-4125-9876-edb721d20a98",
+"v": "s1",
+"name": "Susa"
+},
+{
+"dog": "59758ef3-f895-41cd-9352-0edc05f0e681",
+"v": "s1",
+"name": "Teddy"
+},
+{
+"dog": "fb8dd49b-300d-40a1-8858-85674ca1f2da",
+"v": "s1",
+"name": "Teddy"
+},
+{
+"dog": "a3db80f6-ed0d-421b-9745-1e2f7c358dc3",
+"v": "s1",
+"name": "Tessa"
+},
+{
+"dog": "be27161d-e95b-427c-8116-6a760cd58b78",
+"v": "s1",
+"name": "Timmy"
+},
+{
+"dog": "9bdc0edb-ffbf-4b02-ac4f-a64fdd4aae23",
+"v": "s1",
+"name": "Toffee"
+},
+{
+"dog": "072e2dd2-f815-491f-b08c-6d2ba6d618ab",
+"v": "s1",
+"name": "Willi"
+},
+{
+"dog": "937dc29e-4c33-4ffa-a615-0e5641c30bd7",
+"v": "s1",
+"name": "Yoda"
+},
+{
+"dog": "e0a332d8-c268-45c8-8ae6-41559ba5a416",
+"v": "s1",
+"name": "Zeus"
+},
+{
+"dog": "595b8404-55f0-4b98-ac62-5e9b57bb4246",
+"v": "s1",
+"name": "Abby"
+},
+{
+"dog": "d85db7f6-0583-46ca-94e3-7154a1fd07a5",
+"v": "s1",
+"name": "Abby"
+},
+{
+"dog": "8d91de6a-0eb6-4b17-97e8-2b1231c8a8b2",
+"v": "s1",
+"name": "Amami"
+},
+{
+"dog": "2ef272d8-da9f-4a0a-932f-5616911deda7",
+"v": "s1",
+"name": "Aurora"
+},
+{
+"dog": "15cc379e-ed01-4dbd-989d-18eda32b67c0",
+"v": "s1",
+"name": "Bailey"
+},
+{
+"dog": "2385c33c-650b-444d-a5e0-6ab70e40416f",
+"v": "s1",
+"name": "Chase"
+},
+{
+"dog": "29a8dce2-72af-47ab-a171-6ab169a2cf66",
+"v": "s1",
+"name": "Cookie"
+},
+{
+"dog": "170e61fb-06b6-434a-afa8-45848ee30e4d",
+"v": "s1",
+"name": "Dobbi"
+},
+{
+"dog": "e2d4d2e1-ab7a-4910-a386-36653426c944",
+"v": "s1",
+"name": "Franzi"
+},
+{
+"dog": "646985d6-276d-419c-b07c-e3a283e45e5f",
+"v": "s1",
+"name": "Hope"
+},
+{
+"dog": "bfa0af0a-99f6-4483-8ed6-e01f3b16156f",
+"v": "s1",
+"name": "Julia"
+},
+{
+"dog": "ab06383e-64c7-4682-97b7-ae8a8d7365d4",
+"v": "s1",
+"name": "Karo"
+},
+{
+"dog": "e100f566-0084-437f-ad23-2d65a03a22ac",
+"v": "s1",
+"name": "Leopold"
+},
+{
+"dog": "18df9fa3-e622-43ef-9cfd-01f6741b09f9",
+"v": "s1",
+"name": "Liffey"
+},
+{
+"dog": "513e52d2-a17f-41e6-b0c2-1a47b8c2cb76",
+"v": "s1",
+"name": "Loki"
+},
+{
+"dog": "556d5893-26d5-408f-b4a6-a38eb7860753",
+"v": "s1",
+"name": "Lotti"
+},
+{
+"dog": "b1dbf74a-388b-442a-ae92-5ed3142b454b",
+"v": "s1",
+"name": "Lucky"
+},
+{
+"dog": "d9893eb3-1619-4160-a6ab-e63b77382fef",
+"v": "s1",
+"name": "Lumi"
+},
+{
+"dog": "cea57709-b201-4e12-9738-24d14b48dd07",
+"v": "s1",
+"name": "Maggie"
+},
+{
+"dog": "5f615cbb-b1c9-488e-b78b-662fa224b273",
+"v": "s1",
+"name": "Maxi"
+},
+{
+"dog": "7d411402-88b1-48d1-950e-ef68f9a82ecd",
+"v": "s1",
+"name": "Nada"
+},
+{
+"dog": "10bb39a2-536b-4460-a30e-26e9d1aa0a2b",
+"v": "s1",
+"name": "Nemo"
+},
+{
+"dog": "b18d13bc-9599-4f86-bde9-9be8cfb7ee14",
+"v": "s1",
+"name": "Nick"
+},
+{
+"dog": "8377b6d2-fa6b-4b94-b0ec-acda755efcf1",
+"v": "s1",
+"name": "Nola"
+},
+{
+"dog": "fcf9b42f-efba-4eba-9552-1b150fcd00b6",
+"v": "s1",
+"name": "Pebbles"
+},
+{
+"dog": "80de2829-b50f-4025-aa69-3573935c05f3",
+"v": "s1",
+"name": "Rosi"
+},
+{
+"dog": "4dd63604-5d90-4cb9-98ad-10ae496a750d",
+"v": "s1",
+"name": "Sky"
+},
+{
+"dog": "085340d8-1b10-4505-8943-b02778849cf5",
+"v": "s1",
+"name": "Snoopy"
+},
+{
+"dog": "6a2e73f2-b9ce-432a-a3be-ef49ea3302d7",
+"v": "s1",
+"name": "Tavino"
+},
+{
+"dog": "d41aedb6-97b5-4a28-b53a-abed2f2977e1",
+"v": "s1",
+"name": "Thea"
+},
+{
+"dog": "b1b1fe0e-7c7f-4fb8-9d2a-3428ad33c386",
+"v": "s1",
+"name": "Tobi"
+}
+]

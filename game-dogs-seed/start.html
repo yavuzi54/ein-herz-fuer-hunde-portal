@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Spiel-Hunde übernehmen</title>
+<style>body{margin:0;background:#EFE7D8;color:#24322B;font:17px/1.5 system-ui,sans-serif}main{max-width:560px;margin:0 auto;padding:32px 18px}
+h1{font-size:28px;line-height:1.15;margin:0 0 12px}input,button{font:inherit;min-height:46px;border-radius:12px}input{width:100%;padding:0 12px;border:2px solid #57684A;background:#fff}
+button{margin-top:12px;padding:0 20px;border:0;background:#57684A;color:#fff;font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+#bar{height:14px;background:#d8ccb6;border-radius:7px;margin-top:18px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#A6512E}#msg{margin-top:10px}</style></head>
+<body><main><h1>Gemalte Spiel-Hunde übernehmen</h1>
+<p>Einmalig: kopiert die gemalten Bilder der 87 Hunde in den Speicher, danach zeigt das Spiel sie. Nur für Haupt-Admins. SQL 80 muss vorher in Supabase gelaufen sein. Dauert etwa 2 bis 3 Minuten, Seite offen lassen.</p>
+<form id="f"><label for="pw">Admin-Passwort</label><input id="pw" type="password" autocomplete="current-password" required><button id="go">Übernehmen</button></form>
+<div id="bar"><i></i></div><p id="msg"></p></main>
+<script>
+{
+let from=0;const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
+const post=async(url,body)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Fehler '+r.status));return j};
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('go').disabled=true;let pw=$('pw').value;
+  try{
+    msg('Anmelden …');
+    try{const l=await post('/api/admin-docs',{action:'admin-login',password:pw,device:'web'});if(l&&l.token)pw=l.token}catch(x){if(!/Noch nicht/.test(x.message))throw x}
+    let done=0,total=0,skipped=0;
+    do{const r=await post('/api/admin-docs',{action:'game-art-seed',adminPassword:pw,from});done+=r.done;skipped+=(r.skipped||[]).length;total=r.total;from=r.next;
+      $('bar').firstChild.style.width=Math.round(100*(from==null?total:from)/Math.max(1,total))+'%';msg(done+' von '+total+' Hunden übernommen …')}while(from!=null);
+    from=0;msg('Fertig: '+done+' Hunde übernommen'+(skipped?(', '+skipped+' nicht mehr im Portal'):'')+'. Das Spiel zeigt sie ab dem nächsten Öffnen.');
+  }catch(x){msg('Abgebrochen: '+x.message+'. Nochmal drücken macht dort weiter.');$('go').disabled=false}
+});
+}
+</script></body></html>

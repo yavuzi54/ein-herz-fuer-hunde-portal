@@ -1,6 +1,7 @@
 import { rpc, onlyPost, sendBatch, lang2, brake, visitorKey } from './_lib.js';
 import crypto from 'node:crypto';
 import { givingTemplates, GIVING_FROM, TEAM_EMAIL } from './_giving.js';
+import { gameSeed } from './_gameseed.js';
 
 // Private documents (TRACES, Verträge …) in the private "admin-docs" bucket.
 // The browser never gets the secret key: it asks this function for short-lived links.
@@ -53,6 +54,7 @@ export default async function handler(req, res) {
   const { adminPassword, staffToken, action, fileName, size, id } = req.body || {};
   if (action === 'admin-login') return adminLogin(req, res);
   if (action === 'media-upload-url') return mediaUpload(req, res);
+  if (action === 'game-art-seed') return gameSeed(req, res);   // (game dogs starter packs, SQL 80: full admins only, checked in there)
   if (staffToken && action) return staffDocs(req, res);
   if (!adminPassword || !action) return res.status(400).json({ error: 'Missing fields' });
   try {
