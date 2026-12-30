@@ -290,6 +290,40 @@
   .soc-video [data-action="soc-video"]:hover:not(:disabled){background:#D2223E;}
   .soc-link{border-radius:12px;}
   .xmas-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;}
+  /* Bilder-Studio (27 Dec 2026): tiles, 3 steps, big buttons */
+  .stu-h2{font-size:1.35rem;margin:14px 0 4px;}
+  .stu-step{display:flex;align-items:center;gap:10px;font-size:1.05rem;margin:18px 0 10px;} .stu-step i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;}
+  .stu-step.done i{background:#D2223E;}
+  .stu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 20px;}
+  .stu-dog{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:0 0 10px;font:inherit;color:#111;text-align:center;background:#fff;border:1px solid rgba(17,17,17,.16);border-radius:16px;overflow:hidden;cursor:pointer;}
+  .stu-dog[hidden]{display:none;} .stu-dog:hover,.stu-dog:focus-visible{border-color:#111;} .stu-dog.on{box-shadow:0 0 0 3px #111;}
+  .stu-dog-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#F2F2F2;margin-bottom:8px;} .stu-dog-ph img{width:100%;height:100%;object-fit:cover;display:block;}
+  .stu-dog b{font-size:1rem;padding:0 8px;} .stu-dog small{color:#555;font-size:.8rem;padding:0 8px;line-height:1.3;}
+  .stu-picked{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px;} .stu-picked img{width:56px;height:56px;border-radius:50%;object-fit:cover;} .stu-picked b{font-size:1.15rem;}
+  .stu-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;}
+  .stu-looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px;}
+  .stu-look{display:flex;flex-direction:column;gap:6px;padding:5px;min-width:0;font:inherit;font-weight:700;font-size:.85rem;color:#111;background:#fff;border:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.14);cursor:pointer;}
+  .stu-look span{display:block;width:100%;background:#F2F2F2;border-radius:9px;overflow:hidden;} .stu-look img{width:100%;height:100%;display:block;object-fit:cover;}
+  .stu-look.on{box-shadow:0 0 0 3px #111;}
+  .stu-main.soc-preview-box{max-height:none;overflow:visible;max-width:none;padding-right:0;} .stu-main .soc-photos{margin-top:12px;}
+  .stu-preview{width:auto;max-width:100%;max-height:64vh;display:block;border-radius:14px;box-shadow:0 12px 30px -16px rgba(0,0,0,.45);cursor:grab;touch-action:none;}
+  .stu-btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0;} .stu-btns > button{min-height:48px;}
+  .stu-more{display:inline-block;margin-top:16px;}
+  .stu-mode{margin:6px 0 4px;}
+  .stu-row{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));} .stu-row figure .btn-small{margin-top:6px;}
+  .stu-sec .field{margin-top:12px;}
+  .xmas-tiles .xmas-row{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;grid-template-columns:none;padding:0 0 10px;border-radius:16px;background:#fff;border:1px solid rgba(17,17,17,.16);box-shadow:none;outline:0;}
+  .xmas-tiles .xmas-row.on{border-color:#111;box-shadow:0 0 0 3px #111;} .xmas-tiles .xmas-row:focus-within{border-color:#111;}
+  .xmas-tick-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+  .stu-dog-ph{position:relative;} .xmas-tick{display:none;position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:#D2223E;color:#fff;font-style:normal;font-weight:800;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+  .xmas-row.on .xmas-tick{display:inline-flex;}
+  .xmas-tiles .xmas-custom{color:#57684A;}
+  .xmas-nsel{margin:4px 0 0;font-weight:700;}
+  .xmas-picked{display:flex;flex-wrap:wrap;gap:6px;}
+  .xmas-steps .xmas-preview-box{position:static;max-width:none;}
+  .xmas-steps .xmas-preview-img{max-width:min(100%,420px);}
+  .xmas-more{margin-top:16px;border-top:1px solid rgba(17,17,17,.12);padding-top:10px;} .xmas-more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;}
+  @media (max-width:760px){ .stu-edit{grid-template-columns:1fr;gap:6px;} .stu-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .stu-btns > button{flex:1 1 44%;} .stu-row{grid-template-columns:1fr 1fr;} .soc-pub .stu-main, .stu-main{max-width:none;} }
   .xmas-settings{padding:20px 22px;}
   .xmas-formats{display:flex;flex-direction:column;gap:6px;}
   .xmas-format{display:flex;gap:8px;align-items:center;font-weight:500;font-size:0.9rem;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--paper);cursor:pointer;}
@@ -4728,6 +4762,12 @@ Object.assign(I18N.en, {
   xmas_gallery_btn:'View all {n} cards', xmas_gallery_title:'Preview before printing', xmas_gallery_hint:'This is how the cards will print. If a photo doesn’t sit well in the frame: click the card and adjust the photo.',
   xmas_adjust:'Adjust photo'
 });
+Object.assign(I18N.de, { xmas_lede2:'Weihnachtskarten zum Ausdrucken, in 3 Schritten: Hunde antippen, Karte ansehen, PDF herunterladen.', xmas_s1:'Hunde auswählen', xmas_s2:'Karte einstellen', xmas_s3:'Ansehen und herunterladen',
+  xmas_n_sel:'{n} ausgewählt', xmas_which:'Welche Karte ansehen?', xmas_wish_for:'Weihnachtswunsch von {name}', xmas_wish_hint:'Leer lassen: Die Karte bekommt Linien zum Selberschreiben.',
+  xmas_more:'Weitere Einstellungen', xmas_pick_first:'Tippe oben auf einen oder mehrere Hunde.', xmas_pdf_this:'Nur {name} als PDF' });
+Object.assign(I18N.en, { xmas_lede2:'Printable Christmas cards in 3 steps: tap dogs, look at the card, download the PDF.', xmas_s1:'Choose dogs', xmas_s2:'Set up the card', xmas_s3:'Look and download',
+  xmas_n_sel:'{n} selected', xmas_which:'Which card to look at?', xmas_wish_for:'Christmas wish of {name}', xmas_wish_hint:'Leave empty: the card gets lines to write on by hand.',
+  xmas_more:'More settings', xmas_pick_first:'Tap one or more dogs above.', xmas_pdf_this:'Only {name} as PDF' });
 const XMAS_FORMATS = {
   square:  { w: 80, h: 80,  layout: 'wide' },
   profile: { w: 90, h: 130, layout: 'tall' },
@@ -4784,68 +4824,72 @@ function loadQrLib(){
 }
 
 function adminXmasTab(){
+  // 3 steps like "Bilder zum Teilen" (Yavuz 30 Dec 2026: easier for Michael): pick dogs, look at a card, download
   const dogs = xmasDogs();
   const sel = new Set(xmas.selected);
-  const nSel = xmasSelectedDogs().length;
+  const picked = xmasSelectedDogs(), nSel = picked.length;
   const groups = [['all', t('stage_filter_all')], ['verfuegbar', statusLabel.verfuegbar], ['reserviert', statusLabel.reserviert]];
   const count = k => state.dogs.filter(d => d.status !== 'vermittelt' && (k === 'all' || d.status === k)).length;
-  const previewDog = state.dogs.find(d => d.id === xmasPreview.id);
+  let previewDog = state.dogs.find(d => d.id === xmasPreview.id);
+  if(!previewDog && picked.length && !xmasBusy) setTimeout(() => { if(!xmasPreview.id && adminTab === 'weihnachten' && picked[0]) xmasShowPreview(picked[0]); }, 0);
   return `
-  <div class="admin-header">
-    <h1 class="page-title" style="font-size:1.6rem;">${t('xmas_title')}</h1>
-    <div class="action-row" style="margin:0;">
-    <button type="button" class="btn-secondary" data-action="xmas-gallery" ${nSel ? '' : 'disabled'}>${t('xmas_gallery_btn', { n: nSel })}</button>
-    <button type="button" class="btn-primary" data-action="xmas-pdf" ${xmasBusy ? 'disabled' : ''}>${xmasBusy ? esc(xmasBusy) : t('xmas_pdf_selected', { n: nSel })}</button>
-    </div>
+  <div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('xmas_title')}</h1></div>
+  <p class="page-lede" style="margin-bottom:6px;">${t('xmas_lede2')}</p>
+  ${stuStep(1, t('xmas_s1'), nSel > 0)}
+  <div class="stage-tabs">${groups.map(([k, l]) => `<button type="button" class="chip ${xmas.group === k ? 'on' : ''}" data-action="xmas-group" data-group="${k}">${l} <span class="chip-n">${count(k)}</span></button>`).join('')}
+    <button type="button" class="link-btn" data-action="xmas-select" data-all="1" style="margin-left:8px;">${t('xmas_select_all')}</button>
+    <button type="button" class="link-btn" data-action="xmas-select" data-all="0">${t('xmas_select_none')}</button>
   </div>
-  <p class="page-lede" style="margin-bottom:18px;">${t('xmas_intro')}</p>
-  <div class="xmas-layout">
-    <div>
-      <div class="card xmas-settings">
-        <div class="field"><label>${t('xmas_format')}</label>
-          <div class="xmas-formats">${Object.keys(XMAS_FORMATS).map(k => `
-            <label class="xmas-format ${xmas.format === k ? 'on' : ''}"><input type="radio" name="xmasFormat" value="${k}" data-xmas-format ${xmas.format === k ? 'checked' : ''}> ${t('xmas_fmt_' + k)}</label>`).join('')}
-          </div>
+  <p class="hint xmas-nsel">${t('xmas_n_sel', { n: nSel })}</p>
+  ${dogs.length ? `<div class="stu-grid xmas-tiles">${dogs.map(d => { const photo = mainPhoto(d), on = sel.has(d.id); return `
+    <label class="stu-dog xmas-row ${on ? 'on' : ''} ${xmasPreview.id === d.id ? 'previewing' : ''}" data-id="${d.id}">
+      <input type="checkbox" class="xmas-tick-in" data-xmas-pick="${d.id}" ${on ? 'checked' : ''} aria-label="${esc(d.name)}">
+      <span class="stu-dog-ph">${photo ? `<img src="${esc(thumbUrl(photo))}" alt="" loading="lazy" style="object-position:${focusPos(d)}">` : `<small>${t('xmas_no_photo')}</small>`}<i class="xmas-tick" aria-hidden="true">✓</i></span>
+      <b>${esc(d.name)}</b>${d.status === 'reserviert' ? `<small>${statusLabel.reserviert}</small>` : ''}${xmas.crop[d.id] ? `<small class="xmas-custom">✓ ${t('xmas_crop_custom')}</small>` : ''}
+    </label>`; }).join('')}</div>` : emptyBlock(t('xmas_empty'))}
+  <div class="stu-edit xmas-steps">
+    <div class="stu-side">
+      ${stuStep(2, t('xmas_s2'), nSel > 0)}
+      <div class="field"><label>${t('xmas_format')}</label>
+        <div class="xmas-formats">${Object.keys(XMAS_FORMATS).map(k => `
+          <label class="xmas-format ${xmas.format === k ? 'on' : ''}"><input type="radio" name="xmasFormat" value="${k}" data-xmas-format ${xmas.format === k ? 'checked' : ''}> ${t('xmas_fmt_' + k)}</label>`).join('')}
         </div>
+      </div>
+      ${nSel ? `<div class="field"><label>${t('xmas_which')}</label><div class="xmas-picked">${picked.map(d => `<button type="button" class="chip ${xmasPreview.id === d.id ? 'on' : ''}" data-action="xmas-preview" data-id="${d.id}">${esc(d.name)}${xmas.wishes[d.id] ? ' ✎' : ''}</button>`).join('')}</div></div>` : ''}
+      ${previewDog ? `<div class="field"><label for="xmasWish">${t('xmas_wish_for', { name: esc(previewDog.name) })}</label>
+        <textarea id="xmasWish" class="xmas-wish" data-xmas-wish="${previewDog.id}" rows="3" maxlength="160" placeholder="${esc(t('xmas_wish_ph'))}">${esc(xmas.wishes[previewDog.id] || '')}</textarea>
+        <p class="hint" style="margin:6px 0 0;">${t('xmas_wish_hint')}</p></div>` : ''}
+      <details class="xmas-more" ${xmasMoreOpen ? 'open' : ''}><summary>${t('xmas_more')}</summary>
         <div class="form-grid">
           <div class="field"><label>${t('xmas_heading_label')}</label><input type="text" id="xmasHeading" maxlength="40" value="${esc(xmasHeading())}"></div>
           <div class="field"><label>${t('xmas_qr_label')}</label><input type="text" id="xmasQrText" maxlength="60" value="${esc(xmasQrText())}"></div>
         </div>
         <label class="xmas-check"><input type="checkbox" id="xmasHole" ${xmas.hole ? 'checked' : ''}> ${t('xmas_hole')}</label>
-        <p class="hint" style="margin:8px 0 0;">${t('xmas_print_hint')} ${t('xmas_saved_hint')}</p>
-      </div>
-      <div class="stage-tabs" style="margin-top:20px;">${groups.map(([k, l]) => `<button type="button" class="chip ${xmas.group === k ? 'on' : ''}" data-action="xmas-group" data-group="${k}">${l} <span class="chip-n">${count(k)}</span></button>`).join('')}
-        <button type="button" class="link-btn" data-action="xmas-select" data-all="1" style="margin-left:8px;">${t('xmas_select_all')}</button>
-        <button type="button" class="link-btn" data-action="xmas-select" data-all="0">${t('xmas_select_none')}</button>
-      </div>
-      ${dogs.length ? `<div class="xmas-list">${dogs.map(d => {
-        const photo = mainPhoto(d);
-        return `
-        <div class="xmas-row ${sel.has(d.id) ? 'on' : ''} ${xmasPreview.id === d.id ? 'previewing' : ''}" data-id="${d.id}">
-          <label class="xmas-pick"><input type="checkbox" data-xmas-pick="${d.id}" ${sel.has(d.id) ? 'checked' : ''}>
-            <span class="xmas-thumb">${photo ? `<img src="${esc(thumbUrl(photo))}" alt="" loading="lazy" style="object-position:${focusPos(d)}">` : `<small>${t('xmas_no_photo')}</small>`}</span>
-            <span><b>${esc(d.name)}</b><br><span class="badge status-${esc(d.status)}">${statusLabel[d.status]}</span>${xmas.crop[d.id] ? `<br><small class="xmas-custom">✓ ${t('xmas_crop_custom')}</small>` : ''}</span>
-          </label>
-          <textarea class="xmas-wish" data-xmas-wish="${d.id}" rows="2" maxlength="160" aria-label="${t('xmas_wish_label')} ${esc(d.name)}" placeholder="${esc(t('xmas_wish_ph'))}">${esc(xmas.wishes[d.id] || '')}</textarea>
-          <div class="xmas-actions">
-            <button type="button" class="btn-secondary btn-small" data-action="xmas-preview" data-id="${d.id}">${t('xmas_preview')}</button>
-            <button type="button" class="btn-secondary btn-small" data-action="xmas-pdf-one" data-id="${d.id}" ${xmasBusy ? 'disabled' : ''}>${t('xmas_single')}</button>
-          </div>
-        </div>`; }).join('')}</div>` : emptyBlock(t('xmas_empty'))}
+        <p class="hint" style="margin:8px 0 0;">${t('xmas_saved_hint')}</p>
+      </details>
     </div>
-    <aside class="xmas-preview-box">
-      ${previewDog && xmasPreview.url ? `<img class="xmas-preview-img" src="${xmasPreview.url}" alt="${t('xmas_preview')}: ${esc(previewDog.name)}" title="${esc(t('xmas_crop_hint'))}">
+    <div class="stu-main xmas-preview-box">
+      ${stuStep(3, t('xmas_s3'))}
+      ${!nSel ? `<div class="xmas-preview-empty">${t('xmas_pick_first')}</div>`
+        : previewDog && xmasPreview.url ? `<img class="xmas-preview-img" src="${xmasPreview.url}" alt="${t('xmas_preview')}: ${esc(previewDog.name)}" title="${esc(t('xmas_crop_hint'))}">
         ${mainPhoto(previewDog) ? `<div class="xmas-crop">
-          <p class="hint" style="margin:0 0 8px;">${t('xmas_crop_hint')}</p>
+          <p class="hint" style="margin:8px 0 8px;">${t('xmas_crop_hint')}</p>
           <label class="xmas-zoom">${t('xmas_zoom')} <input type="range" id="xmasZoom" min="100" max="300" step="5" value="${Math.round(((xmas.crop[previewDog.id] || {}).z || 1) * 100)}"></label>
           ${xmas.crop[previewDog.id] ? `<button type="button" class="link-btn" data-action="xmas-crop-reset" data-id="${previewDog.id}">${t('xmas_crop_reset')}</button>` : ''}
         </div>` : ''}`
-        : previewDog ? `<div class="xmas-preview-empty"><span class="spinner"></span></div>`
-        : `<div class="xmas-preview-empty">${t('xmas_preview_hint')}</div>`}
-    </aside>
+        : `<div class="xmas-preview-empty"><span class="spinner"></span></div>`}
+      <div class="stu-btns">
+        <button type="button" class="btn-primary" data-action="xmas-pdf" ${xmasBusy ? 'disabled' : ''}>${xmasBusy ? esc(xmasBusy) : t('xmas_pdf_selected', { n: nSel })}</button>
+        ${previewDog && nSel > 1 ? `<button type="button" class="btn-secondary" data-action="xmas-pdf-one" data-id="${previewDog.id}" ${xmasBusy ? 'disabled' : ''}>${t('xmas_pdf_this', { name: esc(previewDog.name) })}</button>` : ''}
+        <button type="button" class="btn-secondary" data-action="xmas-gallery" ${nSel ? '' : 'disabled'}>${t('xmas_gallery_btn', { n: nSel })}</button>
+      </div>
+      <p class="hint" style="margin:8px 0 0;">${t('xmas_print_hint')}</p>
+    </div>
   </div>
   ${xmasGallery ? xmasGalleryOverlay() : ''}`;
 }
+let xmasMoreOpen = false;
+document.addEventListener('toggle', e => { if(e.target.classList && e.target.classList.contains('xmas-more')) xmasMoreOpen = e.target.open; }, true);
 function xmasGalleryOverlay(){
   const dogs = xmasSelectedDogs();
   return `
@@ -4882,8 +4926,13 @@ async function xmasFonts(){
   try{ await Promise.all(['600 40px Fraunces', 'italic 500 40px Fraunces', '700 20px Karla', '400 20px Karla'].map(f => document.fonts.load(f))); }catch(_){}
 }
 let xmasLogoPromise = null;
+// the club logo for pictures, cards and videos: the vector file (white letters and dog, sharp at any size; Michael 30 Dec 2026:
+// the old 320 px LOGO_DATA has see-through letters, so on dark pictures they turned black and the edges looked pixelated)
 function xmasLogo(){
-  if(!xmasLogoPromise) xmasLogoPromise = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = LOGO_DATA; });
+  if(!xmasLogoPromise) xmasLogoPromise = new Promise(res => {
+    const old = () => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = LOGO_DATA; };
+    const v = new Image(); v.onload = () => (v.width ? res(v) : old()); v.onerror = old; v.src = 'brand/logo-heart.svg';
+  });
   return xmasLogoPromise;
 }
 // Wrap text into lines that fit width (canvas measureText), long words are cut
@@ -5149,7 +5198,7 @@ async function xmasCardCanvas(d, opts){
       const ls = qrSize * 1.08; // as big as the QR code, at the right edge
       const s = Math.min(ls / logo.width, ls / logo.height);
       const lw = logo.width * s, lh = logo.height * s;
-      g.drawImage(logo, right - lw, y + pp + (qrSize - lh) / 2, lw, lh);
+      g.imageSmoothingQuality = 'high'; g.drawImage(logo, right - lw, y + pp + (qrSize - lh) / 2, lw, lh);
       right -= lw + gapX;
     }
     const tx = x + pp + qrSize + gapX, tw = right - tx;
@@ -5599,10 +5648,12 @@ function socCaption(d){
 function socOpts(d, scale, format){
   return { format: format || soc.format, layout: soc.layout, theme: soc.theme, pattern: soc.pattern, scale: scale || 1,
     tag: socTag(d), badge: socTagCustom() || (d.status === 'reserviert' ? t('soc_tag_reserved') : ''), cta: '', url: socUrl(), qr: !!SOC_FORMATS[format || soc.format].mm, fee: '', note: socNote(d),
-    crop: soc.crop[d.id] || null, photos: socPhotoList(d), cssFocus: socPub() };
+    crop: soc.crop[d.id] || null, photos: socPhotoList(d), cssFocus: true };   // admin too since 27 Dec (faces were cut, e.g. Mara)
 }
 
-function adminSocialTab(pub){
+function adminSocialTab(pub){ return pub ? stuDogHTML() : stuHubHTML(); }
+// the old maker with every setting (tile "Alle Einstellungen")
+function socFullHTML(pub){
   if(pub && !SOC_PUB_FORMATS.includes(soc.format)) soc.format = 'story';
   if(pub){ if(!SOC_PUB_LAYOUTS.includes(soc.layout)) soc.layout = 'vollbild'; if(!SOC_PUB_THEMES.includes(soc.theme)) soc.theme = 'schwarz'; soc.pattern = 'keins'; }
   const dogs = socDogs();
@@ -5622,8 +5673,7 @@ function adminSocialTab(pub){
       <button type="button" class="btn-primary" data-action="soc-zip" ${socBusy ? 'disabled' : ''}>${socBusy ? esc(socBusy) : t(socIsPrint(soc.format) ? 'soc_pdf_selected' : 'soc_zip_selected', { n: nSel })}</button>
     </div>
   </div>
-  <p class="page-lede" style="margin-bottom:18px;">${t('soc_intro')}</p>
-  ${shpSocialHTML()}`}
+  <p class="page-lede" style="margin-bottom:18px;">${t('soc_intro')}</p>`}
   <div class="xmas-layout">
     <div>
       <div class="card xmas-settings">
@@ -5679,7 +5729,7 @@ function adminSocialTab(pub){
           ${(socPreview.photos || []).filter(Boolean).length > 1 ? `<p class="hint" id="socSlotHint" style="margin:0 0 6px;">${t('soc_slot_hint').replace('{n}', socSlot + 1)}</p>` : ''}
           ${soc.crop[pd.id] ? `<button type="button" class="link-btn" data-action="soc-crop-reset" data-id="${pd.id}">${t('xmas_crop_reset')}</button>` : ''}
           ${photos.length > 1 ? (soc.layout === 'collage' ? (() => { const pk = socPickList(pd, photos); return `<div class="soc-photos"><small>${t('soc_photo_pick3')}</small><div>${photos.map((u, i) => { const k = pk.indexOf(i); return `<button type="button" class="soc-photo ${k >= 0 ? 'on' : ''}" data-action="soc-pick3" data-idx="${i}" aria-pressed="${k >= 0}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy">${k >= 0 ? `<span class="soc-photo-n">${k + 1}</span>` : ''}</button>`; }).join('')}</div></div>`; })()
-            : `<div class="soc-photos"><small>${t('soc_photo_pick')}</small><div>${photos.map((u, i) => `<button type="button" class="soc-photo ${(Number(soc.photo[pd.id]) || 0) === i ? 'on' : ''}" data-action="soc-photo" data-idx="${i}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div></div>`) : ''}
+            : `<div class="soc-photos"><small>${t('soc_photo_pick')}</small><div>${photos.map((u, i) => `<button type="button" class="soc-photo ${(Number(soc.photo[pd.id]) || 0) === i ? 'on' : ''}" data-action="soc-photo" data-idx="${i}" aria-label="${t('soc_photo_pick')} ${i + 1}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div></div>`) : ''}
         </div>` : ''}
         ${pub ? '' : `<div class="soc-strip"><small>${t('soc_formats_strip')}</small><div>${Object.keys(SOC_FORMATS).map(k => `
           <button type="button" class="soc-strip-item ${soc.format === k ? 'on' : ''}" data-action="soc-set" data-key="format" data-val="${k}" title="${t('soc_fmt_' + k)}">
@@ -5722,7 +5772,8 @@ function adminSocialTab(pub){
   ${socGallery && !pub ? socGalleryOverlay() : ''}`;
 }
 function viewSocialMaker(){
-  return `<section class="section"><div class="wrap soc-pub">${adminSocialTab(true)}</div></section>`;
+  return `<section class="section"><div class="wrap soc-pub"><h1 class="page-title">${accentLast(t('pub_soc_title'))}</h1>
+    <p class="page-lede" style="margin-bottom:18px;">${t('pub_soc_intro')}</p>${stuDogHTML()}</div></section>`;
 }
 function socGalleryOverlay(){
   const dogs = socSelectedDogs();
@@ -5952,7 +6003,7 @@ function socBadge(P, x, y, h, align, colors){
 function socLogoBadge(P, cx, cy, r){
   const { g, logo } = P;
   // club logo on its own (no white disc behind it), with a soft shadow so it stands out on any background
-  if(logo){ const s = r * 2.05; g.save(); socShadow(g, r * 0.3, r * 0.06, 0.28); g.drawImage(logo, cx - s / 2, cy - s / 2 * logo.height / logo.width, s, s * logo.height / logo.width); g.restore(); }
+  if(logo){ const s = r * 2.05; g.save(); g.imageSmoothingQuality = 'high'; socShadow(g, r * 0.3, r * 0.06, 0.28); g.drawImage(logo, cx - s / 2, cy - s / 2 * logo.height / logo.width, s, s * logo.height / logo.width); g.restore(); }
 }
 function socQrBox(P, x, y, size){
   const { g, qr } = P, pad = size * 0.06;
@@ -6002,7 +6053,7 @@ function socTextBlock(P, b, dry){
 // Bottom row: logo + "Ein Herz für Hunde" + web address, button or QR code on the right
 function socFooter(P, x, y, w, h, colors, noCta){
   const { g, o, th } = P, c = colors || th;
-  const r = Math.min(h * 0.4, 60);
+  const r = Math.min(h * 0.48, 74);   // logo a little bigger since 30 Dec 2026, so its letters can be read
   let right = 0, socLogoBadgeMove = 0;
   if(o.qr && P.qr){ right = h * 1.15; socQrBox(P, x + w - right, y + h / 2 - right / 2, right); }
   else if(o.cta && !noCta){
@@ -6063,7 +6114,8 @@ const SOC_TALL = {
     const name = String(P.d.name || '').toUpperCase();
     const nsz = xmasFitText(g, name, '800 {s}px Karla', ns, 54, tw);
     const b = { x: m, w: tw, align: 'left', name: 0, det: sq ? 28 : 34, note: sq ? 28 : 34, lines: sq ? 1 : story ? 3 : 2, color: th.on, soft: th.soft };
-    const below = (P.d.breed || P.d.sex ? b.det * 1.6 : 0) + socNoteLines(P, b.note, tw, b.lines).length * b.note * 1.28 + 30;
+    const hasExtra = !!(socPlace(P.d) || P.o.badge);   // the place line counts too, so the logo below never touches it
+    const below = (P.d.breed || P.d.sex ? b.det * 1.6 : 0) + (hasExtra ? b.det * 1.45 : 0) + socNoteLines(P, b.note, tw, Math.max(1, b.lines - (hasExtra ? 1 : 0))).length * b.note * 1.28 + 30;
     const ph = fy - 34 - below - nsz * 1.05;
     socDrawPhoto(P, 0, 0, 0, W, ph, () => { g.beginPath(); g.rect(0, 0, W, ph); });
     const tg = g.createLinearGradient(0, 0, 0, 230 + (story ? 120 : 0)); tg.addColorStop(0, 'rgba(0,0,0,0.45)'); tg.addColorStop(1, 'rgba(0,0,0,0)');
@@ -6401,7 +6453,7 @@ function socSetPreview(d, c){
   socWarmSoon(d);
 }
 async function socRenderStrip(d){
-  if(socPub()) return;
+  if(socPub() || stuSec() !== 'full') return;   // the format strip is only in "Alle Einstellungen"
   for(const k of Object.keys(SOC_FORMATS)){
     if(socPreview.id !== d.id) return;
     try{
@@ -6788,7 +6840,7 @@ function socVideoFrame(g, F, slides, outro, secs, tt){
   const n = slides.length, fade = 0.6;
   const draw = (img, local, alpha) => {
     const z = 1 + 0.045 * Math.min(1, Math.max(0, local) / (secs + fade));
-    g.save(); g.globalAlpha = alpha; g.translate(F.w / 2, F.h / 2); g.scale(z, z); g.drawImage(img, -F.w / 2, -F.h / 2, F.w, F.h); g.restore();
+    g.save(); g.imageSmoothingQuality = 'high'; g.globalAlpha = alpha; g.translate(F.w / 2, F.h / 2); g.scale(z, z); g.drawImage(img, -F.w / 2, -F.h / 2, F.w, F.h); g.restore();
   };
   const i = Math.floor(tt / secs);
   if(i >= n){ g.drawImage(outro, 0, 0, F.w, F.h); return; }
@@ -6819,10 +6871,10 @@ async function socMakeVideo(d){
   let ac = null;
   try{
     const fmt = soc.format, F = SOC_FORMATS[fmt];
-    const slides = await socVideoSlides(d, fmt, 1), n = slides.length;
+    const slides = await socVideoSlides(d, fmt, 1.05), n = slides.length;   // a little larger, so the slow zoom never enlarges (keeps logo and text sharp)
     const outro = await socOutroCanvas(d, fmt), secs = soc.secs, total = n * secs + 3;
     const c = document.createElement('canvas'); c.width = F.w; c.height = F.h;
-    const g = c.getContext('2d'); g.drawImage(slides[0], 0, 0);
+    const g = c.getContext('2d'); g.drawImage(slides[0], 0, 0, F.w, F.h);
     // Frames are pushed one by one (requestFrame) and timed by a worker: browsers slow normal timers down to
     // 1 per second when the tab is in the background, which made the video stutter.
     let stream = c.captureStream(0), vtrack = stream.getVideoTracks()[0];
@@ -6835,7 +6887,7 @@ async function socMakeVideo(d){
     }
     const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
     const mime = types.find(m => MediaRecorder.isTypeSupported(m)) || '';
-    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : {});
+    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 10000000 } : {});
     const chunks = []; rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
     const stopped = new Promise(r => { rec.onstop = r; });
     rec.start(500);
@@ -8705,7 +8757,7 @@ document.addEventListener('click', async (e) => {
     allDogsShown += 12;
     render();
   }
-  if(action === 'soc-open'){ const d = state.dogs.find(x => x.id === actionEl.getAttribute('data-id')); navigate('teilen'); if(d) socShowPreview(d); return; }
+  if(action === 'soc-open'){ const d = state.dogs.find(x => x.id === actionEl.getAttribute('data-id')); stuPick = null; navigate('teilen'); if(d) stuOpenDog(d); return; }   // the profile button opens the 3 steps with this dog
   if(action === 'soc-set'){
     const key = actionEl.getAttribute('data-key'), val = actionEl.getAttribute('data-val');
     if(key === 'pubstyle' && socPub()){ if(socPubStyle() !== val){ socPubApply(val); socSave(); render(); socRefreshSoon(0); } return; }
@@ -9357,7 +9409,10 @@ document.addEventListener('change', async (e) => {
   if(e.target.matches && e.target.matches('[data-xmas-pick]')){
     const id = e.target.getAttribute('data-xmas-pick');
     xmas.selected = e.target.checked ? [...new Set([...xmas.selected, id])] : xmas.selected.filter(x => x !== id);
-    xmasSave(); render(); return;
+    xmasSave();
+    if(e.target.checked){ const d = state.dogs.find(x => x.id === id); if(d){ xmasShowPreview(d); return; } }
+    else if(xmasPreview.id === id){ const next = xmasSelectedDogs()[0]; xmasPreview = { id: null, url: null, photo: null }; if(next){ xmasShowPreview(next); return; } }
+    render(); return;
   }
   if(e.target.matches && e.target.matches('[data-xmas-format]')){ xmas.format = e.target.value; xmasSave(); render(); xmasRefreshPreviewSoon(); return; }
   if(e.target.matches && e.target.matches('[data-soc-pick]')){
@@ -15060,13 +15115,21 @@ function shpText(g, text, weight, size, min, max, rows, x, y, lh, color, align){
 }
 function shpTextH(g, text, weight, size, min, max, rows, lh){ const f = kastFit(g, text, weight + ' {s}px ' + SHP_FONT, size, min, max, rows); return f.lines.length * f.size * lh; }
 // the website share card (share-card.js): red, white heart with the logo, big line, small line, address
+// narrower lines until the last line is not a lone word (same size and line count), so texts don't end with an orphan
+function shpBalance(g, text, weight, size, min, max, rows){
+  const f0 = kastFit(g, text, weight + ' {s}px ' + SHP_FONT, size, min, max, rows), one = f => f.lines.length > 1 && !/\s/.test(f.lines[f.lines.length - 1].trim());
+  if(!one(f0)) return max;
+  for(let w = max - 20; w >= max * 0.7; w -= 20){ const f = kastFit(g, text, weight + ' {s}px ' + SHP_FONT, size, min, w, rows); if(f.size !== f0.size || f.lines.length !== f0.lines.length) break; if(!one(f)) return w; }
+  return max;
+}
 function shpRedCard(heart, big, small, url){
   const [c, g] = shpCanvas(SHP_RED), W = 1080, H = 1350, lw = 340, lh = heart ? lw * heart.naturalHeight / heart.naturalWidth : 0;
-  const bh = shpTextH(g, big, 700, 92, 64, 900, 3, 1.1), sh = shpTextH(g, small, 500, 44, 34, 840, 3, 1.38);
+  const bm = shpBalance(g, big, 700, 92, 64, 900, 3), sm = shpBalance(g, small, 500, 44, 34, 840, 3);
+  const bh = shpTextH(g, big, 700, 92, 64, bm, 3, 1.1), sh = shpTextH(g, small, 500, 44, 34, sm, 3, 1.38);
   let y = Math.max(56, (H - ((lh ? lh + 50 : 0) + bh + 36 + sh + 64 + 40)) / 2);
   if(lh){ g.drawImage(heart, (W - lw) / 2, y, lw, lh); y += lh + 50; }
-  y = shpText(g, big, 700, 92, 64, 900, 3, W / 2, y, 1.1, '#fff') + 36;
-  g.globalAlpha = .9; y = shpText(g, small, 500, 44, 34, 840, 3, W / 2, y, 1.38, '#fff') + 64; g.globalAlpha = 1;
+  y = shpText(g, big, 700, 92, 64, bm, 3, W / 2, y, 1.1, '#fff') + 36;
+  g.globalAlpha = .9; y = shpText(g, small, 500, 44, 34, sm, 3, W / 2, y, 1.38, '#fff') + 64; g.globalAlpha = 1;
   g.font = '600 38px ' + SHP_FONT; g.fillText(url, W / 2, y);
   return c;
 }
@@ -15285,6 +15348,7 @@ async function shpRun(kind, id){
     let made;
     if(kind === 'teaming') made = await shpTeaming();
     else if(kind === 'jrc') made = await shpJrc();
+    else if(STU_MAKE[kind]) made = await STU_MAKE[kind](id);
     else { const s = (state.happyTailsAdmin || []).find(x => x.id === id); if(!s) throw new Error('story'); made = await shpHappyEnd(s); made.id = id; }
     if(old && old.items) old.items.forEach(x => URL.revokeObjectURL(x.url));
     shp[kind] = made;
@@ -15304,6 +15368,426 @@ document.addEventListener('click', async (e) => {
     if(navigator.canShare && !navigator.canShare({ files })){ toast(t('kast_sl_err')); return; }
     try{ await navigator.share({ files }); }catch(_){}
   }
+});
+// ---- Bilder-Studio (Yavuz 27 Dec 2026: "make the card builder easier for Michael", desktop, app and website) ----
+// The Social Media tab starts with one question, "Was möchtest du teilen?", and big tiles. Every tile leads to finished pictures
+// in a few taps: a dog in 3 steps (dog, look, save), Pate gesucht, Wunschzettel, Transport, Jerry's Promise, Happy End, Teaming,
+// Rescue Center, Spendenaktion and Hund vermisst. The old maker with every setting stays behind the tile "Alle Einstellungen".
+// All numbers, prices and names come from the portal's own data; the texts on the new pictures reuse the website's words where they exist.
+Object.assign(I18N.de, {
+  stu_title:'Bilder zum Teilen', stu_lede:'Fertige Bilder für Instagram, Facebook und WhatsApp. Tippe an, was du teilen möchtest.', stu_what:'Was möchtest du teilen?',
+  stu_back:'Zurück zur Auswahl',
+  stu_t_dog:'Hund sucht ein Zuhause', stu_t_dog_sub:'Ein Bild von einem Hund, fertig in 3 Schritten',
+  stu_t_pate:'Pate gesucht', stu_t_pate_sub:'Ein Hund mit seinen freien Patenschaften und Preisen',
+  stu_t_wish:'Wunschzettel', stu_t_wish_sub:'Offene Wünsche eines Hundes, oder Danke für einen erfüllten Wunsch',
+  stu_t_promise:'Jerry’s Promise', stu_t_promise_sub:'4 Bilder mit dem Stand von jetzt',
+  stu_t_he:'Happy End', stu_t_he_sub:'Bilder aus einer Happy-End-Geschichte',
+  stu_t_transport:'Transport', stu_t_transport_sub:'Die Hunde eines Transports: bald unterwegs oder gut angekommen',
+  stu_t_teaming:'Teaming', stu_t_teaming_sub:'3 Bilder: 1 € im Monat',
+  stu_t_jrc:'Jerry’s Rescue Center', stu_t_jrc_sub:'7 Bilder mit dem Spendenstand',
+  stu_t_aktion:'Spendenaktion', stu_t_aktion_sub:'Eine laufende Spendenaktion mit ihrem Spendenstand',
+  stu_t_lost:'Hund vermisst', stu_t_lost_sub:'Suchbild für einen entlaufenen Hund, oder: wieder da!',
+  stu_t_full:'Alle Einstellungen', stu_t_full_sub:'Farben, Muster, Texte, Video, Flyer, viele Hunde auf einmal',
+  stu_s1:'Hund aussuchen', stu_s2:'Aussehen wählen', stu_s3:'Speichern oder teilen', stu_other_dog:'Anderen Hund wählen', stu_other_pick:'Andere Auswahl', stu_other_story:'Andere Geschichte wählen', stu_other_tr:'Anderen Transport wählen',
+  stu_size:'Größe', stu_f_post:'Beitrag', stu_f_story:'Story', stu_f_square:'Quadrat',
+  stu_drag:'Ist der Kopf abgeschnitten? Ziehe das Foto im Bild mit der Maus oder dem Finger.', stu_photo:'Anderes Foto',
+  stu_note:'Kurzer Text auf dem Bild (freiwillig)', stu_save:'Bild speichern', stu_share:'Teilen', stu_copy_text:'Text kopieren', stu_copy_link:'Link kopieren',
+  stu_more_dog:'Video, Farben, Muster oder Flyer: alle Einstellungen öffnen',
+  stu_pick_dog:'Welcher Hund?', stu_pick_story:'Welche Geschichte?', stu_pick_transport:'Welcher Transport?', stu_pick_wish:'Welcher Hund?',
+  stu_wish_open:'Offene Wünsche', stu_wish_done:'Erfüllte Wünsche (Danke)', stu_wish_none:'Gerade gibt es keine Wünsche in dieser Liste.',
+  stu_pate_none:'Für {name} gibt es gerade keine freie Patenschaft.', stu_no_stories:'Noch keine Geschichte mit Foto.', stu_no_transports:'Noch kein Transport eingetragen.',
+  stu_dogs_n:'{n} Hunde', stu_make:'Bilder machen', stu_again:'Neu machen', stu_save_one:'Speichern', stu_save_all:'Alle speichern', stu_share_all:'Alle teilen',
+  stu_caption:'Text zum Kopieren', stu_text_copied:'Text kopiert. Einfach in Instagram oder Facebook einfügen.',
+  stu_pick_aktion:'Welche Spendenaktion?', stu_no_aktion:'Gerade läuft keine Spendenaktion.', stu_pick_lost:'Welcher Hund?', stu_no_lost:'Gerade ist kein Hund als entlaufen gemeldet. Familien melden das in der App unter „Hund entlaufen?“.',
+  stu_lost_open:'Vermisst', stu_lost_found:'Wieder da', stu_lost_phone:'Mit der Telefonnummer, die die Familie für das Suchplakat angegeben hat.',
+  stu_err:'Das hat nicht geklappt. Bitte gleich noch einmal versuchen.', stu_working:'Einen Moment …'
+});
+Object.assign(I18N.en, {
+  stu_title:'Pictures to share', stu_lede:'Ready pictures for Instagram, Facebook and WhatsApp. Tap what you want to share. The pictures are in German.', stu_what:'What do you want to share?',
+  stu_back:'Back to the choice',
+  stu_t_dog:'Dog looking for a home', stu_t_dog_sub:'A picture of one dog, done in 3 steps',
+  stu_t_pate:'Sponsor wanted', stu_t_pate_sub:'A dog with its open sponsorships and prices',
+  stu_t_wish:'Wish list', stu_t_wish_sub:'Open wishes of a dog, or thanks for a fulfilled wish',
+  stu_t_promise:'Jerry’s Promise', stu_t_promise_sub:'4 pictures with the numbers right now',
+  stu_t_he:'Happy End', stu_t_he_sub:'Pictures from a Happy End story',
+  stu_t_transport:'Transport', stu_t_transport_sub:'The dogs of a transport: leaving soon or arrived safely',
+  stu_t_teaming:'Teaming', stu_t_teaming_sub:'3 pictures: 1 € a month',
+  stu_t_jrc:'Jerry’s Rescue Center', stu_t_jrc_sub:'7 pictures with the amount raised',
+  stu_t_aktion:'Fundraiser', stu_t_aktion_sub:'A running fundraiser with the amount raised',
+  stu_t_lost:'Dog missing', stu_t_lost_sub:'Search picture for a dog that ran away, or: back home!',
+  stu_t_full:'All settings', stu_t_full_sub:'Colours, patterns, texts, video, flyers, many dogs at once',
+  stu_s1:'Choose a dog', stu_s2:'Choose the look', stu_s3:'Save or share', stu_other_dog:'Choose another dog', stu_other_pick:'Choose again', stu_other_story:'Choose another story', stu_other_tr:'Choose another transport',
+  stu_size:'Size', stu_f_post:'Post', stu_f_story:'Story', stu_f_square:'Square',
+  stu_drag:'Is the head cut off? Drag the photo inside the picture with the mouse or your finger.', stu_photo:'Other photo',
+  stu_note:'Short text on the picture (optional)', stu_save:'Save picture', stu_share:'Share', stu_copy_text:'Copy text', stu_copy_link:'Copy link',
+  stu_more_dog:'Video, colours, patterns or flyers: open all settings',
+  stu_pick_dog:'Which dog?', stu_pick_story:'Which story?', stu_pick_transport:'Which transport?', stu_pick_wish:'Which dog?',
+  stu_wish_open:'Open wishes', stu_wish_done:'Fulfilled wishes (thank you)', stu_wish_none:'There are no wishes in this list right now.',
+  stu_pate_none:'{name} has no open sponsorship right now.', stu_no_stories:'No story with a photo yet.', stu_no_transports:'No transport entered yet.',
+  stu_dogs_n:'{n} dogs', stu_make:'Make pictures', stu_again:'Make again', stu_save_one:'Save', stu_save_all:'Save all', stu_share_all:'Share all',
+  stu_caption:'Text to copy', stu_text_copied:'Text copied. Just paste it into Instagram or Facebook.',
+  stu_pick_aktion:'Which fundraiser?', stu_no_aktion:'No fundraiser is running right now.', stu_pick_lost:'Which dog?', stu_no_lost:'No dog is reported as missing right now. Families report it in the app under “Dog ran away?”.',
+  stu_lost_open:'Missing', stu_lost_found:'Back home', stu_lost_phone:'With the phone number the family gave for the search poster.',
+  stu_err:'That did not work. Please try again in a moment.', stu_working:'One moment …'
+});
+const STU_TILES = ['dog', 'pate', 'wish', 'promise', 'aktion', 'he', 'transport', 'lost', 'teaming', 'jrc', 'full'];
+// the ready looks of step 2 (admin); the public maker keeps its two (SOC_PUB_STYLES)
+const STU_LOOKS = { hell: { layout:'poster', theme:'weiss', pattern:'keins' }, foto: { layout:'vollbild', theme:'schwarz', pattern:'keins' },
+  bogen: { layout:'bogen', theme:'rot', pattern:'keins' }, herz: { layout:'herz', theme:'weiss', pattern:'herzen' } };
+let stuPick = null;        // dog chosen in the 3-step dog maker
+let stuLookImg = {};       // look key -> small picture of the chosen dog in that look
+let stuWishMode = 'open', stuLoading = {}, stuLost = null;
+function stuSec(){ return admSecOpen.social || ''; }
+function stuLookKeys(){ return socPub() ? Object.keys(SOC_PUB_STYLES) : Object.keys(STU_LOOKS); }
+function stuLookOf(k){ return socPub() ? SOC_PUB_STYLES[k] : STU_LOOKS[k]; }
+function stuLookOn(){ return stuLookKeys().find(k => { const L = stuLookOf(k); return L.layout === soc.layout && L.theme === soc.theme; }) || ''; }
+function stuLookName(k){ return socPub() ? t('soc_pub_' + k) : k === 'hell' ? t('soc_th_weiss') : k === 'foto' ? t('soc_lay_vollbild') : k === 'bogen' ? t('soc_lay_bogen') : t('soc_lay_herz'); }
+function stuLookKey(d){ return [d.id, soc.format, soc.photo[d.id] || 0, JSON.stringify(soc.crop[d.id] || null), socNote(d)].join('|'); }
+async function stuDrawLooks(d){
+  const key = stuLookKey(d);
+  if(stuLookImg._key !== key) stuLookImg = { _key: key };
+  for(const k of stuLookKeys()){
+    if(stuPick !== d.id || stuLookImg._key !== key) return;
+    if(!stuLookImg[k]){
+      try{ const c = await socCanvas(d, Object.assign(socOpts(d, 0.22), stuLookOf(k))); stuLookImg[k] = c.toDataURL('image/jpeg', 0.8); }catch(_){ continue; }
+    }
+    const slot = document.querySelector(`[data-stu-look="${k}"]`);
+    if(slot && stuLookImg._key === key) slot.innerHTML = `<img src="${stuLookImg[k]}" alt="">`;
+  }
+}
+let stuLookTimer = null;
+function stuLookSoon(d){ clearTimeout(stuLookTimer); stuLookTimer = setTimeout(() => { if(stuPick === d.id) stuDrawLooks(d); }, 200); }
+function stuOpenDog(d){
+  stuPick = d.id; socQ = '';
+  if(!socPub() && !stuLookOn()) Object.assign(soc, STU_LOOKS.hell);
+  if(!['post', 'story', 'square'].includes(soc.format)) soc.format = 'post';
+  socSave(); socShowPreview(d).then(() => stuDrawLooks(d));
+  const m = document.querySelector('.admin-main, .soc-pub'); if(m && window.innerWidth <= 760) setTimeout(() => m.scrollIntoView(), 40);
+}
+// step 1: the dogs as photo tiles (the rows keep class soc-row, the search filters them)
+function stuDogGrid(action){
+  const dogs = socDogs(), groups = [['all', t('stage_filter_all')], ['verfuegbar', statusLabel.verfuegbar], ['reserviert', statusLabel.reserviert]];
+  const count = k => state.dogs.filter(d => d.status !== 'vermittelt' && (k === 'all' || d.status === k)).length;
+  return `<div class="stage-tabs">${groups.map(([k, l]) => `<button type="button" class="chip ${soc.group === k ? 'on' : ''}" data-action="soc-group" data-group="${k}">${l} <span class="chip-n">${count(k)}</span></button>`).join('')}</div>
+    <input type="search" id="socSearch" class="soc-search" value="${esc(socQ)}" placeholder="${esc(t('soc_search_ph'))}" aria-label="${esc(t('soc_search_ph'))}" autocomplete="off">
+    <p class="hint soc-nohit" ${dogs.some(socMatch) ? 'hidden' : ''}>${t('soc_search_none')}</p>
+    ${dogs.length ? `<div class="stu-grid">${dogs.map(d => { const p = mainPhoto(d); return `
+      <button type="button" class="stu-dog soc-row" data-id="${d.id}" data-action="${action}" ${socMatch(d) ? '' : 'hidden'}>
+        <span class="stu-dog-ph">${p ? `<img src="${esc(thumbUrl(p))}" alt="" loading="lazy" style="object-position:${focusPos(d)}">` : `<small>${t('xmas_no_photo')}</small>`}</span>
+        <b>${esc(d.name)}</b>${d.status === 'reserviert' ? `<small>${statusLabel.reserviert}</small>` : ''}</button>`; }).join('')}</div>` : emptyBlock(t('xmas_empty'))}`;
+}
+function stuStep(n, label, done){ return `<h3 class="stu-step ${done ? 'done' : ''}"><i>${n}</i>${label}</h3>`; }
+// the dog maker in 3 steps (admin tile "Hund sucht ein Zuhause" and the public page ?view=teilen)
+function stuDogHTML(){
+  const pub = socPub(), d = stuPick && state.dogs.find(x => x.id === stuPick);
+  if(!d) return `${stuStep(1, t('stu_s1'))}${stuDogGrid('stu-dog')}`;
+  const ready = socPreview.id === d.id && socPreview.url, photos = (d.photos || []).filter(Boolean), canShare = socCanShareFiles();
+  const fmts = ['post', 'story', 'square'], on = stuLookOn();
+  if(stuLookImg._key !== stuLookKey(d) || stuLookKeys().some(k => !stuLookImg[k])) stuLookSoon(d);
+  return `<div class="stu-picked">${(p => p ? `<img src="${esc(thumbUrl(p))}" alt="" style="object-position:${focusPos(d)}">` : '')(mainPhoto(d))}<b>${esc(d.name)}</b>
+      <button type="button" class="btn-secondary btn-small" data-action="stu-dog-reset">${t('stu_other_dog')}</button></div>
+    <div class="stu-edit">
+      <div class="stu-side">
+        ${stuStep(2, t('stu_s2'))}
+        <div class="stu-looks">${stuLookKeys().map(k => `<button type="button" class="stu-look ${on === k ? 'on' : ''}" data-action="stu-look" data-val="${k}" aria-pressed="${on === k}">
+          <span data-stu-look="${k}" style="aspect-ratio:${SOC_FORMATS[soc.format].w}/${SOC_FORMATS[soc.format].h}">${stuLookImg._key === stuLookKey(d) && stuLookImg[k] ? `<img src="${stuLookImg[k]}" alt="">` : ''}</span><small>${stuLookName(k)}</small></button>`).join('')}</div>
+        <div class="field"><label>${t('stu_size')}</label><div class="soc-seg">${fmts.map(k => `<button type="button" class="soc-opt ${soc.format === k ? 'on' : ''}" data-action="soc-set" data-key="format" data-val="${k}"><b>${t('stu_f_' + k)}</b><small>${t('soc_fmt_' + k + '_sub')}</small></button>`).join('')}</div></div>
+      </div>
+      <div class="stu-main soc-preview-box">
+        ${stuStep(3, t('stu_s3'))}
+        ${ready ? `<img class="soc-preview-img stu-preview" src="${socPreview.url}" alt="${t('soc_preview')}: ${esc(d.name)}">
+          <p class="hint" style="margin:8px 0 4px;">${t('stu_drag')}</p>
+          <label class="xmas-zoom">${t('xmas_zoom')} <input type="range" id="socZoom" min="40" max="300" step="5" value="${Math.round(((socSlotCrop(soc.crop[d.id], socSlot) || {}).z || 1) * 100)}"></label>
+          ${soc.crop[d.id] ? `<button type="button" class="link-btn" data-action="soc-crop-reset" data-id="${d.id}">${t('xmas_crop_reset')}</button>` : ''}` : `<div class="xmas-preview-empty"><span class="spinner"></span></div>`}
+        ${photos.length > 1 && soc.layout !== 'collage' ? `<div class="soc-photos"><small>${t('stu_photo')}</small><div>${photos.map((u, i) => `<button type="button" class="soc-photo ${(Number(soc.photo[d.id]) || 0) === i ? 'on' : ''}" data-action="soc-photo" data-idx="${i}" aria-label="${t('soc_photo_pick')} ${i + 1}"><img src="${esc(thumbUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div></div>` : ''}
+        <div class="stu-btns">
+          <button type="button" class="btn-primary" data-action="soc-dl-one" data-id="${d.id}" ${socBusy || !ready ? 'disabled' : ''}>${socBusy ? esc(socBusy) : t('stu_save')}</button>
+          ${canShare ? `<button type="button" class="btn-primary soc-share" data-action="soc-share" data-id="${d.id}" ${socBusy || !ready ? 'disabled' : ''}>${t('stu_share')}</button>` : ''}
+          <button type="button" class="btn-secondary" data-action="soc-copy-caption" data-id="${d.id}">${t('stu_copy_text')}</button>
+          <button type="button" class="btn-secondary" data-action="soc-copy-link" data-id="${d.id}">${t('stu_copy_link')}</button>
+        </div>
+        ${socSaveViaShare() ? `<p class="hint soc-save-hint" style="margin:8px 0 0;">${t('soc_save_hint')}</p>` : ''}
+        ${canShare ? `<p class="hint" style="margin:8px 0 0;">${t('soc_share_hint')}</p>` : ''}
+        ${pub ? `<p class="hint">${t('pub_soc_locked')}</p>` : `<div class="field"><label for="stuNote">${t('stu_note')}</label><textarea id="stuNote" data-soc-note="${d.id}" rows="2" maxlength="180" placeholder="${esc(t('soc_note_ph'))}">${esc(soc.notes[d.id] || '')}</textarea></div>`}
+        ${pub ? '' : `<button type="button" class="link-btn stu-more" data-action="stu-full" data-id="${d.id}">${t('stu_more_dog')}</button>`}
+      </div>
+    </div>`;
+}
+// a finished set of pictures: big pictures, one save button each, save all / share all, the text to copy
+function stuRowHTML(kind, caption){
+  const S = shp[kind] || {};
+  return `<div class="stu-set" data-stu-set="${kind}">
+    ${S.items ? `<div class="kast-slides-row stu-row">${S.items.map((x, i) => `<figure><img src="${x.url}" alt="${i + 1}"><a class="btn-secondary btn-small" href="${x.url}" download="${x.name}">${t('stu_save_one')}</a></figure>`).join('')}</div>` : ''}
+    ${S.error ? `<p class="error-text" style="display:block;">${S.error === 'pate' ? '' : t('stu_err')}</p>` : ''}
+    <div class="stu-btns">${S.items ? `<button type="button" class="btn-primary" data-action="shp-all" data-kind="${kind}">${t('stu_save_all')}</button>${navigator.share ? `<button type="button" class="btn-primary" data-action="shp-share" data-kind="${kind}">${t('stu_share_all')}</button>` : ''}` : ''}
+      <button type="button" class="${S.items ? 'btn-secondary' : 'btn-primary'}" data-action="shp-make" data-kind="${kind}" ${S.id ? `data-id="${esc(S.id)}"` : ''} ${S.busy ? 'disabled' : ''}>${S.busy ? t('stu_working') : S.items ? t('stu_again') : t('stu_make')}</button></div>
+    ${S.items && caption ? `<div class="field" style="margin-top:14px;"><label>${t('stu_caption')}</label><textarea class="soc-caption" rows="4" readonly>${esc(caption)}</textarea></div>
+      <button type="button" class="btn-secondary btn-small" data-action="stu-copy" data-kind="${kind}">${t('stu_copy_text')}</button>` : ''}
+  </div>`;
+}
+function stuLoad(key, fn){ if(stuLoading[key]) return; stuLoading[key] = true; Promise.resolve().then(fn).catch(() => {}).then(() => { stuLoading[key] = 'done'; if(adminTab === 'social') render(); }); }
+// wishes of the portal (admin_giving_list): open = can still be given, done = funded or delivered
+function stuWishes(){
+  const G = adminGiving; if(!G || G.error) return [];
+  return (G.wishes || []).filter(w => stuWishMode === 'open' ? w.status === 'open' : (w.status === 'funded' || w.status === 'done'));
+}
+function stuWishGroups(){
+  const by = {};
+  stuWishes().forEach(w => { const k = w.dog_id || '__free:' + (w.for_text || ''); (by[k] = by[k] || []).push(w); });
+  return Object.entries(by).map(([k, list]) => ({ k, d: list[0].dog_id ? anyDogById(list[0].dog_id) : null, list, label: list[0].dog_id ? ((anyDogById(list[0].dog_id) || {}).name || '?') : (list[0].for_text || t('wl_free_default')) }))
+    .filter(x => !x.k.startsWith('__free') || x.label).sort((a, b) => String(a.label).localeCompare(String(b.label), 'de'));
+}
+function stuPickTile(action, id, photo, d, title, sub, on){
+  return `<button type="button" class="stu-dog ${on ? 'on' : ''}" data-action="${action}" data-id="${esc(id)}">
+    <span class="stu-dog-ph">${photo ? `<img src="${esc(thumbUrl(photo))}" alt="" loading="lazy" style="object-position:${d ? focusPos(d) : '50% 40%'}">` : `<small>${t('xmas_no_photo')}</small>`}</span>
+    <b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+}
+function stuSetHTML(kind){
+  const S = shp[kind] || {};
+  if(kind === 'teaming' || kind === 'jrc') return `<p class="hint">${t('shp_' + kind + '_hint')}</p>${stuRowHTML(kind)}`;
+  if(kind === 'promise') return kastSlidesHTML();
+  if(kind === 'pate'){
+    const d = S.id && state.dogs.find(x => x.id === S.id);
+    return `${stuStep(1, t('stu_pick_dog'), !!d)}${d ? '' : stuDogGrid('stu-pate')}
+      ${d ? `<div class="stu-picked">${(p => p ? `<img src="${esc(thumbUrl(p))}" alt="" style="object-position:${focusPos(d)}">` : '')(mainPhoto(d))}<b>${esc(d.name)}</b><button type="button" class="btn-secondary btn-small" data-action="stu-set-reset" data-kind="pate">${t('stu_other_dog')}</button></div>
+        ${S.error === 'pate' ? `<p class="hint">${t('stu_pate_none', { name: esc(d.name) })}</p>` : stuRowHTML('pate', S.caption)}` : ''}`;
+  }
+  if(kind === 'wish'){
+    if(adminGiving === null){ stuLoad('giving', refreshAdminGiving); return `<p><span class="spinner"></span></p>`; }
+    if(adminGiving.error) return `<p class="hint">${esc(adminGiving.error)}</p>`;
+    const groups = stuWishGroups(), cur = S.id && groups.find(x => x.k === S.id);
+    return `<div class="soc-seg stu-mode">${['open', 'done'].map(m => `<button type="button" class="soc-opt ${stuWishMode === m ? 'on' : ''}" data-action="stu-wish-mode" data-val="${m}"><b>${t('stu_wish_' + m)}</b></button>`).join('')}</div>
+      ${cur ? `<div class="stu-picked">${(p => p ? `<img src="${esc(thumbUrl(p))}" alt="" style="object-position:${cur.d ? focusPos(cur.d) : '50% 40%'}">` : '')(cur.d && mainPhoto(cur.d))}<b>${esc(cur.label)}</b><button type="button" class="btn-secondary btn-small" data-action="stu-set-reset" data-kind="wish">${t('stu_other_pick')}</button></div>${stuRowHTML('wish', S.caption)}`
+        : !groups.length ? `<p class="hint">${t('stu_wish_none')}</p>`
+        : `${stuStep(1, t('stu_pick_wish'))}<div class="stu-grid">${groups.map(x => stuPickTile('stu-wish', x.k, x.d && mainPhoto(x.d), x.d, x.label, x.list.map(w => stuGift(w)).join(', '))).join('')}</div>`}`;
+  }
+  if(kind === 'he'){
+    if(!state.happyTailsAdmin.length && !stuLoading.he){ stuLoad('he', refreshHappyTailsAsAdmin); return `<p><span class="spinner"></span></p>`; }
+    const list = (state.happyTailsAdmin || []).filter(s => s.status === 'approved' && (s.photos || []).some(Boolean));
+    const cur = S.id && list.find(s => s.id === S.id);
+    if(cur) return `<div class="stu-picked">${(p => p ? `<img src="${esc(thumbUrl(p))}" alt="">` : '')((cur.photos || []).find(Boolean))}<b>${esc(cur.dogName || 'Happy End')}</b><button type="button" class="btn-secondary btn-small" data-action="stu-set-reset" data-kind="he">${t('stu_other_story')}</button></div>
+      <p class="hint">${t('shp_he_hint')}</p>${stuRowHTML('he')}`;
+    return list.length ? `${stuStep(1, t('stu_pick_story'))}<div class="stu-grid">${list.map(s => stuPickTile('stu-he', s.id, (s.photos || []).find(Boolean), null, s.dogName || 'Happy End', s.authorName || '')).join('')}</div>` : `<p class="hint">${t('stu_no_stories')}</p>`;
+  }
+  if(kind === 'aktion'){
+    if(camp.list === null){ stuLoad('aktion', loadCampaignList); return `<p><span class="spinner"></span></p>`; }
+    const list = stuAktionen(), cur = S.id && list.find(c => c.slug === S.id);
+    if(cur) return `<div class="stu-picked"><img src="${esc(stuAktionPhoto(cur, true))}" alt=""><b>${esc(cur.title)}</b><button type="button" class="btn-secondary btn-small" data-action="stu-set-reset" data-kind="aktion">${t('stu_other_pick')}</button></div>${stuRowHTML('aktion', S.caption)}`;
+    return list.length ? `${stuStep(1, t('stu_pick_aktion'))}<div class="stu-grid">${list.map(c => `<button type="button" class="stu-dog" data-action="stu-aktion" data-id="${esc(c.slug)}">
+      <span class="stu-dog-ph"><img src="${esc(stuAktionPhoto(c, true))}" alt="" loading="lazy" style="object-position:${esc(caLook(c).pos || '50% 35%')}"></span>
+      <b>${esc(c.title)}</b><small>${fmtEuro(Number(c.raised_cents) || 0)} ${t('ca_of')} ${fmtEuro(Number(c.goal_cents) || 0)}</small></button>`).join('')}</div>` : `<p class="hint">${t('stu_no_aktion')}</p>`;
+  }
+  if(kind === 'lost'){
+    if(stuLost === null){ stuLoad('lost', stuLoadLost); return `<p><span class="spinner"></span></p>`; }
+    const list = stuLostList(), cur = S.id && list.find(l => l.id === S.id);
+    if(cur) return `<div class="stu-picked">${cur.dog_photo ? `<img src="${esc(thumbUrl(cur.dog_photo))}" alt="">` : ''}<b>${esc(cur.dog_name)}</b><button type="button" class="btn-secondary btn-small" data-action="stu-set-reset" data-kind="lost">${t('stu_other_dog')}</button></div>
+      ${cur.status === 'open' && stuLostPhone(cur) ? `<p class="hint">${t('stu_lost_phone')}</p>` : ''}${stuRowHTML('lost', S.caption)}`;
+    return list.length ? `${stuStep(1, t('stu_pick_lost'))}<div class="stu-grid">${list.map(l => { const d = l.dog_id && anyDogById(l.dog_id);
+      return stuPickTile('stu-lost', l.id, l.dog_photo, d, l.dog_name, (l.status === 'open' ? t('stu_lost_open') : t('stu_lost_found')) + ' · ' + fmtDateDE(l.lost_at)); }).join('')}</div>` : `<p class="hint">${t('stu_no_lost')}</p>`;
+  }
+  if(kind === 'transport'){
+    if(adminTransports === null){ stuLoad('tr', refreshAdminArchive); return `<p><span class="spinner"></span></p>`; }
+    const list = (adminTransports || []).filter(tr => (tr.dog_ids || []).length).slice().sort((a, b) => String(b.transport_date || '').localeCompare(String(a.transport_date || ''))).slice(0, 24);
+    const cur = S.id && list.find(tr => tr.id === S.id);
+    if(cur) return `<div class="stu-picked"><b>${fmtDate(cur.transport_date)} · ${t('stu_dogs_n', { n: (cur.dog_ids || []).length })}</b><button type="button" class="btn-secondary btn-small" data-action="stu-set-reset" data-kind="transport">${t('stu_other_tr')}</button></div>${stuRowHTML('transport', S.caption)}`;
+    return list.length ? `${stuStep(1, t('stu_pick_transport'))}<div class="stu-grid">${list.map(tr => { const dogs = (tr.dog_ids || []).map(anyDogById).filter(Boolean), d0 = dogs.find(mainPhoto);
+      return stuPickTile('stu-transport', tr.id, d0 && mainPhoto(d0), d0, fmtDate(tr.transport_date), t('stu_dogs_n', { n: (tr.dog_ids || []).length })); }).join('')}</div>` : `<p class="hint">${t('stu_no_transports')}</p>`;
+  }
+  return '';
+}
+// Pictures, videos and their captions are posted on our German pages: always German, whatever language the page is in
+function inGerman(fn){
+  const l = lang, s = sizeLabel;
+  lang = 'de'; sizeLabel = sizeLabelDE;
+  try { return fn(); } finally { lang = l; sizeLabel = s; }
+}
+function stuGift(w){ const G = adminGiving || {}, ty = (G.types || []).find(x => x.key === w.gift_key) || { label_de: w.gift_key }; return inGerman(() => giftLabel(ty)) || w.gift_key; }
+
+// ---- drawing of the new sets (1080 × 1350, website look: white, black, logo red, Public Sans) ----
+function stuCover(g, img, x, y, w, h, fx, fy){ const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight, s = Math.max(w / iw, h / ih), sw = w / s, sh = h / s; g.drawImage(img, (iw - sw) * fx, (ih - sh) * fy, sw, sh, x, y, w, h); }
+function stuFocus(d){ return focusPos(d).split(' ').map(v => parseFloat(v) / 100); }
+async function stuDogPhoto(d){ const p = d && mainPhoto(d); return p ? socImg(p) : null; }
+// photo on top, the white heart on it, then the title; returns [canvas, ctx, y under the title]
+function stuPhotoTop(heart, img, d, bottom, title, color){   // bottom = room under the title (rows + address line)
+  const [c, g] = shpCanvas('#fff'), W = 1080, tm = shpBalance(g, title, 800, 76, 52, 940, 2), ph = Math.max(520, 1350 - bottom - shpTextH(g, title, 800, 76, 52, tm, 2, 1.1) - 56);
+  if(img){ const [fx, fy] = stuFocus(d); stuCover(g, img, 0, 0, W, ph, fx, fy); } else { g.fillStyle = SHP_CREAM; g.fillRect(0, 0, W, ph); }
+  shpSticker(g, heart, 56, 50, 150);
+  const y = shpText(g, title, 800, 76, 52, tm, 2, W / 2, ph + 56, 1.1, color || SHP_INK);
+  return [c, g, y];
+}
+// price list rows: label left, amount right, hairlines between
+function stuRows(g, rows, y){
+  const x0 = 110, x1 = 970;
+  rows.forEach(([l, a], i) => {
+    if(i){ g.globalAlpha = .18; g.fillStyle = SHP_INK; g.fillRect(x0, y - 18, x1 - x0, 2); g.globalAlpha = 1; }
+    g.textAlign = 'right'; g.font = '800 44px ' + SHP_FONT; g.fillStyle = SHP_RED; g.fillText(a, x1, y); const aw = g.measureText(a).width;
+    const f = kastFit(g, l, '600 {s}px ' + SHP_FONT, 42, 30, x1 - x0 - aw - 40, 1); g.textAlign = 'left'; g.font = '600 ' + f.size + 'px ' + SHP_FONT; g.fillStyle = SHP_INK; g.fillText(f.lines[0], x0, y);
+    y += 82;
+  });
+  return y;
+}
+const stuEur = c => { const n = (Number(c) || 0) / 100; return (n % 1 ? n.toFixed(2).replace('.', ',') : n.toLocaleString('de-DE')) + ' €'; };   // "15 €" like the website (de-AT would write "€ 15")
+async function stuMakePate(id){
+  const d = state.dogs.find(x => x.id === id); if(!d) throw new Error('dog');
+  delete giving.byDog[id]; await loadDogGiving(id, true);
+  const g0 = giving.byDog[id], free = g0 && !g0.error ? freeSponsor(g0) : [];
+  if(!free.length) return { id, error: 'pate' };
+  const [heart, img] = await Promise.all([shpPrep(), stuDogPhoto(d)]), URL_T = 'einherzfuerhunde.com/patenschaft', out = [];
+  { const rows = free.slice(0, 3).map(s => [inGerman(() => giftLabel(s)), stuEur(s.amount_cents) + ' im Monat']);
+    const [c, g, y] = stuPhotoTop(heart, img, d, 34 + rows.length * 82 + 140, inGerman(() => t('give_sponsor_title', { name: d.name })));
+    stuRows(g, rows, y + 34); shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  out.push(shpRedCard(heart, inGerman(() => t('give_sponsor_title', { name: d.name })), inGerman(() => t('give_sponsor_text', { name: d.name })), URL_T));
+  const made = await shpPack(out, 'pate-' + stuSlug(d.name));
+  made.id = id; made.caption = `${inGerman(() => t('give_sponsor_title', { name: d.name }))}\n${free.map(s => `${inGerman(() => giftLabel(s))}: ${stuEur(s.amount_cents)} im Monat`).join('\n')}\n\n${dogShareUrl(d)}`;
+  return made;
+}
+async function stuMakeWish(key){
+  const grp = stuWishGroups().find(x => x.k === key); if(!grp) throw new Error('wish');
+  const d = grp.d, done = stuWishMode !== 'open', name = grp.label, URL_T = 'einherzfuerhunde.com/spenden/wunschzettel', out = [];
+  const [heart, img, van] = await Promise.all([shpPrep(), stuDogPhoto(d), d ? null : shpImg(SHP_WWW + 'help-feeding-van.webp')]);
+  const pic = img || van, dd = d || { photoFocus: '50% 62%' };
+  const rows = grp.list.slice(0, 4).map(w => [stuGift(w), stuEur(w.amount_cents)]);
+  const title = done ? inGerman(() => t('give_wish_funded')) : d ? inGerman(() => t('give_wish_title', { name })) : name;
+  { const [c, g, y] = stuPhotoTop(heart, pic, dd, done ? 300 : 34 + rows.length * 82 + 140, title, done ? SHP_RED : SHP_INK);
+    if(done){ shpText(g, rows.map(r => r[0]).join(', ') + (d ? ' für ' + name : ''), 600, 46, 34, 900, 3, 540, y + 20, 1.3, SHP_INK); } else stuRows(g, rows, y + 34);
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  if(!done && d) out.push(shpRedCard(heart, inGerman(() => t('give_wish_title', { name })), inGerman(() => t('give_wish_text', { name })), URL_T));
+  const made = await shpPack(out, (done ? 'wunsch-erfuellt-' : 'wunsch-') + stuSlug(name));
+  made.id = key;
+  made.caption = done ? `${inGerman(() => t('give_wish_funded'))} ${rows.map(r => r[0]).join(', ')}${d ? ' für ' + name : ''}`
+    : `${title}\n${rows.map(r => `${r[0]}: ${r[1]}`).join('\n')}\n\nhttps://${URL_T}`;
+  return made;
+}
+async function stuMakeTransport(id){
+  const tr = (adminTransports || []).find(x => x.id === id); if(!tr) throw new Error('transport');
+  const dogs = (tr.dog_ids || []).map(anyDogById).filter(Boolean), past = String(tr.transport_date || '') <= new Date().toISOString().slice(0, 10);
+  const when = (() => { try{ return new Date(String(tr.transport_date) + 'T12:00:00').toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric' }); }catch(_){ return ''; } })();
+  const withPh = dogs.filter(mainPhoto).slice(0, 9), [heart, ...imgs] = await Promise.all([shpPrep()].concat(withPh.map(stuDogPhoto)));
+  const W = 1080, URL_T = 'einherzfuerhunde.com/vermittlung', out = [], title = past ? 'Gut angekommen!' : 'Bald geht es los', sub = (past ? 'Transport vom ' : 'Transport am ') + when;
+  // 1: all dogs in a grid, title and date under it
+  { const [c, g] = shpCanvas('#fff'), n = Math.max(1, withPh.length), cols = n <= 1 ? 1 : n <= 4 ? 2 : 3, rws = Math.ceil(n / cols), gap = 14, x0 = 60, tw = W - 120, gh = 860;
+    const tw1 = (tw - gap * (cols - 1)) / cols, th1 = (gh - gap * (rws - 1)) / rws;
+    withPh.forEach((d, i) => { const x = x0 + (i % cols) * (tw1 + gap), y = 60 + Math.floor(i / cols) * (th1 + gap); g.save(); kastRound(g, x, y, tw1, th1, 26); g.clip(); if(imgs[i]){ const [fx, fy] = stuFocus(d); stuCover(g, imgs[i], x, y, tw1, th1, fx, fy); } else { g.fillStyle = SHP_CREAM; g.fillRect(x, y, tw1, th1); } g.restore(); });
+    if(!withPh.length){ g.fillStyle = SHP_CREAM; kastRound(g, x0, 60, tw, gh, 26); g.fill(); }
+    shpSticker(g, heart, 84, 84, 120);
+    let y = 60 + gh + 46;
+    y = shpText(g, title, 800, 80, 56, 940, 1, W / 2, y, 1.1, SHP_RED) + 6;
+    y = shpText(g, sub + ' · ' + dogs.length + (dogs.length === 1 ? ' Hund' : ' Hunde'), 600, 40, 30, 940, 1, W / 2, y, 1.3, SHP_INK) + 8;
+    shpText(g, dogs.map(d => d.name).join(', '), 500, 34, 26, 920, 2, W / 2, y, 1.32, '#444');
+    shpFoot(g, URL_T, SHP_RED); out.push(c); }
+  // 2..: one picture per dog (up to 6)
+  withPh.slice(0, 6).forEach((d, i) => {
+    const [c, g, y] = stuPhotoTop(heart, imgs[i], d, 200, past ? d.name + ' ist angekommen' : d.name + ' reist am ' + when.replace(/ \d{4}$/, ''));
+    void y; shpFoot(g, URL_T, SHP_RED); out.push(c);
+  });
+  const made = await shpPack(out, 'transport-' + String(tr.transport_date || '').slice(0, 10));
+  made.id = id; made.caption = `${title} ${sub}: ${dogs.map(d => d.name).join(', ')}\n\n${PUBLIC_PORTAL_URL}`;
+  return made;
+}
+// Spendenaktionen: the running ones from the public list (Rescue Center has its own tile with the website's total)
+function stuAktionen(){ return (camp.list || []).filter(c => c.slug !== 'jerrys-rescue-center'); }
+function stuAktionPhoto(c, small){ return c.photo ? (small ? thumbUrl(c.photo) : c.photo) : `${SHP_WWW}g/${CA_PHOTO[c.occasion] || 'b24'}.webp`; }
+async function stuMakeAktion(slug){
+  const c = stuAktionen().find(x => x.slug === slug); if(!c) throw new Error('aktion');
+  const quiet = campaignQuiet(c), L = caLook(c), [fx, fy] = (L.pos || '50% 35%').split(' ').map(v => (parseFloat(v) || 50) / 100);
+  const [heart, img] = await Promise.all([shpPrep(), socImg(stuAktionPhoto(c))]);
+  const W = 1080, goal = Number(c.goal_cents) || 1, raised = Number(c.raised_cents) || 0, pct = Math.round(raised * 100 / goal), n = Number(c.donors) || 0;
+  const eyebrow = inGerman(() => quiet ? t('cm_eyebrow') : t('ca_eyebrow') + ' · ' + t('ca_occ_' + (CA_OCC.includes(c.occasion) ? c.occasion : 'andere')));
+  const by = c.organizer ? inGerman(() => quiet ? t('cm_by', { name: c.organizer }) : t('ca_by', { name: c.organizer })) : '';
+  const [cv, g] = shpCanvas('#fff'), th = shpTextH(g, c.title, 800, 70, 48, 940, 2, 1.1), ph = 1200 - (44 + 58 + th + (by ? 53 : 0) + 34 + 74 + 46 + 34);   // everything ends above the address line
+  if(img){ if(L.fit === 'contain'){ g.fillStyle = SHP_CREAM; g.fillRect(0, 0, W, ph); const iw = img.width, ih = img.height, sc = Math.min(W / iw, ph / ih); g.drawImage(img, (W - iw * sc) / 2, (ph - ih * sc) / 2, iw * sc, ih * sc); } else stuCover(g, img, 0, 0, W, ph, fx, fy); }
+  else { g.fillStyle = SHP_CREAM; g.fillRect(0, 0, W, ph); }
+  shpSticker(g, heart, 56, 50, 150);
+  let y = ph + 44;
+  g.font = '700 30px ' + SHP_FONT; g.fillStyle = SHP_RED; g.textAlign = 'center'; g.fillText(eyebrow.toUpperCase(), W / 2, y); y += 58;
+  y = shpText(g, c.title, 800, 70, 48, 940, 2, W / 2, y, 1.1, SHP_INK);
+  if(by) y = shpText(g, by, 500, 36, 28, 900, 1, W / 2, y + 10, 1.2, '#444');
+  // the bar like on the page: amount, of goal, percent or "Ziel erreicht!"
+  y += 34; const x0 = 110, x1 = 970;
+  g.textAlign = 'left'; g.font = '800 50px ' + SHP_FONT; g.fillStyle = SHP_INK; const big = stuEur(raised); g.fillText(big, x0, y);
+  const bw = g.measureText(big).width; g.font = '500 34px ' + SHP_FONT; g.fillStyle = '#555'; g.fillText(' von ' + stuEur(goal), x0 + bw, y + 13);
+  g.textAlign = 'right'; g.font = '800 38px ' + SHP_FONT; g.fillStyle = SHP_RED; g.fillText(pct < 100 ? pct + ' %' : quiet ? 'Danke' : 'Ziel erreicht!', x1, y + 8);
+  y += 74; g.fillStyle = '#EEE'; kastRound(g, x0, y, x1 - x0, 26, 13); g.fill();
+  const w = (x1 - x0) * Math.min(1, Math.max(pct / 100, raised ? .03 : 0)); if(w){ g.fillStyle = SHP_RED; kastRound(g, x0, y, Math.max(26, w), 26, 13); g.fill(); }
+  g.textAlign = 'center'; g.font = '500 30px ' + SHP_FONT; g.fillStyle = '#555'; g.fillText(n === 1 ? '1 Spende' : n + ' Spenden', W / 2, y + 46);
+  shpFoot(g, 'einherzfuerhunde.com', SHP_RED);
+  const made = await shpPack([cv], 'spendenaktion-' + stuSlug(c.title));
+  made.id = slug; made.caption = `${c.title}${by ? '\n' + by : ''}\n${stuEur(raised)} von ${stuEur(goal)} · ${n === 1 ? '1 Spende' : n + ' Spenden'}\n\n${campaignShareUrl(c.slug)}`;
+  return made;
+}
+// lost dogs (SQL 51, reported by families in the app): open ones and the ones found in the last 30 days
+async function stuLoadLost(){
+  try{ const { data, error } = await sb.rpc('admin_lost_list', { p_password: adminPassword, p_filter: 'all' }); stuLost = error ? [] : ((data && data.items) || []); }catch(_){ stuLost = []; }
+}
+function stuLostList(){ const old = Date.now() - 30 * 864e5; return (stuLost || []).filter(l => l.status === 'open' || (l.status === 'found' && new Date(l.updated_at).getTime() > old)); }
+function stuLostPhone(l){ const p = String(l.phone || '').trim(); return p.replace(/[^\d+]/g, '').length >= 5 ? p : ''; }
+function stuLostDate(v){ try{ return new Date(v).toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric' }); }catch(_){ return fmtDateDE(v); } }
+async function stuMakeLost(id){
+  const l = stuLostList().find(x => x.id === id); if(!l) throw new Error('lost');
+  const d = l.dog_id && anyDogById(l.dog_id), dd = d || { photoFocus: '50% 40%' }, W = 1080, out = [];
+  const [heart, img] = await Promise.all([shpPrep(), l.dog_photo ? socImg(l.dog_photo) : null]);
+  if(l.status === 'open'){
+    // like the app's search poster: red band VERMISST, photo, name, when and where, the family's words, whom to tell
+    const [c, g] = shpCanvas('#fff'), phone = stuLostPhone(l), contact = phone || 'vermittlung@einherzfuerhunde.com';
+    const when = `Entlaufen am ${stuLostDate(l.lost_at)} in ${l.place}`, note = String(l.note || '').trim();
+    const whenH = shpTextH(g, when, 600, 38, 30, 940, 2, 1.25), noteH = note ? shpTextH(g, note, 400, 32, 26, 940, 3, 1.3) + 14 : 0;
+    const boxH = 170, band = 170, ph = 1350 - band - 30 - 24 - 96 - 10 - whenH - noteH - 30 - boxH - 150;
+    g.fillStyle = SHP_RED; g.fillRect(0, 0, W, band);
+    g.font = '900 118px ' + SHP_FONT; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VERMISST', W / 2, band / 2 + 4); g.textBaseline = 'top';
+    const py = band + 30; g.save(); kastRound(g, 50, py, W - 100, ph, 26); g.clip();
+    if(img){ const [fx, fy] = stuFocus(dd); stuCover(g, img, 50, py, W - 100, ph, fx, fy); } else { g.fillStyle = SHP_CREAM; g.fillRect(50, py, W - 100, ph); } g.restore();
+    let y = py + ph + 24;
+    const chip = l.chipped != null ? !!l.chipped : !!(d && d.chipped);
+    g.font = '800 84px ' + SHP_FONT; const nf = kastFit(g, l.dog_name, '800 {s}px ' + SHP_FONT, 84, 52, chip ? 640 : 940, 1);
+    g.font = '800 ' + nf.size + 'px ' + SHP_FONT; const nw = g.measureText(nf.lines[0]).width, pw = chip ? 220 : 0, tx = (W - nw - (chip ? pw + 24 : 0)) / 2;
+    g.textAlign = 'left'; g.fillStyle = SHP_INK; g.fillText(nf.lines[0], tx, y);
+    if(chip){ const cx = tx + nw + 24, cy = y + (nf.size - 56) / 2 + 6; g.lineWidth = 4; g.strokeStyle = SHP_INK; kastRound(g, cx, cy, pw, 56, 28); g.stroke(); g.font = '700 30px ' + SHP_FONT; g.textAlign = 'center'; g.fillText('Gechippt', cx + pw / 2, cy + 12); }
+    y += 96 + 10;
+    y = shpText(g, when, 600, 38, 30, 940, 2, W / 2, y, 1.25, SHP_INK);
+    if(note) y = shpText(g, note, 400, 32, 26, 940, 3, W / 2, y + 14, 1.3, '#444');
+    y += 30; g.lineWidth = 5; g.strokeStyle = SHP_RED; kastRound(g, 50, y, W - 100, boxH, 24); g.stroke();
+    shpText(g, 'Gesehen? Bitte nicht anfassen oder hinterherlaufen, sondern gleich melden:', 600, 30, 24, 900, 2, W / 2, y + 22, 1.25, SHP_INK);
+    shpText(g, contact, 800, phone ? 56 : 40, 30, 900, 1, W / 2, y + boxH - (phone ? 76 : 64), 1.1, SHP_RED);
+    shpFoot(g, 'Bitte teilen · einherzfuerhunde.com', SHP_INK); out.push(c);
+    const made = await shpPack(out, 'vermisst-' + stuSlug(l.dog_name));
+    made.id = id; made.caption = `VERMISST: ${l.dog_name}\n${when}${chip ? '. Gechippt.' : ''}${note ? '\n' + note : ''}\n\nGesehen? Bitte nicht anfassen oder hinterherlaufen, sondern gleich melden: ${contact}\n\nBitte teilen!`;
+    return made;
+  }
+  const [c, g, y] = stuPhotoTop(heart, img, dd, 230, l.dog_name + ' ist wieder da!', SHP_RED);
+  shpText(g, 'Danke an alle, die geteilt haben.', 600, 40, 30, 900, 1, W / 2, y + 14, 1.2, SHP_INK);
+  shpFoot(g, 'einherzfuerhunde.com', SHP_RED); out.push(c);
+  const made = await shpPack(out, 'wieder-da-' + stuSlug(l.dog_name));
+  made.id = id; made.caption = `${l.dog_name} ist wieder da! Danke an alle, die geteilt haben.`;
+  return made;
+}
+function stuSlug(s){ return String(s || 'bild').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'bild'; }
+const STU_MAKE = { pate: stuMakePate, wish: stuMakeWish, transport: stuMakeTransport, aktion: stuMakeAktion, lost: stuMakeLost };
+
+// the tab: start page with tiles, or the part that is open
+function stuHubHTML(){
+  const sec = stuSec();
+  if(sec === 'full') return `<button type="button" class="adm-back" data-action="adm-sec" data-tab="social" data-sec="">‹ ${t('stu_back')}</button>${socFullHTML(false)}`;
+  if(sec === 'wish' && !isFullAdmin()) admSecOpen.social = '';   // wishes come from the Spenden list: full admins only, like that tab
+  else if(sec && STU_TILES.includes(sec)) return `<section class="adm-sec stu-sec" data-sec="${sec}"><button type="button" class="adm-back" data-action="adm-sec" data-tab="social" data-sec="">‹ ${t('stu_back')}</button>
+    <h2 class="stu-h2">${t('stu_t_' + sec)}</h2>${sec === 'dog' ? stuDogHTML() : stuSetHTML(sec)}</section>`;
+  return `<div class="admin-header"><h1 class="page-title" style="font-size:1.6rem;">${t('stu_title')}</h1></div>
+    <p class="page-lede" style="margin-bottom:6px;">${t('stu_lede')}</p>
+    <h2 class="adm-what">${t('stu_what')}</h2>
+    <div class="adm-tiles adm-home">${STU_TILES.filter(k => k !== 'wish' || isFullAdmin()).map(k => `<button type="button" class="adm-tile ${k === 'full' ? 'rare' : ''}" data-action="adm-sec" data-tab="social" data-sec="${k}"><span><b>${t('stu_t_' + k)}</b><small>${t('stu_t_' + k + '_sub')}</small></span></button>`).join('')}</div>`;
+}
+function stuCaptionOf(kind){ return (shp[kind] || {}).caption || ''; }
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest && e.target.closest('[data-action^="stu-"]'); if(!el) return;
+  const a = el.getAttribute('data-action'), id = el.getAttribute('data-id');
+  if(a === 'stu-dog'){ const d = state.dogs.find(x => x.id === id); if(d) stuOpenDog(d); return; }
+  if(a === 'stu-dog-reset'){ stuPick = null; socPreview = { id: null, url: null, photo: null, strip: {} }; render(); return; }
+  if(a === 'stu-look'){ const L = stuLookOf(el.getAttribute('data-val')); if(L){ Object.assign(soc, L); socSave(); render(); socRefreshSoon(0, true); } return; }
+  if(!session.admin) return;
+  if(a === 'stu-full'){ const d = state.dogs.find(x => x.id === id); admGo('social', 'full'); if(d) socShowPreview(d); return; }
+  if(a === 'stu-pate' || a === 'stu-wish' || a === 'stu-transport' || a === 'stu-he' || a === 'stu-aktion' || a === 'stu-lost'){ const kind = a.slice(4); await shpRun(kind, id); return; }
+  if(a === 'stu-set-reset'){ const k = el.getAttribute('data-kind'), S = shp[k]; if(S && S.items) S.items.forEach(x => URL.revokeObjectURL(x.url)); shp[k] = null; render(); return; }
+  if(a === 'stu-wish-mode'){ stuWishMode = el.getAttribute('data-val'); shp.wish = null; render(); return; }
+  if(a === 'stu-copy'){ copyText(stuCaptionOf(el.getAttribute('data-kind')), t('stu_text_copied')); return; }
 });
 function kastFundedToast(r){ ((r && r.funded) || []).forEach(x => toast(t('kast_funded_toast', { no: x.no }))); }
 document.addEventListener('click', async (e) => {
