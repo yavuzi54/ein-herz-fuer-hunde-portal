@@ -3753,7 +3753,7 @@ function viewContract(){
   if(applicant.contractSubmission){
     const c = applicant.contractData;
     const dateLocale = lang==='de' ? 'de-DE' : 'en-GB';
-    const deposit = c && c.fees ? c.fees.deposit : (applicant.contractTerms && applicant.contractTerms.feeDeposit) || 150;
+    const deposit = c && c.fees ? c.fees.deposit : ((applicant.contractTerms || {}).feeDeposit ?? 150);   // ?? keeps a deposit of 0 (code check 31 Dec 2026)
     const ref = `Anzahlung ${dog ? dog.name : ''}, ${applicant.name}`;
     return `
     <section class="section">
@@ -3787,7 +3787,7 @@ function viewContract(){
   const parts = String(applicant.name || '').trim().split(/\s+/);
   const firstName = parts.length > 1 ? parts.slice(0, -1).join(' ') : parts[0] || '';
   const lastName = parts.length > 1 ? parts[parts.length - 1] : '';
-  const total = Number(terms.feeTotal || 430), deposit = Number(terms.feeDeposit || 150);
+  const total = Number(terms.feeTotal ?? 430), deposit = Number(terms.feeDeposit ?? 150);   // ?? keeps 0 (code check 31 Dec 2026)
   const dogRow = (a, b) => `<div class="cf-fact"><span>${a}</span><b>${esc(b) || '-'}</b></div>`;
   const field = (name, label, value, type='text', extra='') =>
     `<div class="field"><label for="cf_${name}">${label}</label><input id="cf_${name}" type="${type}" name="${name}" value="${esc(value||'')}" required ${extra}></div>`;
@@ -9455,7 +9455,11 @@ document.addEventListener('change', async (e) => {
     // adoption completed: offer to mark the dog as adopted
     const dog = next === 'completed' && a.chosenDogId ? state.dogs.find(d => d.id === a.chosenDogId) : null;
     if(dog && dog.status !== 'vermittelt' && confirm(t('stage_mark_dog_adopted', { dog: dog.name }))){
-      const { error: dErr } = await sb.rpc('admin_save_dog', { p_password: adminPassword, p_id: dog.id, p_row: dogToRow({ ...dog, status: 'vermittelt' }) });
+      // code check 31 Dec 2026: admin_save_dog writes the whole row, so load the dog fresh first, or newer edits are overwritten
+      await refreshDogs();
+      const fresh = !state.dogsError && anyDogById(dog.id);
+      const { error: dErr } = fresh ? await sb.rpc('admin_save_dog', { p_password: adminPassword, p_id: dog.id, p_row: dogToRow({ ...fresh, status: 'vermittelt' }) })
+        : { error: { message: t('load_error') } };
       if(dErr) toast(adminErr(dErr)); else await refreshDogs();
     }
     await refreshApplicantsAsAdmin(); render(); toast(t('toast_status_updated'));
@@ -10127,6 +10131,8 @@ document.addEventListener('submit', async (e) => {
 
   if(e.target.id === 'dogForm'){
     e.preventDefault();
+    // code check 31 Dec 2026: saving while a photo still uploads dropped that photo without a word
+    if(adminDogFormPhotoLoading.some(Boolean)){ toast(t('story_wait_upload')); return; }
     const f = new FormData(e.target);
     // Birth date from the month/year dropdowns. Old free-text values are kept if nothing new is chosen.
     const oldDog = adminEditingDog !== 'new' ? anyDogById(adminEditingDog) : null;
@@ -11756,9 +11762,10 @@ function postEditSync(){
   postEdit.title = String(fd.get('title') || ''); postEdit.body = String(fd.get('body') || ''); postEdit.audience = String(fd.get('audience') || 'public'); postEdit.jerry = !!fd.get('jerry');
 }
 document.addEventListener('keydown', e => {
-  if(e.key === 'Enter' && e.target && e.target.name === 'revise' && e.target.closest && e.target.closest('#postForm')){
-    e.preventDefault(); const b = document.querySelector('[data-action=post-revise]'); if(b) b.click();
-  }
+  // code check 31 Dec 2026: Enter in ANY one-line field of the post form used to press its first submit button, "Veröffentlichen"
+  if(e.key !== 'Enter' || !e.target || e.target.tagName !== 'INPUT' || !e.target.closest || !e.target.closest('#postForm')) return;
+  e.preventDefault();
+  if(e.target.name === 'revise'){ const b = document.querySelector('[data-action=post-revise]'); if(b) b.click(); }
 });
 document.addEventListener('input', e => {
   if(postEdit && e.target.closest && e.target.closest('#postForm') && (e.target.name === 'title' || e.target.name === 'body')){
@@ -14404,14 +14411,15 @@ function kastLive(f){
   const id = f.getAttribute('data-kast-round'), r = adminKast && (adminKast.rounds || []).find(x => x.id === id), E = f.elements, km = !!(E.cur && E.cur.value === 'km'), typed = kastDirty(f) || km;
   f.querySelectorAll('[data-kast-unsaved]').forEach(x => { x.hidden = !typed; });
   const box = document.querySelector(`[data-kast-split="${CSS.escape(id)}"]`); if(!r || !box || !E.spent) return;
-  const c = n => E[n].value.trim() === '' ? null : kastCents(E[n].value, km);
+  const c = n => E[n].value.trim() === '' ? null : km && E[n].value.trim() === E[n].defaultValue.trim() ? r[n + '_cents'] : kastCents(E[n].value, km);
   box.innerHTML = kastSplitHTML(typed ? { ...r, spent_cents: c('spent') || 0, invoice_cents: c('invoice') } : r, typed);
 }
 async function kastSaveRound(f, auto){   // auto = saved along with a line or file: an untouched € amount is not read as KM
   const id = f.getAttribute('data-kast-round'), v = n => f.elements[n] ? f.elements[n].value.trim() : undefined, row = {}; let warn = '';
   ['vet', 'note', 'started_on', 'completed_on', 'dogs', 'cats'].forEach(n => { if(v(n) !== undefined) row[n] = v(n); });
   const km = !!(f.elements.cur && f.elements.cur.value === 'km');   // amounts typed in KM (1 € = 1.94 KM, bank rate)
-  const skip = n => auto && km && v(n) !== undefined && v(n) === f.elements[n].defaultValue;
+  // code check 31 Dec 2026: an untouched amount is the stored € value on EVERY save, not only an auto save; reading it as KM divided it by 1.94 again
+  const skip = n => km && v(n) !== undefined && v(n) === f.elements[n].defaultValue.trim();
   if(v('spent') !== undefined && !skip('spent')) row.spent_cents = v('spent') === '' ? '' : String(kastCents(v('spent'), km));
   if(v('goal') !== undefined) row.goal_cents = String(Math.round(Number(v('goal')) * 100));
   if(v('slots') !== undefined) row.slots = v('slots');

@@ -223,7 +223,8 @@ async function webhook(req, res) {
         break;
       }
       case 'charge.dispute.created':                     // SEPA chargeback (bank returned the money): tell the team
-        try { await sendEmail(TEAM_EMAIL(), givingTemplates.sepaTeam({ kind: 'dispute', amount: o.amount, reason: o.reason, id: o.charge })); } catch (e) { console.error('dispute mail', e.message); }
+        // no try/catch: if this mail fails, the webhook answers 500 and Stripe sends the event again (code check 31 Dec 2026)
+        await sendEmail(TEAM_EMAIL(), givingTemplates.sepaTeam({ kind: 'dispute', amount: o.amount, reason: o.reason, id: o.charge }));
         break;
       case 'invoice.paid': {
         const sub = o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription);
@@ -254,7 +255,9 @@ async function webhook(req, res) {
     // Anything else (network, Supabase down): 500, so Stripe tries again later.
     console.error('pay webhook', ev.type, e.message);
     if (missingFn(e)) return res.status(500).json({ error: 'retry' });   // the SQL file was not run yet: Stripe tries again later
-    if (e.status && e.status < 500) return res.status(200).json({ received: true, ignored: e.message });
+    // Only a real database "raise" (P0001) or bad data (class 22) is final. A 401/403/408/429 or a network fault
+    // must give 500, or Stripe stops retrying and a paid donation is never booked (code check 31 Dec 2026).
+    if (isFinalDbError(e)) return res.status(200).json({ received: true, ignored: e.message });
     return res.status(500).json({ error: 'retry' });
   }
   return res.status(200).json({ received: true });
@@ -518,4 +521,10 @@ async function campaignPreview(req, res, b) {
   catch (e) { return res.status(/Passwort/.test(e.message) ? 401 : 400).json({ error: e.message }); }
   const m = givingTemplates.campaignLive(c);
   return res.status(200).json({ ok: true, subject: m.subject, html: m.html, to: c.organizer_email });
+}
+
+// A database error that will be the same on every retry (exported for tests/t361).
+export function isFinalDbError(e) {
+  const c = e && typeof e.code === 'string' ? e.code : '';
+  return c === 'P0001' || /^22/.test(c);
 }

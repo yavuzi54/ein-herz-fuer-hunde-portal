@@ -22,6 +22,7 @@ export async function rpc(fn, args) {
     const msg = (data && data.message) || text || `HTTP ${r.status}`;
     const err = new Error(msg);
     err.status = r.status;
+    err.code = data && typeof data === 'object' ? data.code : undefined;   // Postgres error code, e.g. P0001 = a plain "raise exception"
     throw err;
   }
   return data;
