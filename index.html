@@ -6,6 +6,8 @@
 <title>Ein Herz für Hunde: Vermittlungsportal</title>
 <style>
 /* Schriften liegen im Portal selbst (fonts/): keine Anfrage an Google oder andere Dritte (DSGVO). SIL Open Font License. */
+@font-face{font-family:'Young Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/youngserif-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Young Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/youngserif-latin-bs.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD, U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E}
 @font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Familjen Grotesk';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/familjen-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -2131,6 +2133,90 @@
     .adm-menu-jump{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;margin:-24px -18px 18px;padding:10px 18px;width:calc(100% + 36px);border:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,0.96);backdrop-filter:blur(6px);font:inherit;font-size:0.88rem;color:var(--ink);text-align:left;}
     .adm-menu-jump .adm-ic{width:20px;height:20px;} .adm-menu-jump b{margin-left:auto;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   }
+  /* ---------- visitor pages, 31 Dec 2026: the website's heading font, dog list and dog profile. Phone first. ---------- */
+  html.vis{--serif:'Young Serif',Georgia,'Times New Roman',serif;}
+  html.vis h1,html.vis h2,html.vis h3,html.vis h4,html.vis .dog-name{font-family:var(--serif);font-synthesis:none;font-feature-settings:"lnum" 1;letter-spacing:-0.03em;}
+  html.vis .page-title{line-height:1.05;}
+  .plist .page-lede{margin-bottom:22px;}
+  .plist .dog-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:20px;}
+  .plist .dog-card{display:flex;flex-direction:column;border-radius:20px;}
+  .plist .dog-photo{aspect-ratio:1/1;}
+  .plist .dog-body{padding:16px 18px 0;}
+  .plist .dog-name{font-size:1.5rem;line-height:1.1;margin:0;}
+  .plist .dog-meta{font-size:0.92rem;line-height:1.45;color:#3A3A3A;margin:6px 0 0;}
+  .plist .dog-place{display:flex;align-items:center;gap:5px;font-size:0.88rem;color:var(--ink-soft);margin-top:4px;}
+  .plist .dog-place svg{width:13px;height:13px;flex:none;color:#D2223E;}
+  .plist .dog-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:0.92rem;line-height:1.5;margin:12px 0 0;}
+  .plist .dog-badges{margin-top:12px;} .plist .dog-badges:empty{display:none;}
+  .plist .dog-badges .badge-coop{position:relative;z-index:1;}
+  .plist .badge.on-photo{position:absolute;left:10px;top:10px;z-index:1;font-size:0.78rem;padding:5px 11px;}
+  .plist .profile-link{margin-top:auto;padding:16px 18px 18px;font-size:0.95rem;}
+  .plist .profile-link::after{content:'';position:absolute;inset:0;border-radius:18px;}   /* the whole card opens the profile */
+  .plist .profile-link:focus-visible{outline:none;} .plist .profile-link:focus-visible::after{outline:3px solid #D2223E;outline-offset:-3px;}
+  .prof .btn-ghost{margin-bottom:16px;}
+  .prof .page-title{font-size:clamp(2.6rem,5vw,4rem);margin:0 0 6px;}
+  .prof .prof-meta{font-size:1.05rem;color:#3A3A3A;margin:0 0 14px;}
+  .prof .profile-hero-photo{aspect-ratio:1/1;border-radius:24px;}
+  .prof .profile-hero-photo > img{object-fit:cover;}
+  .prof .zoom-hint{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(17,17,17,0.6);}
+  .prof .zoom-hint svg{width:18px;height:18px;}
+  .prof .gallery-nav{width:44px;height:44px;}
+  .prof-cta{margin:22px 0 0;}
+  .prof-cta > .btn-primary{display:block;width:100%;text-align:center;font-size:1.05rem;padding:15px 20px;}
+  .prof-access{margin:12px 0 0;text-align:center;}
+  .prof-share{display:flex;flex-wrap:wrap;gap:4px 22px;margin:18px 0 0;}
+  .prof-share button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:#111111;font:inherit;font-weight:600;font-size:0.95rem;cursor:pointer;}
+  .prof-share .follow-btn.on,.prof-share .follow-btn.on span{color:#D2223E;background:none;}
+  .prof-share svg{width:17px;height:17px;color:#D2223E;}
+  .prof-share span{text-decoration:underline;text-decoration-color:#D2223E;text-decoration-thickness:2px;text-underline-offset:4px;}
+  .prof .profile-traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 30px;border-top:1.5px solid #111111;}
+  .prof .profile-trait{padding:13px 10px 13px 0;border-bottom:1px solid rgba(17,17,17,0.16);}
+  .prof .profile-trait span{font-size:0.82rem;line-height:1.3;} .prof .profile-trait b{font-size:1.05rem;overflow-wrap:anywhere;}
+  .prof h2.prof-h{font-size:1.7rem;line-height:1.1;margin:0 0 12px;}
+  .prof .prof-text{color:#2B2B2B;font-size:1.05rem;line-height:1.65;white-space:pre-line;margin:0 0 22px;}
+  .prof .profile-locked{border:0;background:#F3F3F3;border-radius:20px;padding:20px;}
+  .prof .profile-locked .lock-row{color:#111111;font-size:1rem;} .prof .profile-locked p{color:#444444;font-size:0.95rem;line-height:1.55;margin:0;}
+  .prof .give-wrap{margin-top:34px;}
+  .prof .give-block{border:0;border-radius:24px;background:#F3F3F3;padding:clamp(24px,4vw,40px);}
+  .prof .give-eyebrow{text-transform:none;letter-spacing:0;font-size:0.95rem;color:#D2223E;}
+  .prof .give-h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.08;text-wrap:balance;}
+  .prof .give-card{border-width:1.5px;} .prof .give-card.is-done{background:transparent;border:1.5px solid rgba(17,17,17,0.16);opacity:1;}
+  .prof .give-cta::after{content:none;}
+  .prof-more{max-width:760px;margin-top:36px;}
+  .prof-more details{border-top:1.5px solid #111111;}
+  .prof-more details:last-of-type{border-bottom:1.5px solid #111111;margin-bottom:22px;}
+  .prof-more summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;cursor:pointer;list-style:none;}
+  .prof-more summary::-webkit-details-marker{display:none;}
+  .prof-more summary h2{margin:0;font-size:1.35rem;line-height:1.2;}
+  .prof-more summary::after{content:'';flex:none;width:18px;height:18px;background:linear-gradient(#D2223E,#D2223E) center/100% 2.5px no-repeat,linear-gradient(#D2223E,#D2223E) center/2.5px 100% no-repeat;}
+  .prof-more details[open] > summary::after{background:linear-gradient(#D2223E,#D2223E) center/100% 2.5px no-repeat;}
+  .prof-more summary:focus-visible{outline:3px solid #D2223E;outline-offset:2px;border-radius:6px;}
+  .prof-more .in{padding:0 0 24px;color:#333333;line-height:1.65;}
+  .prof-more .in p{margin:0 0 14px;white-space:pre-line;} .prof-more .in p:last-child{margin-bottom:0;}
+  .prof-more ul{list-style:none;margin:0;padding:0;} .prof-more li{padding:12px 0;border-top:1px solid rgba(17,17,17,0.14);line-height:1.5;}
+  .prof-legal{font-size:0.85rem;line-height:1.55;color:var(--ink-soft);margin:0 0 16px;}
+  .prof-follow{color:#333333;margin:0 0 24px;line-height:1.6;} .prof-follow a{color:#111111;font-weight:700;text-decoration:underline;text-decoration-color:#D2223E;text-decoration-thickness:2px;text-underline-offset:4px;}
+  @media (min-width:761px){ .prof .profile-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);} }
+  @media (max-width:760px){
+    .plist .ill-head{width:104px;}
+    .plist .coop-tabs{flex-wrap:nowrap;margin-bottom:10px;} .plist .coop-tab{min-width:0;}
+    .plist .filter-search{max-width:none;font-size:1rem;padding:12px 18px;}
+    /* one line of filters that can be swiped, instead of three */
+    .plist .chip-row{flex-wrap:nowrap;overflow-x:auto;margin:10px -18px 0;padding:2px 18px;scrollbar-width:none;}
+    .plist .chip-row::-webkit-scrollbar{display:none;} .plist .chip-row > *{flex:none;} .plist .chip{padding:9px 14px;font-size:0.88rem;}
+    .plist .dog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;margin-top:16px;}
+    .plist .dog-card{border:0;border-radius:0;background:none;overflow:visible;}
+    .plist .dog-card:hover{transform:none;}
+    .plist .dog-photo{border-radius:18px;aspect-ratio:4/5;}
+    .plist .dog-body{padding:10px 2px 0;}
+    .plist .dog-name{font-size:1.4rem;} .plist .dog-meta{font-size:0.88rem;margin-top:4px;} .plist .dog-place{font-size:0.85rem;margin-top:3px;}
+    .plist .dog-desc,.plist .dog-meta .br{display:none;}
+    .plist .profile-link{position:absolute;inset:0;padding:0;margin:0;font-size:0;} .plist .dog-badges .badge-coop{z-index:2;}
+    .prof{padding-top:14px;}
+    .prof .profile-hero-photo{aspect-ratio:1/1.05;}
+    .prof .profile-layout{gap:18px;}
+    .prof .give-block{border-radius:22px;}
+  }
 </style>
 <script>/* Deep link (e.g. ?view=hunde from the website menu): hide the built-in start page until the right page is drawn, so the start page never flashes first. */
 /* 9 Dec 2026: hide on EVERY load (also the start page), the built-in HTML has drawn placeholder dogs that flashed before the real ones. Safety: show after 6 s anyway. */
@@ -4062,24 +4148,21 @@ function truncatableDescHTML(d, extraId){
   `;
 }
 
+const pinIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>';
+// public list: photo first, the whole card opens the profile. Status only when it is not simply "available"; kids + garden are shown on the profile
 function publicDogCardHTML(d){
+  const badges = seeksSponsorBadge(d) + coopBadge(d), place = locationLabel(d);
   return `
   <div class="dog-card">
-    ${photoBlock(d)}
+    ${photoBlock(d)}${d.status === 'verfuegbar' ? '' : `<span class="badge status-${esc(d.status)} on-photo">${statusLabel[d.status]}</span>`}
     <div class="dog-body">
-      <div class="dog-name">${esc(d.name)}${sexIcon(d)}</div>
-      <div class="dog-meta">${dogMeta(d)}</div>
-      ${truncatableDescHTML(d)}
-      <div class="dog-badges">
-        <span class="badge status-${esc(d.status)}">${statusLabel[d.status]}</span>
-        ${d.kidsOk ? `<span class="badge">${t('badge_kidfriendly')}</span>`:''}
-        ${d.needsGarden ? `<span class="badge">${t('badge_garden')}</span>`:''}
-        ${locationBadge(d)}
-        ${seeksSponsorBadge(d)}
-        ${coopBadge(d)}
-      </div>
+      <h2 class="dog-name">${esc(d.name)}${sexIcon(d)}</h2>
+      <div class="dog-meta"><span class="br">${esc(d.breed)} · </span>${[ageLabel(d), sizeLabel[d.size]].filter(Boolean).join(' · ')}</div>
+      ${place ? `<div class="dog-place">${pinIcon}<span>${esc(place)}</span></div>` : ''}
+      ${d.desc ? `<div class="dog-desc">${esc(d.desc.slice(0, 220))}</div>` : ''}
+      ${badges.trim() ? `<div class="dog-badges">${badges}</div>` : ''}
     </div>
-    <button class="profile-link" data-action="open-profile" data-id="${d.id}" data-from="alle-hunde">${t('view_profile')}</button>
+    <button class="profile-link" data-action="open-profile" data-id="${d.id}" data-from="alle-hunde" aria-label="${esc(d.name)}: ${t('view_profile')}">${t('view_profile')}</button>
   </div>`;
 }
 
@@ -4145,7 +4228,7 @@ function viewAllDogs(){
   const visible = filtered.slice(0, allDogsShown);
   const hasMore = filtered.length > allDogsShown;
   return `
-  <section class="section">
+  <section class="section plist">
     <div class="wrap">
       ${coop ? `<button type="button" class="link-btn coop-back" data-action="set-public-coop" data-coop="">‹ ${t('coop_back')}</button>` : `${ill('lupe','ill-head')}<h1 class="page-title">${accentLast(t('all_dogs_title'))}</h1>
       <p class="page-lede">${state.dogsError && !sorted.length ? '' : t(sorted.length === 1 ? 'all_dogs_intro_1' : 'all_dogs_intro', {count: sorted.length})}</p>`}
@@ -4247,6 +4330,7 @@ async function shareDog(d){
   copyText(url);
 }
 
+const icPic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/></svg>';
 function viewDogProfile(){
   const d = state.dogs.find(x => x.id === route.dogId);
   if(d && d.status === 'vermittelt' && !session.admin){
@@ -4265,9 +4349,9 @@ function viewDogProfile(){
   const galleryHTML = `
     <div class="profile-hero-photo">
       ${current
-        ? `<div class="profile-hero-backdrop" style="background-image:url('${esc(thumbUrl(current)).replace(/'/g,'%27')}')"></div><img src="${esc(isBlurred ? thumbUrl(current) : current)}" ${!isBlurred && isOptimized(current) ? `srcset="${esc(thumbUrl(current))} 640w, ${esc(current)} 1600w" sizes="(max-width: 760px) 92vw, 560px"` : ''} alt="${esc(d.name)}" class="${isBlurred?'is-blurred':'is-zoomable'}" ${isBlurred?'':`data-action="open-lightbox" data-index="${idx}" aria-label="${esc(d.name)}: ${t('zoom_hint')}"`} onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="profile-hero-fallback">${fallback}</div>`
+        ? `<div class="profile-hero-backdrop" style="background-image:url('${esc(thumbUrl(current)).replace(/'/g,'%27')}')"></div><img src="${esc(isBlurred ? thumbUrl(current) : current)}" ${!isBlurred && isOptimized(current) ? `srcset="${esc(thumbUrl(current))} 640w, ${esc(current)} 1600w" sizes="(max-width: 760px) 92vw, 560px"` : ''} alt="${esc(d.name)}" style="object-position:${current === mainPhoto(d) ? focusPos(d) : '50% 40%'}" class="${isBlurred?'is-blurred':'is-zoomable'}" ${isBlurred?'':`data-action="open-lightbox" data-index="${idx}" aria-label="${esc(d.name)}: ${t('zoom_hint')}"`} onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="profile-hero-fallback">${fallback}</div>`
         : fallback}
-      ${isBlurred ? `<div class="profile-hero-lock">${ic.lock}</div>` : (current ? `<div class="zoom-hint">🔍 ${t('zoom_hint')}</div>` : '')}
+      ${isBlurred ? `<div class="profile-hero-lock">${ic.lock}</div>` : (current ? `<div class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></div>` : '')}
       ${photos.length > 1 ? `
         <button class="gallery-nav gallery-prev" data-action="gallery-prev" aria-label="${t('photo_prev')}">&#8249;</button>
         <button class="gallery-nav gallery-next" data-action="gallery-next" aria-label="${t('photo_next')}">&#8250;</button>
@@ -4289,8 +4373,8 @@ function viewDogProfile(){
 
   const infoHTML = unlocked ? `
     ${factSheetHTML}
-    <div class="form-section-label">${t('about_prefix')}${esc(d.name)}</div>
-    <p style="color:var(--ink-soft);line-height:1.65;white-space:pre-line;margin-bottom:18px;">${esc(d.desc)}</p>
+    <h2 class="prof-h">${t('about_prefix')}${esc(d.name)}</h2>
+    <p class="prof-text">${esc(d.desc)}</p>
     <div class="profile-traits">
       <div class="profile-trait"><span>${t('trait_kids')}</span><b>${d.kidsOk ? t('trait_kids_yes') : t('trait_kids_no')}</b></div>
       <div class="profile-trait"><span>${t('trait_garden')}</span><b>${d.needsGarden ? t('trait_garden_yes') : t('trait_garden_no')}</b></div>
@@ -4298,64 +4382,64 @@ function viewDogProfile(){
     </div>
   ` : `
     ${factSheetHTML}
-    <div class="form-section-label">${t('about_prefix')}${esc(d.name)}</div>
-    <p style="color:var(--ink-soft);line-height:1.65;white-space:pre-line;margin-bottom:18px;">${esc(d.desc)}</p>
+    <h2 class="prof-h">${t('about_prefix')}${esc(d.name)}</h2>
+    <p class="prof-text">${esc(d.desc)}</p>
     <div class="profile-locked">
       <div class="lock-row">${ic.lock}<span>${t('locked_title')}</span></div>
-      <p style="color:var(--ink-soft);font-size:0.88rem;margin-bottom:14px;">${t('locked_desc')}</p>
-      <div class="hero-actions">
-        <button class="btn-secondary share-btn" data-action="share-dog" data-id="${d.id}">${ic.share} ${t('share_dog')}</button>
-        <button class="btn-secondary share-btn" data-action="soc-open" data-id="${d.id}">${t('pub_soc_open')}</button>
-        ${d.adoptable === false ? `<div class="applied-note">${ic2.heart}<span>${t('not_adoptable_note', {name: esc(d.name)})}</span></div>` : session.applicantId && !isSupporterAccount(sessionApplicant())
-          ? (state.applicants.find(a => a.id === session.applicantId && a.chosenDogId === d.id && stageOf(a) !== 'rejected')
-              ? `<div class="applied-note">${ic.check}<span>${t('apply_requested')}</span></div>`
-              : `<button class="btn-primary" data-action="apply-for-dog" data-id="${d.id}">${t('apply_named', {name: esc(d.name)})}</button>`)
-          : `<button class="btn-primary" data-action="apply-for-dog-public" data-id="${d.id}">${t('apply_named', {name: esc(d.name)})}</button>
-             <button class="btn-secondary" data-nav="login">${t('hero_cta_login')}</button>`}
-      </div>
+      <p>${t('locked_desc')}</p>
     </div>
   `;
 
+  // the main step comes right under the name; people whose application is approved go on in "Meine Hunde"
+  const ctaHTML = `
+    ${unlocked ? '' : `<div class="prof-cta">
+      ${d.adoptable === false ? `<div class="applied-note">${ic2.heart}<span>${t('not_adoptable_note', {name: esc(d.name)})}</span></div>` : session.applicantId && !isSupporterAccount(sessionApplicant())
+        ? (state.applicants.find(a => a.id === session.applicantId && a.chosenDogId === d.id && stageOf(a) !== 'rejected')
+            ? `<div class="applied-note">${ic.check}<span>${t('apply_requested')}</span></div>`
+            : `<button class="btn-primary" data-action="apply-for-dog" data-id="${d.id}">${t('apply_named', {name: esc(d.name)})}</button>`)
+        : `<button class="btn-primary" data-action="apply-for-dog-public" data-id="${d.id}">${t('apply_named', {name: esc(d.name)})}</button>
+           <p class="prof-access"><button class="link-btn" data-nav="login">${t('hero_cta_login')}</button></p>`}
+    </div>
+    <div class="prof-share">
+      ${followBtnHTML(d)}
+      <button type="button" data-action="share-dog" data-id="${d.id}">${ic.share}<span>${t('share_dog')}</span></button>
+      <button type="button" data-action="soc-open" data-id="${d.id}">${icPic}<span>${t('pub_soc_open')}</span></button>
+    </div>`}`;
+
   const aboutBlockHTML = `
-  <div class="wrap" style="max-width:760px;margin-top:10px;">
-    <div class="card" style="margin-bottom:20px;">
-      <h3 style="font-family:var(--serif);font-size:1.2rem;margin-bottom:10px;">${t('about_adoption_title')}</h3>
-      <p style="color:var(--ink-soft);line-height:1.6;margin-bottom:14px;white-space:pre-line;">${esc(siteText('about_adoption_text'))}</p>
-      <ul style="margin:0;padding-left:18px;color:var(--ink-soft);line-height:1.8;">
-        ${siteQuestions().map(q => `<li>${esc(q)}</li>`).join('')}
-      </ul>
-    </div>
-    <div class="card" style="margin-bottom:20px;">
-      <h3 style="font-family:var(--serif);font-size:1.2rem;margin-bottom:10px;">${t('process_title')}</h3>
-      <p style="color:var(--ink-soft);line-height:1.6;white-space:pre-line;">${esc(siteText('process_text'))}</p>
-    </div>
-    <p style="font-size:0.8rem;color:var(--ink-soft);margin-bottom:14px;">${esc(siteText('legal_note'))}</p>
-    ${state.siteDocuments.length ? `
-    <div class="card" style="margin-bottom:16px;">
-      <h3 style="font-family:var(--serif);font-size:1.1rem;margin-bottom:12px;">${t('downloads_title')}</h3>
-      ${state.siteDocuments.map(doc => `
-        <a href="${esc(doc.fileUrl)}" target="_blank" rel="noopener" class="download-link">📄 ${esc(doc.label)}</a>
-      `).join('')}
-    </div>` : ''}
-    <p style="font-size:1rem;color:var(--ink-soft);margin-bottom:24px;">
-      ${t('follow_us_more')}
-      <a href="https://www.facebook.com/groups/1578049835685261/" target="_blank" rel="noopener" style="color:var(--clay);font-weight:700;font-size:1.05rem;text-decoration:none;">${t('facebook_group_link')}</a>
-      ·
-      <a href="https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?orgId=25869456" target="_blank" rel="noopener" style="color:var(--clay);font-weight:700;font-size:1.05rem;text-decoration:none;">${t('willhaben_link')}</a>
+  <div class="wrap prof-more">
+    <details open>
+      <summary><h2>${t('about_adoption_title')}</h2></summary>
+      <div class="in"><p>${esc(siteText('about_adoption_text'))}</p>
+      <ul>${siteQuestions().map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>
+    </details>
+    <details>
+      <summary><h2>${t('process_title')}</h2></summary>
+      <div class="in"><p>${esc(siteText('process_text'))}</p></div>
+    </details>
+    ${state.siteDocuments.length ? `<details>
+      <summary><h2>${t('downloads_title')}</h2></summary>
+      <div class="in">${state.siteDocuments.map(doc => `<a href="${esc(doc.fileUrl)}" target="_blank" rel="noopener" class="download-link">${esc(doc.label)}</a>`).join('')}</div>
+    </details>` : ''}
+    <p class="prof-legal">${esc(siteText('legal_note'))}</p>
+    <p class="prof-follow">${t('follow_us_more')}
+      <a href="https://www.facebook.com/groups/1578049835685261/" target="_blank" rel="noopener">${t('facebook_group_link')}</a> ·
+      <a href="https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?orgId=25869456" target="_blank" rel="noopener">${t('willhaben_link')}</a>
     </p>
   </div>
   `;
 
   return `
-  <section class="section">
+  <section class="section prof">
     <div class="wrap">
-      <button class="btn-ghost" data-action="profile-back" style="margin-bottom:20px;">${t('back')}</button>
+      <button class="btn-ghost" data-action="profile-back">${t('back')}</button>
       <div class="profile-layout">
         <div>${galleryHTML}</div>
         <div>
-          <h1 class="page-title" style="margin-bottom:4px;">${esc(d.name)}${sexIcon(d)}</h1>
-          <p style="color:var(--ink-soft);margin-bottom:14px;">${dogMeta(d)}</p>
-          <div class="profile-badges"><span class="badge status-${esc(d.status)}">${statusLabel[d.status]}</span>${seeksSponsorBadge(d)}${coopBadge(d, true)}${followBtnHTML(d)}</div>
+          <h1 class="page-title">${esc(d.name)}${sexIcon(d)}</h1>
+          <p class="prof-meta">${dogMeta(d)}</p>
+          <div class="profile-badges"><span class="badge status-${esc(d.status)}">${statusLabel[d.status]}</span>${unlocked ? '' : (d.kidsOk ? `<span class="badge">${t('badge_kidfriendly')}</span>` : '') + (d.needsGarden ? `<span class="badge">${t('badge_garden')}</span>` : '')}${seeksSponsorBadge(d)}${coopBadge(d, true)}${unlocked ? followBtnHTML(d) : ''}</div>
+          ${ctaHTML}
           ${sponsorBoxHTML(d)}
           ${infoHTML}
         </div>
@@ -8406,11 +8490,11 @@ function adminDogFormOverlay(){
 --------------------------------------------------------- */
 function render(){
   // keep the scroll position of inner scroll panels (social media preview) across re-renders
-  const keepScroll = ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid', '.kast-gal > .kast-animals'].map(q => [...document.querySelectorAll(q)].map(el => [el.scrollTop, el.scrollLeft]));
+  const keepScroll = ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid', '.kast-gal > .kast-animals', '.plist .chip-row'].map(q => [...document.querySelectorAll(q)].map(el => [el.scrollTop, el.scrollLeft]));
   const focusBefore = a11yBefore();
   renderInner();
   illWake(); dogPickPics();
-  ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid', '.kast-gal > .kast-animals'].forEach((q, k) => document.querySelectorAll(q).forEach((el, i) => { const v = keepScroll[k][i]; if(v){ el.scrollTop = v[0]; el.scrollLeft = v[1]; } }));
+  ['.soc-preview-box', '.soc-scenes > div', '.soc-photos > div', '.wl-chips', '.wl-done-grid', '.kast-gal > .kast-animals', '.plist .chip-row'].forEach((q, k) => document.querySelectorAll(q).forEach((el, i) => { const v = keepScroll[k][i]; if(v){ el.scrollTop = v[0]; el.scrollLeft = v[1]; } }));
   a11yAfter(focusBefore);
 }
 /* ---------------------------------------------------------
@@ -8577,6 +8661,7 @@ function renderInner(){
     `;
   }
   const app = document.getElementById('app');
+  document.documentElement.classList.toggle('vis', !['admin','partner','team','contract'].includes(route.view));   // visitor pages use the website's heading font
   let html = '';
   switch(route.view){
     case 'home': html = viewHome(); break;
@@ -11559,6 +11644,15 @@ document.addEventListener('touchend', e => {
   if(!slideTouch || !e.changedTouches.length) return;
   const dx = e.changedTouches[0].clientX - slideTouch.x, dy = e.changedTouches[0].clientY - slideTouch.y, box = slideTouch.box; slideTouch = null;
   if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) multiVideoGo(box, Number(box.getAttribute('data-i')) + (dx < 0 ? 1 : -1), false);
+}, { passive: true });
+
+// swipe left / right on the dog's photo in the profile (phones)
+let profTouch = null;
+document.addEventListener('touchstart', e => { const box = e.target.closest && e.target.closest('.prof .profile-hero-photo'); profTouch = box && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if(!profTouch || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - profTouch.x, dy = e.changedTouches[0].clientY - profTouch.y; profTouch = null;
+  const b = Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && document.querySelector('.prof ' + (dx < 0 ? '.gallery-next' : '.gallery-prev')); if(b) b.click();
 }, { passive: true });
 
 /* ---------- events ---------- */
