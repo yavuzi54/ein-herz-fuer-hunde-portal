@@ -309,7 +309,8 @@ export const SPENDEN_PAGE = 'https://einherzfuerhunde.com/spenden/';   // donati
 export const isEmail = e => typeof e === 'string' && e.length <= 200 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 // A name or title that is mailed to an address someone typed in must not carry a link or an email address
 // (spammers put "Hallo www.cheap-pills.example" into sign-up forms). Security review 20 Dec 2026.
-export const hasLink = v => /(https?:\/\/|www\.|@|\b[a-z0-9-]{2,}\.(com|net|org|info|biz|ru|cn|xyz|top|io|co|me|link|click|shop|site|online|app|de|at|ch|ba)\b)/i.test(String(v || ''));
+// Short links too (bit.ly/x, t.me/x, is.gd/x): any word.word/ counts, and one letter before the dot is enough (security pass 31 Dec 2026).
+export const hasLink = v => /(https?:\/\/|www\.|@|\b[a-z0-9-]+\.[a-z]{2,6}\/|\b[a-z0-9-]+\.(com|net|org|info|biz|ru|cn|xyz|top|io|co|me|ly|gd|to|eu|gl|gg|cc|tk|uk|nl|fr|it|es|pl|link|click|shop|site|online|app|de|at|ch|ba)\b)/i.test(String(v || ''));
 export const lang2 = l => (l === 'en' ? 'en' : 'de');
 const btn = (href, text) => `<p>${mailBtn(href, text)}</p>`;
 
