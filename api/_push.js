@@ -83,7 +83,7 @@ export const TEXTS = {
   },
   // Bosnian: only staff pushes (field staff phones get nothing else). To be checked by a native speaker.
   bs: {
-    task: d => ['Novi zadatak', d ? `Imaš novi zadatak za ${d}.` : 'Imaš novi zadatak.'],
+    task: d => ['Novi zadatak', d ? `Imaš novi zadatak. Pas: ${d}.` : 'Imaš novi zadatak.'],
     team_chat: ['Timski chat', 'Nova poruka u timskom chatu.']
   }
 };
